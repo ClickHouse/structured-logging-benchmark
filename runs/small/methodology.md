@@ -2580,3 +2580,28 @@ Made on 2026-12-08 after the last test, on the files as they are committed:
   write. The commit goes to the branch `main` with the three commands of the request. The page of the
   company-internal artifact is replaced by the new page afterwards. This record is part of the commit, so it
   cannot hold what came after it: that is reported to the requester.
+
+### After the first push (2026-12-08)
+
+Added with the second commit, because the record of the first one could not hold what came after it.
+
+- **The first push.** Commit `a281b76` reached the branch `main` at 02:42:51. Read back from the repository:
+  the same commit and tree, 1,292 files, `main` as the default branch, public, the licence recognised as
+  Apache 2.0. The addresses that the page links to (the findings, the instructions, the repository) and files
+  fetched by their raw address answered without a login, and the published `index.html` is byte for byte the
+  local one.
+- **A clone without credentials.** The repository was cloned anonymously into an empty folder. The verifier
+  ended there with 0 problems (19,926 checks: 62 of the 19,988 checks on the workstation read files that git
+  leaves out). The build ran there too. It changed none of the three READMEs, and it changed `index.html` in
+  one place only: the time of the build, which the page carries. The data of the two pages is equal apart
+  from that time, and so is everything around the data.
+- **The company-internal artifact** got the committed page at 02:47:42, in place. One line was added to the
+  head of that copy, a description that the hosting service asks for. The checksum of what the service serves
+  is the checksum of that copy.
+- **One correction to a published script.** Since the restructuring, `runs/large/vm.sh push` would have copied
+  the env file of this dataset to the client VM. Nothing was copied. What was found and what was changed is
+  in "After the first push" at the end of `runs/large/methodology.md`.
+- **Before the second push** the checks ran again on the files as they are committed: the verifier
+  (19,988 checks, 0 problems), the links of the documents, the scan for private values and the prose
+  convention. The page and the READMEs were not built again, because nothing that they are built from
+  changed: the committed page is the page of the first commit.

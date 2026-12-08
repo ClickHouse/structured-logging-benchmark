@@ -9,7 +9,9 @@
 # Rule: the workstation is the source of code, SQL, queries and documents; the VM is the source of the raw
 # results of what it runs. push never sends raw results, pull only fetches runs/large/raw.
 #
-#   runs/large/vm.sh push                 from the workstation to the VM: everything except raw results and private files
+#   runs/large/vm.sh push                 from the workstation to the VM: everything except raw results, the small run's
+#                                         versions/ and credentials, the private files at the top and the git folder;
+#                                         the two env files of the large run travel with it
 #   runs/large/vm.sh pull                 from the VM to the workstation: runs/large/raw (the VM's audit log as api/calls_vm.jsonl)
 #   runs/large/vm.sh run <name> <cmd...>  start <cmd> on the VM in the repository with BENCH_DATASET=large, detached;
 #                                         output in runs/large/raw/logs/<name>.log on the VM, exit code in <name>.exit
@@ -27,8 +29,10 @@ cmd="${1:-}"; shift || true
 case "$cmd" in
   push)
     rsync -a --delete -e "${SSH[*]}" \
-      --exclude '/versions/' --exclude '/raw/' --exclude '/.env' --exclude '/creds.md' --exclude '/index.html' \
-      --exclude '/reproduce/results/' --exclude '/runs/*/raw/' --exclude '__pycache__/' --exclude '.DS_Store' \
+      --exclude '/.git/' --exclude '/.claude/' --exclude '/.env' --exclude '/creds.md' --exclude '/index.html' \
+      --exclude '/runs/small/.env' --exclude '/runs/small/versions/' --exclude '/runs/*/raw/' \
+      --exclude '/versions/' --exclude '/raw/' \
+      --exclude '/reproduce/results/' --exclude '__pycache__/' --exclude '.DS_Store' \
       "$REPO/" "${HOST}:${DIR}/"
     echo "pushed to the VM" ;;
   pull)
@@ -46,5 +50,5 @@ case "$cmd" in
   sh)
     "${SSH[@]}" "$HOST" "cd ${DIR} && export BENCH_DATASET=large && $*" ;;
   *)
-    sed -n '2,20p' "$0"; exit 2 ;;
+    sed -n '2,19p' "$0"; exit 2 ;;
 esac

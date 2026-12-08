@@ -3611,3 +3611,25 @@ figure and no result changed:
 - **The public files** were read by the servers of the tests. Nothing was written to a bucket, and the
   private bucket and the source were not used. The client VM was not used; its state was not read again,
   because the workstation had no valid AWS session, and it was last confirmed as stopped on 2026-12-06.
+
+### After the first push: what the helper for the client VM copies (2026-12-08)
+
+- **What was found.** `runs/large/vm.sh push` copies the repository to the client VM and leaves out what the VM
+  does not need. Its filter was written for the layout in which the default dataset lay at the top of the
+  repository. With the default dataset under `runs/small/`, the filter no longer left out that dataset's
+  `versions/`, and it no longer left out its env file, which holds the credentials of the first service. The
+  head of the script and the description of the command in "Working on the client VM" say that the VM gets
+  neither. The filter did not leave out the folder of git either, which exists since the repository was
+  created for the publication. A dry run of the filter into an empty local folder showed it: 1,676 entries,
+  among them the env file of the default dataset, 342 entries of `runs/small/versions/` and 1,144 of the git
+  folder.
+- **Nothing was copied.** The VM was shut down on 2026-12-05, before the restructuring, and has been stopped
+  since. No push ran with the new layout.
+- **What was changed.** The filter now leaves out `runs/small/.env`, `runs/small/versions/`, the git folder and
+  the working notes that are kept outside the repository (`.claude/`), besides what it left out before. Its
+  entries for the two folders that lay at the top stay: the copy on the VM still has the old layout, and a
+  push deletes nothing in a folder that the filter leaves out. The same dry run then lists 185 entries: code,
+  SQL, queries and documents, and the two env files of this run, which travel with a push as before. No other
+  file that git does not publish is among them. The usage text of the script was corrected with it. The
+  change was not tried against the VM, because the workstation had no valid AWS session; the rules of the
+  filter are what the dry run tests.
