@@ -51,7 +51,7 @@ version and the way they read table data, and three of the ten queries use other
 
 | If you want | Open |
 |---|---|
-| The results as tables and charts | [`index.html`](index.html): one self-contained file. Clone the repository or download the file and open it in a browser. Two tabs at the top choose the benchmark. |
+| The results as tables and charts | The report: <https://clickhouse.github.io/structured-logging-benchmark/>. It is [`index.html`](index.html) of this repository, one self-contained file, which also opens in a browser from a clone. Two tabs at the top choose the benchmark. |
 | What the results mean, with method and limitations | [`runs/small/README.md`](runs/small/README.md) and [`runs/large/README.md`](runs/large/README.md) |
 | To repeat a benchmark on your own server or service | [`reproduce/README.md`](reproduce/README.md), and the quick start below |
 | The method, written for review | [`REVIEW.md`](REVIEW.md) |
@@ -142,8 +142,7 @@ What the benchmark takes as given. Where one of these does not hold for you, the
   filter on a service or a severity.
 - **One query at a time, on an idle service.** No concurrent queries and no inserts or merges during a
   measurement. Both tables are fully merged into one part.
-- **One replica executes a query.** Parallel replicas are switched off. The other replicas add availability, not
-  speed, in this benchmark.
+- **One replica executes a query.** The other replicas add availability, not speed, in this benchmark.
 - **The aggregate is a geometric mean over the ten queries.** Every query counts the same, whatever its absolute
   time. The findings also give the range and name the queries that go the other way.
 - **Cold and hot are two ends.** Cold is the first run with nothing cached, hot the fastest of four repeated runs.
@@ -191,12 +190,15 @@ python3 scripts/verify_report.py     # recomputes the numbers from the raw files
   the conditions the method relies on run by run, and checks that the READMEs in the repository are what the
   current result files give.
 - A reproduction run builds the same page from its own results.
+- GitHub Pages serves the files of the branch `main` as they are, so the report at
+  <https://clickhouse.github.io/structured-logging-benchmark/> is the committed `index.html`. The empty file
+  `.nojekyll` tells Pages to publish the files without building a site from them.
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| [`index.html`](index.html) | The report: results of both benchmarks as tables and charts, generated |
+| [`index.html`](index.html) | The report: results of both benchmarks as tables and charts, generated. Served at <https://clickhouse.github.io/structured-logging-benchmark/> |
 | [`runs/small/`](runs/small/) | The 68-million-row benchmark, the default: findings (`README.md`), queries, table definitions, raw results, the complete record (`methodology.md`), version 1 |
 | [`runs/large/`](runs/large/) | The 1-billion-row benchmark, with the same layout |
 | [`reproduce/`](reproduce/) | The reproduction script (`run.py`), its instructions, a configuration for a local server (`server/config.xml`) and the logs of the runs it was tested with (`tests/`) |

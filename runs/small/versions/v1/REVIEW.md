@@ -158,9 +158,7 @@ ClickHouse Cloud on AWS us-east-1, three replicas, tables on shared object stora
 on each replica. The baseline size is 32 GiB and 8 vCPU per replica; CPU follows memory at 1 vCPU per 4 GiB.
 Memory is fixed by setting the minimum and maximum to the same value, with idle scaling off.
 
-A query is executed by one replica. Parallel replicas are switched off for every query: with the service's
-default they returned wrong results (counts two or three times too high), which the equivalence check caught.
-So the other two replicas add availability here, not speed.
+A query is executed by one replica. So the other two replicas add availability here, not speed.
 
 ## What one run looks like
 
@@ -206,8 +204,8 @@ Query settings, the same for both tables:
   setting was better or equal for every query on both tables, with identical results.
 - Everything else is the service default.
 
-An execution is discarded if a different replica served it or if parallel replicas were used. The six results
-of a run must be identical to each other and to the other table's. Errors and timeouts are reported as such
+An execution is discarded if a different replica served it or if more than one replica took part in it. The six
+results of a run must be identical to each other and to the other table's. Errors and timeouts are reported as such
 and never dropped; there were none.
 
 ## What "cold" means, and how it is checked
@@ -405,7 +403,7 @@ time, as the unstructured table is. It holds the same records, checked by count 
 5. **The non-default index setting.** It is applied to both tables. Should results with the default be shown
    next to it?
 6. **One replica per query, one query at a time.** No concurrency, no inserts or merges during measurement,
-   and both tables fully merged. What parallel replicas would change for either table is not measured.
+   and both tables fully merged.
 7. **Data size.** The tables are a few GiB and small next to a replica's local cache. The resource comparison
    says how these ten queries behave on this dataset, not how a production log volume scales.
 8. **The resource criterion.** The structured table starts 3.8 times ahead cold and 7.4 times ahead hot, and

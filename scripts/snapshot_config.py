@@ -3,7 +3,7 @@
 and what the server itself reports. Writes raw/config/<label>.json.
 
 Every replica is asked separately (requests pinned to that replica), so figures are PER REPLICA and the
-whole-service figures are their sum. One query runs on one replica (parallel replicas are off), so the
+whole-service figures are their sum. One query runs on one replica, so the
 resources a single query can use are the per-replica figures.
 
 Usage: snapshot_config.py <label>

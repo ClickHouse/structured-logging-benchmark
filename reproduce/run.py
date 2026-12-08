@@ -688,7 +688,7 @@ def step_bench(c, ds, args, out):
                         rec["served_by_expected_replica"] = row["replica"] == rec["pinned_replica"]
                         rec["parallel_replicas_used"] = int((row.get("profile_events") or {}).get("ParallelReplicasUsedCount", 0))
                         if rec["parallel_replicas_used"]:
-                            rec["invalid"] = "parallel replicas were used"
+                            rec["invalid"] = "more than one replica took part"
                     else:
                         rec["query_log_missing"] = True
                     rec["query_log"] = row

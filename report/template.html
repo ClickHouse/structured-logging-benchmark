@@ -46,6 +46,18 @@ nav.toc { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 18px; fo
 nav.toc a { text-decoration: none; }
 nav.toc a:hover { text-decoration: underline; }
 .docs { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; font-size: 14px; }
+/* the repository: a box under the title that says the results can be reproduced with it, and its link with the GitHub mark */
+.gh { width: 16px; height: 16px; flex: none; fill: currentColor; }
+.repro { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin: 12px 0 14px; padding: 14px 18px;
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; }
+.repro-text { flex: 1 1 380px; min-width: 0; }
+.repro-title { font-size: 16px; font-weight: 650; line-height: 1.3; }
+.repro-text p { margin: 3px 0 7px; font-size: 14px; color: var(--text-secondary); max-width: 80ch; }
+.repro .docs { margin-top: 0; }
+.ghbtn { display: inline-flex; align-items: center; gap: 8px; flex: none; padding: 9px 15px; border-radius: 7px; background: var(--text-primary);
+  color: var(--surface-1); text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.ghbtn:hover { opacity: 0.86; }
+.ghbtn:focus-visible, .ghlink:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 section.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin: 0 0 18px; }
 button, select { font: inherit; color: inherit; }
 .btn { white-space: nowrap; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
@@ -129,8 +141,8 @@ footer { color: var(--text-secondary); font-size: 12.5px; margin-top: 24px; }
 /* dataset tabs: one tab per benchmark size, shown only when the page carries more than one dataset */
 .dsbar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); background: var(--surface-1); }
 .dsbar[hidden] { display: none; }
-.dsbar-in { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-.dstabs { display: flex; gap: 6px; margin-bottom: -1px; }
+.dsbar-in { max-width: 1180px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 12px; }
+.dstabs { display: flex; gap: 6px; margin-bottom: -1px; flex: 1 1 auto; min-width: 0; }
 .dstabs [role="tab"] { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; text-align: left; cursor: pointer;
   border: 0; border-bottom: 3px solid transparent; background: transparent; padding: 10px 18px 7px; color: var(--text-secondary); }
 .dstabs .tname { font-size: 16px; font-weight: 650; line-height: 1.3; }
@@ -139,6 +151,11 @@ footer { color: var(--text-secondary); font-size: 12.5px; margin-top: 24px; }
 .dstabs [role="tab"][aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--text-primary); }
 .dstabs [role="tab"]:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
 @media (max-width: 640px) { .dstabs [role="tab"] { flex: 1 1 0; padding: 8px 10px 6px; } }
+/* the repository at the right end of the tab bar, in view while the page scrolls; on a narrow screen the mark alone */
+.ghlink { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 6px 11px; border: 1px solid var(--border); border-radius: 7px;
+  color: var(--text-primary); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.ghlink:hover { background: var(--wash); }
+@media (max-width: 640px) { .ghlink { padding: 10px; } .ghlink span { display: none; } }
 .dsbar:not([hidden]) ~ .page section.card { scroll-margin-top: calc(var(--dsbar-h, 64px) + 12px); }
 </style>
 </head>
@@ -150,11 +167,17 @@ footer { color: var(--text-secondary); font-size: 12.5px; margin-top: 24px; }
     <div>
       <h1>Structured vs unstructured logs in ClickHouse Cloud</h1>
       <div class="sub" id="subtitle"></div>
-      <div class="docs" id="docs"></div>
       <div class="sub small" id="version-note"></div>
     </div>
     <button class="btn" id="theme" title="Switch between light and dark">Light / dark</button>
   </header>
+  <div class="repro" id="repro">
+    <div class="repro-text">
+      <div class="repro-title" id="repro-title"></div>
+      <p id="repro-body"></p>
+      <div class="docs" id="docs"></div>
+    </div>
+  </div>
   <nav class="toc">
     <a href="#summary">Summary</a><a href="#results">Query results</a>
     <a href="#sweep">Resource savings</a><a href="#ingest">Ingestion</a><a href="#decomp">What causes the difference</a>
@@ -233,6 +256,8 @@ footer { color: var(--text-secondary); font-size: 12.5px; margin-top: 24px; }
 const ALL = /*__DATA__*/null;
 const PAGE = document.querySelector('.page'), PRISTINE = PAGE.innerHTML;
 const KEEP = {};   // what the reader chose (which execution, which measure), carried over when the dataset is switched
+// The GitHub mark, next to every link that opens the repository (the tab bar and the box under the title).
+const GH_MARK = '<svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>';
 function boot(D) {
 
 // ------------------------------------------------------------------ helpers
@@ -397,8 +422,17 @@ function threadNote(m) {
     (RN > 1 ? ` Both forms of a query ran on the same replica, and the replica changed from query to query.` : '');
   else if (RUN.top_note_html) tn.innerHTML = RUN.top_note_html; else tn.remove();
   // This page shows results. What they mean, how they were measured and how to repeat them are documents of the repository.
-  $('#docs').innerHTML = [[LINKS.findings, REPRO ? 'Findings of the published benchmark' : 'Findings, method and limitations'], [LINKS.reproduce, 'How to reproduce'], [LINKS.repository, 'Repository']]
-    .filter(([u]) => u).map(([u, t]) => `<a href="${esc(u)}">${t}</a>`).join('');
+  // The box under the title says so first: the results can be reproduced with the repository, and here is where it is.
+  const docs = [[LINKS.reproduce, 'How to reproduce'], [LINKS.findings, REPRO ? 'Findings of the published benchmark' : 'Findings, method and limitations']].filter(([u]) => u);
+  if (!docs.length && !LINKS.repository) $('#repro').remove();
+  else {
+    $('#repro-title').textContent = REPRO ? 'The published benchmark is on GitHub' : 'Reproduce these results';
+    $('#repro-body').innerHTML = REPRO
+      ? `This page was built by <code>reproduce/run.py</code> of the benchmark's public repository from the results of this run. The published results, their method and the steps of a reproduction are there.`
+      : `The data, the queries and the scripts behind this page are public. One script repeats the comparison of the two tables on your own ClickHouse server or ClickHouse Cloud service and writes a page like this one.`;
+    $('#docs').innerHTML = docs.map(([u, t]) => `<a href="${esc(u)}">${t}</a>`).join('');
+    if (LINKS.repository) $('#repro').insertAdjacentHTML('beforeend', `<a class="ghbtn" href="${esc(LINKS.repository)}">${GH_MARK}Open the repository on GitHub</a>`);
+  }
   // Version note: which version of the benchmark this page is, what changed since the previous one, where that one is kept.
   const V = D.version, vn = $('#version-note');
   if (V && D.context !== 'repro') vn.innerHTML = `Version ${esc(V.version)} of this benchmark (${esc(V.date)}). What changed since version ${esc(V.previous.version)} is listed in the findings; ` +
@@ -1178,6 +1212,10 @@ for (const [name, fn] of Object.entries(REPRO ? {summary, renderResults, control
     seg.appendChild(b); tabs.push(b);
   }
   PAGE.setAttribute('role', 'tabpanel');
+  // The repository at the right end of the bar (the same for every dataset), so that it stays in view while the page scrolls.
+  const repo = ((ALL.datasets[ALL.order[0]].run || {}).links || {}).repository;
+  if (repo) { const a = document.createElement('a'); a.className = 'ghlink'; a.href = repo; a.title = 'The repository of this benchmark on GitHub';
+    a.setAttribute('aria-label', a.title); a.innerHTML = GH_MARK + '<span>GitHub</span>'; seg.parentNode.appendChild(a); }
   bar.hidden = false; keepBarH(); window.addEventListener('resize', keepBarH);
   show(fromHash() || kept() || ALL.order[0], false);
   window.addEventListener('hashchange', () => { const n = fromHash(); if (n) show(n, false, /-q\d\d/.test(location.hash)); });

@@ -152,8 +152,7 @@ The service's own defaults, read over a connection that sends no settings
 | Setting | Service default | Sent by the benchmark | Why it matters |
 |---|---|---|---|
 | `parallel_distributed_insert_select` | 2 | 0 on every `INSERT ... SELECT` | With 2 and three replicas, an `INSERT ... SELECT` between local tables runs once per replica and writes every row three times (found in the small run) |
-| `automatic_parallel_replicas_mode` | 1 | cannot be set by a client | The server may split a read across replicas from a query's second execution |
-| `enable_parallel_replicas`, `max_parallel_replicas` | 0, 100 | 0, 1 on every statement | One query runs on one replica (D17). With these two sent, the server reports `automatic_parallel_replicas_mode = 0`. The harness also rejects a run whose `ParallelReplicasUsedCount` is not 0 |
+| `enable_parallel_replicas`, `max_parallel_replicas` | 0, 100 | 0, 1 on every statement | One query runs on one replica (D17). The harness also rejects a run that the replica asked did not execute alone |
 | `use_query_cache` | 0 | 0 | No stored results (D7) |
 | `use_query_condition_cache` | 1 | not sent | The condition cache stays on (D7); 102 MiB per replica |
 | `use_skip_indexes_on_data_read` | 1 | 0 | Indexes are evaluated before reading, for both representations (D12) |
@@ -2061,7 +2060,7 @@ dataset is unchanged" below).
   structured table first for odd queries, the unstructured first for even ones); the query settings
   (`use_query_cache = 0`, `enable_parallel_replicas = 0`, `max_parallel_replicas = 1`,
   `use_skip_indexes_on_data_read = 0`, `max_execution_time = 1800`) with the condition cache on; a run that
-  used parallel replicas or was served by another replica than the one asked is invalid; nothing is retried.
+  was served by another replica than the one asked, or by more than one, is invalid; nothing is retried.
 - Run 2 and run 6 are both a first run on the default path, but not the same thing. Run 1 leaves marks,
   primary index, text index and query conditions in memory on the primary and nothing in its page cache, so
   run 2 starts with those in memory and without table data. The second replica has nothing of the query in
@@ -2473,7 +2472,7 @@ group verified them again from part metadata after its restart. Its configuratio
 | Runs 2 and 6 missed the page cache and received their table data from the cache servers | 40 of 40 |
 | Run 2 loaded no mark file and no primary index; run 6 loaded both | 20 of 20; 20 of 20 |
 | Runs 3 to 5 had no page cache miss | 56 of 60 (Q5 unstructured, runs 3 to 5: 3,307 to 6,663 blocks; Q6 unstructured, run 3: 1 block) |
-| Served by the replica asked, without parallel replicas, nothing read through the local disk cache | 120 of 120 |
+| Served by the replica asked and by no other, nothing read through the local disk cache | 120 of 120 |
 | The fourteen cache statements were accepted on both measuring replicas | 20 of 20 groups |
 | The six runs of a group returned the same result; both tables of a pair returned the same result | 20 of 20 groups; 10 of 10 pairs |
 | No merge and no mutation running when the state before the run was read | 118 of 120 (Q2 unstructured run 4: two merges; Q9 unstructured run 4: one). The four user tables are one part each, so these were merges of the server's own log tables |
@@ -2577,7 +2576,7 @@ The checks, per session:
 | Runs 2 and 6 missed the page cache and received their table data from the cache servers | 20 of 20 | 20 of 20 | 20 of 20 | 20 of 20 |
 | Run 2 loaded no mark file and no primary index; run 6 loaded both | 10 and 10 of 10 | 10 and 10 of 10 | 10 and 10 of 10 | 10 and 10 of 10 |
 | Runs 3 to 5 had no page cache miss | 30 of 30 | 30 of 30 | 30 of 30 | 30 of 30 |
-| Served by the replica asked, without parallel replicas, nothing through the local disk cache | 60 of 60 | 60 of 60 | 60 of 60 | 60 of 60 |
+| Served by the replica asked and by no other, nothing through the local disk cache | 60 of 60 | 60 of 60 | 60 of 60 | 60 of 60 |
 | The six runs of a group returned the same result, and it is the baseline's | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
 | No merge and no mutation running when the state before the run was read | 53 of 60 | 60 of 60 | 60 of 60 | 59 of 60 |
 
@@ -2764,7 +2763,7 @@ setting 0 saw 0 (`raw/config/thread_control_settings.txt`, 23:47:33 UTC). Kept: 
 | Runs 2 and 6 missed the page cache and received their table data from the cache servers | 12 of 12 |
 | Run 2 loaded no mark file and no primary index; run 6 loaded both | 6 of 6; 6 of 6 |
 | Runs 3 to 5 had no page cache miss | 13 of 18 (Q5 unstructured, runs 3 to 5: 13,189 to 14,052 blocks; Q9 unstructured, run 3: 66 blocks, run 5: 1,363) |
-| Served by the replica asked, without parallel replicas, nothing read through the local disk cache | 36 of 36 |
+| Served by the replica asked and by no other, nothing read through the local disk cache | 36 of 36 |
 | The six runs of a group returned the same result, and it is the baseline's | 6 of 6 groups |
 | No merge and no mutation running when the state before the run was read | 33 of 36 (Q5 structured run 2, Q9 structured runs 3 and 6: one merge each, of the server's own log tables) |
 | The run acquired all CPU slots of its replica (7: eight threads) | 36 of 36 |
@@ -3633,3 +3632,16 @@ figure and no result changed:
   file that git does not publish is among them. The usage text of the script was corrected with it. The
   change was not tried against the VM, because the workstation had no valid AWS session; the rules of the
   filter are what the dry run tests.
+
+### After the first push: two decisions of the requester, and the passages on decision D17 (2026-12-08)
+
+- **The originals stay.** The requester decided on 2026-12-08 that the 60 files in the private bucket
+  `clickhouse-structured-logs-benchmark-1b` are kept. They are the files that the ingestion measurement read.
+  Their copies under `1b/` of the public bucket are the ones the repository points readers at, and nothing
+  else of this dataset is public.
+- **The ingestion service stays stopped** and is not deleted (decision of the requester of the same day). It
+  holds no table. The three services of the two benchmarks were read as stopped on 2026-12-08 at 08:51 UTC.
+- **The passages on decision D17 were shortened** at the requester's request, here and in the other
+  documents of the repository; what was done is in the last section of `runs/small/methodology.md`. In this
+  record it is one row less in the table "Settings that matter" and the wording of one other row of that
+  table, of one sentence and of three rows in the tables of checks. No figure changed.

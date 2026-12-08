@@ -78,7 +78,7 @@ def one_case(client, sql, label):
         client.query("SYSTEM FLUSH LOGS")
     runs = [{k: int(v) for k, v in by[i].items() if k != "query_id"} for i in ids if i in by]
     if any(r["parallel_replicas_used"] for r in runs):
-        raise SystemExit(f"{label}: parallel replicas were used; this measurement is not valid")
+        raise SystemExit(f"{label}: more than one replica took part; this measurement is not valid")
     return {"runs": runs, "query_ids": ids, "result_sha256": sorted(set(hashes)),
             "cold_like_ms": runs[0]["ms"], "hot_ms": min(r["ms"] for r in runs[1:]),
             "marks_first_run": runs[0]["marks"], "marks_last_run": runs[-1]["marks"]}
