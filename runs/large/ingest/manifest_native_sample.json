@@ -1,0 +1,93 @@
+{
+ "description": "Files of the ingestion measurement: the records as typed columns (structured/) and as one log line per record plus its timestamp (unstructured/), written by ClickHouse in the Native format, compressed with zstd, rows in time order, in slices of 20 seconds of Timestamp (UTC). A rehearsal set in the private bucket of the ingestion measurement: it was never public. The public files of this dataset are listed in runs/large/reproduce/manifest.json.",
+ "set": "native_sample",
+ "rehearsal": true,
+ "format": "Native",
+ "compression": "zstd",
+ "access": "private",
+ "bucket": "clickhouse-structured-logs-benchmark-1b",
+ "prefix": "native_sample",
+ "named_collection": "bench_gcs",
+ "rows": 34393916,
+ "time_range_utc": [
+  "2025-09-23 00:13:00",
+  "2025-09-23 00:14:00"
+ ],
+ "fingerprints": {
+  "rows": "34393916",
+  "row_fingerprint_sum": "6559636628248984173",
+  "other_fields_fingerprint_sum": "7949464345098503541"
+ },
+ "line_fingerprint_sum": "6145852043097426542",
+ "fingerprints_taken_from": {
+  "structured": "bench.logs_base",
+  "unstructured": "bench.logs_unstructured"
+ },
+ "fingerprints_taken_at": "2026-12-04T16:04:52Z",
+ "files": {
+  "structured": [
+   {
+    "path": "native_sample/structured/logs_structured_00.native.zst",
+    "rows": 11882457,
+    "from": "2025-09-23 00:13:00",
+    "to": "2025-09-23 00:13:20",
+    "bytes": 188181463,
+    "md5_base64": null,
+    "crc32c_base64": "d6cW/Q=="
+   },
+   {
+    "path": "native_sample/structured/logs_structured_01.native.zst",
+    "rows": 11011202,
+    "from": "2025-09-23 00:13:20",
+    "to": "2025-09-23 00:13:40",
+    "bytes": 178727614,
+    "md5_base64": null,
+    "crc32c_base64": "5iOL2Q=="
+   },
+   {
+    "path": "native_sample/structured/logs_structured_02.native.zst",
+    "rows": 11500257,
+    "from": "2025-09-23 00:13:40",
+    "to": "2025-09-23 00:14:00",
+    "bytes": 184735074,
+    "md5_base64": null,
+    "crc32c_base64": "LuXXJg=="
+   }
+  ],
+  "unstructured": [
+   {
+    "path": "native_sample/unstructured/logs_unstructured_00.native.zst",
+    "rows": 11882457,
+    "from": "2025-09-23 00:13:00",
+    "to": "2025-09-23 00:13:20",
+    "bytes": 254009516,
+    "md5_base64": null,
+    "crc32c_base64": "gsGySw=="
+   },
+   {
+    "path": "native_sample/unstructured/logs_unstructured_01.native.zst",
+    "rows": 11011202,
+    "from": "2025-09-23 00:13:20",
+    "to": "2025-09-23 00:13:40",
+    "bytes": 239842449,
+    "md5_base64": null,
+    "crc32c_base64": "ybpghw=="
+   },
+   {
+    "path": "native_sample/unstructured/logs_unstructured_02.native.zst",
+    "rows": 11500257,
+    "from": "2025-09-23 00:13:40",
+    "to": "2025-09-23 00:14:00",
+    "bytes": 248288810,
+    "md5_base64": null,
+    "crc32c_base64": "vBacww=="
+   }
+  ]
+ },
+ "total_bytes": {
+  "structured": 551644151,
+  "unstructured": 742140775
+ },
+ "verified_at": null,
+ "written_at": "2026-12-04T16:05:35Z"
+}

@@ -1,0 +1,14 @@
+-- 06_parts | BENCH | replica 4fh94bn | query_id sqlfile-04_design_tests-06_parts-kept-c3b824bd | run at 2026-12-04T17:11:44Z | ok in 0.00s
+-- SELECT count() AS active_parts, sum(rows) AS rows, groupArray(name) AS names, sum(bytes_on_disk) AS bytes_on_disk,
+--        sum(data_compressed_bytes) AS data_compressed_bytes, sum(secondary_indices_compressed_bytes) AS index_compressed_bytes
+-- FROM system.parts WHERE database = 'bench' AND table = 'logs_structured' AND active
+-- FORMAT Vertical
+
+Row 1:
+──────
+active_parts:           1
+rows:                   999979001 -- 999.98 million
+names:                  ['all_0_956_4_960']
+bytes_on_disk:          27138192463 -- 27.14 billion
+data_compressed_bytes:  17991560683 -- 17.99 billion
+index_compressed_bytes: 9142365880 -- 9.14 billion

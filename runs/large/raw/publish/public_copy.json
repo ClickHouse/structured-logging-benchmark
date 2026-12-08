@@ -1,0 +1,1668 @@
+{
+ "what": "The 60 files of the dataset of the large run (runs/large/ingest/manifest.json), copied on 2026-12-07 into a folder of the bucket that already holds the published default dataset. Only this folder was added; the private bucket of the large run was not opened and keeps its 60 files.",
+ "decision": "The requester, 2026-12-07: not the whole dataset is to be made public; the files of the one billion rows go into a subfolder that is public, so that only this subset is public. On 2026-12-06 the requester had stated that the data is not real, the e-mail addresses included, and safe to put into a public bucket.",
+ "private_bucket": {
+  "bucket": "clickhouse-structured-logs-benchmark-1b",
+  "prefix": "native",
+  "location": "US-EAST5",
+  "public_access_prevention": "enforced",
+  "uniform_bucket_level_access": true,
+  "settings_read_at": "2026-12-07T11:16:52Z",
+  "listed_at": "2026-12-07T11:19:54Z",
+  "objects": 60,
+  "bytes": 37966440678,
+  "policy": {
+   "bucket": "clickhouse-structured-logs-benchmark-1b",
+   "kinds_of_members_in_the_policy": [
+    "projectEditor",
+    "projectOwner",
+    "projectViewer"
+   ],
+   "members_that_mean_everyone": []
+  },
+  "policy_read_at": "2026-12-07T11:24:28Z",
+  "requests_without_credentials_after_the_copy": [
+   {
+    "request": "object by path",
+    "status": 403
+   },
+   {
+    "request": "object with the bucket as host name",
+    "status": 403
+   },
+   {
+    "request": "object through the JSON API",
+    "status": 401
+   },
+   {
+    "request": "listing through the JSON API",
+    "status": 401
+   },
+   {
+    "request": "listing by path",
+    "status": 403
+   }
+  ]
+ },
+ "public_folder": {
+  "bucket": "clickhouse-structured-logs-benchmark",
+  "prefix": "1b/native",
+  "location": "US (multi-region)",
+  "public_access_prevention": "inherited",
+  "uniform_bucket_level_access": true,
+  "base_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/",
+  "listed_at": "2026-12-07T11:20:55Z",
+  "objects": 60,
+  "bytes": 37966440678,
+  "objects_created_first": "2026-12-07T11:20:31+0000",
+  "objects_created_last": "2026-12-07T11:20:45+0000",
+  "storage_classes": [
+   "STANDARD"
+  ],
+  "policy": {
+   "bucket": "clickhouse-structured-logs-benchmark",
+   "kinds_of_members_in_the_policy": [
+    "allUsers",
+    "projectEditor",
+    "projectOwner",
+    "projectViewer"
+   ],
+   "members_that_mean_everyone": [
+    {
+     "member": "allUsers",
+     "role": "roles/storage.objectViewer"
+    }
+   ]
+  },
+  "policy_read_at": "2026-12-07T11:24:28Z",
+  "why_it_is_public": "The bucket grants roles/storage.objectViewer to allUsers, as it has since the default dataset was published. No policy and no setting of either bucket was changed on 2026-12-07."
+ },
+ "copy": {
+  "command": "gcloud storage rsync -r gs://clickhouse-structured-logs-benchmark-1b/native gs://clickhouse-structured-logs-benchmark/1b/native",
+  "started": "2026-12-07T11:20:18Z",
+  "ended": "2026-12-07T11:20:46Z",
+  "note": "A copy inside Google Cloud Storage. No file passed through the workstation and none was changed or deleted in the private bucket."
+ },
+ "checks": {
+  "private_listing_against_manifest": {
+   "files": 60,
+   "differing_in_bytes_or_crc32c": 0,
+   "rows_of_the_typed_files": 999979001
+  },
+  "public_listing_against_private_listing": {
+   "files": 60,
+   "differing_in_bytes_or_crc32c": 0,
+   "objects_under_1b_that_are_not_in_the_manifest": []
+  },
+  "requests_without_credentials": {
+   "started": "2026-12-07T11:21:17Z",
+   "ended": "2026-12-07T11:21:32Z",
+   "files_requested": 60,
+   "answered_200_with_the_bytes_and_crc32c_of_the_manifest": 60,
+   "listing_of_the_folder_through_the_json_api": {
+    "items": 60,
+    "equal_to_manifest": true
+   }
+  },
+  "read_with_clickhouse_local": {
+   "version": "26.6.1.141",
+   "started": "2026-12-07T11:21:46Z",
+   "ended": "2026-12-07T11:22:05Z",
+   "statement": "SELECT count(), min(Timestamp), max(Timestamp) FROM url('<public_url>', 'Native')",
+   "structured_file_29": {
+    "rows": 14317163,
+    "first": "2025-09-23 00:29:00.000000000",
+    "last": "2025-09-23 00:29:23.999998226",
+    "rows_in_manifest": 14317163,
+    "columns": [
+     "Timestamp DateTime64(9, 'UTC')",
+     "ServiceName LowCardinality(String)",
+     "SeverityText LowCardinality(String)",
+     "TraceId String",
+     "K8sNamespace LowCardinality(String)",
+     "K8sNodeName LowCardinality(String)",
+     "K8sPodName LowCardinality(String)",
+     "ProductId LowCardinality(String)",
+     "LoyaltyLevel LowCardinality(String)",
+     "CardType LowCardinality(String)",
+     "GrpcStatusCode UInt16",
+     "AmountCents UInt32",
+     "Quantity UInt64",
+     "Body String"
+    ]
+   },
+   "unstructured_file_29": {
+    "rows": 14317163,
+    "first": "2025-09-23 00:29:00.000000000",
+    "last": "2025-09-23 00:29:23.999998226",
+    "rows_in_manifest": 14317163,
+    "columns": [
+     "Timestamp DateTime64(9, 'UTC')",
+     "Line String"
+    ]
+   }
+  },
+  "default_dataset_after_the_copy": {
+   "what": "The 34 published files of the default dataset (reproduce/manifest.json), which are in the same bucket, requested without credentials after the copy.",
+   "started": "2026-12-07T11:27:39Z",
+   "ended": "2026-12-07T11:27:45Z",
+   "files_requested": 34,
+   "answered_200_with_the_bytes_md5_and_crc32c_of_the_manifest": 34,
+   "objects_of_the_bucket_by_folder": {
+    "1b/native/structured": 30,
+    "1b/native/unstructured": 30,
+    "native/structured": 17,
+    "native/unstructured": 17,
+    "structured": 17,
+    "unstructured": 17
+   }
+  }
+ },
+ "files": [
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_00.native.zst",
+   "rows": 32834419,
+   "bytes_in_manifest": 533156319,
+   "crc32c_in_manifest": "Oy51pw==",
+   "private_object": {
+    "bytes": 533156319,
+    "crc32c": "Oy51pw==",
+    "created": "2026-12-04T17:14:04+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_00.native.zst",
+    "bytes": 533156319,
+    "crc32c": "Oy51pw==",
+    "created": "2026-12-07T11:20:37+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_00.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 533156319,
+    "crc32c": "Oy51pw=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_01.native.zst",
+   "rows": 33081911,
+   "bytes_in_manifest": 535670335,
+   "crc32c_in_manifest": "/Qb3rQ==",
+   "private_object": {
+    "bytes": 535670335,
+    "crc32c": "/Qb3rQ==",
+    "created": "2026-12-04T17:14:07+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_01.native.zst",
+    "bytes": 535670335,
+    "crc32c": "/Qb3rQ==",
+    "created": "2026-12-07T11:20:39+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_01.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 535670335,
+    "crc32c": "/Qb3rQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_02.native.zst",
+   "rows": 31753177,
+   "bytes_in_manifest": 519968742,
+   "crc32c_in_manifest": "OSeVLw==",
+   "private_object": {
+    "bytes": 519968742,
+    "crc32c": "OSeVLw==",
+    "created": "2026-12-04T17:14:28+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_02.native.zst",
+    "bytes": 519968742,
+    "crc32c": "OSeVLw==",
+    "created": "2026-12-07T11:20:36+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_02.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 519968742,
+    "crc32c": "OSeVLw=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_03.native.zst",
+   "rows": 32605195,
+   "bytes_in_manifest": 531532951,
+   "crc32c_in_manifest": "jGChGQ==",
+   "private_object": {
+    "bytes": 531532951,
+    "crc32c": "jGChGQ==",
+    "created": "2026-12-04T17:14:44+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_03.native.zst",
+    "bytes": 531532951,
+    "crc32c": "jGChGQ==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_03.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 531532951,
+    "crc32c": "jGChGQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_04.native.zst",
+   "rows": 31749683,
+   "bytes_in_manifest": 519888177,
+   "crc32c_in_manifest": "qkv60A==",
+   "private_object": {
+    "bytes": 519888177,
+    "crc32c": "qkv60A==",
+    "created": "2026-12-04T17:14:47+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_04.native.zst",
+    "bytes": 519888177,
+    "crc32c": "qkv60A==",
+    "created": "2026-12-07T11:20:36+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_04.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 519888177,
+    "crc32c": "qkv60A=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_05.native.zst",
+   "rows": 31338774,
+   "bytes_in_manifest": 515837988,
+   "crc32c_in_manifest": "M84qgg==",
+   "private_object": {
+    "bytes": 515837988,
+    "crc32c": "M84qgg==",
+    "created": "2026-12-04T17:15:09+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_05.native.zst",
+    "bytes": 515837988,
+    "crc32c": "M84qgg==",
+    "created": "2026-12-07T11:20:37+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_05.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 515837988,
+    "crc32c": "M84qgg=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_06.native.zst",
+   "rows": 34228931,
+   "bytes_in_manifest": 550992693,
+   "crc32c_in_manifest": "Ggab0g==",
+   "private_object": {
+    "bytes": 550992693,
+    "crc32c": "Ggab0g==",
+    "created": "2026-12-04T17:15:24+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_06.native.zst",
+    "bytes": 550992693,
+    "crc32c": "Ggab0g==",
+    "created": "2026-12-07T11:20:37+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_06.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 550992693,
+    "crc32c": "Ggab0g=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_07.native.zst",
+   "rows": 33512705,
+   "bytes_in_manifest": 544277857,
+   "crc32c_in_manifest": "/77WPg==",
+   "private_object": {
+    "bytes": 544277857,
+    "crc32c": "/77WPg==",
+    "created": "2026-12-04T17:15:28+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_07.native.zst",
+    "bytes": 544277857,
+    "crc32c": "/77WPg==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_07.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 544277857,
+    "crc32c": "/77WPg=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_08.native.zst",
+   "rows": 33700518,
+   "bytes_in_manifest": 547444078,
+   "crc32c_in_manifest": "lRwMrA==",
+   "private_object": {
+    "bytes": 547444078,
+    "crc32c": "lRwMrA==",
+    "created": "2026-12-04T17:15:51+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_08.native.zst",
+    "bytes": 547444078,
+    "crc32c": "lRwMrA==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_08.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 547444078,
+    "crc32c": "lRwMrA=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_09.native.zst",
+   "rows": 34275730,
+   "bytes_in_manifest": 555385587,
+   "crc32c_in_manifest": "0cQgow==",
+   "private_object": {
+    "bytes": 555385587,
+    "crc32c": "0cQgow==",
+    "created": "2026-12-04T17:16:03+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_09.native.zst",
+    "bytes": 555385587,
+    "crc32c": "0cQgow==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_09.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 555385587,
+    "crc32c": "0cQgow=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_10.native.zst",
+   "rows": 33358736,
+   "bytes_in_manifest": 545238588,
+   "crc32c_in_manifest": "iXpkrQ==",
+   "private_object": {
+    "bytes": 545238588,
+    "crc32c": "iXpkrQ==",
+    "created": "2026-12-04T17:16:11+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_10.native.zst",
+    "bytes": 545238588,
+    "crc32c": "iXpkrQ==",
+    "created": "2026-12-07T11:20:37+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_10.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 545238588,
+    "crc32c": "iXpkrQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_11.native.zst",
+   "rows": 33924876,
+   "bytes_in_manifest": 548987196,
+   "crc32c_in_manifest": "ZmqkNQ==",
+   "private_object": {
+    "bytes": 548987196,
+    "crc32c": "ZmqkNQ==",
+    "created": "2026-12-04T17:16:33+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_11.native.zst",
+    "bytes": 548987196,
+    "crc32c": "ZmqkNQ==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_11.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 548987196,
+    "crc32c": "ZmqkNQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_12.native.zst",
+   "rows": 34865975,
+   "bytes_in_manifest": 559330404,
+   "crc32c_in_manifest": "0Y/ysQ==",
+   "private_object": {
+    "bytes": 559330404,
+    "crc32c": "0Y/ysQ==",
+    "created": "2026-12-04T17:16:44+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_12.native.zst",
+    "bytes": 559330404,
+    "crc32c": "0Y/ysQ==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_12.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 559330404,
+    "crc32c": "0Y/ysQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_13.native.zst",
+   "rows": 34393916,
+   "bytes_in_manifest": 551660839,
+   "crc32c_in_manifest": "6nUuZA==",
+   "private_object": {
+    "bytes": 551660839,
+    "crc32c": "6nUuZA==",
+    "created": "2026-12-04T17:16:52+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_13.native.zst",
+    "bytes": 551660839,
+    "crc32c": "6nUuZA==",
+    "created": "2026-12-07T11:20:39+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_13.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 551660839,
+    "crc32c": "6nUuZA=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_14.native.zst",
+   "rows": 35806680,
+   "bytes_in_manifest": 571637958,
+   "crc32c_in_manifest": "XumbcQ==",
+   "private_object": {
+    "bytes": 571637958,
+    "crc32c": "XumbcQ==",
+    "created": "2026-12-04T17:17:17+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_14.native.zst",
+    "bytes": 571637958,
+    "crc32c": "XumbcQ==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_14.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 571637958,
+    "crc32c": "XumbcQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_15.native.zst",
+   "rows": 34718936,
+   "bytes_in_manifest": 560606175,
+   "crc32c_in_manifest": "b956rQ==",
+   "private_object": {
+    "bytes": 560606175,
+    "crc32c": "b956rQ==",
+    "created": "2026-12-04T17:17:24+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_15.native.zst",
+    "bytes": 560606175,
+    "crc32c": "b956rQ==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_15.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 560606175,
+    "crc32c": "b956rQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_16.native.zst",
+   "rows": 33753422,
+   "bytes_in_manifest": 549826700,
+   "crc32c_in_manifest": "APnUgg==",
+   "private_object": {
+    "bytes": 549826700,
+    "crc32c": "APnUgg==",
+    "created": "2026-12-04T17:17:35+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_16.native.zst",
+    "bytes": 549826700,
+    "crc32c": "APnUgg==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_16.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 549826700,
+    "crc32c": "APnUgg=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_17.native.zst",
+   "rows": 36886275,
+   "bytes_in_manifest": 586966754,
+   "crc32c_in_manifest": "+eNFMg==",
+   "private_object": {
+    "bytes": 586966754,
+    "crc32c": "+eNFMg==",
+    "created": "2026-12-04T17:18:01+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_17.native.zst",
+    "bytes": 586966754,
+    "crc32c": "+eNFMg==",
+    "created": "2026-12-07T11:20:40+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_17.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 586966754,
+    "crc32c": "+eNFMg=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_18.native.zst",
+   "rows": 38242251,
+   "bytes_in_manifest": 603980860,
+   "crc32c_in_manifest": "beQgrQ==",
+   "private_object": {
+    "bytes": 603980860,
+    "crc32c": "beQgrQ==",
+    "created": "2026-12-04T17:18:08+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_18.native.zst",
+    "bytes": 603980860,
+    "crc32c": "beQgrQ==",
+    "created": "2026-12-07T11:20:39+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_18.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 603980860,
+    "crc32c": "beQgrQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_19.native.zst",
+   "rows": 33202843,
+   "bytes_in_manifest": 547617280,
+   "crc32c_in_manifest": "hpRN8Q==",
+   "private_object": {
+    "bytes": 547617280,
+    "crc32c": "hpRN8Q==",
+    "created": "2026-12-04T17:18:18+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_19.native.zst",
+    "bytes": 547617280,
+    "crc32c": "hpRN8Q==",
+    "created": "2026-12-07T11:20:39+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_19.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 547617280,
+    "crc32c": "hpRN8Q=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_20.native.zst",
+   "rows": 34315764,
+   "bytes_in_manifest": 558145038,
+   "crc32c_in_manifest": "Z7FfSA==",
+   "private_object": {
+    "bytes": 558145038,
+    "crc32c": "Z7FfSA==",
+    "created": "2026-12-04T17:18:47+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_20.native.zst",
+    "bytes": 558145038,
+    "crc32c": "Z7FfSA==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_20.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 558145038,
+    "crc32c": "Z7FfSA=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_21.native.zst",
+   "rows": 35434983,
+   "bytes_in_manifest": 572339535,
+   "crc32c_in_manifest": "wwgWvg==",
+   "private_object": {
+    "bytes": 572339535,
+    "crc32c": "wwgWvg==",
+    "created": "2026-12-04T17:18:48+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_21.native.zst",
+    "bytes": 572339535,
+    "crc32c": "wwgWvg==",
+    "created": "2026-12-07T11:20:39+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_21.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 572339535,
+    "crc32c": "wwgWvg=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_22.native.zst",
+   "rows": 32647029,
+   "bytes_in_manifest": 538852694,
+   "crc32c_in_manifest": "a2Nm9A==",
+   "private_object": {
+    "bytes": 538852694,
+    "crc32c": "a2Nm9A==",
+    "created": "2026-12-04T17:19:04+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_22.native.zst",
+    "bytes": 538852694,
+    "crc32c": "a2Nm9A==",
+    "created": "2026-12-07T11:20:37+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_22.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 538852694,
+    "crc32c": "a2Nm9A=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_23.native.zst",
+   "rows": 33266167,
+   "bytes_in_manifest": 548499538,
+   "crc32c_in_manifest": "mj+iNw==",
+   "private_object": {
+    "bytes": 548499538,
+    "crc32c": "mj+iNw==",
+    "created": "2026-12-04T17:19:30+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_23.native.zst",
+    "bytes": 548499538,
+    "crc32c": "mj+iNw==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_23.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 548499538,
+    "crc32c": "mj+iNw=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_24.native.zst",
+   "rows": 34961790,
+   "bytes_in_manifest": 567019083,
+   "crc32c_in_manifest": "uahlPw==",
+   "private_object": {
+    "bytes": 567019083,
+    "crc32c": "uahlPw==",
+    "created": "2026-12-04T17:19:27+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_24.native.zst",
+    "bytes": 567019083,
+    "crc32c": "uahlPw==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_24.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 567019083,
+    "crc32c": "uahlPw=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_25.native.zst",
+   "rows": 31846480,
+   "bytes_in_manifest": 530042871,
+   "crc32c_in_manifest": "gY78cQ==",
+   "private_object": {
+    "bytes": 530042871,
+    "crc32c": "gY78cQ==",
+    "created": "2026-12-04T17:19:45+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_25.native.zst",
+    "bytes": 530042871,
+    "crc32c": "gY78cQ==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_25.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 530042871,
+    "crc32c": "gY78cQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_26.native.zst",
+   "rows": 34689470,
+   "bytes_in_manifest": 561322214,
+   "crc32c_in_manifest": "Fhsr4A==",
+   "private_object": {
+    "bytes": 561322214,
+    "crc32c": "Fhsr4A==",
+    "created": "2026-12-04T17:20:14+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_26.native.zst",
+    "bytes": 561322214,
+    "crc32c": "Fhsr4A==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_26.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 561322214,
+    "crc32c": "Fhsr4A=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_27.native.zst",
+   "rows": 34291120,
+   "bytes_in_manifest": 554908412,
+   "crc32c_in_manifest": "vuAY1A==",
+   "private_object": {
+    "bytes": 554908412,
+    "crc32c": "vuAY1A==",
+    "created": "2026-12-04T17:20:05+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_27.native.zst",
+    "bytes": 554908412,
+    "crc32c": "vuAY1A==",
+    "created": "2026-12-07T11:20:39+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_27.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 554908412,
+    "crc32c": "vuAY1A=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_28.native.zst",
+   "rows": 35974082,
+   "bytes_in_manifest": 573033827,
+   "crc32c_in_manifest": "m1lYbw==",
+   "private_object": {
+    "bytes": 573033827,
+    "crc32c": "m1lYbw==",
+    "created": "2026-12-04T17:20:27+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_28.native.zst",
+    "bytes": 573033827,
+    "crc32c": "m1lYbw==",
+    "created": "2026-12-07T11:20:38+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_28.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 573033827,
+    "crc32c": "m1lYbw=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "structured",
+   "path_in_manifest": "native/structured/logs_structured_29.native.zst",
+   "rows": 14317163,
+   "bytes_in_manifest": 228807434,
+   "crc32c_in_manifest": "7pXt/Q==",
+   "private_object": {
+    "bytes": 228807434,
+    "crc32c": "7pXt/Q==",
+    "created": "2026-12-04T17:20:46+0000"
+   },
+   "public_object": {
+    "name": "1b/native/structured/logs_structured_29.native.zst",
+    "bytes": 228807434,
+    "crc32c": "7pXt/Q==",
+    "created": "2026-12-07T11:20:31+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/structured/logs_structured_29.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 228807434,
+    "crc32c": "7pXt/Q=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_00.native.zst",
+   "rows": 32834419,
+   "bytes_in_manifest": 714885711,
+   "crc32c_in_manifest": "/yIrlw==",
+   "private_object": {
+    "bytes": 714885711,
+    "crc32c": "/yIrlw==",
+    "created": "2026-12-04T17:14:11+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_00.native.zst",
+    "bytes": 714885711,
+    "crc32c": "/yIrlw==",
+    "created": "2026-12-07T11:20:41+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_00.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 714885711,
+    "crc32c": "/yIrlw=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_01.native.zst",
+   "rows": 33081911,
+   "bytes_in_manifest": 718989072,
+   "crc32c_in_manifest": "Bzhf+w==",
+   "private_object": {
+    "bytes": 718989072,
+    "crc32c": "Bzhf+w==",
+    "created": "2026-12-04T17:14:27+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_01.native.zst",
+    "bytes": 718989072,
+    "crc32c": "Bzhf+w==",
+    "created": "2026-12-07T11:20:42+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_01.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 718989072,
+    "crc32c": "Bzhf+w=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_02.native.zst",
+   "rows": 31753177,
+   "bytes_in_manifest": 697183191,
+   "crc32c_in_manifest": "V9kriQ==",
+   "private_object": {
+    "bytes": 697183191,
+    "crc32c": "V9kriQ==",
+    "created": "2026-12-04T17:14:30+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_02.native.zst",
+    "bytes": 697183191,
+    "crc32c": "V9kriQ==",
+    "created": "2026-12-07T11:20:41+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_02.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 697183191,
+    "crc32c": "V9kriQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_03.native.zst",
+   "rows": 32605195,
+   "bytes_in_manifest": 713532493,
+   "crc32c_in_manifest": "XWVenw==",
+   "private_object": {
+    "bytes": 713532493,
+    "crc32c": "XWVenw==",
+    "created": "2026-12-04T17:14:52+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_03.native.zst",
+    "bytes": 713532493,
+    "crc32c": "XWVenw==",
+    "created": "2026-12-07T11:20:42+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_03.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 713532493,
+    "crc32c": "XWVenw=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_04.native.zst",
+   "rows": 31749683,
+   "bytes_in_manifest": 697332720,
+   "crc32c_in_manifest": "BNbxwg==",
+   "private_object": {
+    "bytes": 697332720,
+    "crc32c": "BNbxwg==",
+    "created": "2026-12-04T17:15:06+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_04.native.zst",
+    "bytes": 697332720,
+    "crc32c": "BNbxwg==",
+    "created": "2026-12-07T11:20:40+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_04.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 697332720,
+    "crc32c": "BNbxwg=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_05.native.zst",
+   "rows": 31338774,
+   "bytes_in_manifest": 692156790,
+   "crc32c_in_manifest": "n1XtKg==",
+   "private_object": {
+    "bytes": 692156790,
+    "crc32c": "n1XtKg==",
+    "created": "2026-12-04T17:15:10+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_05.native.zst",
+    "bytes": 692156790,
+    "crc32c": "n1XtKg==",
+    "created": "2026-12-07T11:20:42+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_05.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 692156790,
+    "crc32c": "n1XtKg=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_06.native.zst",
+   "rows": 34228931,
+   "bytes_in_manifest": 740673295,
+   "crc32c_in_manifest": "Tp30kw==",
+   "private_object": {
+    "bytes": 740673295,
+    "crc32c": "Tp30kw==",
+    "created": "2026-12-04T17:15:33+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_06.native.zst",
+    "bytes": 740673295,
+    "crc32c": "Tp30kw==",
+    "created": "2026-12-07T11:20:43+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_06.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 740673295,
+    "crc32c": "Tp30kw=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_07.native.zst",
+   "rows": 33512705,
+   "bytes_in_manifest": 730137419,
+   "crc32c_in_manifest": "DpMQPQ==",
+   "private_object": {
+    "bytes": 730137419,
+    "crc32c": "DpMQPQ==",
+    "created": "2026-12-04T17:15:46+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_07.native.zst",
+    "bytes": 730137419,
+    "crc32c": "DpMQPQ==",
+    "created": "2026-12-07T11:20:40+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_07.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 730137419,
+    "crc32c": "DpMQPQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_08.native.zst",
+   "rows": 33700518,
+   "bytes_in_manifest": 735047263,
+   "crc32c_in_manifest": "3VrAmw==",
+   "private_object": {
+    "bytes": 735047263,
+    "crc32c": "3VrAmw==",
+    "created": "2026-12-04T17:15:52+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_08.native.zst",
+    "bytes": 735047263,
+    "crc32c": "3VrAmw==",
+    "created": "2026-12-07T11:20:41+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_08.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 735047263,
+    "crc32c": "3VrAmw=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_09.native.zst",
+   "rows": 34275730,
+   "bytes_in_manifest": 744443935,
+   "crc32c_in_manifest": "I1HTmg==",
+   "private_object": {
+    "bytes": 744443935,
+    "crc32c": "I1HTmg==",
+    "created": "2026-12-04T17:16:16+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_09.native.zst",
+    "bytes": 744443935,
+    "crc32c": "I1HTmg==",
+    "created": "2026-12-07T11:20:43+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_09.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 744443935,
+    "crc32c": "I1HTmg=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_10.native.zst",
+   "rows": 33358736,
+   "bytes_in_manifest": 731755177,
+   "crc32c_in_manifest": "RWp0eg==",
+   "private_object": {
+    "bytes": 731755177,
+    "crc32c": "RWp0eg==",
+    "created": "2026-12-04T17:16:26+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_10.native.zst",
+    "bytes": 731755177,
+    "crc32c": "RWp0eg==",
+    "created": "2026-12-07T11:20:39+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_10.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 731755177,
+    "crc32c": "RWp0eg=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_11.native.zst",
+   "rows": 33924876,
+   "bytes_in_manifest": 738187302,
+   "crc32c_in_manifest": "tv+n7Q==",
+   "private_object": {
+    "bytes": 738187302,
+    "crc32c": "tv+n7Q==",
+    "created": "2026-12-04T17:16:34+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_11.native.zst",
+    "bytes": 738187302,
+    "crc32c": "tv+n7Q==",
+    "created": "2026-12-07T11:20:42+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_11.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 738187302,
+    "crc32c": "tv+n7Q=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_12.native.zst",
+   "rows": 34865975,
+   "bytes_in_manifest": 753198554,
+   "crc32c_in_manifest": "iEzVtw==",
+   "private_object": {
+    "bytes": 753198554,
+    "crc32c": "iEzVtw==",
+    "created": "2026-12-04T17:16:58+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_12.native.zst",
+    "bytes": 753198554,
+    "crc32c": "iEzVtw==",
+    "created": "2026-12-07T11:20:44+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_12.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 753198554,
+    "crc32c": "iEzVtw=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_13.native.zst",
+   "rows": 34393916,
+   "bytes_in_manifest": 742103750,
+   "crc32c_in_manifest": "0p5aiw==",
+   "private_object": {
+    "bytes": 742103750,
+    "crc32c": "0p5aiw==",
+    "created": "2026-12-04T17:17:06+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_13.native.zst",
+    "bytes": 742103750,
+    "crc32c": "0p5aiw==",
+    "created": "2026-12-07T11:20:42+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_13.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 742103750,
+    "crc32c": "0p5aiw=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_14.native.zst",
+   "rows": 35806680,
+   "bytes_in_manifest": 769538948,
+   "crc32c_in_manifest": "GZtF/g==",
+   "private_object": {
+    "bytes": 769538948,
+    "crc32c": "GZtF/g==",
+    "created": "2026-12-04T17:17:17+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_14.native.zst",
+    "bytes": 769538948,
+    "crc32c": "GZtF/g==",
+    "created": "2026-12-07T11:20:43+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_14.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 769538948,
+    "crc32c": "GZtF/g=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_15.native.zst",
+   "rows": 34718936,
+   "bytes_in_manifest": 752580443,
+   "crc32c_in_manifest": "plLK0w==",
+   "private_object": {
+    "bytes": 752580443,
+    "crc32c": "plLK0w==",
+    "created": "2026-12-04T17:17:42+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_15.native.zst",
+    "bytes": 752580443,
+    "crc32c": "plLK0w==",
+    "created": "2026-12-07T11:20:43+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_15.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 752580443,
+    "crc32c": "plLK0w=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_16.native.zst",
+   "rows": 33753422,
+   "bytes_in_manifest": 737398357,
+   "crc32c_in_manifest": "EcmScA==",
+   "private_object": {
+    "bytes": 737398357,
+    "crc32c": "EcmScA==",
+    "created": "2026-12-04T17:17:47+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_16.native.zst",
+    "bytes": 737398357,
+    "crc32c": "EcmScA==",
+    "created": "2026-12-07T11:20:43+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_16.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 737398357,
+    "crc32c": "EcmScA=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_17.native.zst",
+   "rows": 36886275,
+   "bytes_in_manifest": 788541033,
+   "crc32c_in_manifest": "NZKhSQ==",
+   "private_object": {
+    "bytes": 788541033,
+    "crc32c": "NZKhSQ==",
+    "created": "2026-12-04T17:18:00+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_17.native.zst",
+    "bytes": 788541033,
+    "crc32c": "NZKhSQ==",
+    "created": "2026-12-07T11:20:43+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_17.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 788541033,
+    "crc32c": "NZKhSQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_18.native.zst",
+   "rows": 38242251,
+   "bytes_in_manifest": 812188709,
+   "crc32c_in_manifest": "2jCPCA==",
+   "private_object": {
+    "bytes": 812188709,
+    "crc32c": "2jCPCA==",
+    "created": "2026-12-04T17:18:28+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_18.native.zst",
+    "bytes": 812188709,
+    "crc32c": "2jCPCA==",
+    "created": "2026-12-07T11:20:44+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_18.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 812188709,
+    "crc32c": "2jCPCA=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_19.native.zst",
+   "rows": 33202843,
+   "bytes_in_manifest": 732122136,
+   "crc32c_in_manifest": "2Z2Jzw==",
+   "private_object": {
+    "bytes": 732122136,
+    "crc32c": "2Z2Jzw==",
+    "created": "2026-12-04T17:18:29+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_19.native.zst",
+    "bytes": 732122136,
+    "crc32c": "2Z2Jzw==",
+    "created": "2026-12-07T11:20:40+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_19.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 732122136,
+    "crc32c": "2Z2Jzw=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_20.native.zst",
+   "rows": 34315764,
+   "bytes_in_manifest": 747842616,
+   "crc32c_in_manifest": "R4Imqw==",
+   "private_object": {
+    "bytes": 747842616,
+    "crc32c": "R4Imqw==",
+    "created": "2026-12-04T17:18:45+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_20.native.zst",
+    "bytes": 747842616,
+    "crc32c": "R4Imqw==",
+    "created": "2026-12-07T11:20:41+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_20.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 747842616,
+    "crc32c": "R4Imqw=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_21.native.zst",
+   "rows": 35434983,
+   "bytes_in_manifest": 765636295,
+   "crc32c_in_manifest": "sZZGVQ==",
+   "private_object": {
+    "bytes": 765636295,
+    "crc32c": "sZZGVQ==",
+    "created": "2026-12-04T17:19:12+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_21.native.zst",
+    "bytes": 765636295,
+    "crc32c": "sZZGVQ==",
+    "created": "2026-12-07T11:20:43+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_21.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 765636295,
+    "crc32c": "sZZGVQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_22.native.zst",
+   "rows": 32647029,
+   "bytes_in_manifest": 719127836,
+   "crc32c_in_manifest": "zsQypA==",
+   "private_object": {
+    "bytes": 719127836,
+    "crc32c": "zsQypA==",
+    "created": "2026-12-04T17:19:09+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_22.native.zst",
+    "bytes": 719127836,
+    "crc32c": "zsQypA==",
+    "created": "2026-12-07T11:20:41+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_22.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 719127836,
+    "crc32c": "zsQypA=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_23.native.zst",
+   "rows": 33266167,
+   "bytes_in_manifest": 733335676,
+   "crc32c_in_manifest": "bE+7oQ==",
+   "private_object": {
+    "bytes": 733335676,
+    "crc32c": "bE+7oQ==",
+    "created": "2026-12-04T17:19:27+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_23.native.zst",
+    "bytes": 733335676,
+    "crc32c": "bE+7oQ==",
+    "created": "2026-12-07T11:20:39+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_23.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 733335676,
+    "crc32c": "bE+7oQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_24.native.zst",
+   "rows": 34961790,
+   "bytes_in_manifest": 761157440,
+   "crc32c_in_manifest": "J1JbAA==",
+   "private_object": {
+    "bytes": 761157440,
+    "crc32c": "J1JbAA==",
+    "created": "2026-12-04T17:19:55+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_24.native.zst",
+    "bytes": 761157440,
+    "crc32c": "J1JbAA==",
+    "created": "2026-12-07T11:20:45+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_24.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 761157440,
+    "crc32c": "J1JbAA=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_25.native.zst",
+   "rows": 31846480,
+   "bytes_in_manifest": 708957131,
+   "crc32c_in_manifest": "zb0pwQ==",
+   "private_object": {
+    "bytes": 708957131,
+    "crc32c": "zb0pwQ==",
+    "created": "2026-12-04T17:19:48+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_25.native.zst",
+    "bytes": 708957131,
+    "crc32c": "zb0pwQ==",
+    "created": "2026-12-07T11:20:41+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_25.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 708957131,
+    "crc32c": "zb0pwQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_26.native.zst",
+   "rows": 34689470,
+   "bytes_in_manifest": 753581897,
+   "crc32c_in_manifest": "xBMAcA==",
+   "private_object": {
+    "bytes": 753581897,
+    "crc32c": "xBMAcA==",
+    "created": "2026-12-04T17:20:09+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_26.native.zst",
+    "bytes": 753581897,
+    "crc32c": "xBMAcA==",
+    "created": "2026-12-07T11:20:43+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_26.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 753581897,
+    "crc32c": "xBMAcA=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_27.native.zst",
+   "rows": 34291120,
+   "bytes_in_manifest": 743999291,
+   "crc32c_in_manifest": "jcUQkQ==",
+   "private_object": {
+    "bytes": 743999291,
+    "crc32c": "jcUQkQ==",
+    "created": "2026-12-04T17:20:38+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_27.native.zst",
+    "bytes": 743999291,
+    "crc32c": "jcUQkQ==",
+    "created": "2026-12-07T11:20:43+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_27.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 743999291,
+    "crc32c": "jcUQkQ=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_28.native.zst",
+   "rows": 35974082,
+   "bytes_in_manifest": 770824835,
+   "crc32c_in_manifest": "jZWiLw==",
+   "private_object": {
+    "bytes": 770824835,
+    "crc32c": "jZWiLw==",
+    "created": "2026-12-04T17:20:28+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_28.native.zst",
+    "bytes": 770824835,
+    "crc32c": "jZWiLw==",
+    "created": "2026-12-07T11:20:42+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_28.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 770824835,
+    "crc32c": "jZWiLw=="
+   },
+   "all_equal": true
+  },
+  {
+   "form": "unstructured",
+   "path_in_manifest": "native/unstructured/logs_unstructured_29.native.zst",
+   "rows": 14317163,
+   "bytes_in_manifest": 307003236,
+   "crc32c_in_manifest": "lUaUxg==",
+   "private_object": {
+    "bytes": 307003236,
+    "crc32c": "lUaUxg==",
+    "created": "2026-12-04T17:20:38+0000"
+   },
+   "public_object": {
+    "name": "1b/native/unstructured/logs_unstructured_29.native.zst",
+    "bytes": 307003236,
+    "crc32c": "lUaUxg==",
+    "created": "2026-12-07T11:20:32+0000"
+   },
+   "public_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/native/unstructured/logs_unstructured_29.native.zst",
+   "request_without_credentials": {
+    "http_status": 200,
+    "content_length": 307003236,
+    "crc32c": "lUaUxg=="
+   },
+   "all_equal": true
+  }
+ ],
+ "services_and_vm": {
+  "services_read_at": "2026-12-07T11:28:05Z",
+  "services": "all three stopped (control plane)",
+  "client_vm": "not read on 2026-12-07: the AWS session of the workstation had expired; read as stopped on 2026-12-06 at 11:17 UTC"
+ }
+}

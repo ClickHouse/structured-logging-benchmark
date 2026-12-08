@@ -1,0 +1,34 @@
+note: CLICKHOUSE_PASSWORD is not set; connecting without a password
+[01:21:05] dataset small, files of runs/small/raw/publish/parquet/manifest.json; database bench_repro_parquet; server 26.6.1.141; results in reproduce/results/small-parquet-check; times are UTC
+[01:21:05] --files 2: part of the dataset. This checks the setup; it is not the benchmark.
+[01:21:06] create: create_logs_unstructured
+[01:21:06] create: create_logs_structured
+[01:21:42] load: logs_structured file 1/2 (3,831,100 rows) done, 36s elapsed
+[01:22:10] load: logs_structured file 2/2 (4,160,981 rows) done, 65s elapsed
+[01:22:10] load: logs_structured: 11 parts, 1 merges running (furthest at 44%), merging for 0s
+[01:22:46] load: logs_structured holds 7,992,081 rows in one part (merged after a further 36s)
+[01:23:18] load: logs_unstructured file 1/2 (3,831,100 rows) done, 32s elapsed
+[01:23:49] load: logs_unstructured file 2/2 (4,160,981 rows) done, 63s elapsed
+[01:23:49] load: logs_unstructured: 8 parts, 1 merges running (furthest at 3%), merging for 0s
+[01:24:22] load: logs_unstructured holds 7,992,081 rows in one part (merged after a further 34s)
+[01:24:25] verify: structured_fingerprint: OK 7,992,081 rows
+[01:24:25] verify: unstructured_round_trip: OK 7,992,081 rows
+[01:24:25] verify: both tables hold the same records: OK {"rows": 7992081, "row_fingerprint_sum": 6165477003807525748, "other_fields_fingerprint_sum": 14618083887300374535}
+[01:24:26] validate: q01 EQUIVALENT rows=456
+[01:24:26] validate: q02 EQUIVALENT rows=327
+[01:24:27] validate: q03 EQUIVALENT rows=19
+[01:24:27] validate: q04 EQUIVALENT rows=9
+[01:24:27] validate: q05 EQUIVALENT rows=42
+[01:24:27] validate: q06 EQUIVALENT rows=100
+[01:24:27] validate: q07 EQUIVALENT rows=216
+[01:24:27] validate: q08 EQUIVALENT rows=120
+[01:24:28] validate: q09 EQUIVALENT rows=15
+[01:24:28] validate: q10 EQUIVALENT rows=14
+[01:24:28] check: the server keeps a query log; cache statements accepted: 13/13
+[01:24:28] the setup works with this server. The tables in bench_repro_parquet hold part of the dataset: remove them with the step drop (same options) when you no longer need them, and use another --database for the full run, or the default.
+note: CLICKHOUSE_PASSWORD is not set; connecting without a password
+[01:24:41] dataset small, files of runs/small/raw/publish/parquet/manifest.json; database bench_repro_parquet; server 26.6.1.141; times are UTC
+[01:24:41] --files 2: part of the dataset. This checks the setup; it is not the benchmark.
+[01:24:41] drop: table bench_repro_parquet.logs_structured dropped
+[01:24:41] drop: table bench_repro_parquet.logs_unstructured dropped
+[01:24:41] drop: database bench_repro_parquet dropped

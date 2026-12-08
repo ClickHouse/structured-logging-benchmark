@@ -1,0 +1,6 @@
+[15:39:10] row counts verified before query testing: {'structured': 68049604, 'unstructured': 68049604} (expected 68049604)
+[15:39:10] replicas: 1yshddl=26.6.1.2292, vb0c1tk=26.4.1.2509, zq4czmt=26.4.1.2509; measured: ['vb0c1tk', 'zq4czmt']
+[15:39:18] q01 structured @ 32 GiB
+[15:55:59]     restarted: stop 159.7s, start 690.3s, ready +150.5s; 8xqnnzy=26.6.1.2292 up 473s, 9lirg3f=26.4.1.2509 up 794s, zq4czmt=26.4.1.2509 up 797s
+measured replica set changed: was ['vb0c1tk', 'zq4czmt'], now ['9lirg3f', 'zq4czmt']
+BASELINE-EXIT 1

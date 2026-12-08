@@ -1,0 +1,61 @@
+2026-12-04T15:18:43Z replicas: 4fh94bn mxke3jv uj212n6
+01_create_database                     ok in 0.10s             0 lines
+02_function_luhn_sum                   ok in 0.01s             0 lines
+03_function_check_digit_ok             ok in 0.01s             0 lines
+04_function_digit_pool                 ok in 0.01s             0 lines
+05_function_surrogate_digits           ok in 0.01s             0 lines
+06_function_surrogate_number           ok in 0.01s             0 lines
+07_function_rewrite_numbers            ok in 0.01s             0 lines
+08_function_rewrite_card_data          ok in 0.01s             0 lines
+09_create_logs_base                    ok in 0.15s             0 lines
+2026-12-04T15:18:44Z loading three slices
+10_load_logs_base                      ok in 121.90s           0 lines
+10_load_logs_base                      ok in 149.16s           0 lines
+10_load_logs_base                      ok in 275.07s           0 lines
+2026-12-04T15:23:20Z loaded: 999979001 rows
+2026-12-04T15:23:20Z checks
+11_snapshot_fingerprint                ok in 110.56s          25 lines
+13_card_number_census_of_the_source    ok in 146.51s         108 lines
+14_header_fields_needing_escape        ok in 42.20s           12 lines
+12_source_fingerprint                  ok in 342.51s          33 lines
+equal   rows: 999979001
+equal   min_ts: 2025-09-23 00:00:00.000000000
+equal   max_ts: 2025-09-23 00:29:23.999998226
+equal   row_fingerprint_sum: 1501959136985030123
+equal   other_fields_fingerprint_sum: 3017837530971038992
+equal   body_bytes: 83199109180
+equal   rows_without_candidate: 990114394
+equal   row_fingerprint_sum_without_candidate: 14954352974267273689
+equal   other_fields_fingerprint_sum_without_candidate: 8716514251727873531
+equal   candidate_rows: 9864607
+equal   row_fingerprint_sum_of_candidates: 4994350236427308050
+equal   other_fields_fingerprint_sum_of_candidates: 12748067352952717077
+equal   body_bytes_of_candidates: 3487236367
+equal   bodies_with_a_number_passing_the_check_digit_test: 0
+equal   numbers_passing_the_check_digit_test: 0
+equal   bodies_with_a_card_number_field: 9828246
+equal   bodies_with_a_verification_code: 9828246
+only in runs/large/raw/load/11_snapshot_fingerprint.txt:
+        rows_with_status: 54918372
+        rows_with_amount: 1496372
+        rows_with_product: 48804044
+        rows_with_loyalty_level: 3892466
+        rows_with_pod: 972923183
+        rows_with_trace_id: 270435817
+only in runs/large/raw/load/12_source_fingerprint.txt:
+        row_fingerprint_sum_of_the_source_unchanged: 10785703688397089665
+        rewritten_bodies: 9831695
+        rewritten_bodies_that_are_not_candidates: 0
+        rewritten_bodies_with_a_card_number_field: 9828246
+        rewritten_bodies_without_a_card_number_field: 3449
+        bytes_of_rewritten_bodies_before: 3478856130
+        bytes_of_rewritten_bodies_after: 3478856130
+        bodies_whose_length_changed: 0
+        bodies_with_a_passing_number_before: 9831695
+        passing_numbers_before: 9832212
+        card_number_fields_whose_number_did_not_pass_before: 0
+        verification_codes_before: 9828246
+        verification_codes_equal_to_the_old_one_by_coincidence: 10833
+        bodies_that_differ_in_more_than_digits: 0
+17 shared fields, 0 differ
+2026-12-04T15:29:02Z done, comparison exit code 0

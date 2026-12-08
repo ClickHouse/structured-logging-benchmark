@@ -1,0 +1,23 @@
+Output: if(splitByChar(\' \', Line, 3)[2] = \'-\', \'\', splitByChar(\' \', Line, 3)[2]), count(), countIf(splitByChar(\' \', Line, 3)[1] = \'error\'), countIf(splitByChar(\' \', Line, 3)[1] = \'warn\'), round(100 * countIf(splitByChar(\' \', Line, 3)[1] = \'error\') / count(), 4)
+
+Sorting (Sorting for ORDER BY)
+│  Sort description: round(100 * countIf(splitByChar(\' \', Line, 3)[1] = \'error\') / count(), 4) DESC, if(splitByChar(\' \', Line, 3)[2] = \'-\', \'\', splitByChar(\' \', Line, 3)[2]) ASC
+└──Aggregating
+   │  Keys: if(splitByChar(\' \', Line, 3)[2] = \'-\', \'\', splitByChar(\' \', Line, 3)[2])
+   │  Aggregates: count(), countIf(splitByChar(\' \', Line, 3)[1] = \'error\'), countIf(splitByChar(\' \', Line, 3)[1] = \'warn\')
+   │  Skip merging: 0
+   └──ReadFromMergeTree (bench.logs_unstructured)
+         Read type: Default
+         Parts: 1 | Granules: 60785
+         Output: Line
+         Prewhere filter
+         Prewhere filter column:  Timestamp < \'2025-09-23 00:27:18\' AND Timestamp >= \'2025-09-23 00:12:54\'
+         Indexes:
+           PrimaryKey
+             Keys:
+               Timestamp
+             Condition: and((Timestamp in (-Inf, \'1758587238\')), (Timestamp in [\'1758586374\', +Inf)))
+             Parts: 1/1
+             Granules: 60785/122068
+             Search Algorithm: binary search
+           Ranges: 1

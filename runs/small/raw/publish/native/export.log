@@ -1,0 +1,36 @@
+native/structured/logs_structured_00.native.zst: 703,437 rows in 2.4s
+native/structured/logs_structured_01.native.zst: 4,350,577 rows in 6.7s
+native/structured/logs_structured_02.native.zst: 4,376,717 rows in 9.6s
+native/structured/logs_structured_03.native.zst: 4,432,594 rows in 6.9s
+native/structured/logs_structured_04.native.zst: 4,434,553 rows in 6.7s
+native/structured/logs_structured_05.native.zst: 4,417,910 rows in 6.8s
+native/structured/logs_structured_06.native.zst: 4,277,411 rows in 6.4s
+native/structured/logs_structured_07.native.zst: 4,261,900 rows in 6.6s
+native/structured/logs_structured_08.native.zst: 3,831,100 rows in 5.6s
+native/structured/logs_structured_09.native.zst: 4,160,981 rows in 6.5s
+native/structured/logs_structured_10.native.zst: 4,227,510 rows in 6.6s
+native/structured/logs_structured_11.native.zst: 4,267,593 rows in 6.5s
+native/structured/logs_structured_12.native.zst: 4,220,132 rows in 6.8s
+native/structured/logs_structured_13.native.zst: 4,245,623 rows in 6.7s
+native/structured/logs_structured_14.native.zst: 4,199,963 rows in 6.5s
+native/structured/logs_structured_15.native.zst: 4,140,328 rows in 6.4s
+native/structured/logs_structured_16.native.zst: 3,501,275 rows in 5.8s
+structured: 68,049,604 rows exported
+native/unstructured/logs_unstructured_00.native.zst: 703,437 rows in 2.0s
+native/unstructured/logs_unstructured_01.native.zst: 4,350,577 rows in 6.7s
+native/unstructured/logs_unstructured_02.native.zst: 4,376,717 rows in 7.1s
+native/unstructured/logs_unstructured_03.native.zst: 4,432,594 rows in 7.0s
+native/unstructured/logs_unstructured_04.native.zst: 4,434,553 rows in 7.0s
+native/unstructured/logs_unstructured_05.native.zst: 4,417,910 rows in 7.0s
+native/unstructured/logs_unstructured_06.native.zst: 4,277,411 rows in 6.6s
+native/unstructured/logs_unstructured_07.native.zst: 4,261,900 rows in 6.7s
+native/unstructured/logs_unstructured_08.native.zst: 3,831,100 rows in 5.8s
+native/unstructured/logs_unstructured_09.native.zst: 4,160,981 rows in 6.6s
+native/unstructured/logs_unstructured_10.native.zst: 4,227,510 rows in 6.4s
+native/unstructured/logs_unstructured_11.native.zst: 4,267,593 rows in 6.5s
+native/unstructured/logs_unstructured_12.native.zst: 4,220,132 rows in 6.9s
+native/unstructured/logs_unstructured_13.native.zst: 4,245,623 rows in 6.6s
+native/unstructured/logs_unstructured_14.native.zst: 4,199,963 rows in 6.6s
+native/unstructured/logs_unstructured_15.native.zst: 4,140,328 rows in 6.7s
+native/unstructured/logs_unstructured_16.native.zst: 3,501,275 rows in 5.7s
+unstructured: 68,049,604 rows exported

@@ -1,0 +1,27 @@
+-- 05_services | SRC | run at 2026-12-03T11:29:08Z | ok in 8.08s
+-- SELECT ServiceName, count() AS rows, round(100 * count() / (SELECT count() FROM otel.otel_logs), 2) AS pct,
+--        uniqExact(SeverityText) AS severities, round(avg(length(Body))) AS avg_body_bytes,
+--        countIf(TraceId != '') AS rows_with_trace_id, uniqExact(ScopeName) AS scopes
+-- FROM otel.otel_logs GROUP BY ServiceName ORDER BY rows DESC
+-- FORMAT TSVWithNames
+
+ServiceName	rows	pct	severities	avg_body_bytes	rows_with_trace_id	scopes
+product-catalog	14703429	21.61	1	651	0	1
+frontend-proxy	14146078	20.79	1	287	14146078	1
+load-generator	11419247	16.78	3	21	952249	3
+cart	7125466	10.47	1	54	7125466	1
+checkout	4263562	6.27	3	676	0	1
+shipping	3064900	4.5	1	468	0	1
+recommendation	2365214	3.48	1	114	2365214	1
+ad	2334952	3.43	1	37	2334952	1
+currency	2181564	3.21	1	29	2181564	1
+payment	1601681	2.35	2	22	1601680	1
+email	1411303	2.07	2	78	0	1
+frontend	896375	1.32	2	29	896375	1
+quote	787477	1.16	1	16	787477	1
+accounting	702462	1.03	1	30	0	1
+fraud-detection	702462	1.03	1	103	702462	1
+artillery-loadgen	203479	0.3	2	47	0	1
+kafka	131115	0.19	1	125	0	10
+	5833	0.01	1	1372	0	1
+valkey-cart	3005	0	1	70	0	1

@@ -1,0 +1,3 @@
+-- 01_create_database | BENCH | replica uj212n6 | query_id sqlfile-00_harness_scratch-01_create_database-6ff23380 | run at 2026-12-04T15:17:24Z | ok in 0.20s
+-- CREATE DATABASE IF NOT EXISTS harness_scratch
+

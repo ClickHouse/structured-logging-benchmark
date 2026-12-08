@@ -1,0 +1,51 @@
+size	query	table	run	replica	sent with	ms	compressed MiB read	page cache MiB before	page cache hits	misses	through page cache MiB	from cache servers MiB	they had MiB	they fetched MiB	replica from object storage MiB	GET	mark misses	condition cache hits	merges running before	cpu slots acquired	vCPU	cores used	verdict
+32	q01	structured	1	mxke3jv	max_threads_min_free_memory_per_thread = 0, force_read_through_distributed_cache = 0	13672	1,920.9	12.1	13	1	0.1	0.0	0.0	0.0	1,968.2	1938	3	0	0	7	8	3.34	ok: cold (13002 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+32	q01	structured	2	mxke3jv	max_threads_min_free_memory_per_thread = 0	5887	1,920.0	69.1	63	1960	1,951.4	1,958.3	1,958.3	0.0	0.0	0	0	2	0	7	8	7.74	ok: default, first on the default path
+32	q01	structured	3	mxke3jv	max_threads_min_free_memory_per_thread = 0	5362	1,920.0	2,039.4	2005	0	1,951.4	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.82	ok: default
+32	q01	structured	4	mxke3jv	max_threads_min_free_memory_per_thread = 0	5295	1,920.0	2,039.5	2013	0	1,951.4	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.90	ok: default
+32	q01	structured	5	mxke3jv	max_threads_min_free_memory_per_thread = 0	5416	1,920.0	2,039.5	2009	0	1,951.4	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.75	ok: default
+32	q01	structured	6	qba61e6	max_threads_min_free_memory_per_thread = 0	5265	1,920.9	13.2	80	1965	1,952.3	1,961.1	1,961.1	0.0	0.0	0	3	0	0	7	8	7.46	ok: default, first on the default path
+32	q01	unstructured	1	mxke3jv	max_threads_min_free_memory_per_thread = 0, force_read_through_distributed_cache = 0	54632	23,256.7	0.5	1	1	0.0	0.0	0.0	0.0	23,260.5	2692	3	0	0	7	8	5.13	ok: cold (4611 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+32	q01	unstructured	2	mxke3jv	max_threads_min_free_memory_per_thread = 0	54914	23,255.3	91.4	240	23259	23,255.2	23,259.0	4,133.0	19,252.0	0.0	0	0	2	0	7	8	5.07	ok: default, first on the default path
+32	q01	unstructured	3	mxke3jv	max_threads_min_free_memory_per_thread = 0	31643	23,255.3	23,364.4	23311	0	23,268.3	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.75	ok: default
+32	q01	unstructured	4	mxke3jv	max_threads_min_free_memory_per_thread = 0	31547	23,255.3	23,368.5	23300	0	23,258.7	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.77	ok: default
+32	q01	unstructured	5	mxke3jv	max_threads_min_free_memory_per_thread = 0	31472	23,255.3	23,379.3	23295	0	23,259.7	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.78	ok: default
+32	q01	unstructured	6	qba61e6	max_threads_min_free_memory_per_thread = 0	50706	23,256.7	38.5	327	23264	23,385.3	23,267.4	4,878.4	18,560.0	0.0	0	3	0	0	7	8	4.94	ok: default, first on the default path
+32	q05	structured	1	mxke3jv	max_threads_min_free_memory_per_thread = 0, force_read_through_distributed_cache = 0	10690	1,549.0	15.3	13	1	0.1	0.0	0.0	0.0	1,610.0	2190	10	0	0	7	8	2.92	ok: cold (13002 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+32	q05	structured	2	mxke3jv	max_threads_min_free_memory_per_thread = 0	4865	1,539.6	31.8	177	1589	1,593.9	1,588.0	99.0	1,599.0	0.0	0	0	2	1	7	8	5.58	ok: default, first on the default path
+32	q05	structured	3	mxke3jv	max_threads_min_free_memory_per_thread = 0	3228	1,539.6	1,634.9	1722	0	1,604.4	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.59	ok: default
+32	q05	structured	4	mxke3jv	max_threads_min_free_memory_per_thread = 0	3194	1,539.6	1,640.4	1703	0	1,599.7	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.67	ok: default
+32	q05	structured	5	mxke3jv	max_threads_min_free_memory_per_thread = 0	3222	1,539.6	1,640.8	1720	0	1,594.9	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.56	ok: default
+32	q05	structured	6	qba61e6	max_threads_min_free_memory_per_thread = 0	6973	1,549.0	42.3	1659	1618	1,616.6	1,610.7	270.3	1,588.4	0.0	0	10	0	0	7	8	3.98	ok: default, first on the default path
+32	q05	unstructured	1	mxke3jv	max_threads_min_free_memory_per_thread = 0, force_read_through_distributed_cache = 0	138722	23,268.8	4.3	1	1	0.0	0.0	0.0	0.0	23,521.9	35106	6	0	0	7	8	2.53	ok: cold (4611 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+32	q05	unstructured	2	mxke3jv	max_threads_min_free_memory_per_thread = 0	72788	23,255.3	118.6	1778	23493	23,499.2	23,493.0	12,608.0	10,927.0	0.0	0	0	2	0	7	8	4.57	ok: default, first on the default path
+32	q05	unstructured	3	mxke3jv	max_threads_min_free_memory_per_thread = 0	40339	23,255.3	22,742.0	9853	14052	23,546.3	14,052.0	14,052.0	0.0	0.0	0	0	2	0	7	8	7.72	ok: default
+32	q05	unstructured	4	mxke3jv	max_threads_min_free_memory_per_thread = 0	40310	23,255.3	22,525.6	10555	13315	23,555.9	13,315.0	13,315.0	0.0	0.0	0	0	2	0	7	8	7.72	ok: default
+32	q05	unstructured	5	mxke3jv	max_threads_min_free_memory_per_thread = 0	40000	23,255.3	22,514.8	10615	13189	23,509.5	13,189.0	13,189.0	0.0	0.0	0	0	2	0	7	8	7.74	ok: default
+32	q05	unstructured	6	qba61e6	max_threads_min_free_memory_per_thread = 0	100572	23,268.8	49.8	3323	23514	25,130.0	23,574.4	5,852.5	18,349.9	0.0	0	6	0	0	7	8	3.23	ok: default, first on the default path
+32	q09	structured	1	mxke3jv	max_threads_min_free_memory_per_thread = 0, force_read_through_distributed_cache = 0	4584	332.5	18.0	13	1	0.1	0.0	0.0	0.0	342.0	985	7	0	0	7	8	1.91	ok: cold (13002 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+32	q09	structured	2	mxke3jv	max_threads_min_free_memory_per_thread = 0	1509	326.7	22.5	74	338	331.1	335.1	41.0	340.1	0.0	0	0	2	0	7	8	4.59	ok: default, first on the default path
+32	q09	structured	3	mxke3jv	max_threads_min_free_memory_per_thread = 0	820	326.5	359.8	387	0	330.9	0.0	0.0	0.0	0.0	0	0	2	1	7	8	7.64	ok: default
+32	q09	structured	4	mxke3jv	max_threads_min_free_memory_per_thread = 0	850	326.5	359.8	387	0	330.9	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.39	ok: default
+32	q09	structured	5	mxke3jv	max_threads_min_free_memory_per_thread = 0	836	326.5	361.0	387	0	330.9	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.52	ok: default
+32	q09	structured	6	ypz2jiv	max_threads_min_free_memory_per_thread = 0	2124	333.1	3.5	610	347	338.1	336.3	86.9	331.4	0.0	0	7	0	1	7	8	3.29	ok: default, first on the default path
+32	q09	unstructured	1	mxke3jv	max_threads_min_free_memory_per_thread = 0, force_read_through_distributed_cache = 0	144911	23,268.7	3.2	1	1	0.0	0.0	0.0	0.0	23,443.6	35076	6	0	0	7	8	2.87	ok: cold (4611 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+32	q09	unstructured	2	mxke3jv	max_threads_min_free_memory_per_thread = 0	77672	23,255.2	157.3	3282	23374	24,158.0	23,444.0	14,230.0	9,510.0	0.0	0	0	2	0	7	8	5.13	ok: default, first on the default path
+32	q09	unstructured	3	mxke3jv	max_threads_min_free_memory_per_thread = 0	46197	23,255.2	23,556.6	23916	66	23,586.4	66.0	66.0	0.0	0.0	0	0	2	0	7	8	7.75	ok: default
+32	q09	unstructured	4	mxke3jv	max_threads_min_free_memory_per_thread = 0	46005	23,255.2	23,565.1	23958	0	23,587.1	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.75	ok: default
+32	q09	unstructured	5	mxke3jv	max_threads_min_free_memory_per_thread = 0	46554	23,255.2	23,578.7	22572	1363	23,595.8	1,363.0	1,363.0	0.0	0.0	0	0	2	0	7	8	7.71	ok: default
+32	q09	unstructured	6	ypz2jiv	max_threads_min_free_memory_per_thread = 0	75992	23,268.7	29.2	490	23396	23,445.0	23,388.5	13,969.3	9,446.2	0.0	0	6	0	0	7	8	5.06	ok: default, first on the default path
+
+size	query	table	restart	stop s	start s	ready s	primary	second	uptime s after restart	page cache MiB after restart	page cache MiB before run 1	primary keys in memory before run 1	second replica: uptime s	page cache MiB before run 6	statements not accepted	run 1 proven cold
+32	q01	structured	True	148.1	66.6	457.9	mxke3jv	qba61e6	476	405.5	12.1	0	515	13.2	none	True
+32	q01	unstructured	True	158.0	56.5	15.7	mxke3jv	qba61e6	32	270.7	0.5	0	240	38.5	none	True
+32	q05	structured	True	168.2	76.7	15.7	mxke3jv	qba61e6	30	198.6	15.3	0	58	42.3	none	True
+32	q05	unstructured	True	153.0	56.3	15.6	mxke3jv	qba61e6	31	210.7	4.3	0	367	49.8	none	True
+32	q09	structured	True	158.1	56.3	462.8	mxke3jv	ypz2jiv	482	22.6	18.0	0	492	3.5	none	True
+32	q09	unstructured	True	147.8	56.5	15.7	mxke3jv	ypz2jiv	32	311.0	3.2	0	397	29.2	none	True
+
+runs that acquired fewer CPU slots than the vCPU of the replica minus one: 0 of 36
+size	query	table	run	replica	cpu slots acquired	vCPU - 1	ms	cores used
+
+records whose verdict changed when the check was restated (bench.py recheck): 0
+size	query	table	record	restated at	before	reason

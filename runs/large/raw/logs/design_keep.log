@@ -1,0 +1,23 @@
+04_mutations                           ok in 0.01s            62 lines
+05_index_sizes                         ok in 0.01s            32 lines
+06_parts                               ok in 0.02s             8 lines
+07_mutation_times                      ok in 0.03s            38 lines
+2026-12-04T17:10:51Z bench.logs_structured: 999979001 rows, 1 active part(s) on the replica that lists most
+2026-12-04T17:10:51Z adding and building idx_trace_id
+09_add_trace_index                     ok in 0.11s             0 lines
+10_materialize_trace_index             ok in 0.03s             0 lines
+2026-12-04T17:11:43Z no mutation left
+04_mutations                           ok in 0.00s            80 lines
+05_index_sizes                         ok in 0.00s            43 lines
+06_parts                               ok in 0.00s             8 lines
+07_mutation_times                      ok in 0.03s            51 lines
+2026-12-04T17:11:44Z bench.logs_structured: 999979001 rows, 1 active part(s) on the replica that lists most
+2026-12-04T17:11:44Z the fingerprints of the table against those of the snapshot
+03_structured_fingerprint              ok in 37.07s            5 lines
+equal   rows: 999979001
+equal   row_fingerprint_sum: 1501959136985030123
+equal   other_fields_fingerprint_sum: 3017837530971038992
+3 shared fields, 0 differ
+2026-12-04T17:12:21Z the Q10 pair
+q10: EQUIVALENT rows=13 identical_bytes=True s=2.669s u=0.03s
+2026-12-04T17:12:24Z step keep done

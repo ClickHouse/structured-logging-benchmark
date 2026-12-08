@@ -1,0 +1,28 @@
+{
+ "read_at": "2026-12-04T14:34:24Z",
+ "read_with": "clickhouse local 26.6.1.141",
+ "base_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark",
+ "set": "native",
+ "format": "Native",
+ "unit": "block",
+ "variants": {
+  "structured": {
+   "files": 17,
+   "total_rows": 68049604,
+   "units": 1047,
+   "min_rows_per_unit": 193,
+   "max_rows_per_unit": 73535,
+   "max_unit_uncompressed_bytes": 36249552,
+   "statement": "SELECT uniqExact(f) AS files, sum(r) AS total_rows, count() AS units, min(r) AS min_rows_per_unit, max(r) AS max_rows_per_unit, max(b) AS max_unit_uncompressed_bytes FROM (SELECT _file AS f, blockNumber() AS n, count() AS r, sum(byteSize(Timestamp, ServiceName, SeverityText, TraceId, K8sNamespace, K8sNodeName, K8sPodName, UrlPath, UserAgent, HttpMethod, HttpStatusCode, DurationMs, BytesSent, Body)) AS b FROM url('https://storage.googleapis.com/clickhouse-structured-logs-benchmark/native/structured/logs_structured_{00..16}.native.zst', 'Native') GROUP BY f, n)"
+  },
+  "unstructured": {
+   "files": 17,
+   "total_rows": 68049604,
+   "units": 1047,
+   "min_rows_per_unit": 193,
+   "max_rows_per_unit": 73535,
+   "max_unit_uncompressed_bytes": 31404942,
+   "statement": "SELECT uniqExact(f) AS files, sum(r) AS total_rows, count() AS units, min(r) AS min_rows_per_unit, max(r) AS max_rows_per_unit, max(b) AS max_unit_uncompressed_bytes FROM (SELECT _file AS f, blockNumber() AS n, count() AS r, sum(byteSize(Timestamp, Line)) AS b FROM url('https://storage.googleapis.com/clickhouse-structured-logs-benchmark/native/unstructured/logs_unstructured_{00..16}.native.zst', 'Native') GROUP BY f, n)"
+  }
+ }
+}

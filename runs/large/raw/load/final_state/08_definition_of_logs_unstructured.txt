@@ -1,0 +1,4 @@
+-- 08_definition_of_logs_unstructured | BENCH | replica 4fh94bn | query_id sqlfile-05_final_state-08_definition_of_logs_unstructured-571619e3 | run at 2026-12-04T17:18:37Z | ok in 0.00s
+-- SELECT create_table_query FROM system.tables WHERE database = 'bench' AND name = 'logs_unstructured' FORMAT TSVRaw
+
+CREATE TABLE bench.logs_unstructured (`Timestamp` DateTime64(9, 'UTC'), `Line` String, INDEX idx_line Line TYPE text(tokenizer = splitByNonAlpha, preprocessor = lower(Line)) GRANULARITY 100000000) ENGINE = SharedMergeTree('/clickhouse/tables/{uuid}/{shard}', '{replica}') ORDER BY Timestamp SETTINGS index_granularity = 8192

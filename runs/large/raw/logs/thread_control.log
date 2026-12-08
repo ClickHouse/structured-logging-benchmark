@@ -1,0 +1,61 @@
+[23:48:22] row counts verified before query testing: {'structured': 999979001, 'unstructured': 999979001} (expected 999979001)
+[23:48:22] replicas: cemdkhl=26.8.1.969, mxke3jv=26.8.1.969, qba61e6=26.8.1.969; measured: ['cemdkhl', 'mxke3jv']
+[23:48:23] read path: distributed_cache; run 1 of a group is sent with {'force_read_through_distributed_cache': 0}
+[23:48:23] every run of this session is sent with {'max_threads_min_free_memory_per_thread': 0} on top of the query settings (--setting)
+[23:48:23] q01 structured @ 32 GiB
+[23:59:35]     restarted: stop 148.1s, start 66.6s, ready +457.9s; mxke3jv=26.8.1.969 up 476s, qba61e6=26.8.1.969 up 476s, zwl21lh=26.8.1.969 up 474s
+[23:59:35]     measured replicas changed by the control plane: ['cemdkhl', 'mxke3jv'] -> ['mxke3jv', 'qba61e6']
+[23:59:36]     caches cleared on mxke3jv, qba61e6: page cache held 406 MiB before
+[23:59:52]     run 1 on mxke3jv: ok client=13.6789s
+[23:59:58]     run 2 on mxke3jv: ok client=5.8927s
+[00:00:04]     run 3 on mxke3jv: ok client=5.3679s
+[00:00:09]     run 4 on mxke3jv: ok client=5.301s
+[00:00:14]     run 5 on mxke3jv: ok client=5.4248s
+[00:00:20]     run 6 on qba61e6 (first on that replica): ok client=5.2712s
+[00:00:21] q01 unstructured @ 32 GiB
+[00:04:11]     restarted: stop 158.0s, start 56.5s, ready +15.7s; mxke3jv=26.8.1.969 up 32s, qba61e6=26.8.1.969 up 32s, zwl21lh=26.8.1.969 up 32s
+[00:04:12]     caches cleared on mxke3jv, qba61e6: page cache held 271 MiB before
+[00:05:09]     run 1 on mxke3jv: ok client=54.64s
+[00:06:04]     run 2 on mxke3jv: ok client=54.9212s
+[00:06:36]     run 3 on mxke3jv: ok client=31.6505s
+[00:07:07]     run 4 on mxke3jv: ok client=31.5545s
+[00:07:39]     run 5 on mxke3jv: ok client=31.4794s
+[00:08:30]     run 6 on qba61e6 (first on that replica): ok client=50.7118s
+[00:08:31] q05 structured @ 32 GiB
+[00:12:51]     restarted: stop 168.2s, start 76.7s, ready +15.7s; mxke3jv=26.8.1.969 up 30s, qba61e6=26.8.1.969 up 30s, zwl21lh=26.8.1.969 up 30s
+[00:12:52]     caches cleared on mxke3jv, qba61e6: page cache held 199 MiB before
+[00:13:05]     run 1 on mxke3jv: ok client=10.6918s
+[00:13:10]     run 2 on mxke3jv: ok client=4.8663s
+[00:13:14]     run 3 on mxke3jv: ok client=3.2294s
+[00:13:17]     run 4 on mxke3jv: ok client=3.1968s
+[00:13:20]     run 5 on mxke3jv: ok client=3.2241s
+[00:13:27]     run 6 on qba61e6 (first on that replica): ok client=6.9759s
+[00:13:28] q05 unstructured @ 32 GiB
+[00:17:13]     restarted: stop 153.0s, start 56.3s, ready +15.6s; mxke3jv=26.8.1.969 up 31s, qba61e6=26.8.1.969 up 31s, zwl21lh=26.8.1.969 up 31s
+[00:17:14]     caches cleared on mxke3jv, qba61e6: page cache held 211 MiB before
+[00:19:35]     run 1 on mxke3jv: ok client=138.7203s
+[00:20:48]     run 2 on mxke3jv: ok client=72.7856s
+[00:21:29]     run 3 on mxke3jv: ok client=40.3375s
+[00:22:09]     run 4 on mxke3jv: ok client=40.308s
+[00:22:49]     run 5 on mxke3jv: ok client=39.9983s
+[00:24:30]     run 6 on qba61e6 (first on that replica): ok client=100.5694s
+[00:24:31] q09 structured @ 32 GiB
+[00:35:48]     restarted: stop 158.1s, start 56.3s, ready +462.8s; mxke3jv=26.8.1.969 up 482s, ypz2jiv=26.8.1.969 up 480s, zwl21lh=26.8.1.969 up 482s
+[00:35:48]     measured replicas changed by the control plane: ['mxke3jv', 'qba61e6'] -> ['mxke3jv', 'ypz2jiv']
+[00:35:48]     caches cleared on mxke3jv, ypz2jiv: page cache held 23 MiB before
+[00:35:56]     run 1 on mxke3jv: ok client=4.5859s
+[00:35:57]     run 2 on mxke3jv: ok client=1.5113s
+[00:35:58]     run 3 on mxke3jv: ok client=0.822s
+[00:35:59]     run 4 on mxke3jv: ok client=0.852s
+[00:36:00]     run 5 on mxke3jv: ok client=0.839s
+[00:36:02]     run 6 on ypz2jiv (first on that replica): ok client=2.126s
+[00:36:03] q09 unstructured @ 32 GiB
+[00:39:43]     restarted: stop 147.8s, start 56.5s, ready +15.7s; mxke3jv=26.8.1.969 up 32s, ypz2jiv=26.8.1.969 up 32s, zwl21lh=26.8.1.969 up 32s
+[00:39:43]     caches cleared on mxke3jv, ypz2jiv: page cache held 311 MiB before
+[00:42:11]     run 1 on mxke3jv: ok client=144.9092s
+[00:43:29]     run 2 on mxke3jv: ok client=77.6701s
+[00:44:15]     run 3 on mxke3jv: ok client=46.195s
+[00:45:01]     run 4 on mxke3jv: ok client=46.0042s
+[00:45:48]     run 5 on mxke3jv: ok client=46.5526s
+[00:47:04]     run 6 on ypz2jiv (first on that replica): ok client=75.991s
+[00:47:05] done

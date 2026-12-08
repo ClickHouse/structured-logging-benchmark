@@ -1,0 +1,95 @@
+[22:11:12] resized to 12 GiB per replica in 242.6s: ncttluw=12GiB/3cpu 26.4.1.2509, xt51uqf=12GiB/3cpu 26.6.1.2292, zq4czmt=12GiB/3cpu 26.4.1.2509
+[22:11:54] row counts verified before query testing: {'structured': 68049604, 'unstructured': 68049604} (expected 68049604)
+[22:11:54] replicas: ncttluw=26.4.1.2509, xt51uqf=26.6.1.2292, zq4czmt=26.4.1.2509; measured: ['ncttluw', 'zq4czmt']
+[22:12:05] q01 structured @ 12 GiB
+[22:16:15]     restarted: stop 159.5s, start 72.7s, ready +18.0s; ncttluw=26.4.1.2509 up 46s, xt51uqf=26.6.1.2292 up 46s, zq4czmt=26.4.1.2509 up 47s
+[22:16:23]     caches cleared on ncttluw, zq4czmt: disk cache held 144 MiB before
+[22:16:29]     run 1 on ncttluw: ok client=2.2834s
+[22:16:31]     run 2 on ncttluw: ok client=1.4976s
+[22:16:32]     run 3 on ncttluw: ok client=1.4898s
+[22:16:34]     run 4 on ncttluw: ok client=1.5246s
+[22:16:36]     run 5 on ncttluw: ok client=1.7461s
+[22:16:39]     run 6 on zq4czmt (first on that replica): ok client=2.0365s
+[22:16:47] q02 structured @ 12 GiB
+[22:20:47]     restarted: stop 160.1s, start 61.8s, ready +18.2s; ncttluw=26.4.1.2509 up 45s, xt51uqf=26.6.1.2292 up 45s, zq4czmt=26.4.1.2509 up 45s
+[22:20:58]     caches cleared on zq4czmt, ncttluw: disk cache held 268 MiB before
+[22:21:03]     run 1 on zq4czmt: ok client=1.3813s
+[22:21:04]     run 2 on zq4czmt: ok client=0.8911s
+[22:21:05]     run 3 on zq4czmt: ok client=0.904s
+[22:21:06]     run 4 on zq4czmt: ok client=0.9061s
+[22:21:07]     run 5 on zq4czmt: ok client=0.9353s
+[22:21:09]     run 6 on ncttluw (first on that replica): ok client=1.2913s
+[22:21:20] q03 structured @ 12 GiB
+[22:25:15]     restarted: stop 148.8s, start 67.5s, ready +17.9s; ncttluw=26.4.1.2509 up 44s, xt51uqf=26.6.1.2292 up 43s, zq4czmt=26.4.1.2509 up 44s
+[22:25:28]     caches cleared on ncttluw, zq4czmt: disk cache held 122 MiB before
+[22:25:32]     run 1 on ncttluw: ok client=0.9165s
+[22:25:33]     run 2 on ncttluw: ok client=0.4166s
+[22:25:33]     run 3 on ncttluw: ok client=0.425s
+[22:25:34]     run 4 on ncttluw: ok client=0.5356s
+[22:25:34]     run 5 on ncttluw: ok client=0.4403s
+[22:25:37]     run 6 on zq4czmt (first on that replica): ok client=0.9291s
+[22:25:45] q04 structured @ 12 GiB
+[22:29:40]     restarted: stop 160.4s, start 56.4s, ready +18.2s; ncttluw=26.4.1.2509 up 45s, xt51uqf=26.6.1.2292 up 45s, zq4czmt=26.4.1.2509 up 45s
+[22:29:49]     caches cleared on zq4czmt, ncttluw: disk cache held 250 MiB before
+[22:29:52]     run 1 on zq4czmt: ok client=0.5858s
+[22:29:53]     run 2 on zq4czmt: ok client=0.1262s
+[22:29:53]     run 3 on zq4czmt: ok client=0.1233s
+[22:29:53]     run 4 on zq4czmt: ok client=0.1402s
+[22:29:53]     run 5 on zq4czmt: ok client=0.1248s
+[22:29:55]     run 6 on ncttluw (first on that replica): ok client=0.5814s
+[22:30:04] q05 structured @ 12 GiB
+[22:33:59]     restarted: stop 148.8s, start 67.2s, ready +18.4s; ncttluw=26.4.1.2509 up 49s, xt51uqf=26.6.1.2292 up 48s, zq4czmt=26.4.1.2509 up 49s
+[22:34:09]     caches cleared on ncttluw, zq4czmt: disk cache held 128 MiB before
+[22:34:15]     run 1 on ncttluw: ok client=2.3824s
+[22:34:15]     run 2 on ncttluw: ok client=0.1207s
+[22:34:15]     run 3 on ncttluw: ok client=0.1223s
+[22:34:15]     run 4 on ncttluw: ok client=0.1216s
+[22:34:15]     run 5 on ncttluw: ok client=0.1241s
+[22:34:18]     run 6 on zq4czmt (first on that replica): ok client=2.0801s
+[22:34:25] q06 structured @ 12 GiB
+[22:39:12]     restarted: stop 149.4s, start 67.6s, ready +70.3s; ncttluw=26.4.1.2509 up 101s, xt51uqf=26.6.1.2292 up 100s, zq4czmt=26.4.1.2509 up 101s
+[22:39:23]     caches cleared on zq4czmt, ncttluw: disk cache held 267 MiB before
+[22:39:28]     run 1 on zq4czmt: ok client=0.8067s
+[22:39:28]     run 2 on zq4czmt: ok client=0.107s
+[22:39:28]     run 3 on zq4czmt: ok client=0.107s
+[22:39:28]     run 4 on zq4czmt: ok client=0.1073s
+[22:39:28]     run 5 on zq4czmt: ok client=0.1066s
+[22:39:30]     run 6 on ncttluw (first on that replica): ok client=0.6238s
+[22:39:31] q07 structured @ 12 GiB
+[22:43:49]     restarted: stop 148.9s, start 90.3s, ready +18.0s; ncttluw=26.4.1.2509 up 47s, xt51uqf=26.6.1.2292 up 47s, zq4czmt=26.4.1.2509 up 48s
+[22:44:04]     caches cleared on ncttluw, zq4czmt: disk cache held 132 MiB before
+[22:44:08]     run 1 on ncttluw: ok client=0.661s
+[22:44:09]     run 2 on ncttluw: ok client=0.3272s
+[22:44:09]     run 3 on ncttluw: ok client=0.2687s
+[22:44:09]     run 4 on ncttluw: ok client=0.2361s
+[22:44:10]     run 5 on ncttluw: ok client=0.2353s
+[22:44:13]     run 6 on zq4czmt (first on that replica): ok client=0.8526s
+[22:44:21] q08 structured @ 12 GiB
+[22:48:21]     restarted: stop 154.2s, start 67.4s, ready +18.0s; ncttluw=26.4.1.2509 up 44s, xt51uqf=26.6.1.2292 up 45s, zq4czmt=26.4.1.2509 up 45s
+[22:48:29]     caches cleared on zq4czmt, ncttluw: disk cache held 234 MiB before
+[22:48:34]     run 1 on zq4czmt: ok client=0.6814s
+[22:48:34]     run 2 on zq4czmt: ok client=0.1286s
+[22:48:34]     run 3 on zq4czmt: ok client=0.127s
+[22:48:34]     run 4 on zq4czmt: ok client=0.1276s
+[22:48:34]     run 5 on zq4czmt: ok client=0.1292s
+[22:48:36]     run 6 on ncttluw (first on that replica): ok client=0.5099s
+[22:48:45] q09 structured @ 12 GiB
+[22:52:49]     restarted: stop 159.3s, start 67.0s, ready +18.2s; ncttluw=26.4.1.2509 up 48s, xt51uqf=26.6.1.2292 up 48s, zq4czmt=26.4.1.2509 up 48s
+[22:53:00]     caches cleared on ncttluw, zq4czmt: disk cache held 145 MiB before
+[22:53:04]     run 1 on ncttluw: ok client=0.8524s
+[22:53:05]     run 2 on ncttluw: ok client=0.4773s
+[22:53:06]     run 3 on ncttluw: ok client=0.4938s
+[22:53:06]     run 4 on ncttluw: ok client=0.4304s
+[22:53:07]     run 5 on ncttluw: ok client=0.4018s
+[22:53:09]     run 6 on zq4czmt (first on that replica): ok client=0.7468s
+[22:53:15] q10 structured @ 12 GiB
+[22:57:21]     restarted: stop 160.1s, start 67.4s, ready +18.3s; ncttluw=26.4.1.2509 up 45s, xt51uqf=26.6.1.2292 up 45s, zq4czmt=26.4.1.2509 up 46s
+[22:57:34]     caches cleared on zq4czmt, ncttluw: disk cache held 251 MiB before
+[22:57:39]     run 1 on zq4czmt: ok client=2.3014s
+[22:57:40]     run 2 on zq4czmt: ok client=0.1166s
+[22:57:40]     run 3 on zq4czmt: ok client=0.116s
+[22:57:40]     run 4 on zq4czmt: ok client=0.1157s
+[22:57:40]     run 5 on zq4czmt: ok client=0.1155s
+[22:57:43]     run 6 on ncttluw (first on that replica): ok client=1.6668s
+[22:57:51] done
+SWEEP-EXIT 12 0

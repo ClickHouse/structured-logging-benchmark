@@ -1,0 +1,21 @@
+-- 05_load_unstructured | BENCH | replica 4fh94bn | query_id sqlfile-00_scratch_acceptance-05_load_unstructured-5bec6867 | run at 2026-12-04T14:23:34Z | ok in 12.89s
+-- INSERT INTO scratch_stage1.logs_unstructured
+-- SELECT
+--     Timestamp,
+--     concat(
+--             if(SeverityText = '', '-', if(SeverityText = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(SeverityText, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(ServiceName = '', '-', if(ServiceName = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(ServiceName, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(K8sNamespace = '', '-', if(K8sNamespace = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(K8sNamespace, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(K8sNodeName = '', '-', if(K8sNodeName = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(K8sNodeName, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(K8sPodName = '', '-', if(K8sPodName = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(K8sPodName, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(TraceId = '', '-', if(TraceId = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(TraceId, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(CardType = '', '-', if(CardType = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(CardType, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(GrpcStatusCode = 0, '-', toString(GrpcStatusCode)), ' ',
+--             if(AmountCents = 0, '-', toString(AmountCents)), ' ',
+--             if(Quantity = 0, '-', toString(Quantity)), ' ',
+--             if(ProductId = '', '-', if(ProductId = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(ProductId, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(LoyaltyLevel = '', '-', concat('"', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(LoyaltyLevel, '\\', '\\\\'), '"', '\\"'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'), '"')), ' ',
+--             Body) AS Line
+-- FROM scratch_stage1.logs_structured
+-- SETTINGS parallel_distributed_insert_select = 0, max_insert_threads = 8
+

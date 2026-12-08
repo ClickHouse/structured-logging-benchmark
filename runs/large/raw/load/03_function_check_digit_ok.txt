@@ -1,0 +1,4 @@
+-- 03_function_check_digit_ok | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-03_function_check_digit_ok-53a6888f | run at 2026-12-04T15:18:44Z | ok in 0.01s
+-- -- True when a string of decimal digits passes the check digit test of payment card numbers.
+-- CREATE OR REPLACE FUNCTION bench_check_digit_ok AS (s) -> bench_luhn_sum(s, 0) % 10 = 0
+

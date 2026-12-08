@@ -1,0 +1,22 @@
+{
+ "table": "bench.logs_structured",
+ "rows": 999979001,
+ "active_parts": 1,
+ "optimize_statements": 1,
+ "waited_s": 1802.0,
+ "final_part_written_by": [
+  {
+   "part_name": "all_0_956_4",
+   "event_type": "MergeParts",
+   "event_time": "2026-12-04 16:08:47",
+   "duration_ms": 1706735,
+   "peak_memory_usage": 2354316534,
+   "rows": 999979001,
+   "size_in_bytes": 26892178620,
+   "replica": "4fh94bn",
+   "server_version": "26.8.1.969"
+  }
+ ],
+ "settled_at": "2026-12-04T16:08:52Z",
+ "optimize_issued_on": "4fh94bn"
+}

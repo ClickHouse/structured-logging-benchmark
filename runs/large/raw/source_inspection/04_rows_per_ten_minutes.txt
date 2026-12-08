@@ -1,0 +1,9 @@
+-- 04_rows_per_ten_minutes | BENCH | replica any | query_id sqlfile-00_source_inspection-04_rows_per_ten_minutes-59908fec | run at 2026-12-04T13:52:32Z | ok in 5.67s
+-- SELECT toStartOfTenMinutes(Timestamp) AS ten_minutes, count() AS rows, min(Timestamp) AS min_ts, max(Timestamp) AS max_ts
+-- FROM otel.otel_logs GROUP BY ten_minutes ORDER BY ten_minutes
+-- FORMAT TSVWithNames
+
+ten_minutes	rows	min_ts	max_ts
+2025-09-23 00:00:00	329081043	2025-09-23 00:00:00.000000000	2025-09-23 00:09:59.999998230
+2025-09-23 00:10:00	349153910	2025-09-23 00:10:00.000000000	2025-09-23 00:19:59.999998927
+2025-09-23 00:20:00	342227893	2025-09-23 00:20:00.000000000	2025-09-23 00:29:59.999999721

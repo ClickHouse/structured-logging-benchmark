@@ -1,0 +1,22 @@
+# Credentials: never commit these
+.env
+creds.md
+*.pem
+*.key
+
+# Control-plane logs of the scripts that drive ClickHouse Cloud (they name the organisation and the service)
+runs/*/raw/api/
+
+# Notes of the tooling used while the benchmark was built
+.claude/
+
+# Local noise
+__pycache__/
+*.pyc
+.DS_Store
+
+# Output of reproduce/run.py: your own server's results (they name its host)
+reproduce/results/
+
+# The page of one dataset alone (BENCH_DATASET=<name> scripts/build_report.py). The report is index.html at the top.
+runs/*/index.html

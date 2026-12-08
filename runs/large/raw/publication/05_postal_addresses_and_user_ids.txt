@@ -1,0 +1,28 @@
+-- 05_postal_addresses_and_user_ids | BENCH | replica any | query_id sqlfile-00_publication_concerns-05_postal_addresses_and_user_ids-e68c8075 | run at 2026-12-04T14:30:37Z | ok in 5.65s
+-- SELECT ServiceName, count() AS rows,
+--        countIf(position(Body, 'streetAddress') > 0 OR position(Body, 'street_address') > 0) AS bodies_with_street_address,
+--        countIf(position(Body, 'zipCode') > 0 OR position(Body, 'zip_code') > 0) AS bodies_with_zip_code,
+--        countIf(match(Body, '(?i)user_?id')) AS bodies_naming_a_user_id,
+--        countIf(match(Body, '(?i)session_?id')) AS bodies_naming_a_session_id
+-- FROM otel.otel_logs WHERE Timestamp >= '2025-09-23 00:13:00' AND Timestamp < '2025-09-23 00:14:00'
+-- GROUP BY ServiceName ORDER BY rows DESC
+-- FORMAT TSVWithNames
+
+ServiceName	rows	bodies_with_street_address	bodies_with_zip_code	bodies_naming_a_user_id	bodies_naming_a_session_id
+cart	14260570	0	0	9441548	0
+frontend	10923106	0	0	0	0
+email	2852566	0	0	0	0
+recommendation	1708711	0	0	0	0
+payment	1230780	0	0	0	0
+shipping	936867	0	0	0	0
+checkout	896772	0	0	560983	0
+quote	868960	0	0	0	0
+currency	551189	0	0	0	0
+fraud-detection	50011	0	0	0	0
+kafka	34950	0	0	0	0
+accounting	32141	10760	10760	0	0
+	21790	0	0	0	0
+ad	18468	0	0	0	0
+product-catalog	6266	0	0	0	0
+valkey-cart	767	0	0	0	0
+load-generator	2	0	0	0	0

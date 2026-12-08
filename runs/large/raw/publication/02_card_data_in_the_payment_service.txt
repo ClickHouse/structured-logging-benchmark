@@ -1,0 +1,38 @@
+-- 02_card_data_in_the_payment_service | BENCH | replica any | query_id sqlfile-00_publication_concerns-02_card_data_in_the_payment_service-37fa41ea | run at 2026-12-04T14:30:14Z | ok in 3.81s
+-- -- Card numbers, verification codes and expiry dates of the load generator's payment requests: where they are (body,
+-- -- attributes), how many, and whether the numbers pass the check digit test of real card numbers. Sample minute.
+-- WITH LogAttributes['request.creditCard.creditCardNumber'] AS card,
+--      arrayMap(x -> toUInt8(reinterpretAsUInt8(x) - 48), arrayReverse(ngrams(replaceRegexpAll(card, '[^0-9]', ''), 1))) AS digits,
+--      arraySum(arrayMap((d, i) -> if(i % 2 = 0, if(d * 2 > 9, d * 2 - 9, d * 2), d), digits, arrayEnumerate(digits))) % 10 = 0 AS check_digit_ok
+-- SELECT count() AS payment_rows,
+--        countIf(card != '') AS rows_with_card_number_attribute,
+--        countIf(card != '' AND position(Body, card) > 0) AS of_which_also_in_the_body,
+--        countIf(LogAttributes['request.creditCard.creditCardCvv'] != '') AS rows_with_cvv_attribute,
+--        countIf(LogAttributes['request.creditCard.creditCardExpirationYear'] != '') AS rows_with_expiry_attribute,
+--        uniqExactIf(card, card != '') AS distinct_card_numbers,
+--        countIf(card != '' AND check_digit_ok) AS rows_with_valid_check_digit,
+--        uniqExactIf(card, card != '' AND check_digit_ok) AS distinct_card_numbers_with_valid_check_digit,
+--        uniqExactIf(length(replaceRegexpAll(card, '[^0-9]', '')), card != '') AS distinct_lengths,
+--        topKIf(4)(substring(card, 1, 1), card != '') AS most_common_first_digits,
+--        countIf(match(Body, '(?i)creditCardNumber')) AS bodies_naming_the_card_number_field,
+--        countIf(match(Body, '(?i)cvv')) AS bodies_naming_the_cvv_field,
+--        countIf(LogAttributes['lastFourDigits'] != '') AS rows_with_last_four_digits
+-- FROM otel.otel_logs
+-- WHERE Timestamp >= '2025-09-23 00:13:00' AND Timestamp < '2025-09-23 00:14:00' AND ServiceName = 'payment'
+-- FORMAT Vertical
+
+Row 1:
+──────
+payment_rows:                                 1230780 -- 1.23 million
+rows_with_card_number_attribute:              614032
+of_which_also_in_the_body:                    327285
+rows_with_cvv_attribute:                      614032
+rows_with_expiry_attribute:                   614032
+distinct_card_numbers:                        327448
+rows_with_valid_check_digit:                  614032
+distinct_card_numbers_with_valid_check_digit: 327448
+distinct_lengths:                             1
+most_common_first_digits:                     ['4','5','2']
+bodies_naming_the_card_number_field:          327285
+bodies_naming_the_cvv_field:                  327285
+rows_with_last_four_digits:                   125488

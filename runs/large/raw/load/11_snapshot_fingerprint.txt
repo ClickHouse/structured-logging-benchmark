@@ -1,0 +1,54 @@
+-- 11_snapshot_fingerprint | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-11_snapshot_fingerprint-afb5daa1 | run at 2026-12-04T15:23:20Z | ok in 110.56s
+-- -- What the snapshot holds. "Candidate" rows are the rows whose body holds a number the card pattern finds, or a
+-- -- verification code: the only rows the rewrite can touch, and a rewritten body is still a candidate. The same
+-- -- sums are taken over the source in 12; every sum of this statement must equal its counterpart there.
+-- WITH (match(Body, '\\b(?:\\d{4}[- ]){3}\\d{1,7}\\b|\\b\\d{15,16}\\b') OR position(Body, '"creditCardCvv":') > 0) AS candidate,
+--      cityHash64(Timestamp, ServiceName, SeverityText, TraceId, Body) AS row_fingerprint,
+--      cityHash64(K8sNamespace, K8sNodeName, K8sPodName, CardType, GrpcStatusCode, AmountCents, Quantity, ProductId, LoyaltyLevel) AS other_fields_fingerprint,
+--      if(candidate, arrayFilter(c -> bench_check_digit_ok(replaceRegexpAll(c, '[^0-9]', '')), extractAll(Body, '\\b(?:\\d{4}[- ]){3}\\d{1,7}\\b|\\b\\d{15,16}\\b')), emptyArrayString()) AS passing
+-- SELECT count() AS rows, min(Timestamp) AS min_ts, max(Timestamp) AS max_ts,
+--        sum(row_fingerprint) AS row_fingerprint_sum,
+--        sum(other_fields_fingerprint) AS other_fields_fingerprint_sum,
+--        sum(length(Body)) AS body_bytes,
+--        countIf(NOT candidate) AS rows_without_candidate,
+--        sumIf(row_fingerprint, NOT candidate) AS row_fingerprint_sum_without_candidate,
+--        sumIf(other_fields_fingerprint, NOT candidate) AS other_fields_fingerprint_sum_without_candidate,
+--        countIf(candidate) AS candidate_rows,
+--        sumIf(row_fingerprint, candidate) AS row_fingerprint_sum_of_candidates,
+--        sumIf(other_fields_fingerprint, candidate) AS other_fields_fingerprint_sum_of_candidates,
+--        sumIf(length(Body), candidate) AS body_bytes_of_candidates,
+--        countIf(length(passing) > 0) AS bodies_with_a_number_passing_the_check_digit_test,
+--        sum(length(passing)) AS numbers_passing_the_check_digit_test,
+--        countIf(position(Body, '"creditCardNumber":"') > 0) AS bodies_with_a_card_number_field,
+--        countIf(extract(Body, '"creditCardCvv":(\\d+)') != '') AS bodies_with_a_verification_code,
+--        countIf(GrpcStatusCode != 0) AS rows_with_status, countIf(AmountCents != 0) AS rows_with_amount,
+--        countIf(ProductId != '') AS rows_with_product, countIf(LoyaltyLevel != '') AS rows_with_loyalty_level,
+--        countIf(K8sPodName != '') AS rows_with_pod, countIf(TraceId != '') AS rows_with_trace_id
+-- FROM bench.logs_base
+-- FORMAT Vertical
+
+Row 1:
+──────
+rows:                                              999979001 -- 999.98 million
+min_ts:                                            2025-09-23 00:00:00.000000000
+max_ts:                                            2025-09-23 00:29:23.999998226
+row_fingerprint_sum:                               1501959136985030123
+other_fields_fingerprint_sum:                      3017837530971038992
+body_bytes:                                        83199109180 -- 83.20 billion
+rows_without_candidate:                            990114394 -- 990.11 million
+row_fingerprint_sum_without_candidate:             14954352974267273689
+other_fields_fingerprint_sum_without_candidate:    8716514251727873531
+candidate_rows:                                    9864607 -- 9.86 million
+row_fingerprint_sum_of_candidates:                 4994350236427308050
+other_fields_fingerprint_sum_of_candidates:        12748067352952717077
+body_bytes_of_candidates:                          3487236367 -- 3.49 billion
+bodies_with_a_number_passing_the_check_digit_test: 0
+numbers_passing_the_check_digit_test:              0
+bodies_with_a_card_number_field:                   9828246 -- 9.83 million
+bodies_with_a_verification_code:                   9828246 -- 9.83 million
+rows_with_status:                                  54918372 -- 54.92 million
+rows_with_amount:                                  1496372 -- 1.50 million
+rows_with_product:                                 48804044 -- 48.80 million
+rows_with_loyalty_level:                           3892466 -- 3.89 million
+rows_with_pod:                                     972923183 -- 972.92 million
+rows_with_trace_id:                                270435817 -- 270.44 million

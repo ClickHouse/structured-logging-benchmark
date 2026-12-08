@@ -1,0 +1,10 @@
+-- 2026-12-05T00:53:48Z; written by runs/large/harness_test.py
+
+-- replica mxke3jv, server 26.8.1.969, uptime 877 s
+SELECT database, table, name, default_compression_codec, rows FROM system.parts WHERE database = 'bench' AND active ORDER BY table
+
+database	table	name	default_compression_codec	rows
+bench	logs_base	all_0_955_4	ZSTD(1)	999979001
+bench	logs_structured	all_0_956_4_960	ZSTD(1)	999979001
+bench	logs_unstructured	all_0_956_4	ZSTD(1)	999979001
+

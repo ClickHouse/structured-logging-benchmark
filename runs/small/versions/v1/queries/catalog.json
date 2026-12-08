@@ -1,0 +1,242 @@
+{
+ "dataset": {
+  "database": "bench",
+  "rows": 68049604,
+  "tables": {
+   "structured": "logs_structured",
+   "unstructured": "logs_unstructured"
+  },
+  "time_from": "2026-12-02 02:30:32.000000000",
+  "time_to": "2026-12-04 02:30:32.972675328",
+  "timezone": "UTC"
+ },
+ "windows": {
+  "W47": {
+   "from": "2026-12-02 03:00:00",
+   "to": "2026-12-04 02:00:00",
+   "label": "47 hours"
+  },
+  "W24": {
+   "from": "2026-12-03 00:00:00",
+   "to": "2026-12-04 00:00:00",
+   "label": "24 hours"
+  },
+  "W5": {
+   "from": "2026-12-02 23:00:00",
+   "to": "2026-12-03 04:00:00",
+   "label": "5 hours (incident)"
+  },
+  "W1": {
+   "from": "2026-12-03 01:00:00",
+   "to": "2026-12-03 02:00:00",
+   "label": "1 hour"
+  },
+  "W15m": {
+   "from": "2026-12-03 01:00:00",
+   "to": "2026-12-03 01:15:00",
+   "label": "15 minutes"
+  }
+ },
+ "queries": [
+  {
+   "id": "q01",
+   "title": "Log volume by service",
+   "question": "How much does each service log over time?",
+   "panel": "Stacked bars: count per 15 minutes per service",
+   "window": "W47",
+   "filters": [],
+   "fields": [
+    "Timestamp",
+    "ServiceName"
+   ],
+   "sql": {
+    "structured": "queries/q01_structured.sql",
+    "unstructured": "queries/q01_unstructured.sql"
+   }
+  },
+  {
+   "id": "q02",
+   "title": "Severity mix over time",
+   "question": "How does the severity mix change over time?",
+   "panel": "Stacked bars: count per 5 minutes per severity",
+   "window": "W24",
+   "filters": [],
+   "fields": [
+    "Timestamp",
+    "SeverityText"
+   ],
+   "sql": {
+    "structured": "queries/q02_structured.sql",
+    "unstructured": "queries/q02_unstructured.sql"
+   }
+  },
+  {
+   "id": "q03",
+   "title": "Error rate by service",
+   "question": "Which services have the highest error rate?",
+   "panel": "Table per service: total, errors, warnings, error rate; sorted by error rate",
+   "window": "W24",
+   "filters": [],
+   "fields": [
+    "Timestamp",
+    "ServiceName",
+    "SeverityText"
+   ],
+   "sql": {
+    "structured": "queries/q03_structured.sql",
+    "unstructured": "queries/q03_unstructured.sql"
+   }
+  },
+  {
+   "id": "q04",
+   "title": "Noisiest pods during the incident",
+   "question": "Which pods and nodes produced the errors and warnings during the incident?",
+   "panel": "Top 20 table: node, pod, service, errors, warnings",
+   "window": "W5",
+   "filters": [
+    "K8sNamespace = otel-demo",
+    "SeverityText in (error, warn)"
+   ],
+   "fields": [
+    "Timestamp",
+    "K8sNamespace",
+    "K8sNodeName",
+    "K8sPodName",
+    "ServiceName",
+    "SeverityText"
+   ],
+   "sql": {
+    "structured": "queries/q04_structured.sql",
+    "unstructured": "queries/q04_unstructured.sql"
+   }
+  },
+  {
+   "id": "q05",
+   "title": "Full-text search: \"cache full\"",
+   "question": "Where and when does \"cache full\" appear in log bodies, and how many traces does it touch?",
+   "panel": "Bars: matches per 10 minutes per service, plus distinct traces",
+   "window": "W47",
+   "filters": [
+    "Body contains the tokens cache and full and the phrase \"cache full\", case-insensitive"
+   ],
+   "fields": [
+    "Body",
+    "Timestamp",
+    "ServiceName",
+    "TraceId"
+   ],
+   "sql": {
+    "structured": "queries/q05_structured.sql",
+    "unstructured": "queries/q05_unstructured.sql"
+   }
+  },
+  {
+   "id": "q06",
+   "title": "Latest errors from one pod",
+   "question": "Show the latest error lines from one payment pod",
+   "panel": "List: newest 100 rows with timestamp, trace id, body",
+   "window": "W15m",
+   "filters": [
+    "ServiceName = payment",
+    "SeverityText = error",
+    "K8sPodName = payment-6b86776f95-85lkx"
+   ],
+   "fields": [
+    "Timestamp",
+    "ServiceName",
+    "SeverityText",
+    "K8sPodName",
+    "TraceId",
+    "Body"
+   ],
+   "sql": {
+    "structured": "queries/q06_structured.sql",
+    "unstructured": "queries/q06_unstructured.sql"
+   }
+  },
+  {
+   "id": "q07",
+   "title": "Proxy status classes over time",
+   "question": "How do proxy response status classes change over time?",
+   "panel": "Stacked area: count per 5 minutes per status class (2xx to 5xx)",
+   "window": "W24",
+   "filters": [
+    "ServiceName = frontend-proxy"
+   ],
+   "fields": [
+    "Timestamp",
+    "ServiceName",
+    "HttpStatusCode"
+   ],
+   "sql": {
+    "structured": "queries/q07_structured.sql",
+    "unstructured": "queries/q07_unstructured.sql"
+   }
+  },
+  {
+   "id": "q08",
+   "title": "Latency percentiles for load-test traffic",
+   "question": "What are p50, p95 and p99 proxy latency per minute, by method, for load-test traffic?",
+   "panel": "Lines: exact percentiles per minute per method",
+   "window": "W1",
+   "filters": [
+    "ServiceName = frontend-proxy",
+    "UserAgent = python-requests/2.32.3"
+   ],
+   "fields": [
+    "Timestamp",
+    "ServiceName",
+    "UserAgent",
+    "HttpMethod",
+    "DurationMs"
+   ],
+   "sql": {
+    "structured": "queries/q08_structured.sql",
+    "unstructured": "queries/q08_unstructured.sql"
+   }
+  },
+  {
+   "id": "q09",
+   "title": "Worst endpoints",
+   "question": "Which endpoints fail most, are slowest and send the most bytes?",
+   "panel": "Top 15 table per path (query string removed): requests, 5xx, requests of 1 s or more, mean duration, bytes sent",
+   "window": "W47",
+   "filters": [
+    "ServiceName = frontend-proxy"
+   ],
+   "fields": [
+    "Timestamp",
+    "ServiceName",
+    "UrlPath",
+    "HttpStatusCode",
+    "DurationMs",
+    "BytesSent"
+   ],
+   "sql": {
+    "structured": "queries/q09_structured.sql",
+    "unstructured": "queries/q09_unstructured.sql"
+   }
+  },
+  {
+   "id": "q10",
+   "title": "All logs of one trace",
+   "question": "Show every log line of one trace across services",
+   "panel": "List: rows in time order with service, severity, body",
+   "window": "W24",
+   "filters": [
+    "TraceId = 098974345ceafb50c15ba18381e09dc2"
+   ],
+   "fields": [
+    "TraceId",
+    "Timestamp",
+    "ServiceName",
+    "SeverityText",
+    "Body"
+   ],
+   "sql": {
+    "structured": "queries/q10_structured.sql",
+    "unstructured": "queries/q10_unstructured.sql"
+   }
+  }
+ ]
+}

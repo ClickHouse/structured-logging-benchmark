@@ -1,0 +1,56 @@
+{
+ "table": "bench_exp.line_codec_lab",
+ "order_by": "Timestamp",
+ "rows": 68049604,
+ "measured_at": "2026-12-03T14:24:09Z",
+ "columns": [
+  {
+   "lab_column": "Timestamp",
+   "source": "Timestamp",
+   "type": "DateTime64(9, 'UTC')",
+   "codec": "service default",
+   "compressed_bytes": 208235880,
+   "uncompressed_bytes": 544396832
+  },
+  {
+   "lab_column": "Ts_delta_zstd1",
+   "source": "Timestamp",
+   "type": "DateTime64(9, 'UTC')",
+   "codec": "Delta(8), ZSTD(1)",
+   "compressed_bytes": 221316024,
+   "uncompressed_bytes": 544396832
+  },
+  {
+   "lab_column": "Line_zstd1",
+   "source": "Line",
+   "type": "String",
+   "codec": "ZSTD(1)",
+   "compressed_bytes": 2706679736,
+   "uncompressed_bytes": 28370684243
+  },
+  {
+   "lab_column": "Line_zstd3",
+   "source": "Line",
+   "type": "String",
+   "codec": "ZSTD(3)",
+   "compressed_bytes": 2695785905,
+   "uncompressed_bytes": 28370684243
+  },
+  {
+   "lab_column": "Line_zstd6",
+   "source": "Line",
+   "type": "String",
+   "codec": "ZSTD(6)",
+   "compressed_bytes": 2429195696,
+   "uncompressed_bytes": 28370684243
+  },
+  {
+   "lab_column": "Line_zstd9",
+   "source": "Line",
+   "type": "String",
+   "codec": "ZSTD(9)",
+   "compressed_bytes": 2322290663,
+   "uncompressed_bytes": 28370684243
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+[18:11:01] row counts verified before query testing: {'structured': 68049604, 'unstructured': 68049604} (expected 68049604)
+[18:11:01] replicas: b41xhbg=26.4.1.2509, i32bxyr=26.6.1.2292, zq4czmt=26.4.1.2509; measured: ['b41xhbg', 'zq4czmt']
+[18:11:11] q01 structured @ 32 GiB
+[18:15:01]     restarted: stop 149.6s, start 61.7s, ready +18.1s; b41xhbg=26.4.1.2509 up 39s, i32bxyr=26.6.1.2292 up 39s, zq4czmt=26.4.1.2509 up 38s
+[18:15:09]     caches cleared on b41xhbg, zq4czmt: disk cache held 88 MiB before
+[18:15:13]     run 1 on b41xhbg: ok client=1.2565s
+[18:15:14]     run 2 on b41xhbg: ok client=0.5994s
+[18:15:15]     run 3 on b41xhbg: ok client=0.6086s
+[18:15:16]     run 4 on b41xhbg: ok client=0.601s
+[18:15:16]     run 5 on b41xhbg: ok client=0.5955s
+[18:15:18]     run 6 on zq4czmt (first on that replica): ok client=1.0691s
+[18:15:29] q01 unstructured @ 32 GiB
+[18:26:53]     restarted: stop 154.0s, start 66.9s, ready +462.5s; i32bxyr=26.6.1.2292 up 485s, zdyet3t=26.4.1.2509 up 482s, zq4czmt=26.4.1.2509 up 485s
+[18:26:53]     measured replicas changed by the control plane: ['b41xhbg', 'zq4czmt'] -> ['zdyet3t', 'zq4czmt']
+[18:27:01]     caches cleared on zdyet3t, zq4czmt: disk cache held 87 MiB before
+[18:27:10]     run 1 on zdyet3t: ok client=5.1401s
+[18:27:13]     run 2 on zdyet3t: ok client=3.1681s
+[18:27:16]     run 3 on zdyet3t: ok client=3.1783s
+[18:27:20]     run 4 on zdyet3t: ok client=3.1725s
+[18:27:23]     run 5 on zdyet3t: ok client=3.1789s
+[18:27:29]     run 6 on zq4czmt (first on that replica): ok client=5.3583s
+[18:27:32] q02 unstructured @ 32 GiB
+[18:32:26]     restarted: stop 150.1s, start 61.9s, ready +81.9s; i32bxyr=26.6.1.2292 up 105s, zdyet3t=26.4.1.2509 up 105s, zq4czmt=26.4.1.2509 up 105s
+[18:32:34]     caches cleared on zq4czmt, zdyet3t: disk cache held 243 MiB before
+[18:32:40]     run 1 on zq4czmt: ok client=2.6695s
+[18:32:41]     run 2 on zq4czmt: ok client=1.7059s
+[18:32:43]     run 3 on zq4czmt: ok client=1.6472s
+[18:32:45]     run 4 on zq4czmt: ok client=1.6593s
+[18:32:46]     run 5 on zq4czmt: ok client=1.6179s
+[18:32:50]     run 6 on zdyet3t (first on that replica): ok client=2.7066s
+[18:32:52] q02 structured @ 32 GiB
+[18:36:58]     restarted: stop 159.9s, start 67.3s, ready +18.2s; i32bxyr=26.6.1.2292 up 43s, zdyet3t=26.4.1.2509 up 43s, zq4czmt=26.4.1.2509 up 43s
+[18:37:06]     caches cleared on zq4czmt, zdyet3t: disk cache held 250 MiB before
+[18:37:10]     run 1 on zq4czmt: ok client=0.9542s
+[18:37:10]     run 2 on zq4czmt: ok client=0.4172s
+[18:37:11]     run 3 on zq4czmt: ok client=0.4138s
+[18:37:11]     run 4 on zq4czmt: ok client=0.4145s
+[18:37:12]     run 5 on zq4czmt: ok client=0.4135s
+[18:37:14]     run 6 on zdyet3t (first on that replica): ok client=1.0026s
+[18:37:25] q03 structured @ 32 GiB
+[18:41:19]     restarted: stop 160.0s, start 56.1s, ready +18.1s; i32bxyr=26.6.1.2292 up 38s, zdyet3t=26.4.1.2509 up 38s, zq4czmt=26.4.1.2509 up 38s
+[18:41:31]     caches cleared on zdyet3t, zq4czmt: disk cache held 110 MiB before
+[18:41:35]     run 1 on zdyet3t: ok client=0.6971s
+[18:41:35]     run 2 on zdyet3t: ok client=0.2453s
+[18:41:36]     run 3 on zdyet3t: ok client=0.2416s
+[18:41:36]     run 4 on zdyet3t: ok client=0.2644s
+[18:41:36]     run 5 on zdyet3t: ok client=0.2344s
+[18:41:38]     run 6 on zq4czmt (first on that replica): ok client=0.6108s
+[18:41:50] q03 unstructured @ 32 GiB
+[18:46:00]     restarted: stop 154.4s, start 72.3s, ready +23.7s; i32bxyr=26.6.1.2292 up 50s, zdyet3t=26.4.1.2509 up 50s, zq4czmt=26.4.1.2509 up 50s
+[18:46:09]     caches cleared on zdyet3t, zq4czmt: disk cache held 107 MiB before
+[18:46:15]     run 1 on zdyet3t: ok client=2.3391s
+[18:46:16]     run 2 on zdyet3t: ok client=1.4287s
+[18:46:18]     run 3 on zdyet3t: ok client=1.4372s
+[18:46:19]     run 4 on zdyet3t: ok client=1.455s
+[18:46:21]     run 5 on zdyet3t: ok client=1.4176s
+[18:46:24]     run 6 on zq4czmt (first on that replica): ok client=2.4375s
+[18:46:26] q04 unstructured @ 32 GiB
+[18:50:25]     restarted: stop 159.3s, start 61.7s, ready +18.1s; i32bxyr=26.6.1.2292 up 41s, zdyet3t=26.4.1.2509 up 41s, zq4czmt=26.4.1.2509 up 41s
+[18:50:34]     caches cleared on zq4czmt, zdyet3t: disk cache held 202 MiB before
+[18:50:38]     run 1 on zq4czmt: ok client=1.0281s
+[18:50:39]     run 2 on zq4czmt: ok client=0.4178s
+[18:50:39]     run 3 on zq4czmt: ok client=0.4102s
+[18:50:40]     run 4 on zq4czmt: ok client=0.4228s
+[18:50:40]     run 5 on zq4czmt: ok client=0.4071s
+[18:50:45]     run 6 on zdyet3t (first on that replica): ok client=1.016s
+[18:50:53] q04 structured @ 32 GiB
+[18:54:53]     restarted: stop 148.7s, start 72.7s, ready +18.4s; i32bxyr=26.6.1.2292 up 43s, zdyet3t=26.4.1.2509 up 43s, zq4czmt=26.4.1.2509 up 43s
+[18:55:03]     caches cleared on zq4czmt, zdyet3t: disk cache held 197 MiB before
+[18:55:07]     run 1 on zq4czmt: ok client=0.6459s
+[18:55:07]     run 2 on zq4czmt: ok client=0.1213s
+[18:55:07]     run 3 on zq4czmt: ok client=0.1188s
+[18:55:08]     run 4 on zq4czmt: ok client=0.135s
+[18:55:08]     run 5 on zq4czmt: ok client=0.12s
+[18:55:10]     run 6 on zdyet3t (first on that replica): ok client=0.6228s
+[18:55:17] q05 structured @ 32 GiB
+[18:59:16]     restarted: stop 159.6s, start 61.9s, ready +18.0s; i32bxyr=26.6.1.2292 up 39s, zdyet3t=26.4.1.2509 up 39s, zq4czmt=26.4.1.2509 up 39s
+[18:59:27]     caches cleared on zdyet3t, zq4czmt: disk cache held 117 MiB before
+[18:59:32]     run 1 on zdyet3t: ok client=1.9664s
+[18:59:32]     run 2 on zdyet3t: ok client=0.1252s
+[18:59:33]     run 3 on zdyet3t: ok client=0.1265s
+[18:59:33]     run 4 on zdyet3t: ok client=0.1238s
+[18:59:33]     run 5 on zdyet3t: ok client=0.1249s
+[18:59:36]     run 6 on zq4czmt (first on that replica): ok client=1.5023s
+[18:59:45] q05 unstructured @ 32 GiB
+[19:10:52]     restarted: stop 148.9s, start 61.9s, ready +456.5s; i32bxyr=26.6.1.2292 up 481s, wqrxh4a=26.4.1.2509 up 478s, zq4czmt=26.4.1.2509 up 481s
+[19:10:52]     measured replicas changed by the control plane: ['zdyet3t', 'zq4czmt'] -> ['wqrxh4a', 'zq4czmt']
+[19:11:01]     caches cleared on wqrxh4a, zq4czmt: disk cache held 86 MiB before
+[19:11:14]     run 1 on wqrxh4a: ok client=9.52s
+[19:11:15]     run 2 on wqrxh4a: ok client=0.3369s
+[19:11:15]     run 3 on wqrxh4a: ok client=0.3355s
+[19:11:15]     run 4 on wqrxh4a: ok client=0.3293s
+[19:11:16]     run 5 on wqrxh4a: ok client=0.3278s
+[19:11:25]     run 6 on zq4czmt (first on that replica): ok client=7.416s
+[19:11:26] q06 unstructured @ 32 GiB
+[19:15:26]     restarted: stop 159.5s, start 62.2s, ready +18.2s; i32bxyr=26.6.1.2292 up 41s, wqrxh4a=26.4.1.2509 up 41s, zq4czmt=26.4.1.2509 up 40s
+[19:15:36]     caches cleared on zq4czmt, wqrxh4a: disk cache held 250 MiB before
+[19:15:41]     run 1 on zq4czmt: ok client=1.4528s
+[19:15:41]     run 2 on zq4czmt: ok client=0.1297s
+[19:15:41]     run 3 on zq4czmt: ok client=0.1278s
+[19:15:42]     run 4 on zq4czmt: ok client=0.1275s
+[19:15:42]     run 5 on zq4czmt: ok client=0.1288s
+[19:15:44]     run 6 on wqrxh4a (first on that replica): ok client=1.3619s
+[19:15:56] q06 structured @ 32 GiB
+[19:19:50]     restarted: stop 159.6s, start 56.3s, ready +18.1s; i32bxyr=26.6.1.2292 up 43s, wqrxh4a=26.4.1.2509 up 43s, zq4czmt=26.4.1.2509 up 43s
+[19:20:03]     caches cleared on zq4czmt, wqrxh4a: disk cache held 237 MiB before
+[19:20:09]     run 1 on zq4czmt: ok client=0.8465s
+[19:20:10]     run 2 on zq4czmt: ok client=0.0957s
+[19:20:10]     run 3 on zq4czmt: ok client=0.0959s
+[19:20:10]     run 4 on zq4czmt: ok client=0.0958s
+[19:20:10]     run 5 on zq4czmt: ok client=0.0957s
+[19:20:12]     run 6 on wqrxh4a (first on that replica): ok client=0.688s
+[19:20:22] q07 structured @ 32 GiB
+[19:24:44]     restarted: stop 165.1s, start 78.9s, ready +18.0s; i32bxyr=26.6.1.2292 up 38s, wqrxh4a=26.4.1.2509 up 38s, zq4czmt=26.4.1.2509 up 38s
+[19:24:56]     caches cleared on wqrxh4a, zq4czmt: disk cache held 106 MiB before
+[19:25:00]     run 1 on wqrxh4a: ok client=0.6603s
+[19:25:00]     run 2 on wqrxh4a: ok client=0.2855s
+[19:25:00]     run 3 on wqrxh4a: ok client=0.1702s
+[19:25:01]     run 4 on wqrxh4a: ok client=0.1711s
+[19:25:01]     run 5 on wqrxh4a: ok client=0.1682s
+[19:25:03]     run 6 on zq4czmt (first on that replica): ok client=0.7181s
+[19:25:13] q07 unstructured @ 32 GiB
+[19:29:29]     restarted: stop 154.1s, start 83.8s, ready +18.2s; i32bxyr=26.6.1.2292 up 43s, wqrxh4a=26.4.1.2509 up 43s, zq4czmt=26.4.1.2509 up 43s
+[19:29:37]     caches cleared on wqrxh4a, zq4czmt: disk cache held 106 MiB before
+[19:29:46]     run 1 on wqrxh4a: ok client=5.5373s
+[19:29:48]     run 2 on wqrxh4a: ok client=1.7029s
+[19:29:49]     run 3 on wqrxh4a: ok client=1.7008s
+[19:29:51]     run 4 on wqrxh4a: ok client=1.7317s
+[19:29:53]     run 5 on wqrxh4a: ok client=1.6964s
+[19:29:58]     run 6 on zq4czmt (first on that replica): ok client=4.8356s
+[19:30:01] q08 unstructured @ 32 GiB
+[19:34:01]     restarted: stop 154.4s, start 67.2s, ready +18.0s; i32bxyr=26.6.1.2292 up 43s, wqrxh4a=26.4.1.2509 up 43s, zq4czmt=26.4.1.2509 up 43s
+[19:34:14]     caches cleared on zq4czmt, wqrxh4a: disk cache held 197 MiB before
+[19:34:19]     run 1 on zq4czmt: ok client=1.4545s
+[19:34:19]     run 2 on zq4czmt: ok client=0.2114s
+[19:34:20]     run 3 on zq4czmt: ok client=0.2071s
+[19:34:20]     run 4 on zq4czmt: ok client=0.2052s
+[19:34:20]     run 5 on zq4czmt: ok client=0.2024s
+[19:34:23]     run 6 on wqrxh4a (first on that replica): ok client=1.1185s
+[19:34:25] q08 structured @ 32 GiB
+[19:38:36]     restarted: stop 149.0s, start 83.7s, ready +18.2s; i32bxyr=26.6.1.2292 up 41s, wqrxh4a=26.4.1.2509 up 41s, zq4czmt=26.4.1.2509 up 41s
+[19:38:45]     caches cleared on zq4czmt, wqrxh4a: disk cache held 197 MiB before
+[19:38:49]     run 1 on zq4czmt: ok client=0.6318s
+[19:38:49]     run 2 on zq4czmt: ok client=0.1171s
+[19:38:49]     run 3 on zq4czmt: ok client=0.1167s
+[19:38:49]     run 4 on zq4czmt: ok client=0.1152s
+[19:38:50]     run 5 on zq4czmt: ok client=0.1142s
+[19:38:52]     run 6 on wqrxh4a (first on that replica): ok client=0.5101s
+[19:39:01] q09 structured @ 32 GiB
+[19:43:00]     restarted: stop 154.0s, start 67.0s, ready +18.3s; i32bxyr=26.6.1.2292 up 43s, wqrxh4a=26.4.1.2509 up 43s, zq4czmt=26.4.1.2509 up 42s
+[19:43:09]     caches cleared on wqrxh4a, zq4czmt: disk cache held 116 MiB before
+[19:43:12]     run 1 on wqrxh4a: ok client=0.5731s
+[19:43:13]     run 2 on wqrxh4a: ok client=0.2103s
+[19:43:13]     run 3 on wqrxh4a: ok client=0.2104s
+[19:43:13]     run 4 on wqrxh4a: ok client=0.2318s
+[19:43:14]     run 5 on wqrxh4a: ok client=0.2038s
+[19:43:16]     run 6 on zq4czmt (first on that replica): ok client=0.5212s
+[19:43:24] q09 unstructured @ 32 GiB
+[19:47:35]     restarted: stop 159.8s, start 72.7s, ready +19.0s; i32bxyr=26.6.1.2292 up 42s, wqrxh4a=26.4.1.2509 up 42s, zq4czmt=26.4.1.2509 up 42s
+[19:47:43]     caches cleared on wqrxh4a, zq4czmt: disk cache held 131 MiB before
+[19:47:56]     run 1 on wqrxh4a: ok client=9.6579s
+[19:47:59]     run 2 on wqrxh4a: ok client=3.416s
+[19:48:03]     run 3 on wqrxh4a: ok client=3.4344s
+[19:48:06]     run 4 on wqrxh4a: ok client=3.4322s
+[19:48:10]     run 5 on wqrxh4a: ok client=3.5212s
+[19:48:22]     run 6 on zq4czmt (first on that replica): ok client=8.9183s
+[19:48:24] q10 unstructured @ 32 GiB
+[19:52:35]     restarted: stop 149.0s, start 83.7s, ready +18.0s; i32bxyr=26.6.1.2292 up 41s, wqrxh4a=26.4.1.2509 up 41s, zq4czmt=26.4.1.2509 up 40s
+[19:52:48]     caches cleared on zq4czmt, wqrxh4a: disk cache held 212 MiB before
+[19:52:52]     run 1 on zq4czmt: ok client=0.9701s
+[19:52:53]     run 2 on zq4czmt: ok client=0.1124s
+[19:52:53]     run 3 on zq4czmt: ok client=0.1135s
+[19:52:53]     run 4 on zq4czmt: ok client=0.1093s
+[19:52:53]     run 5 on zq4czmt: ok client=0.109s
+[19:52:55]     run 6 on wqrxh4a (first on that replica): ok client=0.6669s
+[19:53:04] q10 structured @ 32 GiB
+[19:57:04]     restarted: stop 159.6s, start 61.7s, ready +18.0s; i32bxyr=26.6.1.2292 up 42s, wqrxh4a=26.4.1.2509 up 42s, zq4czmt=26.4.1.2509 up 42s
+[19:57:13]     caches cleared on zq4czmt, wqrxh4a: disk cache held 208 MiB before
+[19:57:17]     run 1 on zq4czmt: ok client=0.993s
+[19:57:17]     run 2 on zq4czmt: ok client=0.1148s
+[19:57:17]     run 3 on zq4czmt: ok client=0.1153s
+[19:57:18]     run 4 on zq4czmt: ok client=0.1141s
+[19:57:18]     run 5 on zq4czmt: ok client=0.1138s
+[19:57:20]     run 6 on wqrxh4a (first on that replica): ok client=0.9723s
+[19:57:37] done
+BASELINE-EXIT 0

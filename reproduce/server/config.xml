@@ -1,0 +1,50 @@
+<!--
+  A minimal configuration for a ClickHouse server that runs this benchmark on one machine.
+  How to start a server with it is in reproduce/README.md, under "The single binary".
+
+  The server listens on this machine only (HTTP port 8123, the only port the benchmark uses), has one user
+  (default, without a password) and keeps everything under the folder it was started in: plan 50 GiB there for
+  the 68-million-row dataset and 300 GiB for the 1-billion-row dataset.
+
+  Why this file exists: the benchmark reads every time from system.query_log, and a server that is started from
+  the bare binary without a configuration file keeps no query log. A server installed from the packages or run
+  from the Docker image has the query log in its default configuration and does not need this file.
+-->
+<clickhouse>
+    <logger>
+        <level>warning</level>
+        <console>true</console>
+    </logger>
+
+    <listen_host>127.0.0.1</listen_host>
+    <http_port>8123</http_port>
+
+    <path>./</path>
+
+    <query_log>
+        <database>system</database>
+        <table>query_log</table>
+        <flush_interval_milliseconds>7500</flush_interval_milliseconds>
+    </query_log>
+
+    <users>
+        <default>
+            <password></password>
+            <networks>
+                <ip>127.0.0.1</ip>
+                <ip>::1</ip>
+            </networks>
+            <profile>default</profile>
+            <quota>default</quota>
+            <access_management>1</access_management>
+        </default>
+    </users>
+
+    <profiles>
+        <default/>
+    </profiles>
+
+    <quotas>
+        <default/>
+    </quotas>
+</clickhouse>

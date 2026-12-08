@@ -1,0 +1,18 @@
+-- 16_namespaces_and_nodes | BENCH | replica any | query_id sqlfile-00_source_inspection-16_namespaces_and_nodes-283e16a7 | run at 2026-12-04T13:58:29Z | ok in 115.39s
+-- SELECT ResourceAttributes['k8s.namespace.name'] AS k8s_namespace, count() AS rows, uniqExact(ServiceName) AS services,
+--        uniqExact(ResourceAttributes['k8s.pod.name']) AS pods, uniqExact(ResourceAttributes['k8s.node.name']) AS nodes,
+--        countIf(SeverityText = 'error') AS errors, countIf(SeverityText = 'warn') AS warns,
+--        max(length(ResourceAttributes['k8s.pod.name'])) AS longest_pod_name, max(length(ResourceAttributes['k8s.node.name'])) AS longest_node_name
+-- FROM otel.otel_logs WHERE Timestamp < '2025-09-23 00:29:24' GROUP BY k8s_namespace WITH TOTALS ORDER BY rows DESC
+-- FORMAT TSVWithNames
+
+k8s_namespace	rows	services	pods	nodes	errors	warns	longest_pod_name	longest_node_name
+otel-demo	972904286	17	907	28	95789585	1264190	60	48
+	27053506	1	1	1	27053506	0	0	0
+kube-system	18199	1	120	28	1208	514	39	48
+gmp-system	2920	1	30	28	7	0	29	48
+default	57	1	1	1	0	0	0	0
+gke-managed-cim	32	1	1	1	0	0	0	0
+cert-manager	1	1	1	1	0	0	40	43
+
+	999979001	17	1056	28	122844306	1264704	60	48

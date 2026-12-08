@@ -1,0 +1,83 @@
+-- 12_source_fingerprint | BENCH | replica mxke3jv | query_id sqlfile-01_base_snapshot-12_source_fingerprint-04278fee | run at 2026-12-04T15:23:20Z | ok in 342.51s
+-- -- The same sums over the source, with the rewrite applied the way the load applies it, and what the rewrite does:
+-- -- how many bodies it changes, that no length changes, and how many numbers pass the check digit test before and
+-- -- after it.
+-- WITH bench_rewrite_card_data(Body, Timestamp, TraceId) AS NewBody,
+--      (match(Body, '\\b(?:\\d{4}[- ]){3}\\d{1,7}\\b|\\b\\d{15,16}\\b') OR position(Body, '"creditCardCvv":') > 0) AS candidate,
+--      cityHash64(Timestamp, ServiceName, SeverityText, TraceId, NewBody) AS row_fingerprint,
+--      cityHash64(ResourceAttributes['k8s.namespace.name'], ResourceAttributes['k8s.node.name'], ResourceAttributes['k8s.pod.name'],
+--                 LogAttributes['cardType'],
+--                 toUInt16OrZero(if(LogAttributes['code'] != '', LogAttributes['code'], LogAttributes['error.code'])),
+--                 toUInt32(100 * toUInt64OrZero(LogAttributes['amount.units.low']) + intDiv(toUInt64OrZero(LogAttributes['amount.nanos']) + 5000000, 10000000)),
+--                 toUInt64OrZero(LogAttributes['quantity']),
+--                 LogAttributes['productId'], LogAttributes['loyalty_level']) AS other_fields_fingerprint,
+--      if(candidate, arrayFilter(c -> bench_check_digit_ok(replaceRegexpAll(c, '[^0-9]', '')), extractAll(Body, '\\b(?:\\d{4}[- ]){3}\\d{1,7}\\b|\\b\\d{15,16}\\b')), emptyArrayString()) AS passing_before,
+--      if(candidate, arrayFilter(c -> bench_check_digit_ok(replaceRegexpAll(c, '[^0-9]', '')), extractAll(NewBody, '\\b(?:\\d{4}[- ]){3}\\d{1,7}\\b|\\b\\d{15,16}\\b')), emptyArrayString()) AS passing_after
+-- SELECT count() AS rows, min(Timestamp) AS min_ts, max(Timestamp) AS max_ts,
+--        sum(row_fingerprint) AS row_fingerprint_sum,
+--        sum(other_fields_fingerprint) AS other_fields_fingerprint_sum,
+--        sum(length(NewBody)) AS body_bytes,
+--        countIf(NOT candidate) AS rows_without_candidate,
+--        sumIf(row_fingerprint, NOT candidate) AS row_fingerprint_sum_without_candidate,
+--        sumIf(other_fields_fingerprint, NOT candidate) AS other_fields_fingerprint_sum_without_candidate,
+--        countIf(candidate) AS candidate_rows,
+--        sumIf(row_fingerprint, candidate) AS row_fingerprint_sum_of_candidates,
+--        sumIf(other_fields_fingerprint, candidate) AS other_fields_fingerprint_sum_of_candidates,
+--        sumIf(length(NewBody), candidate) AS body_bytes_of_candidates,
+--        countIf(length(passing_after) > 0) AS bodies_with_a_number_passing_the_check_digit_test,
+--        sum(length(passing_after)) AS numbers_passing_the_check_digit_test,
+--        countIf(position(NewBody, '"creditCardNumber":"') > 0) AS bodies_with_a_card_number_field,
+--        countIf(extract(NewBody, '"creditCardCvv":(\\d+)') != '') AS bodies_with_a_verification_code,
+--        -- what the rewrite does: the source against the rewritten body
+--        sum(cityHash64(Timestamp, ServiceName, SeverityText, TraceId, Body)) AS row_fingerprint_sum_of_the_source_unchanged,
+--        countIf(NewBody != Body) AS rewritten_bodies,
+--        countIf(NewBody != Body AND NOT candidate) AS rewritten_bodies_that_are_not_candidates,
+--        countIf(NewBody != Body AND position(Body, '"creditCardNumber":"') > 0) AS rewritten_bodies_with_a_card_number_field,
+--        countIf(NewBody != Body AND position(Body, '"creditCardNumber":"') = 0) AS rewritten_bodies_without_a_card_number_field,
+--        sumIf(length(Body), NewBody != Body) AS bytes_of_rewritten_bodies_before,
+--        sumIf(length(NewBody), NewBody != Body) AS bytes_of_rewritten_bodies_after,
+--        countIf(length(NewBody) != length(Body)) AS bodies_whose_length_changed,
+--        countIf(length(passing_before) > 0) AS bodies_with_a_passing_number_before,
+--        sum(length(passing_before)) AS passing_numbers_before,
+--        countIf(position(Body, '"creditCardNumber":"') > 0 AND length(passing_before) = 0) AS card_number_fields_whose_number_did_not_pass_before,
+--        countIf(extract(Body, '"creditCardCvv":(\\d+)') != '') AS verification_codes_before,
+--        countIf(extract(Body, '"creditCardCvv":(\\d+)') != '' AND extract(NewBody, '"creditCardCvv":(\\d+)') = extract(Body, '"creditCardCvv":(\\d+)')) AS verification_codes_equal_to_the_old_one_by_coincidence,
+--        countIf(candidate AND replaceRegexpAll(NewBody, '[0-9]', '0') != replaceRegexpAll(Body, '[0-9]', '0')) AS bodies_that_differ_in_more_than_digits
+-- FROM otel.otel_logs
+-- WHERE Timestamp >= toDateTime64('2025-09-23 00:00:00', 9, 'UTC')
+--   AND Timestamp <  toDateTime64('2025-09-23 00:29:24', 9, 'UTC')
+-- FORMAT Vertical
+
+Row 1:
+──────
+rows:                                                   999979001 -- 999.98 million
+min_ts:                                                 2025-09-23 00:00:00.000000000
+max_ts:                                                 2025-09-23 00:29:23.999998226
+row_fingerprint_sum:                                    1501959136985030123
+other_fields_fingerprint_sum:                           3017837530971038992
+body_bytes:                                             83199109180 -- 83.20 billion
+rows_without_candidate:                                 990114394 -- 990.11 million
+row_fingerprint_sum_without_candidate:                  14954352974267273689
+other_fields_fingerprint_sum_without_candidate:         8716514251727873531
+candidate_rows:                                         9864607 -- 9.86 million
+row_fingerprint_sum_of_candidates:                      4994350236427308050
+other_fields_fingerprint_sum_of_candidates:             12748067352952717077
+body_bytes_of_candidates:                               3487236367 -- 3.49 billion
+bodies_with_a_number_passing_the_check_digit_test:      0
+numbers_passing_the_check_digit_test:                   0
+bodies_with_a_card_number_field:                        9828246 -- 9.83 million
+bodies_with_a_verification_code:                        9828246 -- 9.83 million
+row_fingerprint_sum_of_the_source_unchanged:            10785703688397089665
+rewritten_bodies:                                       9831695 -- 9.83 million
+rewritten_bodies_that_are_not_candidates:               0
+rewritten_bodies_with_a_card_number_field:              9828246 -- 9.83 million
+rewritten_bodies_without_a_card_number_field:           3449
+bytes_of_rewritten_bodies_before:                       3478856130 -- 3.48 billion
+bytes_of_rewritten_bodies_after:                        3478856130 -- 3.48 billion
+bodies_whose_length_changed:                            0
+bodies_with_a_passing_number_before:                    9831695 -- 9.83 million
+passing_numbers_before:                                 9832212 -- 9.83 million
+card_number_fields_whose_number_did_not_pass_before:    0
+verification_codes_before:                              9828246 -- 9.83 million
+verification_codes_equal_to_the_old_one_by_coincidence: 10833
+bodies_that_differ_in_more_than_digits:                 0

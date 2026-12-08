@@ -1,0 +1,11 @@
+-- 03_create_unstructured | BENCH | replica uj212n6 | query_id sqlfile-00_harness_scratch-03_create_unstructured-1896d546 | run at 2026-12-04T15:17:25Z | ok in 0.24s
+-- CREATE TABLE harness_scratch.logs_unstructured
+-- (
+--     `Timestamp` DateTime64(9, 'UTC'),
+--     `Line`      String,
+--     INDEX idx_line Line TYPE text(tokenizer = splitByNonAlpha, preprocessor = lower(Line))
+-- )
+-- ENGINE = MergeTree
+-- ORDER BY Timestamp
+-- SETTINGS min_bytes_for_wide_part = 0
+

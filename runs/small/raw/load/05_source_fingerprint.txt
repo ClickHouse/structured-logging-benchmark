@@ -1,0 +1,16 @@
+-- 05_source_fingerprint | BENCH | replica zq4czmt | query_id sqlfile-01_base_snapshot-05_source_fingerprint-077adcd1 | run at 2026-12-03T12:43:57Z | ok in 8.73s
+-- SELECT count() AS rows, min(Timestamp) AS min_ts, max(Timestamp) AS max_ts,
+--        sum(cityHash64(Timestamp, ServiceName, SeverityText, TraceId, Body)) AS row_fingerprint_sum,
+--        sum(length(Body)) AS body_bytes
+-- FROM remoteSecure(src_otel, database = 'otel', table = 'otel_logs')
+-- WHERE Timestamp >= toDateTime64('2026-12-02 02:30:32', 9, 'UTC')
+--   AND Timestamp <  toDateTime64('2026-12-04 02:30:33', 9, 'UTC')
+-- FORMAT Vertical
+
+Row 1:
+──────
+rows:                68049604 -- 68.05 million
+min_ts:              2026-12-02 02:30:32.000000000
+max_ts:              2026-12-04 02:30:32.972675328
+row_fingerprint_sum: 2253142784097013366
+body_bytes:          19307518603 -- 19.31 billion

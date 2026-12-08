@@ -1,0 +1,3 @@
+-- 99_drop_scratch_database | BENCH | replica uj212n6 | query_id sqlfile-00_harness_scratch-99_drop_scratch_database-fb75fcdd | run at 2026-12-04T16:02:17Z | ok in 1.50s
+-- DROP DATABASE IF EXISTS harness_scratch SYNC
+

@@ -1,0 +1,26 @@
+size	query	table	run	replica	sent with	ms	compressed MiB read	page cache MiB before	page cache hits	misses	through page cache MiB	from cache servers MiB	they had MiB	they fetched MiB	replica from object storage MiB	GET	mark misses	condition cache hits	merges running before	cpu slots acquired	vCPU	cores used	verdict
+32	q05	structured	1	4fh94bn	force_read_through_distributed_cache = 0	10459	1,549.0	0.0	13	1	0.1	0.0	0.0	0.0	1,609.7	2197	10	0	0	7	8	2.68	ok: cold (13002 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+32	q05	structured	2	4fh94bn	defaults	4955	1,539.6	3.1	179	1589	1,586.1	1,588.0	108.0	1,604.0	0.0	0	0	2	0	7	8	4.89	ok: default, first on the default path
+32	q05	structured	3	4fh94bn	defaults	2889	1,539.6	1,598.3	1715	0	1,599.7	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.70	ok: default
+32	q05	structured	4	4fh94bn	defaults	2896	1,539.6	1,598.3	1719	0	1,606.2	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.71	ok: default
+32	q05	structured	5	4fh94bn	defaults	2872	1,539.6	1,598.3	1714	0	1,594.9	0.0	0.0	0.0	0.0	0	0	2	0	7	8	7.76	ok: default
+32	q05	structured	6	mxke3jv	defaults	6936	1,549.0	39.4	1654	1618	1,618.0	1,612.7	256.8	1,593.9	0.0	0	10	0	0	7	8	4.29	ok: default, first on the default path
+32	q05	unstructured	1	4fh94bn	force_read_through_distributed_cache = 0	137715	23,268.8	6.6	1	1	0.0	0.0	0.0	0.0	23,524.3	35110	6	0	0	7	8	2.42	ok: cold (4611 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+32	q05	unstructured	2	4fh94bn	defaults	108176	23,255.3	100.6	298	23513	23,566.6	23,516.0	142.0	23,477.0	0.0	0	0	2	0	7	8	2.92	ok: default, first on the default path
+32	q05	unstructured	3	4fh94bn	defaults	55107	23,255.3	22,827.9	20660	3115	23,567.4	3,119.0	3,119.0	0.0	0.0	0	0	2	0	4	8	5.05	ok: default
+32	q05	unstructured	4	4fh94bn	defaults	55378	23,255.3	22,387.5	19328	4438	23,506.2	4,438.0	4,438.0	0.0	0.0	0	0	2	0	4	8	5.08	ok: default
+32	q05	unstructured	5	4fh94bn	defaults	55081	23,255.3	22,574.4	19344	4345	23,529.3	4,345.0	4,345.0	0.0	0.0	0	0	2	0	4	8	5.08	ok: default
+32	q05	unstructured	6	mxke3jv	defaults	108423	23,268.8	121.0	267	23535	23,549.0	23,527.4	132.3	23,503.1	0.0	0	6	0	0	7	8	3.09	ok: default, first on the default path
+
+size	query	table	restart	stop s	start s	ready s	primary	second	uptime s after restart	page cache MiB after restart	page cache MiB before run 1	primary keys in memory before run 1	second replica: uptime s	page cache MiB before run 6	statements not accepted	run 1 proven cold
+32	q05	structured	True	158.4	77.3	20.9	4fh94bn	mxke3jv	37	119.7	0.0	0	64	39.4	none	True
+32	q05	unstructured	True	158.2	41.0	20.8	4fh94bn	mxke3jv	35	162.9	6.6	0	450	121.0	none	True
+
+runs that acquired fewer CPU slots than the vCPU of the replica minus one: 3 of 12
+size	query	table	run	replica	cpu slots acquired	vCPU - 1	ms	cores used
+32	q05	unstructured	3	4fh94bn	4	7	55107	5.05
+32	q05	unstructured	4	4fh94bn	4	7	55378	5.08
+32	q05	unstructured	5	4fh94bn	4	7	55081	5.08
+
+records whose verdict changed when the check was restated (bench.py recheck): 0
+size	query	table	record	restated at	before	reason

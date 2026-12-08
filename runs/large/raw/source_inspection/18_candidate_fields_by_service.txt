@@ -1,0 +1,41 @@
+-- 18_candidate_fields_by_service | BENCH | replica any | query_id sqlfile-00_source_inspection-18_candidate_fields_by_service-95d21998 | run at 2026-12-04T14:09:18Z | ok in 87.46s
+-- -- Coverage of the attributes behind the six proposed fields, over the whole dataset, and of HTTP request attributes.
+-- SELECT ServiceName, count() AS rows,
+--        countIf(LogAttributes['code'] != '') AS with_code,
+--        countIf(LogAttributes['error.code'] != '') AS with_error_code,
+--        countIf(LogAttributes['code'] != '' AND LogAttributes['error.code'] != '') AS with_both_codes,
+--        countIf(LogAttributes['cardType'] != '') AS with_card_type,
+--        countIf(LogAttributes['loyalty_level'] != '') AS with_loyalty_level,
+--        countIf(LogAttributes['cardType'] != '' AND LogAttributes['loyalty_level'] = '') AS card_type_without_loyalty_level,
+--        countIf(toUInt64OrZero(LogAttributes['amount.units.low']) > 0 OR toUInt64OrZero(LogAttributes['amount.nanos']) > 0) AS with_amount,
+--        countIf(toUInt64OrZero(LogAttributes['request.amount.units.low']) > 0 OR toUInt64OrZero(LogAttributes['request.amount.nanos']) > 0) AS with_request_amount,
+--        countIf(LogAttributes['productId'] != '') AS with_product_id,
+--        countIf(LogAttributes['quantity'] != '') AS with_quantity,
+--        countIf(LogAttributes['productId'] != '' AND LogAttributes['quantity'] = '') AS product_without_quantity,
+--        countIf(LogAttributes['userId'] != '') AS with_user_id,
+--        countIf(LogAttributes['meta.req.method'] != '') AS with_http_request_attributes,
+--        countIf(LogAttributes['meta.req.headers.user-agent'] != '') AS with_user_agent_attribute
+-- FROM otel.otel_logs WHERE Timestamp < '2025-09-23 00:29:24'
+-- GROUP BY ServiceName WITH TOTALS ORDER BY rows DESC
+-- FORMAT TSVWithNames
+
+ServiceName	rows	with_code	with_error_code	with_both_codes	with_card_type	with_loyalty_level	card_type_without_loyalty_level	with_amount	with_request_amount	with_product_id	with_quantity	product_without_quantity	with_user_id	with_http_request_attributes	with_user_agent_attribute
+cart	428628314	0	0	0	0	0	0	0	0	48804044	48804044	0	115996297	0	0
+frontend	292296872	27053506	27864866	0	0	0	0	0	0	0	0	0	40313193	0	0
+email	88713231	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+recommendation	50513367	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+payment	37232227	0	0	0	3892466	3892466	0	1496372	7073410	0	0	0	0	0	0
+shipping	28033651	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+checkout	27085915	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+quote	25942926	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+currency	16532139	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+fraud-detection	1622549	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+kafka	1035085	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+accounting	962853	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+	651765	0	0	0	0	0	0	0	0	0	0	0	0	15202	15202
+ad	520502	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+product-catalog	184477	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+valkey-cart	22867	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+load-generator	261	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+
+	999979001	27053506	27864866	0	3892466	3892466	0	1496372	7073410	48804044	48804044	0	156309490	15202	15202

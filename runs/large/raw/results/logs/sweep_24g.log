@@ -1,0 +1,96 @@
+[19:58:52] resized to 24 GiB per replica in 225.5s: 4fh94bn=24GiB/6cpu 26.8.1.969, mxke3jv=24GiB/6cpu 26.8.1.969, uj212n6=24GiB/6cpu 26.8.1.969
+[19:59:08] row counts verified before query testing: {'structured': 999979001, 'unstructured': 999979001} (expected 999979001)
+[19:59:08] replicas: 4fh94bn=26.8.1.969, mxke3jv=26.8.1.969, uj212n6=26.8.1.969; measured: ['4fh94bn', 'mxke3jv']
+[19:59:09] read path: distributed_cache; run 1 of a group is sent with {'force_read_through_distributed_cache': 0}
+[19:59:09] q01 structured @ 24 GiB
+[20:02:54]     restarted: stop 153.5s, start 51.3s, ready +20.7s; 4fh94bn=26.8.1.969 up 36s, mxke3jv=26.8.1.969 up 36s, uj212n6=26.8.1.969 up 36s
+[20:02:54]     caches cleared on 4fh94bn, mxke3jv: page cache held 132 MiB before
+[20:03:15]     run 1 on 4fh94bn: ok client=17.1382s
+[20:03:26]     run 2 on 4fh94bn: ok client=11.509s
+[20:03:32]     run 3 on 4fh94bn: ok client=6.2654s
+[20:03:39]     run 4 on 4fh94bn: ok client=6.1195s
+[20:03:45]     run 5 on 4fh94bn: ok client=6.0623s
+[20:03:57]     run 6 on mxke3jv (first on that replica): ok client=12.2499s
+[20:03:58] q02 structured @ 24 GiB
+[20:07:53]     restarted: stop 158.1s, start 61.4s, ready +15.7s; 4fh94bn=26.8.1.969 up 30s, mxke3jv=26.8.1.969 up 30s, uj212n6=26.8.1.969 up 30s
+[20:07:54]     caches cleared on mxke3jv, 4fh94bn: page cache held 175 MiB before
+[20:08:07]     run 1 on mxke3jv: ok client=10.2023s
+[20:08:11]     run 2 on mxke3jv: ok client=4.0736s
+[20:08:15]     run 3 on mxke3jv: ok client=3.7015s
+[20:08:18]     run 4 on mxke3jv: ok client=3.6481s
+[20:08:22]     run 5 on mxke3jv: ok client=3.6316s
+[20:08:26]     run 6 on 4fh94bn (first on that replica): ok client=3.517s
+[20:08:27] q03 structured @ 24 GiB
+[20:12:22]     restarted: stop 158.3s, start 56.3s, ready +20.8s; 4fh94bn=26.8.1.969 up 33s, mxke3jv=26.8.1.969 up 33s, uj212n6=26.8.1.969 up 33s
+[20:12:22]     caches cleared on 4fh94bn, mxke3jv: page cache held 132 MiB before
+[20:12:34]     run 1 on 4fh94bn: ok client=8.8101s
+[20:12:37]     run 2 on 4fh94bn: ok client=2.1991s
+[20:12:38]     run 3 on 4fh94bn: ok client=1.8769s
+[20:12:40]     run 4 on 4fh94bn: ok client=1.8241s
+[20:12:42]     run 5 on 4fh94bn: ok client=1.7718s
+[20:12:47]     run 6 on mxke3jv (first on that replica): ok client=5.2119s
+[20:12:49] q04 structured @ 24 GiB
+[20:16:23]     restarted: stop 153.0s, start 46.1s, ready +15.8s; 4fh94bn=26.8.1.969 up 31s, mxke3jv=26.8.1.969 up 31s, uj212n6=26.8.1.969 up 31s
+[20:16:24]     caches cleared on mxke3jv, 4fh94bn: page cache held 167 MiB before
+[20:16:30]     run 1 on mxke3jv: ok client=2.6184s
+[20:16:31]     run 2 on mxke3jv: ok client=1.0726s
+[20:16:31]     run 3 on mxke3jv: ok client=0.2627s
+[20:16:31]     run 4 on mxke3jv: ok client=0.2729s
+[20:16:31]     run 5 on mxke3jv: ok client=0.2573s
+[20:16:32]     run 6 on 4fh94bn (first on that replica): ok client=0.8836s
+[20:16:34] q05 structured @ 24 GiB
+[20:20:24]     restarted: stop 158.1s, start 56.3s, ready +15.6s; 4fh94bn=26.8.1.969 up 33s, mxke3jv=26.8.1.969 up 33s, uj212n6=26.8.1.969 up 33s
+[20:20:24]     caches cleared on 4fh94bn, mxke3jv: page cache held 155 MiB before
+[20:20:41]     run 1 on 4fh94bn: ok client=13.1808s
+[20:20:47]     run 2 on 4fh94bn: ok client=6.0467s
+[20:20:51]     run 3 on 4fh94bn: ok client=3.908s
+[20:20:54]     run 4 on 4fh94bn: ok client=3.8524s
+[20:20:58]     run 5 on 4fh94bn: ok client=3.9124s
+[20:21:07]     run 6 on mxke3jv (first on that replica): ok client=8.7103s
+[20:21:08] q06 structured @ 24 GiB
+[20:24:53]     restarted: stop 163.3s, start 46.2s, ready +15.6s; 4fh94bn=26.8.1.969 up 30s, mxke3jv=26.8.1.969 up 30s, uj212n6=26.8.1.969 up 30s
+[20:24:54]     caches cleared on mxke3jv, 4fh94bn: page cache held 172 MiB before
+[20:24:57]     run 1 on mxke3jv: ok client=0.7714s
+[20:24:58]     run 2 on mxke3jv: ok client=0.1218s
+[20:24:58]     run 3 on mxke3jv: ok client=0.0109s
+[20:24:58]     run 4 on mxke3jv: ok client=0.0112s
+[20:24:58]     run 5 on mxke3jv: ok client=0.0112s
+[20:24:58]     run 6 on 4fh94bn (first on that replica): ok client=0.2271s
+[20:24:59] q07 structured @ 24 GiB
+[20:28:45]     restarted: stop 153.3s, start 56.4s, ready +15.7s; 4fh94bn=26.8.1.969 up 27s, mxke3jv=26.8.1.969 up 28s, uj212n6=26.8.1.969 up 28s
+[20:28:45]     caches cleared on 4fh94bn, mxke3jv: page cache held 121 MiB before
+[20:28:50]     run 1 on 4fh94bn: ok client=1.8989s
+[20:28:50]     run 2 on 4fh94bn: ok client=0.496s
+[20:28:51]     run 3 on 4fh94bn: ok client=0.3762s
+[20:28:51]     run 4 on 4fh94bn: ok client=0.3563s
+[20:28:52]     run 5 on 4fh94bn: ok client=0.3534s
+[20:28:52]     run 6 on mxke3jv (first on that replica): ok client=0.7485s
+[20:28:54] q08 structured @ 24 GiB
+[20:33:19]     restarted: stop 158.2s, start 86.8s, ready +20.8s; 4fh94bn=26.8.1.969 up 37s, mxke3jv=26.8.1.969 up 37s, uj212n6=26.8.1.969 up 37s
+[20:33:20]     caches cleared on mxke3jv, 4fh94bn: page cache held 176 MiB before
+[20:33:24]     run 1 on mxke3jv: ok client=0.9328s
+[20:33:24]     run 2 on mxke3jv: ok client=0.0335s
+[20:33:24]     run 3 on mxke3jv: ok client=0.0203s
+[20:33:24]     run 4 on mxke3jv: ok client=0.0199s
+[20:33:24]     run 5 on mxke3jv: ok client=0.0196s
+[20:33:24]     run 6 on 4fh94bn (first on that replica): ok client=0.4066s
+[20:33:26] q09 structured @ 24 GiB
+[20:37:21]     restarted: stop 163.2s, start 56.5s, ready +15.7s; 4fh94bn=26.8.1.969 up 30s, mxke3jv=26.8.1.969 up 30s, uj212n6=26.8.1.969 up 30s
+[20:37:22]     caches cleared on 4fh94bn, mxke3jv: page cache held 110 MiB before
+[20:37:31]     run 1 on 4fh94bn: ok client=5.8179s
+[20:37:32]     run 2 on 4fh94bn: ok client=1.4289s
+[20:37:33]     run 3 on 4fh94bn: ok client=1.1223s
+[20:37:34]     run 4 on 4fh94bn: ok client=1.0797s
+[20:37:35]     run 5 on 4fh94bn: ok client=1.0235s
+[20:37:37]     run 6 on mxke3jv (first on that replica): ok client=1.582s
+[20:37:39] q10 structured @ 24 GiB
+[20:41:44]     restarted: stop 148.2s, start 76.5s, ready +20.7s; 4fh94bn=26.8.1.969 up 35s, mxke3jv=26.8.1.969 up 35s, uj212n6=26.8.1.969 up 34s
+[20:41:45]     caches cleared on mxke3jv, 4fh94bn: page cache held 159 MiB before
+[20:41:53]     run 1 on mxke3jv: ok client=5.8002s
+[20:41:56]     run 2 on mxke3jv: ok client=2.2512s
+[20:41:56]     run 3 on mxke3jv: ok client=0.0151s
+[20:41:56]     run 4 on mxke3jv: ok client=0.0155s
+[20:41:56]     run 5 on mxke3jv: ok client=0.0143s
+[20:42:01]     run 6 on 4fh94bn (first on that replica): ok client=5.4203s
+[20:42:02] done
+SWEEP-EXIT 24 0

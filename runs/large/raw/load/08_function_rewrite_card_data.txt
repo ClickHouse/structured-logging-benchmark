@@ -1,0 +1,20 @@
+-- 08_function_rewrite_card_data | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-08_function_rewrite_card_data-3ae948e0 | run at 2026-12-04T15:18:44Z | ok in 0.01s
+-- -- The body with its card data rewritten (decision LD3):
+-- --   1. the numbers, as in bench_rewrite_numbers;
+-- --   2. the verification code of a payment request ("creditCardCvv":<number>), replaced by a number with the same
+-- --      number of digits that depends only on timestamp and trace id; its first digit is 1 to 9, so that the body
+-- --      stays valid JSON.
+-- -- The expiry date is left as it is. A body without such a number and without a verification code is returned as
+-- -- it is; no other column is touched.
+-- CREATE OR REPLACE FUNCTION bench_rewrite_card_data AS (body, ts, trace) ->
+--     if(NOT match(body, '\\b(?:\\d{4}[- ]){3}\\d{1,7}\\b|\\b\\d{15,16}\\b') AND position(body, '"creditCardCvv":') = 0,
+--        body,
+--        if(extract(body, '"creditCardCvv":(\\d+)') = '',
+--           bench_rewrite_numbers(body, ts, trace),
+--           replaceOne(bench_rewrite_numbers(body, ts, trace),
+--                      concat('"creditCardCvv":', extract(body, '"creditCardCvv":(\\d+)')),
+--                      concat('"creditCardCvv":',
+--                             toString(1 + cityHash64(toUnixTimestamp64Nano(ts), toString(trace), 'verification code, first digit') % 9),
+--                             substring(leftPad(toString(cityHash64(toUnixTimestamp64Nano(ts), toString(trace), 'verification code, other digits') % 10000000000), 10, '0'),
+--                                       1, length(extract(body, '"creditCardCvv":(\\d+)')) - 1)))))
+

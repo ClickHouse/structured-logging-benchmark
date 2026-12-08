@@ -1,0 +1,7 @@
+-- 04_function_digit_pool | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-04_function_digit_pool-22fd7b09 | run at 2026-12-04T15:18:44Z | ok in 0.01s
+-- -- Twenty decimal digits that depend only on the row's timestamp, its trace id and the position k of the number
+-- -- in the body. Nothing of the number that is replaced goes into them.
+-- CREATE OR REPLACE FUNCTION bench_digit_pool AS (ts, trace, k) ->
+--     concat(leftPad(toString(cityHash64(toUnixTimestamp64Nano(ts), toString(trace), 'card number, first half', toUInt32(k)) % 10000000000), 10, '0'),
+--            leftPad(toString(cityHash64(toUnixTimestamp64Nano(ts), toString(trace), 'card number, second half', toUInt32(k)) % 10000000000), 10, '0'))
+

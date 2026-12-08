@@ -1,0 +1,61 @@
+-- 06_skip_indexes | BENCH | replica 4fh94bn | query_id sqlfile-05_final_state-06_skip_indexes-6c206515 | run at 2026-12-04T17:18:37Z | ok in 0.00s
+-- SELECT table, name, type_full, expr, granularity, data_compressed_bytes, data_uncompressed_bytes, marks_bytes
+-- FROM system.data_skipping_indices
+-- WHERE database = 'bench'
+-- ORDER BY table, name
+-- FORMAT Vertical
+
+Row 1:
+──────
+table:                   logs_structured
+name:                    idx_amount
+type_full:               minmax
+expr:                    AmountCents
+granularity:             1
+data_compressed_bytes:   9708
+data_uncompressed_bytes: 976544
+marks_bytes:             97593
+
+Row 2:
+──────
+table:                   logs_structured
+name:                    idx_body
+type_full:               text(tokenizer = splitByNonAlpha, preprocessor = lower(Body))
+expr:                    Body
+granularity:             100000000 -- 100.00 million
+data_compressed_bytes:   8896556318 -- 8.90 billion
+data_uncompressed_bytes: 9033218469 -- 9.03 billion
+marks_bytes:             150
+
+Row 3:
+──────
+table:                   logs_structured
+name:                    idx_status
+type_full:               minmax
+expr:                    GrpcStatusCode
+granularity:             1
+data_compressed_bytes:   4560
+data_uncompressed_bytes: 488272
+marks_bytes:             105505
+
+Row 4:
+──────
+table:                   logs_structured
+name:                    idx_trace_id
+type_full:               bloom_filter(0.01)
+expr:                    TraceId
+granularity:             1
+data_compressed_bytes:   245795294 -- 245.80 million
+data_uncompressed_bytes: 253076522 -- 253.08 million
+marks_bytes:             218549
+
+Row 5:
+──────
+table:                   logs_unstructured
+name:                    idx_line
+type_full:               text(tokenizer = splitByNonAlpha, preprocessor = lower(Line))
+expr:                    Line
+granularity:             100000000 -- 100.00 million
+data_compressed_bytes:   31938277004 -- 31.94 billion
+data_uncompressed_bytes: 32028266241 -- 32.03 billion
+marks_bytes:             150

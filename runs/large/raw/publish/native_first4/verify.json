@@ -1,0 +1,34 @@
+{
+ "verified_at": "2026-12-04T20:45:17Z",
+ "set": "native_first4",
+ "subset_of": "native",
+ "files_per_form": 4,
+ "variants": {
+  "structured": {
+   "files": [
+    "native/structured/logs_structured_00.native.zst",
+    "native/structured/logs_structured_01.native.zst",
+    "native/structured/logs_structured_02.native.zst",
+    "native/structured/logs_structured_03.native.zst"
+   ],
+   "published": {
+    "rows": 130274702,
+    "row_fingerprint_sum": 7001527399054144931,
+    "other_fields_fingerprint_sum": 455420525792024768
+   }
+  },
+  "unstructured": {
+   "files": [
+    "native/unstructured/logs_unstructured_00.native.zst",
+    "native/unstructured/logs_unstructured_01.native.zst",
+    "native/unstructured/logs_unstructured_02.native.zst",
+    "native/unstructured/logs_unstructured_03.native.zst"
+   ],
+   "published": {
+    "rows": 130274702,
+    "line_fingerprint_sum": 4051780983821603366
+   }
+  }
+ },
+ "ok": true
+}

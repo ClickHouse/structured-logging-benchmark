@@ -1,0 +1,1 @@
+{"meta": [{"name": "bucket", "type": "DateTime('UTC')"}, {"name": "service", "type": "LowCardinality(String)"}, {"name": "matches", "type": "UInt64"}, {"name": "traces", "type": "UInt64"}], "data": [["2026-12-03 01:00:00", "frontend", 4104, 2052], ["2026-12-03 01:00:00", "payment", 2052, 2052]]}

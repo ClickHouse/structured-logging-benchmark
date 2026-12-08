@@ -1,0 +1,6 @@
+-- 04_mutations | BENCH | replica 4fh94bn | query_id sqlfile-04_design_tests-04_mutations-before-1f404100 | run at 2026-12-04T16:09:39Z | ok in 0.01s
+-- SELECT mutation_id, command, create_time, is_done, parts_to_do, latest_fail_reason
+-- FROM system.mutations WHERE database = 'bench' AND table = 'logs_structured'
+-- ORDER BY create_time
+-- FORMAT Vertical
+

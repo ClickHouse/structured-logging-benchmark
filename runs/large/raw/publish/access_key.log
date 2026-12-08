@@ -1,0 +1,37 @@
+2026-12-04T15:59:46Z service account present
+2026-12-04T15:59:49Z roles/storage.objectAdmin granted on the bucket only
+2026-12-04T15:59:52Z HMAC key created and stored in .env (not shown)
+{"checked_at": "2026-12-04T16:00:03Z", "service_account_exists": true, "bound_to_bucket": true, "hmac_keys_of_account": 1, "env_entries_present": ["GCS_HMAC_KEY", "GCS_HMAC_SECRET", "GCS_SA_EMAIL"], "roles_on_bucket": ["roles/storage.objectAdmin"], "bucket_readable_by_everyone": false}
+2026-12-04T16:00:13Z query log of the CREATE statement: 2 row(s), neither the key id nor the secret is in it
+2026-12-04T16:00:13Z named collection bench_gcs on the main service: created; replicas that list it: 3
+2026-12-04T16:00:57Z query log of the CREATE statement: 2 row(s), neither the key id nor the secret is in it
+2026-12-04T16:00:58Z named collection bench_gcs on the ingest service: created; replicas that list it: 3
+{"checked_at": "2026-12-04T16:17:54Z", "looked_for": "key id and secret", "query_log": {"main": {"logged_statements_read": 26, "with_the_key": 0}, "ingest": {"logged_statements_read": 60, "with_the_key": 0}}, "files": {"files_read": 928, "private_env_files_not_read": 3, "with_the_key": []}}
+vm: {"checked_at": "2026-12-04T16:18:02Z", "looked_for": "key id and secret", "query_log": {"main": {"logged_statements_read": 32, "with_the_key": 0}, "ingest": {"logged_statements_read": 66, "with_the_key": 0}}, "files": {"files_read": 221, "private_env_files_not_read": 3, "with_the_key": []}}
+2026-12-04T17:26:30Z roles/storage.objectViewer granted, roles/storage.objectAdmin removed
+2026-12-04T17:26:30Z named collection bench_gcs on the main service: dropped; replicas that list it: 0
+{"checked_at": "2026-12-04T17:26:31Z", "looked_for": "key id and secret", "query_log": {"main": {"logged_statements_read": 180, "with_the_key": 0}}, "files": {"files_read": 1088, "private_env_files_not_read": 3, "with_the_key": []}}
+{"checked_at": "2026-12-04T17:26:43Z", "service_account_exists": true, "bound_to_bucket": true, "hmac_keys_of_account": 1, "env_entries_present": ["GCS_HMAC_KEY", "GCS_HMAC_SECRET", "GCS_SA_EMAIL"], "roles_on_bucket": ["roles/storage.objectViewer"], "bucket_readable_by_everyone": false}
+== 2026-12-05T03:21:20Z workstation: scan ingest, before the key is deleted
+{"checked_at": "2026-12-05T03:21:21Z", "looked_for": "key id and secret", "query_log": {"ingest": {"logged_statements_read": 475, "with_the_key": 0}}, "files": {"files_read": 1274, "private_env_files_not_read": 3, "with_the_key": []}}
+== 2026-12-05T03:21:34Z client VM: scan ingest, before the key is deleted
+vm: {"checked_at": "2026-12-05T03:21:36Z", "looked_for": "key id and secret", "query_log": {"ingest": {"logged_statements_read": 481, "with_the_key": 0}}, "files": {"files_read": 558, "private_env_files_not_read": 3, "with_the_key": []}}
+== 2026-12-05T03:21:52Z end of the measurement: drop the named collection on the ingestion service
+2026-12-05T03:21:53Z named collection bench_gcs on the ingest service: dropped; replicas that list it: 0
+== 2026-12-05T03:21:53Z delete the HMAC key, the bucket binding and the service account
+2026-12-05T03:21:58Z HMAC key deleted
+2026-12-05T03:22:02Z bucket binding removed
+2026-12-05T03:22:04Z service account deleted
+2026-12-05T03:22:04Z key removed from .env
+== 2026-12-05T03:22:04Z status after the deletion
+{"checked_at": "2026-12-05T03:22:08Z", "service_account_exists": false, "bound_to_bucket": false, "hmac_keys_of_account": 0, "env_entries_present": [], "roles_on_bucket": [], "bucket_readable_by_everyone": false}
+== 2026-12-05T03:22:29Z checks with gcloud after the deletion (counts and kinds only)
+service accounts of the project named structured-logs-bench-large: 0
+HMAC keys of the project that belong to that account (any state): 0
+bucket policy: 4 binding(s), roles ['roles/storage.legacyBucketOwner', 'roles/storage.legacyBucketReader', 'roles/storage.legacyObjectOwner', 'roles/storage.legacyObjectReader'], kinds of members ['projectEditor', 'projectOwner', 'projectViewer'], members that name the account (deleted ones included): 0, allUsers or allAuthenticatedUsers: False
+bucket: public access prevention enforced, uniform bucket-level access True, location US-EAST5
+objects under native/: 60, all objects of the bucket: 60
+bytes under native/: 37966440678
+entries GCS_HMAC_KEY, GCS_HMAC_SECRET, GCS_SA_EMAIL in runs/large/.env: 0
+== 2026-12-05T03:22:41Z the bucket without credentials
+{"checked_at": "2026-12-05T03:22:51Z", "bucket": "clickhouse-structured-logs-benchmark-1b", "location": "US-EAST5", "storage_class": "STANDARD", "created": "2026-12-04T15:46:55+0000", "uniform_bucket_level_access": true, "public_access_prevention": "enforced", "labels": {"dataset": "large", "project": "structured-logs-benchmark"}, "kinds_of_members_in_the_policy": ["projectEditor", "projectOwner", "projectViewer"], "members_that_mean_everyone": [], "object_asked_for": "native/structured/logs_structured_00.native.zst", "http_status_without_credentials": {"object, path style": 403, "object, bucket as host name": 403, "object, JSON API": 401, "listing, XML API": 403, "listing, JSON API": 401}, "private": true}

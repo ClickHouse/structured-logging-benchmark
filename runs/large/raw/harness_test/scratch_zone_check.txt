@@ -1,0 +1,17 @@
+query	table	run	replica	sent with	ms	compressed MiB read	page cache MiB before	page cache hits	misses	through page cache MiB	from cache servers MiB	they had MiB	they fetched MiB	replica from object storage MiB	GET	mark misses	condition cache hits	merges running before	verdict
+q06	unstructured	1	mxke3jv	force_read_through_distributed_cache = 0	1654	115.9	218.1	0	0	0.0	0.0	0.0	0.0	125.4	286	6	0	1	ok: cold
+q06	unstructured	2	mxke3jv	defaults	194	109.6	264.1	291	123	229.6	123.0	123.0	0.0	0.0	0	0	2	1	ok: default, first on the default path
+q06	unstructured	3	mxke3jv	defaults	123	116.9	400.1	441	4	249.7	4.0	4.0	0.0	0.0	0	0	2	1	ok: default
+q06	unstructured	4	mxke3jv	defaults	128	113.0	420.1	425	0	237.3	0.0	0.0	0.0	0.0	0	0	2	1	ok: default
+q06	unstructured	5	mxke3jv	defaults	146	117.9	432.1	447	0	251.9	0.0	0.0	0.0	0.0	0	0	2	1	ok: default
+q06	unstructured	6	4fh94bn	defaults	290	115.3	103.3	306	136	244.3	128.0	128.0	0.0	0.0	0	6	0	1	ok: default, first on the default path
+q06	structured	1	mxke3jv	force_read_through_distributed_cache = 0	550	0.6	224.2	0	0	0.0	0.0	0.0	0.0	0.7	36	11	0	1	ok: cold
+q06	structured	2	mxke3jv	defaults	16	0.4	252.2	0	11	0.2	5.5	5.5	0.0	0.0	0	0	1	1	ok: default, first on the default path
+q06	structured	3	mxke3jv	defaults	9	0.4	278.6	11	0	0.2	0.0	0.0	0.0	0.0	0	0	1	1	ok: default
+q06	structured	4	mxke3jv	defaults	8	0.4	282.6	11	0	0.2	0.0	0.0	0.0	0.0	0	0	1	1	ok: default
+q06	structured	5	mxke3jv	defaults	8	0.4	294.6	11	0	0.2	0.0	0.0	0.0	0.0	0	0	1	1	ok: default
+q06	structured	6	4fh94bn	defaults	41	0.6	255.0	2	26	1.3	8.5	8.5	0.0	0.0	0	11	0	1	ok: default, first on the default path
+
+query	table	restart	stop s	start s	ready s	primary	second	uptime s after restart	page cache MiB after restart	page cache MiB before run 1	primary keys in memory before run 1	second replica: uptime s	page cache MiB before run 6	statements not accepted	run 1 proven cold
+q06	unstructured	False	None	None	None	mxke3jv	4fh94bn	9035	3,568.2	218.1	0	9053	103.3	none	True
+q06	structured	False	None	None	None	mxke3jv	4fh94bn	9076	1,057.7	224.2	0	9090	255.0	none	True

@@ -1,0 +1,45 @@
+{
+ "label": "q10_with_trace_index",
+ "database": "bench",
+ "replica": "4fh94bn",
+ "rel_tol": 1e-09,
+ "abs_tol": 1e-09,
+ "run_at": "2026-12-04T17:12:21Z",
+ "settings": {
+  "use_query_cache": 0,
+  "enable_parallel_replicas": 0,
+  "max_parallel_replicas": 1,
+  "use_skip_indexes_on_data_read": 0,
+  "max_execution_time": 1800
+ },
+ "queries": {
+  "q10": {
+   "structured": {
+    "rows": 13,
+    "elapsed_s": 2.669,
+    "sha256": "6aa61ab3ccbc282f9c43951c383c2b3203a6dc9b8946ad046f35d7570aa6bef2",
+    "read_rows": "2596864",
+    "read_bytes": "52258991"
+   },
+   "unstructured": {
+    "rows": 13,
+    "elapsed_s": 0.03,
+    "sha256": "6aa61ab3ccbc282f9c43951c383c2b3203a6dc9b8946ad046f35d7570aa6bef2",
+    "read_rows": "90112",
+    "read_bytes": "19086839"
+   },
+   "comparison": {
+    "rows_structured": 13,
+    "rows_unstructured": 13,
+    "problems": [],
+    "type_notes": [
+     "service: LowCardinality(String) vs String (same values)",
+     "severity: LowCardinality(String) vs String (same values)"
+    ],
+    "float_columns": []
+   },
+   "byte_identical": true,
+   "equivalent": true
+  }
+ }
+}

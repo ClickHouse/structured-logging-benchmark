@@ -1,0 +1,15 @@
+-- 17_http_access_lines | BENCH | replica any | query_id sqlfile-00_source_inspection-17_http_access_lines-f27eabb9 | run at 2026-12-04T14:08:39Z | ok in 38.92s
+-- -- Evidence for the alternative that was offered and not chosen (keep the six HTTP columns of the small run):
+-- -- which records carry an HTTP request line in the body.
+-- WITH extractGroups(Body, '"(GET|POST|PUT|DELETE|HEAD|PATCH|OPTIONS) (\\S+) HTTP/[0-9.]+" (\\d{3})') AS g
+-- SELECT ServiceName, g[1] AS method, cutQueryString(g[2]) AS path, g[3] AS status, count() AS rows,
+--        round(100 * rows / 999979001, 3) AS pct_of_dataset
+-- FROM otel.otel_logs
+-- WHERE Timestamp < '2025-09-23 00:29:24' AND match(Body, '"(GET|POST|PUT|DELETE|HEAD|PATCH|OPTIONS) \\S+ HTTP/[0-9.]+" \\d{3}')
+-- GROUP BY ServiceName, method, path, status ORDER BY rows DESC LIMIT 40
+-- FORMAT TSVWithNames
+
+ServiceName	method	path	status	rows	pct_of_dataset
+quote	POST	/getquote	200	12984663	1.298
+email	POST	/send_order_confirmation	500	1262390	0.126
+email	POST	/send_order_confirmation	200	804009	0.08

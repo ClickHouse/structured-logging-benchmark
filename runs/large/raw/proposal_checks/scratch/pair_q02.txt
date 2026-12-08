@@ -1,0 +1,35 @@
+-- pair_q02 | BENCH | replica 4fh94bn | query_id sqlfile-00_scratch_acceptance-pair_q02-74c6aba8 | run at 2026-12-04T14:23:49Z | ok in 0.42s
+-- SELECT 'q02' AS query, s.1 AS structured_rows, u.1 AS unstructured_rows, s = u AS identical
+-- FROM
+-- (
+--     SELECT (count(), sum(cityHash64(*))) AS s FROM
+--     (
+--         SELECT
+--             toStartOfInterval(Timestamp, INTERVAL 3 SECOND) AS bucket,
+--             SeverityText AS severity,
+--             count() AS logs
+--         FROM scratch_stage1.logs_structured
+--         WHERE Timestamp >= '2025-09-23 00:12:54' AND Timestamp < '2025-09-23 00:27:18'
+--         GROUP BY bucket, severity
+--         ORDER BY bucket, severity
+--     )
+-- ) AS a,
+-- (
+--     SELECT (count(), sum(cityHash64(*))) AS u FROM
+--     (
+--         WITH substring(Line, 1, position(Line, ' ') - 1) AS f_severity
+--         SELECT
+--             toStartOfInterval(Timestamp, INTERVAL 3 SECOND) AS bucket,
+--             if(f_severity = '-', '', f_severity) AS severity,
+--             count() AS logs
+--         FROM scratch_stage1.logs_unstructured
+--         WHERE Timestamp >= '2025-09-23 00:12:54' AND Timestamp < '2025-09-23 00:27:18'
+--         GROUP BY bucket, severity
+--         ORDER BY bucket, severity
+--     )
+-- ) AS b
+-- SETTINGS use_skip_indexes_on_data_read = 0, use_query_cache = 0
+-- FORMAT TSVWithNames
+
+query	structured_rows	unstructured_rows	identical
+q02	26	26	1

@@ -1,0 +1,14 @@
+-- 11_severity | BENCH | replica any | query_id sqlfile-00_source_inspection-11_severity-8a1650e6 | run at 2026-12-04T13:55:12Z | ok in 11.64s
+-- SELECT SeverityText, SeverityNumber, count() AS rows
+-- FROM otel.otel_logs WHERE Timestamp < '2025-09-23 00:29:24' GROUP BY SeverityText, SeverityNumber ORDER BY rows DESC
+-- FORMAT TSVWithNames
+
+SeverityText	SeverityNumber	rows
+info	9	649578443
+information	9	140694804
+error	17	75556454
+trace	1	58330313
+error	0	47287852
+info	0	27256710
+warn	13	1264704
+fatal	21	9721

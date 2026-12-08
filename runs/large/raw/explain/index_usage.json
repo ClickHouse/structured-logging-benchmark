@@ -1,0 +1,532 @@
+{
+ "replica": "4fh94bn",
+ "queries": {
+  "q01": {
+   "structured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758587328')), (Timestamp in ['1758585636', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 116984,
+      "granules_initial": 122068
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 116984
+   },
+   "unstructured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758587328')), (Timestamp in ['1758585636', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 116934,
+      "granules_initial": 122068
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 116934
+   }
+  },
+  "q02": {
+   "structured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758587238')), (Timestamp in ['1758586374', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 60843,
+      "granules_initial": 122068
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 60843
+   },
+   "unstructured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758587238')), (Timestamp in ['1758586374', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 60785,
+      "granules_initial": 122068
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 60785
+   }
+  },
+  "q03": {
+   "structured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758587238')), (Timestamp in ['1758586374', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 60843,
+      "granules_initial": 122068
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 60843
+   },
+   "unstructured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758587238')), (Timestamp in ['1758586374', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 60785,
+      "granules_initial": 122068
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 60785
+   }
+  },
+  "q04": {
+   "structured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "SeverityText",
+       "Timestamp"
+      ],
+      "condition": "and((SeverityText in 2-element set), and((Timestamp in (-Inf, '1758586518')), (Timestamp in ['1758586338', +Inf))))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 1756,
+      "granules_initial": 122068
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 1756
+   },
+   "unstructured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758586518')), (Timestamp in ['1758586338', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 12798,
+      "granules_initial": 122068
+     },
+     {
+      "type": "Skip",
+      "name": "idx_line",
+      "keys": null,
+      "condition": "(mode: Any; tokens: [\"demo\", \"otel\"])",
+      "description": "text GRANULARITY 100000000",
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 12798,
+      "granules_initial": 12798
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 12798
+   }
+  },
+  "q05": {
+   "structured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758587328')), (Timestamp in ['1758585636', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 116984,
+      "granules_initial": 122068
+     },
+     {
+      "type": "Skip",
+      "name": "idx_body",
+      "keys": null,
+      "condition": "(mode: All; tokens: [\"cache\", \"full\"])",
+      "description": "text GRANULARITY 100000000",
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 101858,
+      "granules_initial": 116984
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 101858
+   },
+   "unstructured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758587328')), (Timestamp in ['1758585636', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 116934,
+      "granules_initial": 122068
+     },
+     {
+      "type": "Skip",
+      "name": "idx_line",
+      "keys": null,
+      "condition": "(mode: All; tokens: [\"cache\", \"full\"])",
+      "description": "text GRANULARITY 100000000",
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 116934,
+      "granules_initial": 116934
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 116934
+   }
+  },
+  "q06": {
+   "structured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "ServiceName",
+       "SeverityText",
+       "Timestamp"
+      ],
+      "condition": "and((SeverityText in ['error', 'error']), and((ServiceName in ['payment', 'payment']), and((Timestamp in (-Inf, '1758586419')), (Timestamp in ['1758586410', +Inf)))))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 10,
+      "granules_initial": 122068
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 10
+   },
+   "unstructured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758586419')), (Timestamp in ['1758586410', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 611,
+      "granules_initial": 122068
+     },
+     {
+      "type": "Skip",
+      "name": "idx_line",
+      "keys": null,
+      "condition": "(mode: All; tokens: [\"86748d5c74\", \"llx8w\", \"payment\"])",
+      "description": "text GRANULARITY 100000000",
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 611,
+      "granules_initial": 611
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 611
+   }
+  },
+  "q07": {
+   "structured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "ServiceName",
+       "Timestamp"
+      ],
+      "condition": "and((ServiceName in ['frontend', 'frontend']), and((Timestamp in (-Inf, '1758587238')), (Timestamp in ['1758586374', +Inf))))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 18005,
+      "granules_initial": 122068
+     },
+     {
+      "type": "Skip",
+      "name": "idx_status",
+      "keys": null,
+      "condition": "(GrpcStatusCode not in [0, 0])",
+      "description": "minmax GRANULARITY 1",
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 6522,
+      "granules_initial": 18005
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 6522
+   },
+   "unstructured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758587238')), (Timestamp in ['1758586374', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 60785,
+      "granules_initial": 122068
+     },
+     {
+      "type": "Skip",
+      "name": "idx_line",
+      "keys": null,
+      "condition": "(mode: All; tokens: [\"frontend\"])",
+      "description": "text GRANULARITY 100000000",
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 60785,
+      "granules_initial": 60785
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 60785
+   }
+  },
+  "q08": {
+   "structured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "ServiceName",
+       "Timestamp"
+      ],
+      "condition": "and((ServiceName in ['payment', 'payment']), and((Timestamp in (-Inf, '1758586446')), (Timestamp in ['1758586410', +Inf))))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 98,
+      "granules_initial": 122068
+     },
+     {
+      "type": "Skip",
+      "name": "idx_amount",
+      "keys": null,
+      "condition": "(AmountCents in [1, +Inf))",
+      "description": "minmax GRANULARITY 1",
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 60,
+      "granules_initial": 98
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 60
+   },
+   "unstructured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758586446')), (Timestamp in ['1758586410', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 2512,
+      "granules_initial": 122068
+     },
+     {
+      "type": "Skip",
+      "name": "idx_line",
+      "keys": null,
+      "condition": "(mode: All; tokens: [\"payment\"])",
+      "description": "text GRANULARITY 100000000",
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 2512,
+      "granules_initial": 2512
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 2512
+   }
+  },
+  "q09": {
+   "structured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "ServiceName",
+       "Timestamp"
+      ],
+      "condition": "and((ServiceName in ['cart', 'cart']), and((Timestamp in (-Inf, '1758587328')), (Timestamp in ['1758585636', +Inf))))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 50211,
+      "granules_initial": 122068
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 50211
+   },
+   "unstructured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758587328')), (Timestamp in ['1758585636', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 116934,
+      "granules_initial": 122068
+     },
+     {
+      "type": "Skip",
+      "name": "idx_line",
+      "keys": null,
+      "condition": "(mode: Any; tokens: [\"cart\"])",
+      "description": "text GRANULARITY 100000000",
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 116934,
+      "granules_initial": 116934
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 116934
+   }
+  },
+  "q10": {
+   "structured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758587238')), (Timestamp in ['1758586374', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 60843,
+      "granules_initial": 122068
+     },
+     {
+      "type": "Skip",
+      "name": "idx_trace_id",
+      "keys": null,
+      "condition": null,
+      "description": "bloom_filter GRANULARITY 1",
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 317,
+      "granules_initial": 60843
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 317
+   },
+   "unstructured": {
+    "index_steps": [
+     {
+      "type": "PrimaryKey",
+      "name": null,
+      "keys": [
+       "Timestamp"
+      ],
+      "condition": "and((Timestamp in (-Inf, '1758587238')), (Timestamp in ['1758586374', +Inf)))",
+      "description": null,
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 60785,
+      "granules_initial": 122068
+     },
+     {
+      "type": "Skip",
+      "name": "idx_line",
+      "keys": null,
+      "condition": "(mode: All; tokens: [\"00480495dbe6561dc1e5474c155811a6\"])",
+      "description": "text GRANULARITY 100000000",
+      "parts_selected": 1,
+      "parts_initial": 1,
+      "granules_selected": 11,
+      "granules_initial": 60785
+     }
+    ],
+    "granules_total": 122068,
+    "granules_read": 11
+   }
+  }
+ }
+}

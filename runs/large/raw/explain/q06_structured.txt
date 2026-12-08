@@ -1,0 +1,28 @@
+Output: Timestamp, TraceId, Body
+
+Limit (preliminary LIMIT)
+│  Limit 100
+│  Offset 0
+└──Sorting (Sorting for ORDER BY)
+   │  Prefix sort description: Timestamp DESC
+   │  Result sort description: Timestamp DESC, TraceId DESC, Body DESC
+   │  Limit 100
+   └──Filter ((WHERE + Change column names to column identifiers))
+      │  Filter column: Timestamp >= \'2025-09-23 00:13:30\' AND Timestamp < \'2025-09-23 00:13:39\' AND ServiceName = \'payment\' AND SeverityText = \'error\' AND K8sPodName = \'payment-86748d5c74-llx8w\'
+      └──ReadFromMergeTree (bench.logs_structured)
+            Read type: InReverseOrder
+            Parts: 1 | Granules: 10
+            Output: Timestamp, TraceId, Body, ServiceName, SeverityText, K8sPodName
+            Prewhere filter
+            Prewhere filter column:  __topKFilter(Timestamp)
+            Indexes:
+              PrimaryKey
+                Keys:
+                  ServiceName
+                  SeverityText
+                  Timestamp
+                Condition: and((SeverityText in [\'error\', \'error\']), and((ServiceName in [\'payment\', \'payment\']), and((Timestamp in (-Inf, \'1758586419\')), (Timestamp in [\'1758586410\', +Inf)))))
+                Parts: 1/1
+                Granules: 10/122068
+                Search Algorithm: binary search
+              Ranges: 1

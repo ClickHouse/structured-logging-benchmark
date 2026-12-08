@@ -1,0 +1,18 @@
+Expression (Project names)
+  Limit (preliminary LIMIT)
+    Sorting (Sorting for ORDER BY)
+      Expression ((Before ORDER BY + Projection))
+        Aggregating
+          Expression (Before GROUP BY)
+            Expression ((WHERE + Change column names to column identifiers))
+              ReadFromMergeTree (bench.logs_structured)
+              Indexes:
+                PrimaryKey
+                  Keys:
+                    SeverityText
+                    Timestamp
+                  Condition: and((SeverityText in 2-element set), and((Timestamp in (-Inf, \'1796270400\')), (Timestamp in [\'1796252400\', +Inf))))
+                  Parts: 1/1
+                  Granules: 55/8307
+                  Search Algorithm: generic exclusion search
+                Ranges: 19

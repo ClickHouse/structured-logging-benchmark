@@ -1,0 +1,40 @@
+2026-12-04T17:01:53Z replicas: 4fh94bn mxke3jv uj212n6; steps: functions state
+2026-12-04T17:01:53Z dropping the functions of the card data rewrite
+15_drop_function_rewrite_card_data     ok in 0.01s             0 lines
+16_drop_function_rewrite_numbers       ok in 0.01s             0 lines
+17_drop_function_surrogate_number      ok in 0.01s             0 lines
+18_drop_function_surrogate_digits      ok in 0.01s             0 lines
+19_drop_function_digit_pool            ok in 0.01s             0 lines
+20_drop_function_check_digit_ok        ok in 0.01s             0 lines
+21_drop_function_luhn_sum              ok in 0.01s             0 lines
+2026-12-04T17:01:53Z final state
+01_row_counts                          ok in 0.01s             6 lines
+02_active_parts_as_every_replica_sees_them ok in 0.05s           131 lines
+03_merges_and_mutations                ok in 0.09s             7 lines
+04_sql_functions                       ok in 0.02s             4 lines
+05_tables                              ok in 0.01s            31 lines
+06_skip_indexes                        ok in 0.01s            43 lines
+07_definition_of_logs_structured       ok in 0.01s             1 lines
+08_definition_of_logs_unstructured     ok in 0.00s             1 lines
+09_definition_of_logs_base             ok in 0.00s             1 lines
+
+Row 1:
+──────
+otel_logs:         1020462846 -- 1.02 billion
+logs_base:         999979001 -- 999.98 million
+logs_structured:   999979001 -- 999.98 million
+logs_unstructured: 999979001 -- 999.98 million
+
+Row 1:
+──────
+most_active_parts_of_any_table:  1
+merges_and_mutations_running:    0
+mutations_not_done:              0
+mutations_recorded:              7
+merges_of_system_tables_running: 1
+
+Row 1:
+──────
+sql_functions: 0
+names:         []
+2026-12-04T17:01:55Z finished with exit code 0

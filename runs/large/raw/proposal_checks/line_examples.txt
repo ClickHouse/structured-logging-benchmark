@@ -1,0 +1,84 @@
+-- line_examples | BENCH | replica any | query_id sqlfile-00_line_format_check-line_examples-96f7a196 | run at 2026-12-04T14:20:29Z | ok in 6.88s
+-- -- One line of each kind that carries one of the six fields, and one that carries none.
+-- WITH
+--     typed AS
+--     (
+--         SELECT
+--         Timestamp,
+--         ServiceName,
+--         SeverityText,
+--         TraceId,
+--         ResourceAttributes['k8s.namespace.name'] AS K8sNamespace,
+--         ResourceAttributes['k8s.node.name'] AS K8sNodeName,
+--         ResourceAttributes['k8s.pod.name'] AS K8sPodName,
+--         LogAttributes['productId'] AS ProductId,
+--         LogAttributes['loyalty_level'] AS LoyaltyLevel,
+--         LogAttributes['cardType'] AS CardType,
+--         toUInt16OrZero(if(LogAttributes['code'] != '', LogAttributes['code'], LogAttributes['error.code'])) AS GrpcStatusCode,
+--         toUInt32(100 * toUInt64OrZero(LogAttributes['amount.units.low']) + intDiv(toUInt64OrZero(LogAttributes['amount.nanos']) + 5000000, 10000000)) AS AmountCents,
+--         toUInt64OrZero(LogAttributes['quantity']) AS Quantity,
+--         Body
+--         FROM otel.otel_logs
+--         WHERE Timestamp >= '2025-09-23 00:13:30' AND Timestamp < '2025-09-23 00:13:31'
+--     )
+-- SELECT kind, Timestamp, concat(
+--             if(SeverityText = '', '-', if(SeverityText = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(SeverityText, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(ServiceName = '', '-', if(ServiceName = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(ServiceName, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(K8sNamespace = '', '-', if(K8sNamespace = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(K8sNamespace, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(K8sNodeName = '', '-', if(K8sNodeName = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(K8sNodeName, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(K8sPodName = '', '-', if(K8sPodName = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(K8sPodName, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(TraceId = '', '-', if(TraceId = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(TraceId, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(CardType = '', '-', if(CardType = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(CardType, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(GrpcStatusCode = 0, '-', toString(GrpcStatusCode)), ' ',
+--             if(AmountCents = 0, '-', toString(AmountCents)), ' ',
+--             if(Quantity = 0, '-', toString(Quantity)), ' ',
+--             if(ProductId = '', '-', if(ProductId = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(ProductId, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--             if(LoyaltyLevel = '', '-', concat('"', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(LoyaltyLevel, '\\', '\\\\'), '"', '\\"'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'), '"')), ' ',
+--             Body) AS Line
+-- FROM
+-- (
+--     SELECT *, multiIf(ProductId != '', '1 cart, item added', AmountCents != 0 AND TraceId != '', '2 payment completed, with amount',
+--                       CardType != '', '3 payment completed, no amount', GrpcStatusCode != 0, '4 frontend, gRPC status',
+--                       ServiceName = 'email', '5 no field of the six, email', ServiceName = 'cart' AND startsWith(Body, ' '), '6 no field of the six, cart console line', '') AS kind
+--     FROM typed
+-- )
+-- WHERE kind != ''
+-- ORDER BY kind, Timestamp, Line
+-- LIMIT 1 BY kind
+-- FORMAT Vertical
+
+Row 1:
+──────
+kind:      1 cart, item added
+Timestamp: 2025-09-23 00:13:30.000086000
+Line:      information cart otel-demo gke-clickstack-demo-6-default-pool-c6eea67f-j6nm cart-55c98466b-2cj7d 163479f6bce94977ba7fb78cda3cdbac - - - 1 OLJCESPC7Z - AddItemAsync called with userId={userId}, productId={productId}, quantity={quantity}
+
+Row 2:
+──────
+kind:      2 payment completed, with amount
+Timestamp: 2025-09-23 00:13:30.000000000
+Line:      info payment otel-demo gke-clickstack-demo-6-default-pool-c6eea67f-j6nm payment-86748d5c74-llx8w c65b9cf77f1ada05418fb1d5c9cdda0d mastercard - 45541 - - "bronze" Transaction complete.
+
+Row 3:
+──────
+kind:      3 payment completed, no amount
+Timestamp: 2025-09-23 00:13:30.000000000
+Line:      info payment otel-demo gke-clickstack-demo-3-default-pool-39e013f7-92g2 payment-599bb59877-5sjzf f0224a462d84c82afe87cb959d3bf036 mastercard - - - - "gold" Transaction complete.
+
+Row 4:
+──────
+kind:      4 frontend, gRPC status
+Timestamp: 2025-09-23 00:13:30.000000000
+Line:      error frontend - - - 1f0f44773bcd7d8f16cabf4c76a5a7d4 - 13 - - - -  ⨯ {"code":13,"details":"failed to convert shipping cost to currency: failed to convert currency: rpc error: code = Unavailable desc = error reading from server: read tcp 10.124.1.20:47250->34.118.228.146:8080: read: connection reset by peer","metadata":{"content-type":["application/grpc"]}}
+
+Row 5:
+──────
+kind:      5 no field of the six, email
+Timestamp: 2025-09-23 00:13:30.000053131
+Line:      info email otel-demo gke-clickstack-demo-3-default-pool-a85dffdc-br4p email-56667f9dfc-4ckxt - - - - - - - 10.56.2.54 - - [27/Sep/2025:00:13:29 +0000] "POST /send_order_confirmation HTTP/1.1" 200 - 0.0871
+
+Row 6:
+──────
+kind:      6 no field of the six, cart console line
+Timestamp: 2025-09-23 00:13:30.000004396
+Line:      info cart otel-demo gke-clickstack-demo-6-default-pool-a98b7a8d-gl18 cart-55c98466b-qp2ck - - - - - - -       GetCartAsync called with userId=

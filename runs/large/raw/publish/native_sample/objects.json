@@ -1,0 +1,44 @@
+[
+ {
+  "name": "native_sample/structured/logs_structured_00.native.zst",
+  "size": 188181463,
+  "md5_hash": null,
+  "crc32c_hash": "d6cW/Q==",
+  "creation_time": "2026-12-04T16:04:40+0000"
+ },
+ {
+  "name": "native_sample/structured/logs_structured_01.native.zst",
+  "size": 178727614,
+  "md5_hash": null,
+  "crc32c_hash": "5iOL2Q==",
+  "creation_time": "2026-12-04T16:04:42+0000"
+ },
+ {
+  "name": "native_sample/structured/logs_structured_02.native.zst",
+  "size": 184735074,
+  "md5_hash": null,
+  "crc32c_hash": "LuXXJg==",
+  "creation_time": "2026-12-04T16:04:52+0000"
+ },
+ {
+  "name": "native_sample/unstructured/logs_unstructured_00.native.zst",
+  "size": 254009516,
+  "md5_hash": null,
+  "crc32c_hash": "gsGySw==",
+  "creation_time": "2026-12-04T16:04:40+0000"
+ },
+ {
+  "name": "native_sample/unstructured/logs_unstructured_01.native.zst",
+  "size": 239842449,
+  "md5_hash": null,
+  "crc32c_hash": "ybpghw==",
+  "creation_time": "2026-12-04T16:04:48+0000"
+ },
+ {
+  "name": "native_sample/unstructured/logs_unstructured_02.native.zst",
+  "size": 248288810,
+  "md5_hash": null,
+  "crc32c_hash": "vBacww==",
+  "creation_time": "2026-12-04T16:04:51+0000"
+ }
+]

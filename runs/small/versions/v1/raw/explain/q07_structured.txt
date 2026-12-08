@@ -1,0 +1,17 @@
+Expression (Project names)
+  Sorting (Sorting for ORDER BY)
+    Expression ((Before ORDER BY + Projection))
+      Aggregating
+        Expression (Before GROUP BY)
+          Expression ((WHERE + Change column names to column identifiers))
+            ReadFromMergeTree (bench.logs_structured)
+            Indexes:
+              PrimaryKey
+                Keys:
+                  ServiceName
+                  Timestamp
+                Condition: and((ServiceName in [\'frontend-proxy\', \'frontend-proxy\']), and((Timestamp in (-Inf, \'1796342400\')), (Timestamp in [\'1796256000\', +Inf))))
+                Parts: 1/1
+                Granules: 854/8307
+                Search Algorithm: generic exclusion search
+              Ranges: 3

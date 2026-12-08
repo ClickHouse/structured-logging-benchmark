@@ -1,0 +1,4 @@
+-- 10_materialize_trace_index | BENCH | replica 4fh94bn | query_id sqlfile-04_design_tests-10_materialize_trace_index-a8268a18 | run at 2026-12-04T17:10:52Z | ok in 0.03s
+-- -- Builds the index for the existing part, in the background; runs/large/design_tests.sh waits for it.
+-- ALTER TABLE bench.logs_structured MATERIALIZE INDEX idx_trace_id
+

@@ -1,0 +1,170 @@
+{
+ "round": "final",
+ "reference": "f_codecs",
+ "variants": {
+  "f_codecs": {
+   "order_by": "(ServiceName, SeverityText, Timestamp)",
+   "data_compressed_bytes": 2278544588,
+   "bytes_on_disk": 2279590131,
+   "index_bytes": 0,
+   "column_compressed": {
+    "Body": 1589140415,
+    "TraceId": 420972373,
+    "Timestamp": 208052192,
+    "DurationMs": 17994934,
+    "BytesSent": 17983038,
+    "UrlPath": 11894300,
+    "_block_offset": 2877033,
+    "_block_number": 2719766,
+    "HttpStatusCode": 2080630,
+    "HttpMethod": 1633688,
+    "K8sPodName": 1350411,
+    "K8sNodeName": 1170805,
+    "UserAgent": 384784,
+    "K8sNamespace": 170976,
+    "ServiceName": 59702,
+    "SeverityText": 59541
+   },
+   "hot_ms": {
+    "q01": 399,
+    "q02": 210,
+    "q03": 125,
+    "q04": 16,
+    "q05": 45,
+    "q06": 4,
+    "q07": 60,
+    "q08": 14,
+    "q09": 116,
+    "q10": 11
+   },
+   "geo_mean_hot_vs_reference": 1.0,
+   "sum_read_bytes": 1711530321,
+   "final_part_written_by": [
+    "vb0c1tk"
+   ]
+  },
+  "f_idx_bloom01": {
+   "order_by": "(ServiceName, SeverityText, Timestamp)",
+   "data_compressed_bytes": 2278528523,
+   "bytes_on_disk": 4116060458,
+   "index_bytes": 1836488576,
+   "column_compressed": {
+    "Body": 1589140384,
+    "TraceId": 420972373,
+    "Timestamp": 208052192,
+    "DurationMs": 17994934,
+    "BytesSent": 17983038,
+    "UrlPath": 11889035,
+    "_block_offset": 2876350,
+    "_block_number": 2719676,
+    "HttpStatusCode": 2080630,
+    "HttpMethod": 1628402,
+    "K8sPodName": 1350429,
+    "K8sNodeName": 1170082,
+    "UserAgent": 380740,
+    "K8sNamespace": 171015,
+    "ServiceName": 59702,
+    "SeverityText": 59541
+   },
+   "hot_ms": {
+    "q01": 398,
+    "q02": 209,
+    "q03": 124,
+    "q04": 18,
+    "q05": 166,
+    "q06": 5,
+    "q07": 61,
+    "q08": 14,
+    "q09": 116,
+    "q10": 40
+   },
+   "geo_mean_hot_vs_reference": 1.3415760112660597,
+   "sum_read_bytes": 3189486272,
+   "final_part_written_by": [
+    "zq4czmt"
+   ]
+  },
+  "f_idx_bloom001": {
+   "order_by": "(ServiceName, SeverityText, Timestamp)",
+   "data_compressed_bytes": 2278545957,
+   "bytes_on_disk": 4130259410,
+   "index_bytes": 1850667714,
+   "column_compressed": {
+    "Body": 1589140198,
+    "TraceId": 420972373,
+    "Timestamp": 208052192,
+    "DurationMs": 17994934,
+    "BytesSent": 17983038,
+    "UrlPath": 11893846,
+    "_block_offset": 2877298,
+    "_block_number": 2725458,
+    "HttpStatusCode": 2080630,
+    "HttpMethod": 1633266,
+    "K8sPodName": 1349483,
+    "K8sNodeName": 1169538,
+    "UserAgent": 384597,
+    "K8sNamespace": 169863,
+    "ServiceName": 59702,
+    "SeverityText": 59541
+   },
+   "hot_ms": {
+    "q01": 398,
+    "q02": 209,
+    "q03": 124,
+    "q04": 18,
+    "q05": 164,
+    "q06": 5,
+    "q07": 60,
+    "q08": 14,
+    "q09": 116,
+    "q10": 50
+   },
+   "geo_mean_hot_vs_reference": 1.3679241059571454,
+   "sum_read_bytes": 3183178432,
+   "final_part_written_by": [
+    "vb0c1tk"
+   ]
+  },
+  "f_body_zstd9": {
+   "order_by": "(ServiceName, SeverityText, Timestamp)",
+   "data_compressed_bytes": 2192679001,
+   "bytes_on_disk": 2193725011,
+   "index_bytes": 0,
+   "column_compressed": {
+    "Body": 1503267162,
+    "TraceId": 420972373,
+    "Timestamp": 208052192,
+    "DurationMs": 17994934,
+    "BytesSent": 17983038,
+    "UrlPath": 11897084,
+    "_block_offset": 2877370,
+    "_block_number": 2716153,
+    "HttpStatusCode": 2080630,
+    "HttpMethod": 1634850,
+    "K8sPodName": 1352291,
+    "K8sNodeName": 1172120,
+    "UserAgent": 387172,
+    "K8sNamespace": 172333,
+    "ServiceName": 59729,
+    "SeverityText": 59570
+   },
+   "hot_ms": {
+    "q01": 397,
+    "q02": 209,
+    "q03": 124,
+    "q04": 16,
+    "q05": 43,
+    "q06": 4,
+    "q07": 60,
+    "q08": 14,
+    "q09": 116,
+    "q10": 12
+   },
+   "geo_mean_hot_vs_reference": 1.0023746566675482,
+   "sum_read_bytes": 1711530321,
+   "final_part_written_by": [
+    "zq4czmt"
+   ]
+  }
+ }
+}

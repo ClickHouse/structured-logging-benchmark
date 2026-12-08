@@ -1,0 +1,4 @@
+[20:57:34] native unstructured r1: input alone 9.5s, insert 69.1s, cpu 302s, peak mem 3.53 GiB, merges to one part 293s, threads 8 and 8, 4 sinks, 3.65 parts at a time
+[21:03:30] native structured r1: input alone 6.3s, insert 52.8s, cpu 225s, peak mem 2.40 GiB, merges to one part 258s, threads 8 and 8, 4 sinks, 3.78 parts at a time
+[21:13:00] native structured_parse r1: input alone 136.8s, insert 141.9s, cpu 757s, peak mem 1.65 GiB, merges to one part 252s, threads 8 and 8, 4 sinks, 1.39 parts at a time
+INGEST-EXIT 1_main_r1 0

@@ -1,0 +1,31 @@
+-- q08_with_minmax: q08 with {}
+Output: toStartOfInterval(Timestamp, 600), CardType, count(), quantilesExact(0.5, 0.95, 0.99)(AmountCents)
+
+Sorting (Sorting for ORDER BY)
+│  Sort description: toStartOfInterval(Timestamp, 600) ASC, CardType ASC
+└──Aggregating
+   │  Keys: toStartOfInterval(Timestamp, 600), CardType
+   │  Aggregates: count(), quantilesExact(0.5, 0.95, 0.99)(AmountCents)
+   │  Skip merging: 0
+   └──ReadFromMergeTree (bench.logs_structured)
+         Read type: Default
+         Parts: 1 | Granules: 60
+         Output: Timestamp, AmountCents, CardType
+         Prewhere filter
+         Prewhere filter column:  ServiceName = \'payment\' AND AmountCents > 0 AND Timestamp < \'2025-09-23 00:14:06\' AND Timestamp >= \'2025-09-23 00:13:30\' AND LoyaltyLevel = \'gold\'
+         Indexes:
+           PrimaryKey
+             Keys:
+               ServiceName
+               Timestamp
+             Condition: and((ServiceName in [\'payment\', \'payment\']), and((Timestamp in (-Inf, \'1758586446\')), (Timestamp in [\'1758586410\', +Inf))))
+             Parts: 1/1
+             Granules: 98/122068
+             Search Algorithm: generic exclusion search
+           Skip
+             Name: idx_amount
+             Description: minmax GRANULARITY 1
+             Condition: (AmountCents in [1, +Inf))
+             Parts: 1/1
+             Granules: 60/98
+           Ranges: 5

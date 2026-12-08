@@ -1,0 +1,118 @@
+note: CLICKHOUSE_PASSWORD is not set; connecting with an empty password
+[23:42:44] dataset large; server 26.6.1.141; results in reproduce/results/large-oss-macos
+[23:42:44] create: create_logs_unstructured
+[23:42:44] create: create_logs_structured
+[23:43:41] load: logs_structured file 1/30 (32,834,419 rows) done, 57s elapsed
+[23:44:30] load: logs_structured file 2/30 (33,081,911 rows) done, 106s elapsed
+[23:45:16] load: logs_structured file 3/30 (31,753,177 rows) done, 152s elapsed
+[23:46:02] load: logs_structured file 4/30 (32,605,195 rows) done, 198s elapsed
+[23:46:49] load: logs_structured file 5/30 (31,749,683 rows) done, 245s elapsed
+[23:47:36] load: logs_structured file 6/30 (31,338,774 rows) done, 293s elapsed
+[23:48:29] load: logs_structured file 7/30 (34,228,931 rows) done, 345s elapsed
+[23:49:13] load: logs_structured file 8/30 (33,512,705 rows) done, 390s elapsed
+[23:50:02] load: logs_structured file 9/30 (33,700,518 rows) done, 439s elapsed
+[23:50:53] load: logs_structured file 10/30 (34,275,730 rows) done, 490s elapsed
+[23:51:42] load: logs_structured file 11/30 (33,358,736 rows) done, 539s elapsed
+[23:52:41] load: logs_structured file 12/30 (33,924,876 rows) done, 597s elapsed
+[23:53:44] load: logs_structured file 13/30 (34,865,975 rows) done, 661s elapsed
+[23:54:35] load: logs_structured file 14/30 (34,393,916 rows) done, 712s elapsed
+[23:55:25] load: logs_structured file 15/30 (35,806,680 rows) done, 761s elapsed
+[23:56:12] load: logs_structured file 16/30 (34,718,936 rows) done, 809s elapsed
+[23:57:00] load: logs_structured file 17/30 (33,753,422 rows) done, 856s elapsed
+[23:57:56] load: logs_structured file 18/30 (36,886,275 rows) done, 912s elapsed
+[00:00:06] load: logs_structured file 19/30 (38,242,251 rows) done, 1043s elapsed
+[00:02:05] load: logs_structured file 20/30 (33,202,843 rows) done, 1161s elapsed
+[00:03:50] load: logs_structured file 21/30 (34,315,764 rows) done, 1267s elapsed
+[00:05:25] load: logs_structured file 22/30 (35,434,983 rows) done, 1361s elapsed
+[00:07:55] load: logs_structured file 23/30 (32,647,029 rows) done, 1512s elapsed
+[00:09:54] load: logs_structured file 24/30 (33,266,167 rows) done, 1631s elapsed
+[00:13:16] load: logs_structured file 25/30 (34,961,790 rows) done, 1833s elapsed
+[00:14:44] load: logs_structured file 26/30 (31,846,480 rows) done, 1921s elapsed
+[00:17:18] load: logs_structured file 27/30 (34,689,470 rows) done, 2075s elapsed
+[00:21:09] load: logs_structured file 28/30 (34,291,120 rows) done, 2305s elapsed
+[00:25:03] load: logs_structured file 29/30 (35,974,082 rows) done, 2540s elapsed
+[00:29:02] load: logs_structured file 30/30 (14,317,163 rows) done, 2778s elapsed
+[00:29:02] load: logs_structured: 11 parts, 1 merges running (furthest at 0%)
+[00:34:02] load: logs_structured: 6 parts, 1 merges running (furthest at 73%)
+[00:39:03] load: logs_structured: 6 parts, 1 merges running (furthest at 100%)
+[00:42:03] load: logs_structured holds 999,979,001 rows in one part (merged after a further 781s)
+[00:43:09] load: logs_unstructured file 1/30 (32,834,419 rows) done, 66s elapsed
+[00:44:04] load: logs_unstructured file 2/30 (33,081,911 rows) done, 122s elapsed
+[00:45:02] load: logs_unstructured file 3/30 (31,753,177 rows) done, 179s elapsed
+[00:46:04] load: logs_unstructured file 4/30 (32,605,195 rows) done, 242s elapsed
+[00:47:00] load: logs_unstructured file 5/30 (31,749,683 rows) done, 297s elapsed
+[00:47:57] load: logs_unstructured file 6/30 (31,338,774 rows) done, 354s elapsed
+[00:49:07] load: logs_unstructured file 7/30 (34,228,931 rows) done, 424s elapsed
+[00:50:16] load: logs_unstructured file 8/30 (33,512,705 rows) done, 493s elapsed
+[00:51:32] load: logs_unstructured file 9/30 (33,700,518 rows) done, 569s elapsed
+[00:52:37] load: logs_unstructured file 10/30 (34,275,730 rows) done, 634s elapsed
+[00:53:39] load: logs_unstructured file 11/30 (33,358,736 rows) done, 696s elapsed
+[00:54:41] load: logs_unstructured file 12/30 (33,924,876 rows) done, 758s elapsed
+[00:55:49] load: logs_unstructured file 13/30 (34,865,975 rows) done, 826s elapsed
+[00:57:08] load: logs_unstructured file 14/30 (34,393,916 rows) done, 905s elapsed
+[00:58:21] load: logs_unstructured file 15/30 (35,806,680 rows) done, 978s elapsed
+[00:59:25] load: logs_unstructured file 16/30 (34,718,936 rows) done, 1042s elapsed
+[01:00:31] load: logs_unstructured file 17/30 (33,753,422 rows) done, 1108s elapsed
+[01:01:42] load: logs_unstructured file 18/30 (36,886,275 rows) done, 1179s elapsed
+[01:02:58] load: logs_unstructured file 19/30 (38,242,251 rows) done, 1255s elapsed
+[01:04:07] load: logs_unstructured file 20/30 (33,202,843 rows) done, 1324s elapsed
+[01:05:24] load: logs_unstructured file 21/30 (34,315,764 rows) done, 1401s elapsed
+[01:06:53] load: logs_unstructured file 22/30 (35,434,983 rows) done, 1490s elapsed
+[01:08:39] load: logs_unstructured file 23/30 (32,647,029 rows) done, 1596s elapsed
+[01:10:10] load: logs_unstructured file 24/30 (33,266,167 rows) done, 1687s elapsed
+[01:11:35] load: logs_unstructured file 25/30 (34,961,790 rows) done, 1772s elapsed
+[01:13:36] load: logs_unstructured file 26/30 (31,846,480 rows) done, 1893s elapsed
+[01:15:08] load: logs_unstructured file 27/30 (34,689,470 rows) done, 1985s elapsed
+[01:16:59] load: logs_unstructured file 28/30 (34,291,120 rows) done, 2096s elapsed
+[01:18:29] load: logs_unstructured file 29/30 (35,974,082 rows) done, 2186s elapsed
+[01:18:58] load: logs_unstructured file 30/30 (14,317,163 rows) done, 2215s elapsed
+[01:18:58] load: logs_unstructured: 29 parts, 4 merges running (furthest at 100%)
+[01:23:59] load: logs_unstructured: 8 parts, 1 merges running (furthest at 85%)
+[01:28:59] load: logs_unstructured: 8 parts, 1 merges running (furthest at 100%)
+[01:32:49] load: logs_unstructured holds 999,979,001 rows in one part (merged after a further 831s)
+[01:37:27] verify: structured_fingerprint: OK {"rows": 999979001, "row_fingerprint_sum": 1501959136985030123, "other_fields_fingerprint_sum": 3017837530971038992}
+[01:37:27] verify: unstructured_round_trip: OK {"rows": 999979001, "unparsed_lines": 0, "row_fingerprint_sum": 1501959136985030123, "other_fields_fingerprint_sum": 3017837530971038992}
+[01:37:54] validate: q01 EQUIVALENT rows=3068
+[01:38:07] validate: q02 EQUIVALENT rows=1468
+[01:38:20] validate: q03 EQUIVALENT rows=17
+[01:38:22] validate: q04 EQUIVALENT rows=20
+[01:38:47] validate: q05 EQUIVALENT rows=564
+[01:38:47] validate: q06 EQUIVALENT rows=100
+[01:38:58] validate: q07 EQUIVALENT rows=599
+[01:38:58] validate: q08 EQUIVALENT rows=106
+[01:39:22] validate: q09 EQUIVALENT rows=10
+[01:39:22] validate: q10 EQUIVALENT rows=13
+[01:39:22] bench: row counts verified (999,979,001 in both tables)
+[01:39:48] bench: q01 structured    first 4790 ms, fastest later 4863 ms (cache statements accepted: 13/13)
+[01:41:42] bench: q01 unstructured  first 23566 ms, fastest later 21580 ms (cache statements accepted: 13/13)
+[01:42:37] bench: q02 unstructured  first 11013 ms, fastest later 10515 ms (cache statements accepted: 13/13)
+[01:42:51] bench: q02 structured    first 2554 ms, fastest later 2619 ms (cache statements accepted: 13/13)
+[01:43:03] bench: q03 structured    first 1994 ms, fastest later 2182 ms (cache statements accepted: 13/13)
+[01:43:54] bench: q03 unstructured  first 9928 ms, fastest later 9840 ms (cache statements accepted: 13/13)
+[01:44:09] bench: q04 unstructured  first 2391 ms, fastest later 2561 ms (cache statements accepted: 13/13)
+[01:44:11] bench: q04 structured    first 238 ms, fastest later 178 ms (cache statements accepted: 13/13)
+[01:44:24] bench: q05 structured    first 2715 ms, fastest later 2369 ms (cache statements accepted: 13/13)
+[01:46:08] bench: q05 unstructured  first 20368 ms, fastest later 20241 ms (cache statements accepted: 13/13)
+[01:46:11] bench: q06 unstructured  first 93 ms, fastest later 80 ms (cache statements accepted: 13/13)
+[01:46:12] bench: q06 structured    first 60 ms, fastest later 4 ms (cache statements accepted: 13/13)
+[01:46:15] bench: q07 structured    first 353 ms, fastest later 310 ms (cache statements accepted: 13/13)
+[01:47:04] bench: q07 unstructured  first 8819 ms, fastest later 9645 ms (cache statements accepted: 13/13)
+[01:47:06] bench: q08 unstructured  first 287 ms, fastest later 224 ms (cache statements accepted: 13/13)
+[01:47:07] bench: q08 structured    first 57 ms, fastest later 8 ms (cache statements accepted: 13/13)
+[01:47:13] bench: q09 structured    first 2040 ms, fastest later 618 ms (cache statements accepted: 13/13)
+[01:48:57] bench: q09 unstructured  first 20277 ms, fastest later 20692 ms (cache statements accepted: 13/13)
+[01:48:58] bench: q10 unstructured  first 42 ms, fastest later 22 ms (cache statements accepted: 13/13)
+[01:48:59] bench: q10 structured    first 136 ms, fastest later 6 ms (cache statements accepted: 13/13)
+[01:49:12] storage: logs_structured: columns 12,760 MiB, on disk 21,492 MiB
+[01:49:12] storage: logs_unstructured: columns 24,107 MiB, on disk 54,233 MiB
+wrote reproduce/results/large-oss-macos/index.html (279 KiB); groups: 20
+  baseline cold   n=10 geo-mean multiplier 4.65x (min 0.31, max 24.98); sum 96784 ms vs 14937 ms
+  baseline hot    n=10 geo-mean multiplier 10.78x (min 3.67, max 33.48); sum 95400 ms vs 13157 ms
+  sweep repro 64 GiB: cold geo-mean ratio 0.215 (n=10, meets=True, >1.0: ['q10']), hot geo-mean ratio 0.093 (n=10, meets=True, >1.0: [])
+[01:49:12] report: open reproduce/results/large-oss-macos/index.html
+== then the step drop
+note: CLICKHOUSE_PASSWORD is not set; connecting without a password
+[01:49:25] dataset large; database bench_repro_large; server 26.6.1.141; times are UTC
+[01:49:25] drop: table bench_repro_large.logs_structured dropped
+[01:49:26] drop: table bench_repro_large.logs_unstructured dropped
+[01:49:26] drop: database bench_repro_large dropped

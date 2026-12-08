@@ -1,0 +1,7 @@
+input    case                   runs  input s  insert s   cpu s  read cpu s  peak GiB  sort s  index s  cores  merge cpu s  merge peak GiB
+native   unstructured              2     42.3     531.6    2369         211      3.83      40     1100   6.79         4825            2.17
+native   structured                2     33.3     420.0    1737         136      2.58     123      390   6.99         5289            2.24
+native   structured_parse          2    593.5     902.5    5873        4165      2.49     133      459   7.71         5317            2.23
+native   unstructured_noindex      1     45.7     191.7     870         204      3.41      42        0   7.28         2263            0.32
+native   structured_noindex        1     32.2     276.4    1144         134      2.34     131        0   7.18         4088            0.50
+wrote /home/ubuntu/structured_benchmark/runs/large/raw/ingest/summary.json

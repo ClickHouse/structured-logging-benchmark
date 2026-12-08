@@ -1,0 +1,42 @@
+{
+ "run_at": "2026-12-03T18:30:34Z",
+ "settings": {
+  "use_query_cache": 0,
+  "enable_parallel_replicas": 0,
+  "max_parallel_replicas": 1,
+  "use_skip_indexes_on_data_read": 0,
+  "max_execution_time": 1800
+ },
+ "queries": {
+  "q01": {
+   "equivalent": true
+  },
+  "q02": {
+   "equivalent": true
+  },
+  "q03": {
+   "equivalent": true
+  },
+  "q04": {
+   "equivalent": true
+  },
+  "q05": {
+   "equivalent": true
+  },
+  "q06": {
+   "equivalent": true
+  },
+  "q07": {
+   "equivalent": true
+  },
+  "q08": {
+   "equivalent": true
+  },
+  "q09": {
+   "equivalent": true
+  },
+  "q10": {
+   "equivalent": true
+  }
+ }
+}

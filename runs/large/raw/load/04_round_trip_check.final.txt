@@ -1,0 +1,24 @@
+-- 04_round_trip_check | BENCH | replica mxke3jv | query_id sqlfile-02_unstructured-04_round_trip_check-final-c617b91a | run at 2026-12-04T16:31:18Z | ok in 687.90s
+-- -- Parse every line back into its fields and compare with 05 (same hashes over the typed columns of bench.logs_base).
+-- WITH
+--     extractGroups(Line, '(?s)^(\\S+) (\\S+) (\\S+) (\\S+) (\\S+) (\\S+) (\\S+) (\\S+) (\\S+) (\\S+) (\\S+) (-|"(?:[^"\\\\]|\\\\.)*") (.*)$') AS g,
+--     arrayMap(x -> if(x = '-', '', x), g) AS f,
+--     x -> replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(x,
+--             '\\\\', '\0'), '\\s', ' '), '\\t', '\t'), '\\n', '\n'), '\\r', '\r'), '\\-', '-'), '\0', '\\') AS untok,
+--     x -> replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(substring(x, 2, length(x) - 2),
+--             '\\\\', '\0'), '\\"', '"'), '\\t', '\t'), '\\n', '\n'), '\\r', '\r'), '\0', '\\') AS unquote
+-- SELECT
+--     count() AS rows,
+--     countIf(length(g) != 13) AS unparsed_lines,
+--     sum(cityHash64(Timestamp, untok(f[2]), untok(f[1]), untok(f[6]), g[13])) AS row_fingerprint_sum,
+--     sum(cityHash64(untok(f[3]), untok(f[4]), untok(f[5]), untok(f[7]), toUInt16OrZero(f[8]), toUInt32OrZero(f[9]),
+--                    toUInt64OrZero(f[10]), untok(f[11]), if(g[12] = '-', '', unquote(g[12])))) AS other_fields_fingerprint_sum
+-- FROM bench.logs_unstructured
+-- FORMAT Vertical
+
+Row 1:
+──────
+rows:                         999979001 -- 999.98 million
+unparsed_lines:               0
+row_fingerprint_sum:          1501959136985030123
+other_fields_fingerprint_sum: 3017837530971038992

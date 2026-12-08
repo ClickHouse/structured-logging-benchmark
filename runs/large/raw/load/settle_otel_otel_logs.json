@@ -1,0 +1,22 @@
+{
+ "table": "otel.otel_logs",
+ "rows": 1020462846,
+ "active_parts": 1,
+ "optimize_statements": 1,
+ "waited_s": 1805.5,
+ "final_part_written_by": [
+  {
+   "part_name": "all_0_2629_5",
+   "event_type": "MergeParts",
+   "event_time": "2026-12-04 17:01:19",
+   "duration_ms": 1801190,
+   "peak_memory_usage": 1074558539,
+   "rows": 1020462846,
+   "size_in_bytes": 42310798905,
+   "replica": "uj212n6",
+   "server_version": "26.8.1.969"
+  }
+ ],
+ "settled_at": "2026-12-04T17:01:24Z",
+ "optimize_issued_on": "uj212n6"
+}

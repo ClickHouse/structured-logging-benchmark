@@ -1,0 +1,167 @@
+[15:56:29] row counts verified before query testing: {'structured': 68049604, 'unstructured': 68049604} (expected 68049604)
+[15:56:29] replicas: 8xqnnzy=26.6.1.2292, 9lirg3f=26.4.1.2509, zq4czmt=26.4.1.2509; measured: ['9lirg3f', 'zq4czmt']
+[15:56:39] q01 structured @ 32 GiB
+[16:01:23]     restarted: stop 209.6s, start 56.0s, ready +18.2s; 8xqnnzy=26.6.1.2292 up 36s, 9lirg3f=26.4.1.2509 up 36s, zq4czmt=26.4.1.2509 up 36s
+[16:01:26]     run 1 on 9lirg3f: ok client=1.1014s
+[16:01:27]     run 2 on 9lirg3f: ok client=0.622s
+[16:01:27]     run 3 on 9lirg3f: ok client=0.6184s
+[16:01:28]     run 4 on 9lirg3f: ok client=0.622s
+[16:01:29]     run 5 on 9lirg3f: ok client=0.6204s
+[16:01:31]     run 6 on zq4czmt (first on that replica): ok client=1.1782s
+[16:01:44] q01 unstructured @ 32 GiB
+[16:05:38]     restarted: stop 159.7s, start 56.3s, ready +18.1s; 8xqnnzy=26.6.1.2292 up 38s, 9lirg3f=26.4.1.2509 up 37s, zq4czmt=26.4.1.2509 up 38s
+[16:05:46]     run 1 on 9lirg3f: ok client=5.1703s
+[16:05:49]     run 2 on 9lirg3f: ok client=3.154s
+[16:05:52]     run 3 on 9lirg3f: ok client=3.1619s
+[16:05:56]     run 4 on 9lirg3f: ok client=3.1795s
+[16:05:59]     run 5 on 9lirg3f: ok client=3.1369s
+[16:06:05]     run 6 on zq4czmt (first on that replica): ok client=5.151s
+[16:06:19] q02 unstructured @ 32 GiB
+[16:10:09]     restarted: stop 159.8s, start 51.4s, ready +18.2s; 8xqnnzy=26.6.1.2292 up 37s, 9lirg3f=26.4.1.2509 up 37s, zq4czmt=26.4.1.2509 up 37s
+[16:10:13]     run 1 on zq4czmt: ok client=2.5848s
+[16:10:15]     run 2 on zq4czmt: ok client=1.7483s
+[16:10:17]     run 3 on zq4czmt: ok client=1.7132s
+[16:10:19]     run 4 on zq4czmt: ok client=1.7041s
+[16:10:21]     run 5 on zq4czmt: ok client=1.6946s
+[16:10:24]     run 6 on 9lirg3f (first on that replica): ok client=2.3697s
+[16:10:30] q02 structured @ 32 GiB
+[16:14:13]     restarted: stop 154.6s, start 51.0s, ready +18.1s; 8xqnnzy=26.6.1.2292 up 36s, 9lirg3f=26.4.1.2509 up 36s, zq4czmt=26.4.1.2509 up 36s
+[16:14:18]     run 1 on zq4czmt: ok client=0.8545s
+[16:14:18]     run 2 on zq4czmt: ok client=0.466s
+[16:14:19]     run 3 on zq4czmt: ok client=0.4554s
+[16:14:20]     run 4 on zq4czmt: ok client=0.4503s
+[16:14:20]     run 5 on zq4czmt: ok client=0.4517s
+[16:14:22]     run 6 on 9lirg3f (first on that replica): ok client=1.0752s
+[16:14:35] q03 structured @ 32 GiB
+[16:18:14]     restarted: stop 149.5s, start 51.3s, ready +18.0s; 8xqnnzy=26.6.1.2292 up 38s, 9lirg3f=26.4.1.2509 up 38s, zq4czmt=26.4.1.2509 up 38s
+[16:18:17]     run 1 on 9lirg3f: ok client=0.5068s
+[16:18:17]     run 2 on 9lirg3f: ok client=0.2282s
+[16:18:18]     run 3 on 9lirg3f: ok client=0.2328s
+[16:18:18]     run 4 on 9lirg3f: ok client=0.2536s
+[16:18:18]     run 5 on 9lirg3f: ok client=0.2249s
+[16:18:20]     run 6 on zq4czmt (first on that replica): ok client=0.742s
+[16:18:32] q03 unstructured @ 32 GiB
+[16:35:05]     restarted: stop 149.4s, start 681.7s, ready +162.2s; i32bxyr=26.6.1.2292 up 482s, ochs2jx=26.4.1.2509 up 803s, zq4czmt=26.4.1.2509 up 806s
+[16:35:05]     measured replicas changed by the control plane: ['9lirg3f', 'zq4czmt'] -> ['ochs2jx', 'zq4czmt']
+[16:35:09]     run 1 on ochs2jx: ok client=2.3834s
+[16:35:11]     run 2 on ochs2jx: ok client=1.4511s
+[16:35:12]     run 3 on ochs2jx: ok client=1.4423s
+[16:35:14]     run 4 on ochs2jx: ok client=1.4672s
+[16:35:15]     run 5 on ochs2jx: ok client=1.4476s
+[16:35:19]     run 6 on zq4czmt (first on that replica): ok client=2.2243s
+[16:35:22] q04 unstructured @ 32 GiB
+[16:40:27]     restarted: stop 208.4s, start 78.0s, ready +18.0s; i32bxyr=26.6.1.2292 up 34s, ochs2jx=26.4.1.2509 up 35s, zq4czmt=26.4.1.2509 up 34s
+[16:40:30]     run 1 on zq4czmt: ok client=1.1179s
+[16:40:30]     run 2 on zq4czmt: ok client=0.4124s
+[16:40:31]     run 3 on zq4czmt: ok client=0.4173s
+[16:40:31]     run 4 on zq4czmt: ok client=0.4219s
+[16:40:32]     run 5 on zq4czmt: ok client=0.4233s
+[16:40:33]     run 6 on ochs2jx (first on that replica): ok client=0.8271s
+[16:40:40] q04 structured @ 32 GiB
+[16:44:34]     restarted: stop 165.1s, start 51.1s, ready +18.0s; i32bxyr=26.6.1.2292 up 38s, ochs2jx=26.4.1.2509 up 39s, zq4czmt=26.4.1.2509 up 38s
+[16:44:37]     run 1 on zq4czmt: ok client=0.5367s
+[16:44:37]     run 2 on zq4czmt: ok client=0.1232s
+[16:44:37]     run 3 on zq4czmt: ok client=0.1198s
+[16:44:37]     run 4 on zq4czmt: ok client=0.1367s
+[16:44:38]     run 5 on zq4czmt: ok client=0.1209s
+[16:44:39]     run 6 on ochs2jx (first on that replica): ok client=0.3991s
+[16:44:48] q05 structured @ 32 GiB
+[16:48:37]     restarted: stop 154.7s, start 56.3s, ready +18.2s; i32bxyr=26.6.1.2292 up 38s, ochs2jx=26.4.1.2509 up 38s, zq4czmt=26.4.1.2509 up 38s
+[16:48:41]     run 1 on ochs2jx: ok client=1.5674s
+[16:48:41]     run 2 on ochs2jx: ok client=0.126s
+[16:48:42]     run 3 on ochs2jx: ok client=0.1249s
+[16:48:42]     run 4 on ochs2jx: ok client=0.1255s
+[16:48:42]     run 5 on ochs2jx: ok client=0.1274s
+[16:48:44]     run 6 on zq4czmt (first on that replica): ok client=1.399s
+[16:48:52] q05 unstructured @ 32 GiB
+[16:52:47]     restarted: stop 159.7s, start 56.5s, ready +18.2s; i32bxyr=26.6.1.2292 up 37s, ochs2jx=26.4.1.2509 up 38s, zq4czmt=26.4.1.2509 up 38s
+[16:53:00]     run 1 on ochs2jx: ok client=8.4855s
+[16:53:01]     run 2 on ochs2jx: ok client=0.3417s
+[16:53:01]     run 3 on ochs2jx: ok client=0.323s
+[16:53:02]     run 4 on ochs2jx: ok client=0.3188s
+[16:53:02]     run 5 on ochs2jx: ok client=0.3198s
+[16:53:10]     run 6 on zq4czmt (first on that replica): ok client=6.9416s
+[16:53:12] q06 unstructured @ 32 GiB
+[17:04:52]     restarted: stop 165.0s, start 67.2s, ready +468.5s; ey7u8q4=26.4.1.2509 up 490s, i32bxyr=26.6.1.2292 up 492s, zq4czmt=26.4.1.2509 up 492s
+[17:04:52]     measured replicas changed by the control plane: ['ochs2jx', 'zq4czmt'] -> ['ey7u8q4', 'zq4czmt']
+[17:04:56]     run 1 on zq4czmt: ok client=1.3406s
+[17:04:56]     run 2 on zq4czmt: ok client=0.1399s
+[17:04:56]     run 3 on zq4czmt: ok client=0.1406s
+[17:04:56]     run 4 on zq4czmt: ok client=0.1388s
+[17:04:57]     run 5 on zq4czmt: ok client=0.1387s
+[17:04:58]     run 6 on ey7u8q4 (first on that replica): ok client=1.1385s
+[17:05:00] q06 structured @ 32 GiB
+[17:09:05]     restarted: stop 159.2s, start 67.5s, ready +18.2s; ey7u8q4=26.4.1.2509 up 40s, i32bxyr=26.6.1.2292 up 39s, zq4czmt=26.4.1.2509 up 39s
+[17:09:08]     run 1 on zq4czmt: ok client=0.8595s
+[17:09:08]     run 2 on zq4czmt: ok client=0.1169s
+[17:09:08]     run 3 on zq4czmt: ok client=0.1156s
+[17:09:09]     run 4 on zq4czmt: ok client=0.1158s
+[17:09:09]     run 5 on zq4czmt: ok client=0.1167s
+[17:09:12]     run 6 on ey7u8q4 (first on that replica): ok client=0.7929s
+[17:09:21] q07 structured @ 32 GiB
+[17:13:37]     restarted: stop 143.3s, start 94.5s, ready +18.2s; ey7u8q4=26.4.1.2509 up 41s, i32bxyr=26.6.1.2292 up 41s, zq4czmt=26.4.1.2509 up 41s
+[17:13:40]     run 1 on ey7u8q4: ok client=0.6238s
+[17:13:41]     run 2 on ey7u8q4: ok client=0.3725s
+[17:13:41]     run 3 on ey7u8q4: ok client=0.1702s
+[17:13:41]     run 4 on ey7u8q4: ok client=0.1686s
+[17:13:41]     run 5 on ey7u8q4: ok client=0.1715s
+[17:13:44]     run 6 on zq4czmt (first on that replica): ok client=0.6442s
+[17:14:02] q07 unstructured @ 32 GiB
+[17:17:56]     restarted: stop 154.0s, start 61.7s, ready +18.2s; ey7u8q4=26.4.1.2509 up 41s, i32bxyr=26.6.1.2292 up 41s, zq4czmt=26.4.1.2509 up 41s
+[17:18:04]     run 1 on ey7u8q4: ok client=5.6757s
+[17:18:06]     run 2 on ey7u8q4: ok client=1.7089s
+[17:18:07]     run 3 on ey7u8q4: ok client=1.684s
+[17:18:09]     run 4 on ey7u8q4: ok client=1.6889s
+[17:18:11]     run 5 on ey7u8q4: ok client=1.6869s
+[17:18:17]     run 6 on zq4czmt (first on that replica): ok client=4.8131s
+[17:18:23] q08 unstructured @ 32 GiB
+[17:22:12]     restarted: stop 154.2s, start 51.2s, ready +23.7s; ey7u8q4=26.4.1.2509 up 42s, i32bxyr=26.6.1.2292 up 41s, zq4czmt=26.4.1.2509 up 42s
+[17:22:15]     run 1 on zq4czmt: ok client=1.3762s
+[17:22:16]     run 2 on zq4czmt: ok client=0.2004s
+[17:22:16]     run 3 on zq4czmt: ok client=0.1967s
+[17:22:16]     run 4 on zq4czmt: ok client=0.1931s
+[17:22:17]     run 5 on zq4czmt: ok client=0.1952s
+[17:22:19]     run 6 on ey7u8q4 (first on that replica): ok client=1.0048s
+[17:22:33] q08 structured @ 32 GiB
+[17:26:28]     restarted: stop 149.3s, start 62.3s, ready +23.6s; ey7u8q4=26.4.1.2509 up 44s, i32bxyr=26.6.1.2292 up 43s, zq4czmt=26.4.1.2509 up 44s
+[17:26:30]     run 1 on zq4czmt: ok client=0.6938s
+[17:26:30]     run 2 on zq4czmt: ok client=0.105s
+[17:26:31]     run 3 on zq4czmt: ok client=0.1049s
+[17:26:31]     run 4 on zq4czmt: ok client=0.1056s
+[17:26:31]     run 5 on zq4czmt: ok client=0.1047s
+[17:26:34]     run 6 on ey7u8q4 (first on that replica): ok client=0.3968s
+[17:26:46] q09 structured @ 32 GiB
+[17:30:56]     restarted: stop 148.8s, start 83.7s, ready +18.0s; ey7u8q4=26.4.1.2509 up 41s, i32bxyr=26.6.1.2292 up 41s, zq4czmt=26.4.1.2509 up 41s
+[17:30:58]     run 1 on ey7u8q4: ok client=0.6252s
+[17:30:59]     run 2 on ey7u8q4: ok client=0.2316s
+[17:30:59]     run 3 on ey7u8q4: ok client=0.2313s
+[17:30:59]     run 4 on ey7u8q4: ok client=0.2537s
+[17:31:00]     run 5 on ey7u8q4: ok client=0.2247s
+[17:31:02]     run 6 on zq4czmt (first on that replica): ok client=0.4799s
+[17:31:11] q09 unstructured @ 32 GiB
+[17:35:15]     restarted: stop 154.3s, start 72.2s, ready +18.2s; ey7u8q4=26.4.1.2509 up 35s, i32bxyr=26.6.1.2292 up 35s, zq4czmt=26.4.1.2509 up 36s
+[17:35:27]     run 1 on ey7u8q4: ok client=10.335s
+[17:35:30]     run 2 on ey7u8q4: ok client=3.4142s
+[17:35:34]     run 3 on ey7u8q4: ok client=3.3996s
+[17:35:37]     run 4 on ey7u8q4: ok client=3.4182s
+[17:35:41]     run 5 on ey7u8q4: ok client=3.4894s
+[17:35:54]     run 6 on zq4czmt (first on that replica): ok client=11.7502s
+[17:35:56] q10 unstructured @ 32 GiB
+[17:39:35]     restarted: stop 160.7s, start 39.7s, ready +17.9s; ey7u8q4=26.4.1.2509 up 37s, i32bxyr=26.6.1.2292 up 36s, zq4czmt=26.4.1.2509 up 36s
+[17:39:38]     run 1 on zq4czmt: ok client=1.0089s
+[17:39:38]     run 2 on zq4czmt: ok client=0.1188s
+[17:39:38]     run 3 on zq4czmt: ok client=0.1218s
+[17:39:38]     run 4 on zq4czmt: ok client=0.1193s
+[17:39:39]     run 5 on zq4czmt: ok client=0.1188s
+[17:39:40]     run 6 on ey7u8q4 (first on that replica): ok client=0.8814s
+[17:39:47] q10 structured @ 32 GiB
+[17:51:06]     restarted: stop 154.5s, start 51.0s, ready +473.9s; i32bxyr=26.6.1.2292 up 494s, iaq5jp0=26.4.1.2509 up 491s, zq4czmt=26.4.1.2509 up 493s
+[17:51:06]     measured replicas changed by the control plane: ['ey7u8q4', 'zq4czmt'] -> ['iaq5jp0', 'zq4czmt']
+[17:51:10]     run 1 on zq4czmt: ok client=1.2003s
+[17:51:10]     run 2 on zq4czmt: ok client=0.1143s
+[17:51:11]     run 3 on zq4czmt: ok client=0.1138s
+[17:51:11]     run 4 on zq4czmt: ok client=0.1129s
+[17:51:11]     run 5 on zq4czmt: ok client=0.1132s
+[17:51:12]     run 6 on iaq5jp0 (first on that replica): ok client=0.9177s
+[17:51:15] done
+BASELINE-EXIT 0

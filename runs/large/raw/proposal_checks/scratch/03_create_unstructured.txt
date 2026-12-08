@@ -1,0 +1,10 @@
+-- 03_create_unstructured | BENCH | replica 4fh94bn | query_id sqlfile-00_scratch_acceptance-03_create_unstructured-d1cec0f3 | run at 2026-12-04T14:23:16Z | ok in 0.27s
+-- CREATE TABLE scratch_stage1.logs_unstructured
+-- (
+--     `Timestamp` DateTime64(9, 'UTC'),
+--     `Line`      String,
+--     INDEX idx_line Line TYPE text(tokenizer = splitByNonAlpha, preprocessor = lower(Line))
+-- )
+-- ENGINE = MergeTree
+-- ORDER BY Timestamp
+

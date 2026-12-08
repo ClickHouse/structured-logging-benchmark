@@ -1,0 +1,18 @@
+{
+ "computed_at": "2026-12-04T16:04:52Z",
+ "set": "native_sample",
+ "rows_of_the_tables": "WHERE Timestamp >= toDateTime64('2025-09-23 00:13:00', 9, 'UTC') AND Timestamp < toDateTime64('2025-09-23 00:14:00', 9, 'UTC')",
+ "variants": {
+  "structured": {
+   "table": "bench.logs_base",
+   "rows": 34393916,
+   "row_fingerprint_sum": 6559636628248984173,
+   "other_fields_fingerprint_sum": 7949464345098503541
+  },
+  "unstructured": {
+   "table": "bench.logs_unstructured",
+   "rows": 34393916,
+   "line_fingerprint_sum": 6145852043097426542
+  }
+ }
+}

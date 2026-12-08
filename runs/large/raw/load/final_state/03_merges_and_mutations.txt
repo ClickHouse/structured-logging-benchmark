@@ -1,0 +1,20 @@
+-- 03_merges_and_mutations | BENCH | replica 4fh94bn | query_id sqlfile-05_final_state-03_merges_and_mutations-67408908 | run at 2026-12-04T17:18:37Z | ok in 0.05s
+-- -- Tables of the system database (the logs of the server) are counted apart: the server writes and merges them
+-- -- all the time, and nothing a client does ends that.
+-- SELECT
+--     (SELECT max(c) FROM (SELECT count() AS c FROM clusterAllReplicas('default', system.parts)
+--                          WHERE active AND database NOT IN ('system', 'INFORMATION_SCHEMA', 'information_schema')
+--                          GROUP BY hostName(), database, table)) AS most_active_parts_of_any_table,
+--     (SELECT count() FROM clusterAllReplicas('default', system.merges) WHERE database != 'system') AS merges_and_mutations_running,
+--     (SELECT count() FROM clusterAllReplicas('default', system.mutations) WHERE database != 'system' AND NOT is_done) AS mutations_not_done,
+--     (SELECT count() FROM system.mutations WHERE database != 'system') AS mutations_recorded,
+--     (SELECT count() FROM clusterAllReplicas('default', system.merges) WHERE database = 'system') AS merges_of_system_tables_running
+-- FORMAT Vertical
+
+Row 1:
+──────
+most_active_parts_of_any_table:  1
+merges_and_mutations_running:    0
+mutations_not_done:              0
+mutations_recorded:              9
+merges_of_system_tables_running: 1

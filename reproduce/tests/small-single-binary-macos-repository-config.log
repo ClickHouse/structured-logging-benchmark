@@ -1,0 +1,81 @@
+note: CLICKHOUSE_PASSWORD is not set; connecting with an empty password
+[23:57:41] dataset small; server 26.6.1.141; results in reproduce/results/small-oss-macos-repo-config
+[23:57:41] create: create_logs_unstructured
+[23:57:41] create: create_logs_structured
+[23:57:57] load: logs_structured file 1/17 (703,437 rows) done, 16s elapsed
+[00:00:48] load: logs_structured file 2/17 (4,350,577 rows) done, 187s elapsed
+[00:02:33] load: logs_structured file 3/17 (4,376,717 rows) done, 292s elapsed
+[00:04:05] load: logs_structured file 4/17 (4,432,594 rows) done, 383s elapsed
+[00:04:32] load: logs_structured file 5/17 (4,434,553 rows) done, 411s elapsed
+[00:05:03] load: logs_structured file 6/17 (4,417,910 rows) done, 442s elapsed
+[00:05:34] load: logs_structured file 7/17 (4,277,411 rows) done, 473s elapsed
+[00:06:13] load: logs_structured file 8/17 (4,261,900 rows) done, 512s elapsed
+[00:06:49] load: logs_structured file 9/17 (3,831,100 rows) done, 547s elapsed
+[00:07:59] load: logs_structured file 10/17 (4,160,981 rows) done, 618s elapsed
+[00:09:05] load: logs_structured file 11/17 (4,227,510 rows) done, 684s elapsed
+[00:09:41] load: logs_structured file 12/17 (4,267,593 rows) done, 720s elapsed
+[00:10:19] load: logs_structured file 13/17 (4,220,132 rows) done, 758s elapsed
+[00:11:01] load: logs_structured file 14/17 (4,245,623 rows) done, 799s elapsed
+[00:11:53] load: logs_structured file 15/17 (4,199,963 rows) done, 852s elapsed
+[00:12:26] load: logs_structured file 16/17 (4,140,328 rows) done, 885s elapsed
+[00:12:48] load: logs_structured file 17/17 (3,501,275 rows) done, 907s elapsed
+[00:13:48] load: logs_structured: 11 parts, 0 merges running
+[00:15:29] load: logs_structured holds 68,049,604 rows in one part (merged after a further 161s)
+[00:15:41] load: logs_unstructured file 1/17 (703,437 rows) done, 12s elapsed
+[00:17:24] load: logs_unstructured file 2/17 (4,350,577 rows) done, 115s elapsed
+[00:18:12] load: logs_unstructured file 3/17 (4,376,717 rows) done, 163s elapsed
+[00:18:56] load: logs_unstructured file 4/17 (4,432,594 rows) done, 207s elapsed
+[00:19:54] load: logs_unstructured file 5/17 (4,434,553 rows) done, 265s elapsed
+[00:20:21] load: logs_unstructured file 6/17 (4,417,910 rows) done, 292s elapsed
+[00:20:50] load: logs_unstructured file 7/17 (4,277,411 rows) done, 321s elapsed
+[00:21:23] load: logs_unstructured file 8/17 (4,261,900 rows) done, 354s elapsed
+[00:22:01] load: logs_unstructured file 9/17 (3,831,100 rows) done, 392s elapsed
+[00:23:19] load: logs_unstructured file 10/17 (4,160,981 rows) done, 470s elapsed
+[00:24:53] load: logs_unstructured file 11/17 (4,227,510 rows) done, 564s elapsed
+[00:28:42] load: logs_unstructured file 12/17 (4,267,593 rows) done, 793s elapsed
+[00:29:33] load: logs_unstructured file 13/17 (4,220,132 rows) done, 844s elapsed
+[00:30:02] load: logs_unstructured file 14/17 (4,245,623 rows) done, 873s elapsed
+[00:30:31] load: logs_unstructured file 15/17 (4,199,963 rows) done, 902s elapsed
+[00:31:12] load: logs_unstructured file 16/17 (4,140,328 rows) done, 943s elapsed
+[00:31:36] load: logs_unstructured file 17/17 (3,501,275 rows) done, 967s elapsed
+[00:31:36] load: logs_unstructured: 11 parts, 1 merges running (furthest at 2%)
+[00:33:56] load: logs_unstructured holds 68,049,604 rows in one part (merged after a further 140s)
+[00:34:25] verify: structured_fingerprint: OK {"rows": 68049604, "row_fingerprint_sum": 2253142784097013366, "other_fields_fingerprint_sum": 5274597358233123081}
+[00:34:25] verify: unstructured_round_trip: OK {"rows": 68049604, "unparsed_lines": 0, "row_fingerprint_sum": 2253142784097013366, "other_fields_fingerprint_sum": 5274597358233123081}
+[00:34:28] validate: q01 EQUIVALENT rows=3572
+[00:34:29] validate: q02 EQUIVALENT rows=1369
+[00:34:31] validate: q03 EQUIVALENT rows=19
+[00:34:31] validate: q04 EQUIVALENT rows=9
+[00:34:33] validate: q05 EQUIVALENT rows=48
+[00:34:33] validate: q06 EQUIVALENT rows=100
+[00:34:34] validate: q07 EQUIVALENT rows=864
+[00:34:34] validate: q08 EQUIVALENT rows=120
+[00:34:37] validate: q09 EQUIVALENT rows=15
+[00:34:37] validate: q10 EQUIVALENT rows=14
+[00:34:37] bench: row counts verified (68,049,604 in both tables)
+[00:34:40] bench: q01 structured    first 388 ms, fastest later 362 ms (cache statements accepted: 13/13)
+[00:34:51] bench: q01 unstructured  first 2076 ms, fastest later 1979 ms (cache statements accepted: 13/13)
+[00:35:00] bench: q02 unstructured  first 2823 ms, fastest later 958 ms (cache statements accepted: 13/13)
+[00:35:02] bench: q02 structured    first 365 ms, fastest later 217 ms (cache statements accepted: 13/13)
+[00:35:04] bench: q03 structured    first 143 ms, fastest later 120 ms (cache statements accepted: 13/13)
+[00:35:11] bench: q03 unstructured  first 1091 ms, fastest later 1082 ms (cache statements accepted: 13/13)
+[00:35:13] bench: q04 unstructured  first 205 ms, fastest later 179 ms (cache statements accepted: 13/13)
+[00:35:14] bench: q04 structured    first 36 ms, fastest later 15 ms (cache statements accepted: 13/13)
+[00:35:15] bench: q05 structured    first 147 ms, fastest later 19 ms (cache statements accepted: 13/13)
+[00:35:18] bench: q05 unstructured  first 1351 ms, fastest later 155 ms (cache statements accepted: 13/13)
+[00:35:19] bench: q06 unstructured  first 17 ms, fastest later 14 ms (cache statements accepted: 13/13)
+[00:35:20] bench: q06 structured    first 9 ms, fastest later 2 ms (cache statements accepted: 13/13)
+[00:35:22] bench: q07 structured    first 73 ms, fastest later 61 ms (cache statements accepted: 13/13)
+[00:35:28] bench: q07 unstructured  first 909 ms, fastest later 919 ms (cache statements accepted: 13/13)
+[00:35:29] bench: q08 unstructured  first 95 ms, fastest later 69 ms (cache statements accepted: 13/13)
+[00:35:30] bench: q08 structured    first 51 ms, fastest later 11 ms (cache statements accepted: 13/13)
+[00:35:32] bench: q09 structured    first 152 ms, fastest later 125 ms (cache statements accepted: 13/13)
+[00:35:45] bench: q09 unstructured  first 2163 ms, fastest later 2322 ms (cache statements accepted: 13/13)
+[00:35:46] bench: q10 unstructured  first 10 ms, fastest later 7 ms (cache statements accepted: 13/13)
+[00:35:47] bench: q10 structured    first 202 ms, fastest later 6 ms (cache statements accepted: 13/13)
+[00:35:48] storage: logs_structured: columns 2,168 MiB, on disk 3,892 MiB
+[00:35:48] storage: logs_unstructured: columns 2,781 MiB, on disk 6,672 MiB
+[00:35:48] result: hot (fastest of runs 2 to 5): the structured table is 7.05x faster, geometric mean over 10 queries, range 1.17x to 18.58x. Published run: 7.43x
+[00:35:48] result: cold (first run after the caches were emptied): the structured table is 3.72x faster, geometric mean over 10 queries, range 0.05x to 14.23x. Published run: 3.82x
+[00:35:48] result: the published cold figure is the first run after a restart of the service; yours is not (see reproduce/README.md)
+[00:35:48] report: open reproduce/results/small-oss-macos-repo-config/index.html

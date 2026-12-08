@@ -1,0 +1,21 @@
+-- 02_create_logs_base | BENCH | replica zq4czmt | query_id sqlfile-01_base_snapshot-02_create_logs_base-69083f38 | run at 2026-12-03T12:42:56Z | ok in 0.28s
+-- CREATE TABLE IF NOT EXISTS bench.logs_base
+-- (
+--     `Timestamp`      DateTime64(9, 'UTC'),
+--     `ServiceName`    LowCardinality(String),
+--     `SeverityText`   LowCardinality(String),
+--     `TraceId`        String,
+--     `K8sNamespace`   LowCardinality(String),
+--     `K8sNodeName`    LowCardinality(String),
+--     `K8sPodName`     LowCardinality(String),
+--     `UrlPath`        String,
+--     `UserAgent`      LowCardinality(String),
+--     `HttpMethod`     LowCardinality(String),
+--     `HttpStatusCode` UInt16,
+--     `DurationMs`     UInt32,
+--     `BytesSent`      UInt64,
+--     `Body`           String
+-- )
+-- ENGINE = MergeTree
+-- ORDER BY Timestamp
+

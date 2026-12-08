@@ -1,0 +1,1 @@
+{"meta": [{"name": "Timestamp", "type": "DateTime64(9, 'UTC')"}, {"name": "service", "type": "String"}, {"name": "severity", "type": "String"}, {"name": "body", "type": "String"}], "data": []}

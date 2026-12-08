@@ -1,0 +1,30 @@
+-- 15_resource_dimensions_by_service | BENCH | replica any | query_id sqlfile-00_source_inspection-15_resource_dimensions_by_service-862fc156 | run at 2026-12-04T13:56:30Z | ok in 119.44s
+-- SELECT ServiceName, count() AS rows,
+--        countIf(ResourceAttributes['k8s.namespace.name'] != '') AS rows_with_namespace,
+--        countIf(ResourceAttributes['k8s.node.name'] != '') AS rows_with_node,
+--        countIf(ResourceAttributes['k8s.pod.name'] != '') AS rows_with_pod,
+--        arraySort(groupUniqArray(ResourceAttributes['k8s.namespace.name'])) AS namespaces,
+--        uniqExact(ResourceAttributes['k8s.node.name']) AS nodes, uniqExact(ResourceAttributes['k8s.pod.name']) AS pods,
+--        uniqExact(ResourceAttributes['service.version']) AS service_versions,
+--        arraySort(groupUniqArray(ResourceAttributes['telemetry.sdk.language'])) AS sdk_languages
+-- FROM otel.otel_logs WHERE Timestamp < '2025-09-23 00:29:24' GROUP BY ServiceName ORDER BY rows DESC
+-- FORMAT TSVWithNames
+
+ServiceName	rows	rows_with_namespace	rows_with_node	rows_with_pod	namespaces	nodes	pods	service_versions	sdk_languages
+cart	428628314	428628314	428628314	428628314	['otel-demo']	26	56	2	['','dotnet']
+frontend	292296872	265243366	265243366	265243366	['','otel-demo']	28	131	2	['','nodejs']
+email	88713231	88713231	88713231	88713231	['otel-demo']	27	59	1	['']
+recommendation	50513367	50513367	50513367	50513367	['otel-demo']	25	68	2	['','python']
+payment	37232227	37232227	37232227	37232227	['otel-demo']	25	54	2	['','nodejs']
+shipping	28033651	28033651	28033651	28033651	['otel-demo']	26	36	1	['']
+checkout	27085915	27085915	27085915	27085915	['otel-demo']	27	74	1	['']
+quote	25942926	25942926	25942926	25942926	['otel-demo']	27	38	2	['','php']
+currency	16532139	16532139	16532139	16532139	['otel-demo']	27	71	2	['','cpp']
+fraud-detection	1622549	1622549	1622549	1622549	['otel-demo']	20	26	2	['','java']
+kafka	1035085	1035085	1035085	1035085	['otel-demo']	27	56	2	['','java']
+accounting	962853	962853	962853	962853	['otel-demo']	10	10	2	['','dotnet']
+	651765	651765	649453	649453	['cert-manager','default','gke-managed-cim','gmp-system','kube-system','otel-demo']	28	230	1	['']
+ad	520502	520502	520502	520502	['otel-demo']	26	37	2	['','java']
+product-catalog	184477	184477	184477	184477	['otel-demo']	26	73	1	['']
+valkey-cart	22867	22867	22867	22867	['otel-demo']	20	25	1	['']
+load-generator	261	261	261	261	['otel-demo']	13	13	1	['python']

@@ -1,0 +1,19 @@
+-- 28_trace_candidates | BENCH | replica any | query_id sqlfile-00_source_inspection-28_trace_candidates-b975d70d | run at 2026-12-04T14:08:09Z | ok in 7.84s
+-- SELECT TraceId, count() AS lines, uniqExact(ServiceName) AS services, arraySort(groupUniqArray(ServiceName)) AS service_list,
+--        min(Timestamp) AS first_ts, max(Timestamp) AS last_ts, countIf(SeverityText = 'error') AS errors
+-- FROM otel.otel_logs
+-- WHERE Timestamp >= '2025-09-23 00:20:00' AND Timestamp < '2025-09-23 00:20:10' AND TraceId != ''
+-- GROUP BY TraceId HAVING errors > 0 ORDER BY services DESC, lines DESC, TraceId LIMIT 10
+-- FORMAT TSVWithNames
+
+TraceId	lines	services	service_list	first_ts	last_ts	errors
+00480495dbe6561dc1e5474c155811a6	13	5	['cart','currency','frontend','payment','quote']	2025-09-23 00:20:08.275000000	2025-09-23 00:20:08.521000000	4
+00cac473789a2d3a4bdb8752da625e38	13	5	['cart','currency','frontend','payment','quote']	2025-09-23 00:20:05.694000000	2025-09-23 00:20:06.281000000	4
+01394e5993afd2c3c9d34c20a9c0dca6	13	5	['cart','currency','frontend','payment','quote']	2025-09-23 00:20:09.723000000	2025-09-23 00:20:09.848000000	4
+013ddc27237154ce07703adbbf5f142a	13	5	['cart','currency','frontend','payment','quote']	2025-09-23 00:20:08.000000000	2025-09-23 00:20:08.152000000	4
+019a0d08c21366246f2d81138d4bfc80	13	5	['cart','currency','frontend','payment','quote']	2025-09-23 00:20:09.390000000	2025-09-23 00:20:09.481000000	4
+01cd52531216c917aa9f3680c004a27b	13	5	['cart','currency','frontend','payment','quote']	2025-09-23 00:20:01.951000000	2025-09-23 00:20:03.940000000	4
+02204aa16079d69fe68b173b2fb4d9cc	13	5	['cart','currency','frontend','payment','quote']	2025-09-23 00:20:08.018000000	2025-09-23 00:20:08.365000000	4
+02967008da35035b274dc46945d7d668	13	5	['cart','currency','frontend','payment','quote']	2025-09-23 00:20:01.002000000	2025-09-23 00:20:01.107000000	4
+02df5fddb36fdbfec5143416197841f1	13	5	['cart','currency','frontend','payment','quote']	2025-09-23 00:20:00.854000000	2025-09-23 00:20:00.955000000	4
+02f26d92c4465f487f797e34414fb012	13	5	['cart','currency','frontend','payment','quote']	2025-09-23 00:20:08.493000000	2025-09-23 00:20:09.078000000	4

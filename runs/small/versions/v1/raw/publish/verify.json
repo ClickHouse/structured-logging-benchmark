@@ -1,0 +1,139 @@
+{
+ "verified_at": "2026-12-03T18:08:55Z",
+ "base_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark",
+ "variants": {
+  "structured": {
+   "files": 17,
+   "rows_per_file": {
+    "structured/logs_structured_00.parquet": 703437,
+    "structured/logs_structured_01.parquet": 4350577,
+    "structured/logs_structured_02.parquet": 4376717,
+    "structured/logs_structured_03.parquet": 4432594,
+    "structured/logs_structured_04.parquet": 4434553,
+    "structured/logs_structured_05.parquet": 4417910,
+    "structured/logs_structured_06.parquet": 4277411,
+    "structured/logs_structured_07.parquet": 4261900,
+    "structured/logs_structured_08.parquet": 3831100,
+    "structured/logs_structured_09.parquet": 4160981,
+    "structured/logs_structured_10.parquet": 4227510,
+    "structured/logs_structured_11.parquet": 4267593,
+    "structured/logs_structured_12.parquet": 4220132,
+    "structured/logs_structured_13.parquet": 4245623,
+    "structured/logs_structured_14.parquet": 4199963,
+    "structured/logs_structured_15.parquet": 4140328,
+    "structured/logs_structured_16.parquet": 3501275
+   },
+   "published": {
+    "rows": 68049604,
+    "row_fingerprint_sum": 2253142784097013366,
+    "other_fields_fingerprint_sum": 5274597358233123081
+   },
+   "table": {
+    "rows": 68049604,
+    "row_fingerprint_sum": 2253142784097013366,
+    "other_fields_fingerprint_sum": 5274597358233123081
+   },
+   "identical": true,
+   "parquet_schema_as_read_by_clickhouse": [
+    {
+     "name": "Timestamp",
+     "type": "DateTime64(9, 'UTC')"
+    },
+    {
+     "name": "ServiceName",
+     "type": "String"
+    },
+    {
+     "name": "SeverityText",
+     "type": "String"
+    },
+    {
+     "name": "TraceId",
+     "type": "String"
+    },
+    {
+     "name": "K8sNamespace",
+     "type": "String"
+    },
+    {
+     "name": "K8sNodeName",
+     "type": "String"
+    },
+    {
+     "name": "K8sPodName",
+     "type": "String"
+    },
+    {
+     "name": "UrlPath",
+     "type": "String"
+    },
+    {
+     "name": "UserAgent",
+     "type": "String"
+    },
+    {
+     "name": "HttpMethod",
+     "type": "String"
+    },
+    {
+     "name": "HttpStatusCode",
+     "type": "UInt16"
+    },
+    {
+     "name": "DurationMs",
+     "type": "UInt32"
+    },
+    {
+     "name": "BytesSent",
+     "type": "UInt64"
+    },
+    {
+     "name": "Body",
+     "type": "String"
+    }
+   ]
+  },
+  "unstructured": {
+   "files": 17,
+   "rows_per_file": {
+    "unstructured/logs_unstructured_00.parquet": 703437,
+    "unstructured/logs_unstructured_01.parquet": 4350577,
+    "unstructured/logs_unstructured_02.parquet": 4376717,
+    "unstructured/logs_unstructured_03.parquet": 4432594,
+    "unstructured/logs_unstructured_04.parquet": 4434553,
+    "unstructured/logs_unstructured_05.parquet": 4417910,
+    "unstructured/logs_unstructured_06.parquet": 4277411,
+    "unstructured/logs_unstructured_07.parquet": 4261900,
+    "unstructured/logs_unstructured_08.parquet": 3831100,
+    "unstructured/logs_unstructured_09.parquet": 4160981,
+    "unstructured/logs_unstructured_10.parquet": 4227510,
+    "unstructured/logs_unstructured_11.parquet": 4267593,
+    "unstructured/logs_unstructured_12.parquet": 4220132,
+    "unstructured/logs_unstructured_13.parquet": 4245623,
+    "unstructured/logs_unstructured_14.parquet": 4199963,
+    "unstructured/logs_unstructured_15.parquet": 4140328,
+    "unstructured/logs_unstructured_16.parquet": 3501275
+   },
+   "published": {
+    "rows": 68049604,
+    "line_fingerprint_sum": 897006547912413107
+   },
+   "table": {
+    "rows": 68049604,
+    "line_fingerprint_sum": 897006547912413107
+   },
+   "identical": true,
+   "parquet_schema_as_read_by_clickhouse": [
+    {
+     "name": "Timestamp",
+     "type": "DateTime64(9, 'UTC')"
+    },
+    {
+     "name": "Line",
+     "type": "String"
+    }
+   ]
+  }
+ },
+ "ok": true
+}

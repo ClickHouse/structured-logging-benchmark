@@ -1,0 +1,10 @@
+2026-12-04T16:04:29Z 6 files to write on 3 replica(s); 0 already written
+native_sample/structured/logs_structured_00.native.zst: 11,882,457 rows in 10.4s on 4fh94bn
+native_sample/unstructured/logs_unstructured_00.native.zst: 11,882,457 rows in 10.8s on mxke3jv
+native_sample/structured/logs_structured_01.native.zst: 11,011,202 rows in 12.5s on uj212n6
+native_sample/unstructured/logs_unstructured_01.native.zst: 11,011,202 rows in 7.9s on 4fh94bn
+native_sample/unstructured/logs_unstructured_02.native.zst: 11,500,257 rows in 8.8s on uj212n6
+native_sample/structured/logs_structured_02.native.zst: 11,500,257 rows in 10.9s on mxke3jv
+structured: 34,393,916 rows exported in 3 files; table {'rows': 34393916, 'row_fingerprint_sum': 6559636628248984173, 'other_fields_fingerprint_sum': 7949464345098503541}
+unstructured: 34,393,916 rows exported in 3 files; table {'rows': 34393916, 'line_fingerprint_sum': 6145852043097426542}
+2026-12-04T16:04:53Z export complete; fingerprints of the tables in tables.json

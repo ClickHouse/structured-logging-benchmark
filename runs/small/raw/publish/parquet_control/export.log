@@ -1,0 +1,36 @@
+tmp/parquet_arrival_order/structured/logs_structured_00.parquet: 703,437 rows in 1.7s
+tmp/parquet_arrival_order/structured/logs_structured_01.parquet: 4,350,577 rows in 3.5s
+tmp/parquet_arrival_order/structured/logs_structured_02.parquet: 4,376,717 rows in 3.0s
+tmp/parquet_arrival_order/structured/logs_structured_03.parquet: 4,432,594 rows in 3.1s
+tmp/parquet_arrival_order/structured/logs_structured_04.parquet: 4,434,553 rows in 3.2s
+tmp/parquet_arrival_order/structured/logs_structured_05.parquet: 4,417,910 rows in 3.2s
+tmp/parquet_arrival_order/structured/logs_structured_06.parquet: 4,277,411 rows in 3.1s
+tmp/parquet_arrival_order/structured/logs_structured_07.parquet: 4,261,900 rows in 3.5s
+tmp/parquet_arrival_order/structured/logs_structured_08.parquet: 3,831,100 rows in 5.6s
+tmp/parquet_arrival_order/structured/logs_structured_09.parquet: 4,160,981 rows in 3.3s
+tmp/parquet_arrival_order/structured/logs_structured_10.parquet: 4,227,510 rows in 4.2s
+tmp/parquet_arrival_order/structured/logs_structured_11.parquet: 4,267,593 rows in 3.2s
+tmp/parquet_arrival_order/structured/logs_structured_12.parquet: 4,220,132 rows in 3.2s
+tmp/parquet_arrival_order/structured/logs_structured_13.parquet: 4,245,623 rows in 3.1s
+tmp/parquet_arrival_order/structured/logs_structured_14.parquet: 4,199,963 rows in 3.0s
+tmp/parquet_arrival_order/structured/logs_structured_15.parquet: 4,140,328 rows in 3.9s
+tmp/parquet_arrival_order/structured/logs_structured_16.parquet: 3,501,275 rows in 2.9s
+structured: 68,049,604 rows exported
+tmp/parquet_arrival_order/unstructured/logs_unstructured_00.parquet: 703,437 rows in 1.8s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_01.parquet: 4,350,577 rows in 3.2s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_02.parquet: 4,376,717 rows in 3.9s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_03.parquet: 4,432,594 rows in 3.7s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_04.parquet: 4,434,553 rows in 3.9s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_05.parquet: 4,417,910 rows in 3.2s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_06.parquet: 4,277,411 rows in 3.2s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_07.parquet: 4,261,900 rows in 3.7s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_08.parquet: 3,831,100 rows in 2.8s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_09.parquet: 4,160,981 rows in 3.1s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_10.parquet: 4,227,510 rows in 3.1s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_11.parquet: 4,267,593 rows in 3.1s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_12.parquet: 4,220,132 rows in 3.2s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_13.parquet: 4,245,623 rows in 3.1s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_14.parquet: 4,199,963 rows in 3.2s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_15.parquet: 4,140,328 rows in 4.0s
+tmp/parquet_arrival_order/unstructured/logs_unstructured_16.parquet: 3,501,275 rows in 3.0s
+unstructured: 68,049,604 rows exported

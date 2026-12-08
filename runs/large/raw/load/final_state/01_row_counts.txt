@@ -1,0 +1,14 @@
+-- 01_row_counts | BENCH | replica 4fh94bn | query_id sqlfile-05_final_state-01_row_counts-dedb3a31 | run at 2026-12-04T17:18:37Z | ok in 0.01s
+-- SELECT
+--     (SELECT count() FROM otel.otel_logs) AS otel_logs,
+--     (SELECT count() FROM bench.logs_base) AS logs_base,
+--     (SELECT count() FROM bench.logs_structured) AS logs_structured,
+--     (SELECT count() FROM bench.logs_unstructured) AS logs_unstructured
+-- FORMAT Vertical
+
+Row 1:
+──────
+otel_logs:         1020462846 -- 1.02 billion
+logs_base:         999979001 -- 999.98 million
+logs_structured:   999979001 -- 999.98 million
+logs_unstructured: 999979001 -- 999.98 million

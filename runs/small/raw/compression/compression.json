@@ -1,0 +1,714 @@
+{
+ "measured_at": "2026-12-03T15:23:21Z",
+ "replicas": [
+  {
+   "uptime_s": 9955,
+   "version": "26.6.1.2292",
+   "cgroup_mem_bytes": 34359738368,
+   "cgroup_cpu": 8,
+   "merges": 0,
+   "mutations": 0,
+   "replica": "1yshddl"
+  },
+  {
+   "uptime_s": 9955,
+   "version": "26.4.1.2509",
+   "cgroup_mem_bytes": 34359738368,
+   "cgroup_cpu": 8,
+   "merges": 0,
+   "mutations": 0,
+   "replica": "vb0c1tk"
+  },
+  {
+   "uptime_s": 9955,
+   "version": "26.4.1.2509",
+   "cgroup_mem_bytes": 34359738368,
+   "cgroup_cpu": 8,
+   "merges": 1,
+   "mutations": 0,
+   "replica": "zq4czmt"
+  }
+ ],
+ "merges_running": 1,
+ "storage": [
+  {
+   "name": "default",
+   "type": "Local",
+   "object_storage_type": "None",
+   "is_remote": 0
+  },
+  {
+   "name": "diskPlainRewritableForSystemTables",
+   "type": "ObjectStorage",
+   "object_storage_type": "S3",
+   "is_remote": 1
+  },
+  {
+   "name": "diskPlainRewritableForSystemTablesWithCache",
+   "type": "ObjectStorage",
+   "object_storage_type": "S3",
+   "is_remote": 1
+  },
+  {
+   "name": "remoteSettingsDisk",
+   "type": "ObjectStorage",
+   "object_storage_type": "S3",
+   "is_remote": 1
+  },
+  {
+   "name": "s3WithKeeperDisk",
+   "type": "ObjectStorage",
+   "object_storage_type": "S3",
+   "is_remote": 1
+  },
+  {
+   "name": "s3WithKeeperDiskWithCache",
+   "type": "ObjectStorage",
+   "object_storage_type": "S3",
+   "is_remote": 1
+  },
+  {
+   "name": "s3WithKeeperSystemDisk",
+   "type": "ObjectStorage",
+   "object_storage_type": "S3",
+   "is_remote": 1
+  },
+  {
+   "name": "s3disk",
+   "type": "ObjectStorage",
+   "object_storage_type": "S3",
+   "is_remote": 1
+  },
+  {
+   "name": "s3diskForSampleData",
+   "type": "ObjectStorage",
+   "object_storage_type": "S3",
+   "is_remote": 1
+  },
+  {
+   "name": "s3diskWithCache",
+   "type": "ObjectStorage",
+   "object_storage_type": "S3",
+   "is_remote": 1
+  }
+ ],
+ "tables": {
+  "bench.logs_unstructured": {
+   "table": "bench.logs_unstructured",
+   "engine": "SharedMergeTree",
+   "sorting_key": "Timestamp",
+   "primary_key": "Timestamp",
+   "partition_key": "",
+   "create_table": "CREATE TABLE bench.logs_unstructured\n(\n    `Timestamp` DateTime64(9, 'UTC'),\n    `Line` String,\n    INDEX idx_line Line TYPE text(tokenizer = splitByNonAlpha, preprocessor = lower(Line)) GRANULARITY 100000000\n)\nENGINE = SharedMergeTree('/clickhouse/tables/{uuid}/{shard}', '{replica}')\nORDER BY Timestamp\nSETTINGS index_granularity = 8192",
+   "part": {
+    "active_parts": 1,
+    "rows": 68049604,
+    "bytes_on_disk": 7001486739,
+    "data_compressed_bytes": 2920893636,
+    "data_uncompressed_bytes": 30003874739,
+    "marks_bytes": 105000,
+    "primary_key_bytes_on_disk": 58005,
+    "skip_index_compressed_bytes": 4080046399,
+    "skip_index_uncompressed_bytes": 4091239057,
+    "skip_index_marks_bytes": 150,
+    "part_types": [
+     "Wide"
+    ],
+    "max_level": 3,
+    "disks": [
+     "s3WithKeeperDiskWithCache"
+    ]
+   },
+   "columns": [
+    {
+     "column": "Line",
+     "type": "String",
+     "codec": "",
+     "compressed_bytes": 2707116843,
+     "uncompressed_bytes": 28370684243,
+     "marks_bytes": 49032,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "Timestamp",
+     "type": "DateTime64(9, 'UTC')",
+     "codec": "",
+     "compressed_bytes": 208424889,
+     "uncompressed_bytes": 544396832,
+     "marks_bytes": 22171,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "_block_offset",
+     "type": "UInt64",
+     "codec": "",
+     "compressed_bytes": 2727076,
+     "uncompressed_bytes": 544396832,
+     "marks_bytes": 17092,
+     "default_kind": "",
+     "system_column": true
+    },
+    {
+     "column": "_block_number",
+     "type": "UInt64",
+     "codec": "",
+     "compressed_bytes": 2624828,
+     "uncompressed_bytes": 544396832,
+     "marks_bytes": 16705,
+     "default_kind": "",
+     "system_column": true
+    }
+   ],
+   "indexes": [
+    {
+     "name": "idx_line",
+     "type": "text(tokenizer = splitByNonAlpha, preprocessor = lower(Line))",
+     "expr": "Line",
+     "granularity": 100000000,
+     "compressed_bytes": 4080046399,
+     "uncompressed_bytes": 4091239057,
+     "marks_bytes": 150
+    }
+   ],
+   "derived": {
+    "user_columns_compressed_bytes": 2915541732,
+    "user_columns_uncompressed_bytes": 28915081075,
+    "system_columns_compressed_bytes": 5351904,
+    "system_columns_uncompressed_bytes": 1088793664,
+    "skip_index_bytes_on_disk": 4080046549,
+    "user_columns_ratio": 9.917567208055315,
+    "user_columns_compressed_bytes_per_row": 42.84436000538666,
+    "bytes_on_disk_per_row": 102.88798651936314,
+    "raw_log_bytes_over_user_columns_compressed": 9.754185143318676,
+    "raw_log_bytes_over_bytes_on_disk": 4.061813570050668
+   },
+   "per_replica": [
+    {
+     "active_parts": 1,
+     "rows": 68049604,
+     "bytes_on_disk": 7001486739,
+     "part_names": [
+      "all_0_107_3"
+     ],
+     "replica": "1yshddl"
+    },
+    {
+     "active_parts": 1,
+     "rows": 68049604,
+     "bytes_on_disk": 7001486739,
+     "part_names": [
+      "all_0_107_3"
+     ],
+     "replica": "vb0c1tk"
+    },
+    {
+     "active_parts": 1,
+     "rows": 68049604,
+     "bytes_on_disk": 7001486739,
+     "part_names": [
+      "all_0_107_3"
+     ],
+     "replica": "zq4czmt"
+    }
+   ]
+  },
+  "bench.logs_structured": {
+   "table": "bench.logs_structured",
+   "engine": "SharedMergeTree",
+   "sorting_key": "ServiceName, SeverityText, Timestamp",
+   "primary_key": "ServiceName, SeverityText, Timestamp",
+   "partition_key": "",
+   "create_table": "CREATE TABLE bench.logs_structured\n(\n    `Timestamp` DateTime64(9, 'UTC') CODEC(Delta(8), ZSTD(1)),\n    `ServiceName` LowCardinality(String) CODEC(ZSTD(1)),\n    `SeverityText` LowCardinality(String) CODEC(ZSTD(1)),\n    `TraceId` String CODEC(ZSTD(1)),\n    `K8sNamespace` LowCardinality(String) CODEC(ZSTD(1)),\n    `K8sNodeName` LowCardinality(String) CODEC(ZSTD(1)),\n    `K8sPodName` LowCardinality(String) CODEC(ZSTD(1)),\n    `UrlPath` LowCardinality(String) CODEC(ZSTD(1)),\n    `UserAgent` LowCardinality(String) CODEC(ZSTD(1)),\n    `HttpMethod` LowCardinality(String) CODEC(ZSTD(1)),\n    `HttpStatusCode` UInt16 CODEC(ZSTD(1)),\n    `DurationMs` UInt32 CODEC(T64, ZSTD(1)),\n    `BytesSent` UInt64 CODEC(T64, ZSTD(1)),\n    `Body` String CODEC(ZSTD(6)),\n    INDEX idx_body Body TYPE text(tokenizer = splitByNonAlpha, preprocessor = lower(Body)) GRANULARITY 100000000,\n    INDEX idx_duration DurationMs TYPE minmax GRANULARITY 1,\n    INDEX idx_status HttpStatusCode TYPE minmax GRANULARITY 1\n)\nENGINE = SharedMergeTree('/clickhouse/tables/{uuid}/{shard}', '{replica}')\nORDER BY (ServiceName, SeverityText, Timestamp)\nSETTINGS index_granularity = 8192",
+   "part": {
+    "active_parts": 1,
+    "rows": 68049604,
+    "bytes_on_disk": 4086421453,
+    "data_compressed_bytes": 2278553262,
+    "data_uncompressed_bytes": 24646818189,
+    "marks_bytes": 222343,
+    "primary_key_bytes_on_disk": 45987,
+    "skip_index_compressed_bytes": 1806807908,
+    "skip_index_uncompressed_bytes": 1829336150,
+    "skip_index_marks_bytes": 14136,
+    "part_types": [
+     "Wide"
+    ],
+    "max_level": 3,
+    "disks": [
+     "s3WithKeeperDiskWithCache"
+    ]
+   },
+   "columns": [
+    {
+     "column": "Body",
+     "type": "String",
+     "codec": "CODEC(ZSTD(6))",
+     "compressed_bytes": 1589140451,
+     "uncompressed_bytes": 19851915435,
+     "marks_bytes": 42492,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "TraceId",
+     "type": "String",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 420971541,
+     "uncompressed_bytes": 1603389376,
+     "marks_bytes": 28312,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "Timestamp",
+     "type": "DateTime64(9, 'UTC')",
+     "codec": "CODEC(Delta(8), ZSTD(1))",
+     "compressed_bytes": 208052192,
+     "uncompressed_bytes": 544396832,
+     "marks_bytes": 22154,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "DurationMs",
+     "type": "UInt32",
+     "codec": "CODEC(T64, ZSTD(1))",
+     "compressed_bytes": 17994937,
+     "uncompressed_bytes": 272198416,
+     "marks_bytes": 14312,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "BytesSent",
+     "type": "UInt64",
+     "codec": "CODEC(T64, ZSTD(1))",
+     "compressed_bytes": 17983028,
+     "uncompressed_bytes": 544396832,
+     "marks_bytes": 13707,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "UrlPath",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 11898784,
+     "uncompressed_bytes": 127687647,
+     "marks_bytes": 9285,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "_block_offset",
+     "type": "UInt64",
+     "codec": "",
+     "compressed_bytes": 2876741,
+     "uncompressed_bytes": 544396832,
+     "marks_bytes": 17097,
+     "default_kind": "",
+     "system_column": true
+    },
+    {
+     "column": "_block_number",
+     "type": "UInt64",
+     "codec": "",
+     "compressed_bytes": 2713239,
+     "uncompressed_bytes": 544396832,
+     "marks_bytes": 17081,
+     "default_kind": "",
+     "system_column": true
+    },
+    {
+     "column": "HttpStatusCode",
+     "type": "UInt16",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 2080624,
+     "uncompressed_bytes": 136099208,
+     "marks_bytes": 10700,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "HttpMethod",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 1635871,
+     "uncompressed_bytes": 68314622,
+     "marks_bytes": 7339,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "K8sPodName",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 1352496,
+     "uncompressed_bytes": 68315193,
+     "marks_bytes": 7334,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "K8sNodeName",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 1172505,
+     "uncompressed_bytes": 68314745,
+     "marks_bytes": 7307,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "UserAgent",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 387738,
+     "uncompressed_bytes": 68314750,
+     "marks_bytes": 7249,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "K8sNamespace",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 172381,
+     "uncompressed_bytes": 68314645,
+     "marks_bytes": 7180,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "ServiceName",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 60446,
+     "uncompressed_bytes": 68183489,
+     "marks_bytes": 5397,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "SeverityText",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 60288,
+     "uncompressed_bytes": 68183335,
+     "marks_bytes": 5397,
+     "default_kind": "",
+     "system_column": false
+    }
+   ],
+   "indexes": [
+    {
+     "name": "idx_body",
+     "type": "text(tokenizer = splitByNonAlpha, preprocessor = lower(Body))",
+     "expr": "Body",
+     "granularity": 100000000,
+     "compressed_bytes": 1806802263,
+     "uncompressed_bytes": 1829236466,
+     "marks_bytes": 150
+    },
+    {
+     "name": "idx_duration",
+     "type": "minmax",
+     "expr": "DurationMs",
+     "granularity": 1,
+     "compressed_bytes": 5327,
+     "uncompressed_bytes": 66456,
+     "marks_bytes": 6716
+    },
+    {
+     "name": "idx_status",
+     "type": "minmax",
+     "expr": "HttpStatusCode",
+     "granularity": 1,
+     "compressed_bytes": 318,
+     "uncompressed_bytes": 33228,
+     "marks_bytes": 7270
+    }
+   ],
+   "derived": {
+    "user_columns_compressed_bytes": 2272963282,
+    "user_columns_uncompressed_bytes": 23558024525,
+    "system_columns_compressed_bytes": 5589980,
+    "system_columns_uncompressed_bytes": 1088793664,
+    "skip_index_bytes_on_disk": 1806822044,
+    "user_columns_ratio": 10.364454503757356,
+    "user_columns_compressed_bytes_per_row": 33.40156515826308,
+    "bytes_on_disk_per_row": 60.050627965447084,
+    "raw_log_bytes_over_user_columns_compressed": 12.51174362217436,
+    "raw_log_bytes_over_bytes_on_disk": 6.959324723132027
+   },
+   "per_replica": [
+    {
+     "active_parts": 1,
+     "rows": 68049604,
+     "bytes_on_disk": 4086421453,
+     "part_names": [
+      "all_0_87_3"
+     ],
+     "replica": "1yshddl"
+    },
+    {
+     "active_parts": 1,
+     "rows": 68049604,
+     "bytes_on_disk": 4086421453,
+     "part_names": [
+      "all_0_87_3"
+     ],
+     "replica": "vb0c1tk"
+    },
+    {
+     "active_parts": 1,
+     "rows": 68049604,
+     "bytes_on_disk": 4086421453,
+     "part_names": [
+      "all_0_87_3"
+     ],
+     "replica": "zq4czmt"
+    }
+   ]
+  },
+  "bench.logs_base": {
+   "table": "bench.logs_base",
+   "engine": "SharedMergeTree",
+   "sorting_key": "Timestamp",
+   "primary_key": "Timestamp",
+   "partition_key": "",
+   "create_table": "CREATE TABLE bench.logs_base\n(\n    `Timestamp` DateTime64(9, 'UTC'),\n    `ServiceName` LowCardinality(String),\n    `SeverityText` LowCardinality(String),\n    `TraceId` String,\n    `K8sNamespace` LowCardinality(String),\n    `K8sNodeName` LowCardinality(String),\n    `K8sPodName` LowCardinality(String),\n    `UrlPath` String,\n    `UserAgent` LowCardinality(String),\n    `HttpMethod` LowCardinality(String),\n    `HttpStatusCode` UInt16,\n    `DurationMs` UInt32,\n    `BytesSent` UInt64,\n    `Body` String\n)\nENGINE = SharedMergeTree('/clickhouse/tables/{uuid}/{shard}', '{replica}')\nORDER BY Timestamp\nSETTINGS index_granularity = 8192",
+   "part": {
+    "active_parts": 1,
+    "rows": 68049604,
+    "bytes_on_disk": 3044758116,
+    "data_compressed_bytes": 3043626916,
+    "data_uncompressed_bytes": 25389688096,
+    "marks_bytes": 295299,
+    "primary_key_bytes_on_disk": 58005,
+    "skip_index_compressed_bytes": 0,
+    "skip_index_uncompressed_bytes": 0,
+    "skip_index_marks_bytes": 0,
+    "part_types": [
+     "Wide"
+    ],
+    "max_level": 3,
+    "disks": [
+     "s3WithKeeperDiskWithCache"
+    ]
+   },
+   "columns": [
+    {
+     "column": "Body",
+     "type": "String",
+     "codec": "",
+     "compressed_bytes": 2129530292,
+     "uncompressed_bytes": 19851915435,
+     "marks_bytes": 46625,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "TraceId",
+     "type": "String",
+     "codec": "",
+     "compressed_bytes": 272256653,
+     "uncompressed_bytes": 1603389376,
+     "marks_bytes": 40582,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "Timestamp",
+     "type": "DateTime64(9, 'UTC')",
+     "codec": "",
+     "compressed_bytes": 208424889,
+     "uncompressed_bytes": 544396832,
+     "marks_bytes": 22171,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "_block_offset",
+     "type": "UInt64",
+     "codec": "",
+     "compressed_bytes": 134733806,
+     "uncompressed_bytes": 544396832,
+     "marks_bytes": 20730,
+     "default_kind": "",
+     "system_column": true
+    },
+    {
+     "column": "_block_number",
+     "type": "UInt64",
+     "codec": "",
+     "compressed_bytes": 94158083,
+     "uncompressed_bytes": 544396832,
+     "marks_bytes": 19818,
+     "default_kind": "",
+     "system_column": true
+    },
+    {
+     "column": "UrlPath",
+     "type": "String",
+     "codec": "",
+     "compressed_bytes": 50143548,
+     "uncompressed_bytes": 870298738,
+     "marks_bytes": 43360,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "DurationMs",
+     "type": "UInt32",
+     "codec": "",
+     "compressed_bytes": 31249529,
+     "uncompressed_bytes": 272198416,
+     "marks_bytes": 18558,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "BytesSent",
+     "type": "UInt64",
+     "codec": "",
+     "compressed_bytes": 29134296,
+     "uncompressed_bytes": 544396832,
+     "marks_bytes": 18062,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "K8sPodName",
+     "type": "LowCardinality(String)",
+     "codec": "",
+     "compressed_bytes": 21221198,
+     "uncompressed_bytes": 68314649,
+     "marks_bytes": 7450,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "ServiceName",
+     "type": "LowCardinality(String)",
+     "codec": "",
+     "compressed_bytes": 19945329,
+     "uncompressed_bytes": 68314257,
+     "marks_bytes": 7499,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "K8sNodeName",
+     "type": "LowCardinality(String)",
+     "codec": "",
+     "compressed_bytes": 13320312,
+     "uncompressed_bytes": 68314201,
+     "marks_bytes": 7471,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "HttpStatusCode",
+     "type": "UInt16",
+     "codec": "",
+     "compressed_bytes": 10170312,
+     "uncompressed_bytes": 136099208,
+     "marks_bytes": 13181,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "HttpMethod",
+     "type": "LowCardinality(String)",
+     "codec": "",
+     "compressed_bytes": 7902423,
+     "uncompressed_bytes": 68314078,
+     "marks_bytes": 7463,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "SeverityText",
+     "type": "LowCardinality(String)",
+     "codec": "",
+     "compressed_bytes": 7240482,
+     "uncompressed_bytes": 68314103,
+     "marks_bytes": 7474,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "UserAgent",
+     "type": "LowCardinality(String)",
+     "codec": "",
+     "compressed_bytes": 7118819,
+     "uncompressed_bytes": 68314206,
+     "marks_bytes": 7417,
+     "default_kind": "",
+     "system_column": false
+    },
+    {
+     "column": "K8sNamespace",
+     "type": "LowCardinality(String)",
+     "codec": "",
+     "compressed_bytes": 7076945,
+     "uncompressed_bytes": 68314101,
+     "marks_bytes": 7438,
+     "default_kind": "",
+     "system_column": false
+    }
+   ],
+   "indexes": [],
+   "derived": {
+    "user_columns_compressed_bytes": 2814735027,
+    "user_columns_uncompressed_bytes": 24300894432,
+    "system_columns_compressed_bytes": 228891889,
+    "system_columns_uncompressed_bytes": 1088793664,
+    "skip_index_bytes_on_disk": 0,
+    "user_columns_ratio": 8.63345721671726,
+    "user_columns_compressed_bytes_per_row": 41.36298907779096,
+    "bytes_on_disk_per_row": 44.743215787119055,
+    "raw_log_bytes_over_user_columns_compressed": 10.103520784089778,
+    "raw_log_bytes_over_bytes_on_disk": 9.340227618593529
+   },
+   "per_replica": [
+    {
+     "active_parts": 1,
+     "rows": 68049604,
+     "bytes_on_disk": 3044758116,
+     "part_names": [
+      "all_0_91_3"
+     ],
+     "replica": "1yshddl"
+    },
+    {
+     "active_parts": 1,
+     "rows": 68049604,
+     "bytes_on_disk": 3044758116,
+     "part_names": [
+      "all_0_91_3"
+     ],
+     "replica": "vb0c1tk"
+    },
+    {
+     "active_parts": 1,
+     "rows": 68049604,
+     "bytes_on_disk": 3044758116,
+     "part_names": [
+      "all_0_91_3"
+     ],
+     "replica": "zq4czmt"
+    }
+   ]
+  }
+ },
+ "raw_log": {
+  "rows": 68049604,
+  "line_bytes": 27826287411,
+  "raw_bytes": 28438733847,
+  "definition": "bytes of every log line, plus one newline and an 8-byte timestamp per row"
+ }
+}

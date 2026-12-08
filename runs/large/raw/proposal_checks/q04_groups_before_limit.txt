@@ -1,0 +1,13 @@
+-- q04_groups_before_limit | BENCH | replica any | query_id sqlfile-00_proposal_checks-q04_groups_before_limit-6f4ca7a3 | run at 2026-12-04T14:13:15Z | ok in 19.93s
+-- SELECT count() AS groups, sum(c) AS rows_matching FROM
+-- (SELECT ResourceAttributes['k8s.node.name'] AS node, ResourceAttributes['k8s.pod.name'] AS pod, ServiceName AS service, count() AS c
+--  FROM otel.otel_logs
+--  WHERE Timestamp >= '2025-09-23 00:12:18' AND Timestamp < '2025-09-23 00:15:18'
+--    AND ResourceAttributes['k8s.namespace.name'] = 'otel-demo' AND SeverityText IN ('error', 'warn')
+--  GROUP BY node, pod, service)
+-- FORMAT Vertical
+
+Row 1:
+──────
+groups:        545
+rows_matching: 11111956 -- 11.11 million

@@ -1,0 +1,62 @@
+2026-12-04T17:12:52Z replicas: 4fh94bn mxke3jv uj212n6; steps: record state
+2026-12-04T17:12:52Z plans, sizes, example rows
+q01 structured    PrimaryKey 116984/122068
+q01 unstructured  PrimaryKey 116934/122068
+q02 structured    PrimaryKey 60843/122068
+q02 unstructured  PrimaryKey 60785/122068
+q03 structured    PrimaryKey 60843/122068
+q03 unstructured  PrimaryKey 60785/122068
+q04 structured    PrimaryKey 1756/122068
+q04 unstructured  PrimaryKey 12798/122068; Skip(idx_line) 12798/12798
+q05 structured    PrimaryKey 116984/122068; Skip(idx_body) 101858/116984
+q05 unstructured  PrimaryKey 116934/122068; Skip(idx_line) 116934/116934
+q06 structured    PrimaryKey 10/122068
+q06 unstructured  PrimaryKey 611/122068; Skip(idx_line) 611/611
+q07 structured    PrimaryKey 18005/122068; Skip(idx_status) 6522/18005
+q07 unstructured  PrimaryKey 60785/122068; Skip(idx_line) 60785/60785
+q08 structured    PrimaryKey 98/122068; Skip(idx_amount) 60/98
+q08 unstructured  PrimaryKey 2512/122068; Skip(idx_line) 2512/2512
+q09 structured    PrimaryKey 50211/122068
+q09 unstructured  PrimaryKey 116934/122068; Skip(idx_line) 116934/116934
+q10 structured    PrimaryKey 60843/122068; Skip(idx_trace_id) 317/60843
+q10 unstructured  PrimaryKey 60785/122068; Skip(idx_line) 11/60785
+bench.logs_unstructured: rows 999979001, parts 1, columns 24264.0 MiB (ratio 8.47), system cols 5832.2 MiB, skip indexes 30458.7 MiB, on disk 60556.9 MiB (63.50 B/row)
+bench.logs_structured: rows 999979001, parts 1, columns 12779.5 MiB (ratio 9.37), system cols 4378.6 MiB, skip indexes 8719.2 MiB, on disk 25881.0 MiB (27.14 B/row)
+bench.logs_base: rows 999979001, parts 1, columns 18008.5 MiB (ratio 6.65), system cols 6456.7 MiB, skip indexes 0.0 MiB, on disk 24470.1 MiB (25.66 B/row)
+wrote /home/ubuntu/structured_benchmark/runs/large/raw/compression/compression.json
+wrote /home/ubuntu/structured_benchmark/runs/large/raw/load/example_rows.json: 4 examples
+   info payment otel-demo gke-clickstack-demo-6-default-pool-c6eea67f-j6nm payment-86748d5c74-llx8w c65b9cf77f1ada05418fb1d5c9cdda0d mastercard - 45541 - - "bronze
+   information cart otel-demo gke-clickstack-demo-6-default-pool-c6eea67f-j6nm cart-55c98466b-2cj7d 163479f6bce94977ba7fb78cda3cdbac - - - 1 OLJCESPC7Z - AddItemAs
+   error frontend - - - 5e66312f4a930d07de98992f21af4603 - 13 - - - -  ⨯ {"code":13,"details":"failed to charge card: could not charge the card: rpc error: code = 
+   info cart otel-demo gke-clickstack-demo-4-default-pool-1c6e82cc-z2d2 cart-5d76489c75-pdx96 - - - - - - - info: cart.cartstore.ValkeyCartStore[0]
+2026-12-04T17:13:23Z final state
+01_row_counts                          ok in 0.01s             6 lines
+02_active_parts_as_every_replica_sees_them ok in 0.02s           131 lines
+03_merges_and_mutations                ok in 0.05s             7 lines
+04_sql_functions                       ok in 0.02s             4 lines
+05_tables                              ok in 0.00s            31 lines
+06_skip_indexes                        ok in 0.00s            54 lines
+07_definition_of_logs_structured       ok in 0.00s             1 lines
+08_definition_of_logs_unstructured     ok in 0.00s             1 lines
+09_definition_of_logs_base             ok in 0.00s             1 lines
+
+Row 1:
+──────
+otel_logs:         1020462846 -- 1.02 billion
+logs_base:         999979001 -- 999.98 million
+logs_structured:   999979001 -- 999.98 million
+logs_unstructured: 999979001 -- 999.98 million
+
+Row 1:
+──────
+most_active_parts_of_any_table:  1
+merges_and_mutations_running:    0
+mutations_not_done:              0
+mutations_recorded:              9
+merges_of_system_tables_running: 0
+
+Row 1:
+──────
+sql_functions: 0
+names:         []
+2026-12-04T17:13:25Z finished with exit code 0

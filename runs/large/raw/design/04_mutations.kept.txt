@@ -1,0 +1,86 @@
+-- 04_mutations | BENCH | replica 4fh94bn | query_id sqlfile-04_design_tests-04_mutations-kept-0b7fa8f4 | run at 2026-12-04T17:11:44Z | ok in 0.00s
+-- SELECT mutation_id, command, create_time, is_done, parts_to_do, latest_fail_reason
+-- FROM system.mutations WHERE database = 'bench' AND table = 'logs_structured'
+-- ORDER BY create_time
+-- FORMAT Vertical
+
+Row 1:
+──────
+mutation_id:        0000000000
+command:            (MODIFY COMMENT '(ADD INDEX idx_trace_bloom TraceId TYPE bloom_filter(0.01) GRANULARITY 1), (ADD INDEX idx_trace_bloom3 TraceId TYPE bloom_filter(0.001) GRANULARITY 1), (ADD INDEX idx_trace_text TraceId TYPE text(tokenizer = array) GRANULARITY 100000000)')
+create_time:        2026-12-04 16:09:39
+is_done:            1
+parts_to_do:        0
+latest_fail_reason: 
+
+Row 2:
+──────
+mutation_id:        0000000001
+command:            (MATERIALIZE INDEX idx_trace_bloom)
+create_time:        2026-12-04 16:09:39
+is_done:            1
+parts_to_do:        0
+latest_fail_reason: 
+
+Row 3:
+──────
+mutation_id:        0000000001
+command:            (MATERIALIZE INDEX idx_trace_bloom3)
+create_time:        2026-12-04 16:09:39
+is_done:            1
+parts_to_do:        0
+latest_fail_reason: 
+
+Row 4:
+──────
+mutation_id:        0000000002
+command:            (MATERIALIZE INDEX idx_trace_text)
+create_time:        2026-12-04 16:10:51
+is_done:            1
+parts_to_do:        0
+latest_fail_reason: 
+
+Row 5:
+──────
+mutation_id:        0000000003
+command:            (DROP INDEX idx_trace_bloom)
+create_time:        2026-12-04 16:30:24
+is_done:            1
+parts_to_do:        0
+latest_fail_reason: 
+
+Row 6:
+──────
+mutation_id:        0000000003
+command:            (DROP INDEX idx_trace_bloom3)
+create_time:        2026-12-04 16:30:24
+is_done:            1
+parts_to_do:        0
+latest_fail_reason: 
+
+Row 7:
+──────
+mutation_id:        0000000003
+command:            (DROP INDEX idx_trace_text)
+create_time:        2026-12-04 16:30:24
+is_done:            1
+parts_to_do:        0
+latest_fail_reason: 
+
+Row 8:
+──────
+mutation_id:        0000000004
+command:            (MODIFY COMMENT '(ADD INDEX idx_trace_id TraceId TYPE bloom_filter(0.01) GRANULARITY 1)')
+create_time:        2026-12-04 17:10:52
+is_done:            1
+parts_to_do:        0
+latest_fail_reason: 
+
+Row 9:
+───────
+mutation_id:        0000000005
+command:            (MATERIALIZE INDEX idx_trace_id)
+create_time:        2026-12-04 17:10:52
+is_done:            1
+parts_to_do:        0
+latest_fail_reason: 

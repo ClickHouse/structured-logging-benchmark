@@ -1,0 +1,33 @@
+-- q04 | BENCH | replica any | query_id sqlfile-00_proposal_checks-q04-e4f44c97 | run at 2026-12-04T14:12:17Z | ok in 58.55s
+-- SELECT ResourceAttributes['k8s.node.name'] AS node, ResourceAttributes['k8s.pod.name'] AS pod, ServiceName AS service,
+--        countIf(SeverityText = 'error') AS errors, countIf(SeverityText = 'warn') AS warnings
+-- FROM otel.otel_logs
+-- WHERE Timestamp >= '2025-09-23 00:12:18' AND Timestamp < '2025-09-23 00:15:18'
+--   AND ResourceAttributes['k8s.namespace.name'] = 'otel-demo'
+--   AND SeverityText IN ('error', 'warn')
+-- GROUP BY node, pod, service
+-- ORDER BY errors + warnings DESC, node, pod, service
+-- LIMIT 20
+-- FORMAT TSVWithNames
+
+node	pod	service	errors	warnings
+gke-clickstack-demo-3-default-pool-a85dffdc-br4p	frontend-7c699d7b9f-vs7kz	frontend	259920	0
+gke-clickstack-demo-3-default-pool-b95dd7d8-sccp	frontend-7c699d7b9f-2mhsr	frontend	195008	0
+gke-clickstack-demo-3-default-pool-a85dffdc-br4p	frontend-7c699d7b9f-wr65n	frontend	189329	0
+gke-clickstack-demo-6-default-pool-c6eea67f-j6nm	payment-86748d5c74-llx8w	payment	177082	0
+gke-clickstack-demo-6-default-pool-a98b7a8d-gl18	frontend-65bb8ff64d-qx5vn	frontend	173672	0
+gke-clickstack-demo-5-default-pool-b8124ab2-x1qx	frontend-54885756d6-5kw2v	frontend	157430	0
+gke-clickstack-demo-6-default-pool-a98b7a8d-gl18	frontend-65bb8ff64d-pl5j6	frontend	154940	0
+gke-clickstack-demo-5-default-pool-a450d9a7-q7kw	frontend-54885756d6-zvtm8	frontend	154461	0
+gke-clickstack-demo-4-default-pool-e27ba87b-da9c	frontend-6b48cc6c59-jgwdt	frontend	153880	0
+gke-clickstack-demo-5-default-pool-80230e62-1tb2	frontend-54885756d6-bvjl5	frontend	149485	0
+gke-clickstack-demo-3-default-pool-b95dd7d8-sccp	frontend-7c699d7b9f-jrj29	frontend	149303	0
+gke-clickstack-demo-3-default-pool-39e013f7-92g2	frontend-7c699d7b9f-qbvhx	frontend	147022	0
+gke-clickstack-demo-3-default-pool-a85dffdc-br4p	frontend-7c699d7b9f-vwstv	frontend	146946	0
+gke-clickstack-demo-3-default-pool-b95dd7d8-sccp	frontend-7c699d7b9f-fxqz5	frontend	145364	0
+gke-clickstack-demo-6-default-pool-a98b7a8d-gl18	frontend-65bb8ff64d-h7zmd	frontend	145160	0
+gke-clickstack-demo-6-default-pool-c6eea67f-j6nm	payment-86748d5c74-8xddb	payment	141571	0
+gke-clickstack-demo-4-default-pool-1c6e82cc-z2d2	frontend-6b48cc6c59-whlft	frontend	138604	0
+gke-clickstack-demo-5-default-pool-b8124ab2-x1qx	frontend-54885756d6-hrttv	frontend	137536	0
+gke-clickstack-demo-3-default-pool-a85dffdc-br4p	frontend-7c699d7b9f-q6v2r	frontend	131620	0
+gke-clickstack-demo-2-default-pool-a93db85f-67cb	frontend-7fd5b7d47b-snh2w	frontend	129950	0

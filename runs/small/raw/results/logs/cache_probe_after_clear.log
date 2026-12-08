@@ -1,0 +1,22 @@
+yogc21c as found uptime 48 disk cache {'segments': 821, 'bytes': 110329023, 'objects': 820, 'rows_in_system_table': 2463}
+    the server's own log tables (system.*) 580 segments 71.7 MiB
+    other tables: statistics.packed 23 segments 19.6 MiB
+    other tables: other files 187 segments 12.6 MiB
+    benchmark tables: statistics.packed 2 segments 1.1 MiB
+    benchmark tables: any other file 16 segments 0.0 MiB
+    not mapped 7 segments 0.0 MiB
+yogc21c after clear uptime 57 disk cache {'segments': 9, 'bytes': 1192835, 'objects': 9, 'rows_in_system_table': 27}
+    the server's own log tables (system.*) 19 segments 2.1 MiB
+    not mapped 1 segments 0.0 MiB
+zq4czmt as found uptime 60 disk cache {'segments': 964, 'bytes': 183406171, 'objects': 960, 'rows_in_system_table': 2892}
+    the server's own log tables (system.*) 730 segments 140.7 MiB
+    other tables: statistics.packed 23 segments 19.6 MiB
+    other tables: other files 187 segments 12.6 MiB
+    benchmark tables: statistics.packed 2 segments 1.1 MiB
+    benchmark tables: any other file 16 segments 0.0 MiB
+    not mapped 1 segments 0.0 MiB
+zq4czmt after clear uptime 69 disk cache {'segments': 19, 'bytes': 16985459, 'objects': 19, 'rows_in_system_table': 57}
+    the server's own log tables (system.*) 24 segments 19.4 MiB
+    not mapped 1 segments 0.0 MiB
+wrote /opt/structured_benchmark/raw/results/restart_cache_probe_after_clear.json
+PROBE-EXIT 0

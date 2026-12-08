@@ -1,0 +1,87 @@
+CPU slots acquired by each run against the vCPU of its replica minus one (runs.jsonl, groups.jsonl), with the
+reason for fewer: from the text log of the service where it has a line for the run, otherwise from the marks
+the run selected. Every run: threads.tsv; the text log lines: threads_text_log.tsv
+
+tag	size	runs	all slots	fewer: lowered for lack of free memory	fewer: the read step has fewer streams	fewer: read in key order with fewer streams	fewer: few marks selected, no line of the read step	fewer: not explained
+trial	32	12	9	3	0	0	0	0
+baseline	32	120	95	9	4	10	2	0
+sweep	24	60	50	0	4	5	1	0
+sweep	16	60	50	0	4	5	1	0
+sweep	12	60	50	0	4	6	0	0
+sweep	8	60	50	0	4	6	0	0
+thread_control	32	36	36	0	0	0	0	0
+
+marks selected by the runs of each kind (smallest to largest): all slots: 59 to 116,984; fewer: lowered for lack of free memory: 116,934 to 116,934; fewer: the read step has fewer streams: 7 to 7; fewer: read in key order with fewer streams: 10 to 11; fewer: few marks selected, no line of the read step: 10 to 11
+text log lines: 315 query ids kept from earlier readings, 347 after this one; 347 of the 408 runs listed have a line
+text log of the replicas at this reading (replica, first line, last line, lines): mxke3jv 2026-12-04 13:30:19 to 2026-12-05 00:49:05, 8,624,551; ypz2jiv 2026-12-05 00:27:46 to 2026-12-05 00:49:06, 209,993; zwl21lh 2026-12-04 23:51:40 to 2026-12-05 00:49:06, 523,897
+
+runs with fewer CPU slots than vCPU - 1: 68 of 408
+tag	size	query	table	run	replica	sent with	ms	cpu slots acquired	vCPU - 1	fewer	reason	cores used	threads lowered to	threads requested	streams	streams reading in key order	marks selected	ranges selected	available memory GiB	page cache GiB before
+trial	32	q05	unstructured	3	4fh94bn	defaults	55107	4	7	yes	the server lowered the number of threads to 5 for lack of free memory (text log)	5.05	5	8	5		116934	1	5.63	22.29
+trial	32	q05	unstructured	4	4fh94bn	defaults	55378	4	7	yes	the server lowered the number of threads to 5 for lack of free memory (text log)	5.08	5	8	5		116934	1	5.65	21.86
+trial	32	q05	unstructured	5	4fh94bn	defaults	55081	4	7	yes	the server lowered the number of threads to 5 for lack of free memory (text log)	5.08	5	8	5		116934	1	5.76	22.05
+baseline	32	q01	unstructured	3	4fh94bn	defaults	44141	4	7	yes	the server lowered the number of threads to 5 for lack of free memory (text log)	5.00	5	8	5		116934	1	5.33	22.80
+baseline	32	q01	unstructured	4	4fh94bn	defaults	44196	4	7	yes	the server lowered the number of threads to 5 for lack of free memory (text log)	4.99	5	8	5		116934	1	5.32	22.81
+baseline	32	q01	unstructured	5	4fh94bn	defaults	44229	4	7	yes	the server lowered the number of threads to 5 for lack of free memory (text log)	5.00	5	8	5		116934	1	5.25	22.83
+baseline	32	q05	unstructured	3	4fh94bn	defaults	69131	3	7	yes	the server lowered the number of threads to 4 for lack of free memory (text log)	4.08	4	8	4		116934	1	4.90	22.34
+baseline	32	q05	unstructured	4	4fh94bn	defaults	55177	4	7	yes	the server lowered the number of threads to 5 for lack of free memory (text log)	5.06	5	8	5		116934	1	5.93	21.17
+baseline	32	q05	unstructured	5	4fh94bn	defaults	68770	3	7	yes	the server lowered the number of threads to 4 for lack of free memory (text log)	4.05	4	8	4		116934	1	4.42	22.07
+baseline	32	q06	structured	1	mxke3jv	force_read_through_distributed_cache = 0	775	0	7	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	0.27				1	10	1	28.25	0.01
+baseline	32	q06	structured	2	mxke3jv	defaults	18	0	7	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.40				1	10	1	28.21	0.01
+baseline	32	q06	structured	3	mxke3jv	defaults	11	0	7	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	0.84				1	10	1	28.21	0.01
+baseline	32	q06	structured	4	mxke3jv	defaults	8	0	7	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.11				1	10	1	28.21	0.01
+baseline	32	q06	structured	5	mxke3jv	defaults	8	0	7	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.09				1	10	1	28.21	0.01
+baseline	32	q06	structured	6	4fh94bn	defaults	365	0	7	yes	10 marks in 1 range selected (record of the run); the text log has no line of the read step	0.34					10	1		0.00
+baseline	32	q09	unstructured	3	4fh94bn	defaults	85031	3	7	yes	the server lowered the number of threads to 4 for lack of free memory (text log)	4.00	4	8	4		116934	1	4.96	22.91
+baseline	32	q09	unstructured	4	4fh94bn	defaults	68862	4	7	yes	the server lowered the number of threads to 5 for lack of free memory (text log)	5.00	5	8	5		116934	1	5.13	22.92
+baseline	32	q09	unstructured	5	4fh94bn	defaults	85352	3	7	yes	the server lowered the number of threads to 4 for lack of free memory (text log)	4.00	4	8	4		116934	1	4.94	22.93
+baseline	32	q10	unstructured	1	mxke3jv	force_read_through_distributed_cache = 0	926	0	7	yes	the part is read in the order of its key by 1 stream for 11 marks (text log)	0.12				1	11	5	28.30	0.00
+baseline	32	q10	unstructured	2	mxke3jv	defaults	75	0	7	yes	the part is read in the order of its key by 1 stream for 11 marks (text log)	0.54				1	11	5	28.28	0.00
+baseline	32	q10	unstructured	3	mxke3jv	defaults	23	0	7	yes	the part is read in the order of its key by 1 stream for 11 marks (text log)	1.04				1	11	5	28.27	0.01
+baseline	32	q10	unstructured	4	mxke3jv	defaults	22	0	7	yes	the part is read in the order of its key by 1 stream for 11 marks (text log)	1.08				1	11	5	28.27	0.01
+baseline	32	q10	unstructured	5	mxke3jv	defaults	22	0	7	yes	the part is read in the order of its key by 1 stream for 11 marks (text log)	1.07				1	11	5	28.26	0.01
+baseline	32	q10	unstructured	6	4fh94bn	defaults	475	0	7	yes	11 marks in 5 ranges selected (record of the run); the text log has no line of the read step	0.23					11	5		0.00
+baseline	32	q10	structured	2	mxke3jv	defaults	2995	0	7	yes	the read step has 1 stream for 7 marks (text log)	0.04			1		7	7	28.21	0.01
+baseline	32	q10	structured	3	mxke3jv	defaults	12	0	7	yes	the read step has 1 stream for 7 marks (text log)	1.08			1		7	7	28.16	0.06
+baseline	32	q10	structured	4	mxke3jv	defaults	11	0	7	yes	the read step has 1 stream for 7 marks (text log)	1.10			1		7	7	28.16	0.06
+baseline	32	q10	structured	5	mxke3jv	defaults	12	0	7	yes	the read step has 1 stream for 7 marks (text log)	1.08			1		7	7	28.16	0.06
+sweep	24	q06	structured	1	mxke3jv	force_read_through_distributed_cache = 0	768	0	5	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	0.27				1	10	1	21.04	0.01
+sweep	24	q06	structured	2	mxke3jv	defaults	119	0	5	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	0.21				1	10	1	21.00	0.01
+sweep	24	q06	structured	3	mxke3jv	defaults	8	0	5	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.10				1	10	1	20.99	0.02
+sweep	24	q06	structured	4	mxke3jv	defaults	8	0	5	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.11				1	10	1	21.00	0.02
+sweep	24	q06	structured	5	mxke3jv	defaults	9	0	5	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	0.96				1	10	1	20.99	0.02
+sweep	24	q06	structured	6	4fh94bn	defaults	223	0	5	yes	10 marks in 1 range selected (record of the run); the text log has no line of the read step	0.52					10	1		0.00
+sweep	24	q10	structured	2	mxke3jv	defaults	2247	0	5	yes	the read step has 1 stream for 7 marks (text log)	0.05			1		7	7	20.87	0.03
+sweep	24	q10	structured	3	mxke3jv	defaults	11	0	5	yes	the read step has 1 stream for 7 marks (text log)	1.10			1		7	7	20.92	0.08
+sweep	24	q10	structured	4	mxke3jv	defaults	11	0	5	yes	the read step has 1 stream for 7 marks (text log)	1.06			1		7	7	20.92	0.08
+sweep	24	q10	structured	5	mxke3jv	defaults	11	0	5	yes	the read step has 1 stream for 7 marks (text log)	1.04			1		7	7	20.92	0.08
+sweep	16	q06	structured	1	mxke3jv	force_read_through_distributed_cache = 0	694	0	3	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	0.28				1	10	1	13.82	0.01
+sweep	16	q06	structured	2	mxke3jv	defaults	15	0	3	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.58				1	10	1	13.78	0.01
+sweep	16	q06	structured	3	mxke3jv	defaults	7	0	3	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.14				1	10	1	13.78	0.02
+sweep	16	q06	structured	4	mxke3jv	defaults	8	0	3	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.03				1	10	1	13.78	0.02
+sweep	16	q06	structured	5	mxke3jv	defaults	7	0	3	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.10				1	10	1	13.78	0.02
+sweep	16	q06	structured	6	4fh94bn	defaults	130	0	3	yes	10 marks in 1 range selected (record of the run); the text log has no line of the read step	0.93					10	1		0.00
+sweep	16	q10	structured	2	qba61e6	defaults	125	0	3	yes	the read step has 1 stream for 7 marks (text log)	0.92			1		7	7	13.84	0.01
+sweep	16	q10	structured	3	qba61e6	defaults	10	0	3	yes	the read step has 1 stream for 7 marks (text log)	1.06			1		7	7	13.79	0.06
+sweep	16	q10	structured	4	qba61e6	defaults	10	0	3	yes	the read step has 1 stream for 7 marks (text log)	1.02			1		7	7	13.79	0.06
+sweep	16	q10	structured	5	qba61e6	defaults	10	0	3	yes	the read step has 1 stream for 7 marks (text log)	1.02			1		7	7	13.79	0.06
+sweep	12	q06	structured	1	qba61e6	force_read_through_distributed_cache = 0	679	0	2	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	0.21				1	10	1	10.31	0.00
+sweep	12	q06	structured	2	qba61e6	defaults	15	0	2	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.69				1	10	1	10.28	0.00
+sweep	12	q06	structured	3	qba61e6	defaults	8	0	2	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.02				1	10	1	10.27	0.01
+sweep	12	q06	structured	4	qba61e6	defaults	8	0	2	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.02				1	10	1	10.28	0.01
+sweep	12	q06	structured	5	qba61e6	defaults	7	0	2	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.08				1	10	1	10.28	0.01
+sweep	12	q06	structured	6	mxke3jv	defaults	159	0	2	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.16				1	10	1	10.18	0.01
+sweep	12	q10	structured	2	qba61e6	defaults	126	0	2	yes	the read step has 1 stream for 7 marks (text log)	1.03			1		7	7	10.15	0.05
+sweep	12	q10	structured	3	qba61e6	defaults	12	0	2	yes	the read step has 1 stream for 7 marks (text log)	1.00			1		7	7	10.09	0.10
+sweep	12	q10	structured	4	qba61e6	defaults	10	0	2	yes	the read step has 1 stream for 7 marks (text log)	1.08			1		7	7	10.09	0.10
+sweep	12	q10	structured	5	qba61e6	defaults	10	0	2	yes	the read step has 1 stream for 7 marks (text log)	1.03			1		7	7	10.10	0.10
+sweep	8	q06	structured	1	qba61e6	force_read_through_distributed_cache = 0	726	0	1	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	0.19				1	10	1	6.69	0.00
+sweep	8	q06	structured	2	qba61e6	defaults	15	0	1	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.59				1	10	1	6.67	0.00
+sweep	8	q06	structured	3	qba61e6	defaults	8	0	1	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	0.99				1	10	1	6.66	0.01
+sweep	8	q06	structured	4	qba61e6	defaults	7	0	1	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.05				1	10	1	6.66	0.01
+sweep	8	q06	structured	5	qba61e6	defaults	7	0	1	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.03				1	10	1	6.66	0.01
+sweep	8	q06	structured	6	mxke3jv	defaults	154	0	1	yes	the part is read in the order of its key by 1 stream for 10 marks (text log)	1.20				1	10	1	6.65	0.00
+sweep	8	q10	structured	2	qba61e6	defaults	125	0	1	yes	the read step has 1 stream for 7 marks (text log)	1.08			1		7	7	6.70	0.00
+sweep	8	q10	structured	3	qba61e6	defaults	11	0	1	yes	the read step has 1 stream for 7 marks (text log)	1.04			1		7	7	6.63	0.05
+sweep	8	q10	structured	4	qba61e6	defaults	11	0	1	yes	the read step has 1 stream for 7 marks (text log)	0.99			1		7	7	6.64	0.05
+sweep	8	q10	structured	5	qba61e6	defaults	11	0	1	yes	the read step has 1 stream for 7 marks (text log)	1.00			1		7	7	6.64	0.05

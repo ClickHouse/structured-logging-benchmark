@@ -1,0 +1,10 @@
+-- 01_create_logs_unstructured | BENCH | replica zq4czmt | query_id sqlfile-02_unstructured-01_create_logs_unstructured-4a48b236 | run at 2026-12-03T12:55:36Z | ok in 0.41s
+-- CREATE TABLE IF NOT EXISTS bench.logs_unstructured
+-- (
+--     `Timestamp` DateTime64(9, 'UTC'),
+--     `Line`      String,
+--     INDEX idx_line Line TYPE text(tokenizer = splitByNonAlpha, preprocessor = lower(Line))
+-- )
+-- ENGINE = MergeTree
+-- ORDER BY Timestamp
+

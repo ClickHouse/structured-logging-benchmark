@@ -1,0 +1,60 @@
+-- 12_proxy_paths_and_clients | SRC | run at 2026-12-03T11:30:17Z | ok in 2.52s
+-- SELECT cutQueryString(LogAttributes['url.path']) AS path_without_query, LogAttributes['user_agent.original'] AS user_agent,
+--        count() AS rows, uniqExact(LogAttributes['url.path']) AS distinct_full_paths
+-- FROM otel.otel_logs WHERE ServiceName = 'frontend-proxy'
+-- GROUP BY 1, 2 ORDER BY rows DESC LIMIT 60
+-- FORMAT TSVWithNames
+
+path_without_query	user_agent	rows	distinct_full_paths
+/api/cart	python-requests/2.32.3	3364754	1
+/api/recommendations	python-requests/2.32.3	1123238	10
+/api/data/	python-requests/2.32.3	1119586	7
+/api/data	python-requests/2.32.3	1117349	7
+/api/checkout	python-requests/2.32.3	747599	1
+/api/products/1YMWWN1N4O	python-requests/2.32.3	599538	1
+/api/products/66VCHSJNUP	python-requests/2.32.3	598677	1
+/api/products/0PUK6V6EV0	python-requests/2.32.3	598643	1
+/api/products/2ZYFJ3GM2N	python-requests/2.32.3	598640	1
+/api/products/HQTGWGPNH4	python-requests/2.32.3	598519	1
+/api/products/OLJCESPC7Z	python-requests/2.32.3	598380	1
+/api/products/6E92ZMYYFZ	python-requests/2.32.3	597968	1
+/api/products/LS4PSXUNUM	python-requests/2.32.3	597839	1
+/api/products/L9ECAV7KIM	python-requests/2.32.3	597774	1
+/api/products/9SIQT8TOJO	python-requests/2.32.3	596995	1
+/	python-requests/2.32.3	373484	1
+/api/recommendations	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	61591	33420
+/api/data	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	50969	565
+/api/cart	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	47755	8130
+/api/shipping	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	36535	13131
+/api/products	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	26401	2
+/flagd.evaluation.v1.Service/ResolveAll	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4073	1
+/api/currency	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4066	1
+/icons/Cart.svg	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4065	1
+/	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4065	1
+/_next/static/chunks/pages/product/%5BproductId%5D-f33d2738a54f47f4.js	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4065	1
+/flagd.evaluation.v1.Service/EventStream	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4065	1
+/_next/static/c6YJ0IrOwET80J95iEXrp/_buildManifest.js	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4064	1
+/_next/static/c6YJ0IrOwET80J95iEXrp/_ssgManifest.js	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4064	1
+/_next/static/chunks/pages/index-f551096f3bccb864.js	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4064	1
+/_next/static/chunks/330-389ae5c294487735.js	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4064	1
+/_next/static/chunks/main-ebe572c14257abb4.js	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4064	1
+/_next/static/chunks/webpack-38f60eae5cd673bd.js	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4064	1
+/_next/static/chunks/framework-8c66923947fb0c35.js	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4064	1
+/_next/static/chunks/817-7920d95b3de6dbea.js	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4064	1
+/_next/static/chunks/pages/_app-78030f747ef3d385.js	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4064	1
+/_next/static/css/4a86f4d07dfbe27c.css	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4064	1
+/_next/static/chunks/pages/cart-b40d09c3e8932f60.js	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	4062	1
+/api/checkout	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	3375	1
+/_next/static/chunks/pages/cart/checkout/%5BorderId%5D-bca3f2da7a71b339.js	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	3080	1
+/api/products/HQTGWGPNH4	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	1889	1
+/api/products/2ZYFJ3GM2N	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	1882	1
+/api/products/L9ECAV7KIM	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	1854	1
+/api/products/66VCHSJNUP	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	1851	2
+/api/products/1YMWWN1N4O	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	1823	1
+/api/products/LS4PSXUNUM	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	1821	2
+/api/products/6E92ZMYYFZ	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	1816	1
+/api/products/9SIQT8TOJO	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	1803	1
+/api/products/OLJCESPC7Z	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	1786	1
+/api/products/0PUK6V6EV0	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	1761	1
+/product/LS4PSXUNUM	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	1	1
+/product/66VCHSJNUP	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36	1	1

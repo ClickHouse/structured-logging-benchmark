@@ -1,0 +1,36 @@
+-- 20_payment_amounts | BENCH | replica any | query_id sqlfile-00_source_inspection-20_payment_amounts-d82f887b | run at 2026-12-04T14:11:59Z | ok in 14.75s
+-- -- Records of the payment service by kind: which carry a card type, a loyalty level and an amount, and the amounts in
+-- -- cents computed as 100 * units + nanos / 10^7, rounded, in integer arithmetic.
+-- WITH LogAttributes['amount.units.low'] AS u, LogAttributes['amount.nanos'] AS n,
+--      LogAttributes['request.amount.units.low'] AS ru, LogAttributes['request.amount.nanos'] AS rn,
+--      100 * toUInt64OrZero(u) + intDiv(toUInt64OrZero(n) + 5000000, 10000000) AS cents,
+--      100 * toUInt64OrZero(ru) + intDiv(toUInt64OrZero(rn) + 5000000, 10000000) AS request_cents
+-- SELECT multiIf(position(Body, 'Transaction complete.') > 0, 'Transaction complete.',
+--                position(Body, 'Charge request received.') > 0, 'Charge request received.',
+--                position(Body, 'cache full') > 0, 'cache full', 'other') AS record,
+--        TraceId != '' AS with_trace_id, SeverityText, count() AS rows,
+--        countIf(LogAttributes['cardType'] != '') AS with_card_type, countIf(LogAttributes['loyalty_level'] != '') AS with_loyalty_level,
+--        countIf(u != '') AS with_units, countIf(n != '') AS with_nanos_key, countIf(toUInt64OrZero(n) > 0) AS with_nanos_above_zero,
+--        countIf(u = '' AND toUInt64OrZero(n) > 0) AS nanos_without_units,
+--        countIf(cents > 0) AS with_amount, minIf(cents, cents > 0) AS min_cents, quantileExactIf(0.5)(cents, cents > 0) AS median_cents,
+--        quantileExactIf(0.99)(cents, cents > 0) AS p99_cents, maxIf(cents, cents > 0) AS max_cents,
+--        countIf(u != '' AND toUInt64OrNull(u) IS NULL) AS units_not_a_number, countIf(n != '' AND toUInt64OrNull(n) IS NULL) AS nanos_not_a_number,
+--        countIf(request_cents > 0) AS with_request_amount, maxIf(request_cents, request_cents > 0) AS max_request_cents,
+--        countIf(ru != '' AND toUInt64OrNull(ru) IS NULL) AS request_units_not_a_number,
+--        countIf(LogAttributes['app.payment.amount'] = 'NaN') AS otlp_amount_nan,
+--        countIf(LogAttributes['app.payment.amount'] NOT IN ('', 'NaN')) AS otlp_amount_number
+-- FROM otel.otel_logs WHERE Timestamp < '2025-09-23 00:29:24' AND ServiceName = 'payment'
+-- GROUP BY record, with_trace_id, SeverityText ORDER BY rows DESC
+-- FORMAT TSVWithNames
+
+record	with_trace_id	SeverityText	rows	with_card_type	with_loyalty_level	with_units	with_nanos_key	with_nanos_above_zero	nanos_without_units	with_amount	min_cents	median_cents	p99_cents	max_cents	units_not_a_number	nanos_not_a_number	with_request_amount	max_request_cents	request_units_not_a_number	otlp_amount_nan	otlp_amount_number
+Charge request received.	0	info	9828246	0	0	0	0	0	0	0	0	0	0	0	0	0	3786273	12037740	0	0	0
+Charge request received.	1	info	8695182	0	0	0	0	0	0	0	0	0	0	0	0	0	3287137	12037740	0	5408045	3287137
+other	0	error	7772539	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+cache full	1	error	6858111	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	4273085	2585026
+Transaction complete.	1	info	1836767	1836767	1836767	701895	674434	674434	0	701895	4099	127005	3847084	12037740	0	0	0	0	0	1134872	701895
+Transaction complete.	0	trace	1292243	1292243	1292243	31021	0	0	0	31021	21500	367400	3814000	9125500	0	0	0	0	0	0	0
+Transaction complete.	0	info	763456	763456	763456	763456	763456	763456	0	763456	4099	122730	3849325	12037740	0	0	0	0	0	0	0
+other	1	info	96644	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	53721	42923
+other	0	trace	88741	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+other	1	error	298	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	83	215

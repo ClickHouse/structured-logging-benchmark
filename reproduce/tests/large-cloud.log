@@ -1,0 +1,142 @@
+[23:23:47] dataset large; server 26.8.1.969, 3 replicas; results in reproduce/results/large-cloud
+[23:23:53] create: create_logs_unstructured
+[23:23:54] create: create_logs_structured
+[23:24:09] load: logs_structured file 1/30 (32,834,419 rows) done, 14s elapsed
+[23:24:24] load: logs_structured file 2/30 (33,081,911 rows) done, 30s elapsed
+[23:24:39] load: logs_structured file 3/30 (31,753,177 rows) done, 44s elapsed
+[23:24:54] load: logs_structured file 4/30 (32,605,195 rows) done, 59s elapsed
+[23:25:10] load: logs_structured file 5/30 (31,749,683 rows) done, 75s elapsed
+[23:25:25] load: logs_structured file 6/30 (31,338,774 rows) done, 90s elapsed
+[23:25:42] load: logs_structured file 7/30 (34,228,931 rows) done, 107s elapsed
+[23:25:59] load: logs_structured file 8/30 (33,512,705 rows) done, 124s elapsed
+[23:26:17] load: logs_structured file 9/30 (33,700,518 rows) done, 142s elapsed
+[23:26:33] load: logs_structured file 10/30 (34,275,730 rows) done, 158s elapsed
+[23:26:48] load: logs_structured file 11/30 (33,358,736 rows) done, 173s elapsed
+[23:27:05] load: logs_structured file 12/30 (33,924,876 rows) done, 190s elapsed
+[23:27:21] load: logs_structured file 13/30 (34,865,975 rows) done, 206s elapsed
+[23:27:36] load: logs_structured file 14/30 (34,393,916 rows) done, 222s elapsed
+[23:27:53] load: logs_structured file 15/30 (35,806,680 rows) done, 238s elapsed
+[23:28:10] load: logs_structured file 16/30 (34,718,936 rows) done, 255s elapsed
+[23:28:26] load: logs_structured file 17/30 (33,753,422 rows) done, 271s elapsed
+[23:28:43] load: logs_structured file 18/30 (36,886,275 rows) done, 288s elapsed
+[23:29:00] load: logs_structured file 19/30 (38,242,251 rows) done, 305s elapsed
+[23:29:15] load: logs_structured file 20/30 (33,202,843 rows) done, 320s elapsed
+[23:29:31] load: logs_structured file 21/30 (34,315,764 rows) done, 336s elapsed
+[23:29:51] load: logs_structured file 22/30 (35,434,983 rows) done, 356s elapsed
+[23:30:10] load: logs_structured file 23/30 (32,647,029 rows) done, 375s elapsed
+[23:30:30] load: logs_structured file 24/30 (33,266,167 rows) done, 395s elapsed
+[23:30:59] load: logs_structured file 25/30 (34,961,790 rows) done, 424s elapsed
+[23:31:16] load: logs_structured file 26/30 (31,846,480 rows) done, 441s elapsed
+[23:31:37] load: logs_structured file 27/30 (34,689,470 rows) done, 463s elapsed
+[23:32:05] load: logs_structured file 28/30 (34,291,120 rows) done, 490s elapsed
+[23:32:33] load: logs_structured file 29/30 (35,974,082 rows) done, 519s elapsed
+[23:32:46] load: logs_structured file 30/30 (14,317,163 rows) done, 531s elapsed
+[23:32:47] load: logs_structured: 49 parts, 7 merges running (furthest at 100%)
+[23:37:55] load: logs_structured: 7 parts, 0 merges running
+[23:43:01] load: logs_structured: 7 parts, 1 merges running (furthest at 38%)
+[23:48:04] load: logs_structured: 7 parts, 1 merges running (furthest at 69%)
+[23:53:06] load: logs_structured: 7 parts, 1 merges running (furthest at 94%)
+[23:58:15] load: logs_structured: 7 parts, 1 merges running (furthest at 100%)
+[00:01:06] load: logs_structured holds 999,979,001 rows in one part (merged after a further 1700s)
+[00:02:12] load: logs_unstructured file 1/30 (32,834,419 rows) done, 66s elapsed
+[00:03:22] load: logs_unstructured file 2/30 (33,081,911 rows) done, 136s elapsed
+[00:04:25] load: logs_unstructured file 3/30 (31,753,177 rows) done, 199s elapsed
+[00:05:32] load: logs_unstructured file 4/30 (32,605,195 rows) done, 265s elapsed
+[00:06:37] load: logs_unstructured file 5/30 (31,749,683 rows) done, 330s elapsed
+[00:07:41] load: logs_unstructured file 6/30 (31,338,774 rows) done, 394s elapsed
+[00:08:49] load: logs_unstructured file 7/30 (34,228,931 rows) done, 462s elapsed
+[00:09:57] load: logs_unstructured file 8/30 (33,512,705 rows) done, 531s elapsed
+[00:11:06] load: logs_unstructured file 9/30 (33,700,518 rows) done, 599s elapsed
+[00:12:16] load: logs_unstructured file 10/30 (34,275,730 rows) done, 669s elapsed
+[00:13:25] load: logs_unstructured file 11/30 (33,358,736 rows) done, 738s elapsed
+[00:14:33] load: logs_unstructured file 12/30 (33,924,876 rows) done, 807s elapsed
+[00:15:45] load: logs_unstructured file 13/30 (34,865,975 rows) done, 879s elapsed
+[00:16:54] load: logs_unstructured file 14/30 (34,393,916 rows) done, 947s elapsed
+[00:18:05] load: logs_unstructured file 15/30 (35,806,680 rows) done, 1019s elapsed
+[00:19:14] load: logs_unstructured file 16/30 (34,718,936 rows) done, 1087s elapsed
+[00:20:24] load: logs_unstructured file 17/30 (33,753,422 rows) done, 1158s elapsed
+[00:21:37] load: logs_unstructured file 18/30 (36,886,275 rows) done, 1231s elapsed
+[00:22:53] load: logs_unstructured file 19/30 (38,242,251 rows) done, 1307s elapsed
+[00:23:26] load: logs_unstructured file 20/30 (33,202,843 rows) done, 1340s elapsed
+[00:24:34] load: logs_unstructured file 21/30 (34,315,764 rows) done, 1408s elapsed
+[00:25:43] load: logs_unstructured file 22/30 (35,434,983 rows) done, 1476s elapsed
+[00:26:47] load: logs_unstructured file 23/30 (32,647,029 rows) done, 1541s elapsed
+[00:27:55] load: logs_unstructured file 24/30 (33,266,167 rows) done, 1608s elapsed
+[00:28:43] load: logs_unstructured file 25/30 (34,961,790 rows) done, 1657s elapsed
+[00:29:49] load: logs_unstructured file 26/30 (31,846,480 rows) done, 1723s elapsed
+[00:30:59] load: logs_unstructured file 27/30 (34,689,470 rows) done, 1792s elapsed
+[00:32:06] load: logs_unstructured file 28/30 (34,291,120 rows) done, 1859s elapsed
+[00:33:17] load: logs_unstructured file 29/30 (35,974,082 rows) done, 1930s elapsed
+[00:33:46] load: logs_unstructured file 30/30 (14,317,163 rows) done, 1959s elapsed
+[00:33:48] load: logs_unstructured: 36 parts, 3 merges running (furthest at 100%)
+[00:38:58] load: logs_unstructured: 8 parts, 1 merges running (furthest at 13%)
+[00:44:02] load: logs_unstructured: 8 parts, 1 merges running (furthest at 58%)
+[00:49:05] load: logs_unstructured: 8 parts, 1 merges running (furthest at 100%)
+[00:54:08] load: logs_unstructured: 8 parts, 1 merges running (furthest at 100%)
+[00:59:12] load: logs_unstructured: 8 parts, 1 merges running (furthest at 100%)
+[01:04:16] load: logs_unstructured: 8 parts, 1 merges running (furthest at 100%)
+[01:05:12] load: logs_unstructured holds 999,979,001 rows in one part (merged after a further 1887s)
+== the script sent the content check of the unstructured table and waited for the answer. The service finished the check at 01:25:05;
+== the connection had been dropped on the way, and the script never got the answer. It was stopped by hand shortly before 01:31.
+== the run goes on at the step verify, in the same results folder, with the script that keeps such a connection alive
+[01:31:06] dataset large; database bench_repro; server 26.8.1.969, 3 replicas; results in reproduce/results/large-cloud; times are UTC
+[01:31:08] verify: reading every row of both tables; for the unstructured table every line is parsed back into its fields, which takes the longest (minutes for 68 million rows, about twenty for 1 billion)
+[01:52:10] verify: structured_fingerprint: OK {"rows": 999979001, "row_fingerprint_sum": 1501959136985030123, "other_fields_fingerprint_sum": 3017837530971038992}
+[01:52:10] verify: unstructured_round_trip: OK {"rows": 999979001, "unparsed_lines": 0, "row_fingerprint_sum": 1501959136985030123, "other_fields_fingerprint_sum": 3017837530971038992}
+[01:53:10] validate: q01 EQUIVALENT rows=3068, equal to the published result
+[01:53:51] validate: q02 EQUIVALENT rows=1468, equal to the published result
+[01:54:25] validate: q03 EQUIVALENT rows=17, equal to the published result
+[01:54:33] validate: q04 EQUIVALENT rows=20, equal to the published result
+[01:55:47] validate: q05 EQUIVALENT rows=564, equal to the published result
+[01:55:50] validate: q06 EQUIVALENT rows=100, equal to the published result
+[01:56:29] validate: q07 EQUIVALENT rows=599, equal to the published result
+[01:56:32] validate: q08 EQUIVALENT rows=106, equal to the published result
+[01:57:45] validate: q09 EQUIVALENT rows=10, equal to the published result
+[01:57:52] validate: q10 EQUIVALENT rows=13, equal to the published result
+[01:57:52] validate: all 10 results are equal to the published ones
+[01:57:54] bench: row counts verified (999,979,001 in both tables, each in one part)
+[01:57:54] bench: 3 replicas; both forms of a query run on the same replica, and the replica changes from query to query
+[01:58:30] bench: q01 structured    first 5091 ms, fastest later 4588 ms (cache statements accepted: 13/13)
+[02:02:08] bench: q01 unstructured  first 32318 ms, fastest later 43632 ms (cache statements accepted: 13/13)
+[02:03:31] bench: q02 unstructured  first 16254 ms, fastest later 13798 ms (cache statements accepted: 13/13)
+[02:03:55] bench: q02 structured    first 3111 ms, fastest later 2734 ms (cache statements accepted: 13/13)
+[02:04:12] bench: q03 structured    first 1755 ms, fastest later 1339 ms (cache statements accepted: 13/13)
+[02:05:34] bench: q03 unstructured  first 16864 ms, fastest later 14503 ms (cache statements accepted: 13/13)
+[02:06:02] bench: q04 unstructured  first 4656 ms, fastest later 3742 ms (cache statements accepted: 13/13)
+[02:06:09] bench: q04 structured    first 327 ms, fastest later 176 ms (cache statements accepted: 13/13)
+[02:06:35] bench: q05 structured    first 4114 ms, fastest later 3103 ms (cache statements accepted: 13/13)
+[02:12:20] bench: q05 unstructured  first 42180 ms, fastest later 73226 ms (cache statements accepted: 13/13)
+[02:12:29] bench: q06 unstructured  first 366 ms, fastest later 116 ms (cache statements accepted: 13/13)
+[02:12:39] bench: q06 structured    first 81 ms, fastest later 7 ms (cache statements accepted: 13/13)
+[02:12:52] bench: q07 structured    first 373 ms, fastest later 261 ms (cache statements accepted: 13/13)
+[02:14:37] bench: q07 unstructured  first 21058 ms, fastest later 18330 ms (cache statements accepted: 13/13)
+[02:14:52] bench: q08 unstructured  first 739 ms, fastest later 442 ms (cache statements accepted: 13/13)
+[02:15:03] bench: q08 structured    first 755 ms, fastest later 12 ms (cache statements accepted: 13/13)
+[02:15:16] bench: q09 structured    first 1039 ms, fastest later 720 ms (cache statements accepted: 13/13)
+[02:20:45] bench: q09 unstructured  first 48710 ms, fastest later 67830 ms (cache statements accepted: 13/13)
+[02:20:54] bench: q10 unstructured  first 376 ms, fastest later 21 ms (cache statements accepted: 13/13)
+[02:21:05] bench: q10 structured    first 2845 ms, fastest later 10 ms (cache statements accepted: 13/13)
+[02:21:27] storage: logs_structured: columns 12,761 MiB, on disk 21,559 MiB
+[02:21:29] storage: logs_unstructured: columns 24,107 MiB, on disk 54,308 MiB
+[02:21:30] result: hot (fastest of runs 2 to 5): the structured table is 17.16x faster, geometric mean over 10 queries, range 2.10x to 94.21x. Published run: 16.66x
+[02:21:30] result: cold (first run after the caches were emptied): the structured table is 6.11x faster, geometric mean over 10 queries, range 0.13x to 56.46x. Published run: 5.03x
+[02:21:30] result: the published cold figure is the first run after a restart of the service; yours is not (see reproduce/README.md)
+[02:21:30] report: open reproduce/results/large-cloud/index.html
+== the step validate once more, with the script as it is published
+[02:22:11] dataset large; database bench_repro; server 26.8.1.969, 3 replicas; results in reproduce/results/large-cloud; times are UTC
+[02:23:15] validate: q01 EQUIVALENT rows=3068, equal to the published result
+[02:23:44] validate: q02 EQUIVALENT rows=1468, equal to the published result
+[02:24:06] validate: q03 EQUIVALENT rows=17, equal to the published result
+[02:24:12] validate: q04 EQUIVALENT rows=20, equal to the published result
+[02:25:14] validate: q05 EQUIVALENT rows=564, equal to the published result
+[02:25:15] validate: q06 EQUIVALENT rows=100, equal to the published result
+[02:25:36] validate: q07 EQUIVALENT rows=599, equal to the published result
+[02:25:37] validate: q08 EQUIVALENT rows=106, equal to the published result
+[02:26:25] validate: q09 EQUIVALENT rows=10, equal to the published result
+[02:26:26] validate: q10 EQUIVALENT rows=13, equal to the published result
+[02:26:26] validate: all 10 results are equal to the published ones
+== then the step drop
+[02:30:17] dataset large; database bench_repro; server 26.8.1.969, 3 replicas; times are UTC
+[02:30:19] drop: table bench_repro.logs_structured dropped
+[02:30:21] drop: table bench_repro.logs_unstructured dropped
+[02:30:22] drop: database bench_repro dropped

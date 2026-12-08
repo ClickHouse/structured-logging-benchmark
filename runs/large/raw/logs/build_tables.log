@@ -1,0 +1,32 @@
+2026-12-04T15:25:06Z replicas: 4fh94bn mxke3jv uj212n6; expected rows 999979001; steps: load settle check
+01_create_logs_unstructured            ok in 0.17s             0 lines
+01_create_logs_structured              ok in 0.18s             0 lines
+2026-12-04T15:25:07Z loading both tables, three slices each
+02_load_logs_structured                ok in 553.26s           0 lines
+02_load_logs_structured                ok in 566.25s           0 lines
+02_load_logs_unstructured              ok in 630.82s           0 lines
+02_load_logs_unstructured              ok in 720.54s           0 lines
+02_load_logs_structured                ok in 729.42s           0 lines
+02_load_logs_unstructured              ok in 822.36s           0 lines
+2026-12-04T15:38:49Z bench.logs_unstructured: 999979001 rows
+2026-12-04T15:38:49Z bench.logs_structured: 999979001 rows
+2026-12-04T15:38:49Z merging each table into one part
+bench.logs_structured: one part, 999979001 rows, after 1802.0s; final part written by 4fh94bn (26.8.1.969) in 1707s
+bench.logs_unstructured: one part, 999979001 rows, after 2162.9s; final part written by mxke3jv (26.8.1.969) in 1848s
+2026-12-04T16:14:52Z fingerprints
+03_structured_fingerprint              ok in 25.82s            5 lines
+05_base_fingerprint_for_round_trip     ok in 48.66s            5 lines
+04_round_trip_check                    ok in 669.97s           6 lines
+structured table against the snapshot:
+equal   rows: 999979001
+equal   row_fingerprint_sum: 1501959136985030123
+equal   other_fields_fingerprint_sum: 3017837530971038992
+3 shared fields, 0 differ
+unstructured table, every line parsed back, against the snapshot:
+equal   rows: 999979001
+equal   row_fingerprint_sum: 1501959136985030123
+equal   other_fields_fingerprint_sum: 3017837530971038992
+only in runs/large/raw/load/04_round_trip_check.txt:
+        unparsed_lines: 0
+3 shared fields, 0 differ
+2026-12-04T16:26:03Z done, comparison exit code 0

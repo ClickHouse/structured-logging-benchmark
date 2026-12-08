@@ -1,0 +1,112 @@
+-- q06 | BENCH | replica any | query_id sqlfile-00_proposal_checks-q06-c3f03068 | run at 2026-12-04T14:14:52Z | ok in 102.97s
+-- SELECT Timestamp, TraceId AS trace_id, Body AS body
+-- FROM otel.otel_logs
+-- WHERE Timestamp >= '2025-09-23 00:13:30' AND Timestamp < '2025-09-23 00:13:39'
+--   AND ServiceName = 'payment'
+--   AND SeverityText = 'error'
+--   AND ResourceAttributes['k8s.pod.name'] = 'payment-86748d5c74-llx8w'
+-- ORDER BY Timestamp DESC, trace_id DESC, body DESC
+-- LIMIT 100
+-- FORMAT TSVWithNames
+
+Timestamp	trace_id	body
+2025-09-23 00:13:38.998000000	2a9dc34b4e620718ad3d5de37ed16253	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.995241794		{"level":"error","span_id":"2ba24cefcb37fdd0","trace_flags":"01","trace_id":"e01208fbcedc19448d0571a9563fd2c0"}
+2025-09-23 00:13:38.995000000	e01208fbcedc19448d0571a9563fd2c0	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.991843767		{"level":"error","span_id":"4b5e23023d89b872","trace_flags":"01","trace_id":"43fd4559d17ceb08989a18e3c3d58d9e"}
+2025-09-23 00:13:38.991000000	43fd4559d17ceb08989a18e3c3d58d9e	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.989772062		{"level":"error","span_id":"16ca84ddc642514e","trace_flags":"01","trace_id":"0d251a49b54b6ba8f93a805c0a2589b0"}
+2025-09-23 00:13:38.989123628		{"level":"error","span_id":"d45eec1e4c284926","trace_flags":"01","trace_id":"08a8de431d0a7501ae0bfe7b37aa7637"}
+2025-09-23 00:13:38.989000000	0d251a49b54b6ba8f93a805c0a2589b0	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.989000000	08a8de431d0a7501ae0bfe7b37aa7637	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.984143720		{"level":"error","span_id":"cc06fd5bf7301674","trace_flags":"01","trace_id":"d69f618f3f4ca44dd8377f8edbb17116"}
+2025-09-23 00:13:38.984116225		{"level":"error","span_id":"43685925b50a447f","trace_flags":"01","trace_id":"a630a5978877c9704af7301f135082dd"}
+2025-09-23 00:13:38.984000000	d69f618f3f4ca44dd8377f8edbb17116	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.982210268		{"level":"error","span_id":"09ac033f13477cc6","trace_flags":"01","trace_id":"3218687dfe697fcc1e2ce623c7c5c89b"}
+2025-09-23 00:13:38.982000000	3218687dfe697fcc1e2ce623c7c5c89b	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.981118075		{"level":"error","span_id":"7a3b19b07799d59f","trace_flags":"01","trace_id":"d9aa5fb829637594967bee3ed09f695e"}
+2025-09-23 00:13:38.980459521		{"level":"error","span_id":"1c2816fa69a46b80","trace_flags":"01","trace_id":"5862bd46a5ce5644fb5827c05f4f1b0b"}
+2025-09-23 00:13:38.980000000	d9aa5fb829637594967bee3ed09f695e	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.980000000	5862bd46a5ce5644fb5827c05f4f1b0b	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.973805288		{"level":"error","span_id":"8a4029361e3b59ac","trace_flags":"01","trace_id":"c0b1712d458918f0e26668e5d6ac7cb5"}
+2025-09-23 00:13:38.973000000	c0b1712d458918f0e26668e5d6ac7cb5	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.970525624		{"level":"error","span_id":"0678858976fb4086","trace_flags":"01","trace_id":"9165f8f9564a5bf189d686d8b65be9ae"}
+2025-09-23 00:13:38.970000000	9165f8f9564a5bf189d686d8b65be9ae	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.968670429		{"level":"error","span_id":"81458e9365c55946","trace_flags":"01","trace_id":"0abdd756a8a0ae9031a3da7f4cd73f72"}
+2025-09-23 00:13:38.968000000	0abdd756a8a0ae9031a3da7f4cd73f72	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.965495374		{"level":"error","span_id":"c394c611d29656c6","trace_flags":"01","trace_id":"84668dca60d5355b664eb160eda5e248"}
+2025-09-23 00:13:38.965000000	84668dca60d5355b664eb160eda5e248	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.964928381		{"level":"error","span_id":"289bf3e4228ecd87","trace_flags":"01","trace_id":"f37a7c6435394f8f503626f46dfc3210"}
+2025-09-23 00:13:38.964191342		{"level":"error","span_id":"06bf6a3cac882bb5","trace_flags":"01","trace_id":"666356a4c33ed9e6c25d1ea5696c87a9"}
+2025-09-23 00:13:38.964000000	f37a7c6435394f8f503626f46dfc3210	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.964000000	666356a4c33ed9e6c25d1ea5696c87a9	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.963095607		{"level":"error","span_id":"4cc0686a00108aac","trace_flags":"01","trace_id":"9c6891afe37114e8e71d92184792bdfb"}
+2025-09-23 00:13:38.962003356		{"level":"error","span_id":"f0c00119df79b28c","trace_flags":"01","trace_id":"43f959b8eeec1c83466c4e61c802baaf"}
+2025-09-23 00:13:38.961683360		{"level":"error","span_id":"12b1846140d91b96","trace_flags":"01","trace_id":"ed0e70b0f8f3de5f7b6a7860842ea8e6"}
+2025-09-23 00:13:38.961000000	ed0e70b0f8f3de5f7b6a7860842ea8e6	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.961000000	43f959b8eeec1c83466c4e61c802baaf	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.954180125		{"level":"error","span_id":"8a90965f997460ee","trace_flags":"01","trace_id":"2ec0cd0eea8fa176c3a63fa70570671f"}
+2025-09-23 00:13:38.954000000	2ec0cd0eea8fa176c3a63fa70570671f	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.950494569		{"level":"error","span_id":"0c431565d6d97a09","trace_flags":"01","trace_id":"87f5dfb53b5e344d94fbf8d1b526632c"}
+2025-09-23 00:13:38.950026152		{"level":"error","span_id":"251f4b0c88405b90","trace_flags":"01","trace_id":"efecbd8fc0bd9663019856c6aff0da7a"}
+2025-09-23 00:13:38.950000000	87f5dfb53b5e344d94fbf8d1b526632c	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.949273501		{"level":"error","span_id":"f3fc0310a83365f6","trace_flags":"01","trace_id":"be1411c8c1afea2170d410c5755ed212"}
+2025-09-23 00:13:38.949000000	efecbd8fc0bd9663019856c6aff0da7a	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.949000000	be1411c8c1afea2170d410c5755ed212	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.948257398		{"level":"error","span_id":"8da525ea5cee0159","trace_flags":"01","trace_id":"f319dbd81e50fe554037a96bf09ebf77"}
+2025-09-23 00:13:38.948103305		{"level":"error","span_id":"704131d0ac344756","trace_flags":"01","trace_id":"524ce20aa6443c26153c7c5e7388d52a"}
+2025-09-23 00:13:38.948012843		{"level":"error","span_id":"d75e4e71e60a96b5","trace_flags":"01","trace_id":"9d5a271410a2d2198370f454d6f205ac"}
+2025-09-23 00:13:38.948000000	f319dbd81e50fe554037a96bf09ebf77	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.948000000	9d5a271410a2d2198370f454d6f205ac	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.947000000	524ce20aa6443c26153c7c5e7388d52a	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.943371704		{"level":"error","span_id":"7ffc0ae98412232a","trace_flags":"01","trace_id":"c594599206bcb8e2a459cacb79d23cee"}
+2025-09-23 00:13:38.943000000	c594599206bcb8e2a459cacb79d23cee	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.940183849		{"level":"error","span_id":"07dae2953bdc5454","trace_flags":"01","trace_id":"4868d4da6bc23a1a4444c1bebde572f2"}
+2025-09-23 00:13:38.939166151		{"level":"error","span_id":"005aba81009d81db","trace_flags":"01","trace_id":"9f7291fea4a34e33c8b3f5516f8bdbbe"}
+2025-09-23 00:13:38.939000000	9f7291fea4a34e33c8b3f5516f8bdbbe	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.938452686		{"level":"error","span_id":"36864027066e6227","trace_flags":"01","trace_id":"a854c76088a79c8250e6b80a0485d237"}
+2025-09-23 00:13:38.938000000	a854c76088a79c8250e6b80a0485d237	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.934592971		{"level":"error","span_id":"219c39fe7b3f81aa","trace_flags":"01","trace_id":"b08f4c31b763ce9bb00ab091a7fcc6cb"}
+2025-09-23 00:13:38.934000000	b08f4c31b763ce9bb00ab091a7fcc6cb	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.931874709		{"level":"error","span_id":"cba4cc8d9b9e5181","trace_flags":"01","trace_id":"86619afbbbee44285cc2a5075496b9a2"}
+2025-09-23 00:13:38.931000000	86619afbbbee44285cc2a5075496b9a2	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.930215454		{"level":"error","span_id":"88b7e7608a9903ef","trace_flags":"01","trace_id":"73a09869eedd6e4a1b5fb63b0b561daf"}
+2025-09-23 00:13:38.930000000	73a09869eedd6e4a1b5fb63b0b561daf	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.929965812		{"level":"error","span_id":"cbd586ecb04ea090","trace_flags":"01","trace_id":"bff5eff6476a3c5bb47a108da701c89c"}
+2025-09-23 00:13:38.929829627		{"level":"error","span_id":"4978ac4039df62b9","trace_flags":"01","trace_id":"820a44505b3082fcdbb73f1dde770773"}
+2025-09-23 00:13:38.929000000	bff5eff6476a3c5bb47a108da701c89c	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.929000000	820a44505b3082fcdbb73f1dde770773	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.925809995		{"level":"error","span_id":"a9ec6a37e69afc8c","trace_flags":"01","trace_id":"4ca5d7547d7bfe309375ca460dc6ea6d"}
+2025-09-23 00:13:38.925000000	4ca5d7547d7bfe309375ca460dc6ea6d	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.922190320		{"level":"error","span_id":"2227b9d15d7ed681","trace_flags":"01","trace_id":"c0a2ccb469b3238e3d4da38eccdf49ee"}
+2025-09-23 00:13:38.919888927		{"level":"error","span_id":"c3d4e8f0365713db","trace_flags":"01","trace_id":"bcc4c364ab8616534deff844d18b29a5"}
+2025-09-23 00:13:38.919000000	bcc4c364ab8616534deff844d18b29a5	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.917373443		{"level":"error","span_id":"1c9581e744269b81","trace_flags":"01","trace_id":"27ca10b4f77f17e8a5f0337b579b4ee2"}
+2025-09-23 00:13:38.917074778		{"level":"error","span_id":"eb44a08a7eca8298","trace_flags":"01","trace_id":"a23cdec97410ecfa6ecbf87a5f17be21"}
+2025-09-23 00:13:38.917000000	27ca10b4f77f17e8a5f0337b579b4ee2	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.916812882		{"level":"error","span_id":"d7e82e3fd105bc00","trace_flags":"01","trace_id":"85fc8e647f3257e6229588e1e3b1a9da"}
+2025-09-23 00:13:38.916000000	a23cdec97410ecfa6ecbf87a5f17be21	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.916000000	85fc8e647f3257e6229588e1e3b1a9da	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.915092950		{"level":"error","span_id":"df8a32e8901b56ca","trace_flags":"01","trace_id":"052972a7a77be0675c3ec401541e4f1a"}
+2025-09-23 00:13:38.915000000	052972a7a77be0675c3ec401541e4f1a	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.914589696		{"level":"error","span_id":"906429e634810014","trace_flags":"01","trace_id":"329daf9c884db34e07521e594d02b4ff"}
+2025-09-23 00:13:38.914000000	329daf9c884db34e07521e594d02b4ff	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.911622253		{"level":"error","span_id":"cbc5df27621cbbb9","trace_flags":"01","trace_id":"87ba18d0800fbbcad4047332641983a3"}
+2025-09-23 00:13:38.911000000	87ba18d0800fbbcad4047332641983a3	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.905568381		{"level":"error","span_id":"0b31e16a9008659e","trace_flags":"01","trace_id":"d2c5bb8cb1311a877fc910da2bbfc902"}
+2025-09-23 00:13:38.903428049		{"level":"error","span_id":"2c81e225590141c0","trace_flags":"01","trace_id":"aa4bde002cffb6aed597953afc106f28"}
+2025-09-23 00:13:38.903000000	aa4bde002cffb6aed597953afc106f28	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.902999919		{"level":"error","span_id":"f8d486520589cc88","trace_flags":"01","trace_id":"82a2340d956166d261f4f1be083d08c0"}
+2025-09-23 00:13:38.902000000	82a2340d956166d261f4f1be083d08c0	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.901409516		{"level":"error","span_id":"cadfbc55cc1fa132","trace_flags":"01","trace_id":"cbfad963eff00e3dd73e4eabcb57d9e4"}
+2025-09-23 00:13:38.901000000	cbfad963eff00e3dd73e4eabcb57d9e4	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.899095153		{"level":"error","span_id":"04e1a226043d6a10","trace_flags":"01","trace_id":"27c3d4854777ffdf4d1559514037ba7c"}
+2025-09-23 00:13:38.898536751		{"level":"error","span_id":"2d719f337e7a7921","trace_flags":"01","trace_id":"a25cf8eea710392790d286aa02a13ccb"}
+2025-09-23 00:13:38.898000000	a25cf8eea710392790d286aa02a13ccb	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.898000000	27c3d4854777ffdf4d1559514037ba7c	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.891658735		{"level":"error","span_id":"0cb0ffb69fdd9c7f","trace_flags":"01","trace_id":"16cec3cb50539773bea246b72e88c739"}
+2025-09-23 00:13:38.891000000	16cec3cb50539773bea246b72e88c739	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.890884150		{"level":"error","span_id":"23bd74a09ba65c68","trace_flags":"01","trace_id":"8a823b6008cf0c6d3c34a7d9f376df4c"}
+2025-09-23 00:13:38.890493945		{"level":"error","span_id":"daa0f3ab2a2e9f4f","trace_flags":"01","trace_id":"1f5f06c851de9909ec831231b048d1cb"}
+2025-09-23 00:13:38.890000000	8a823b6008cf0c6d3c34a7d9f376df4c	Visa cache full: cannot add new item.
+2025-09-23 00:13:38.890000000	1f5f06c851de9909ec831231b048d1cb	Visa cache full: cannot add new item.

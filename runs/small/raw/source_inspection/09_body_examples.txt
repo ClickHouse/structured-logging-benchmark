@@ -1,0 +1,295 @@
+-- 09_body_examples | SRC | run at 2026-12-03T11:29:42Z | ok in 0.55s
+-- SELECT ServiceName, SeverityText, ScopeName, count() AS rows,
+--        replaceRegexpAll(substring(any(Body), 1, 400), '[\n\t]', ' ') AS example_body
+-- FROM otel.otel_logs
+-- WHERE TimestampTime >= '2026-12-03 00:00:00' AND TimestampTime < '2026-12-03 02:00:00'
+-- GROUP BY ServiceName, SeverityText, ScopeName ORDER BY ServiceName, rows DESC
+-- FORMAT Vertical
+
+Row 1:
+──────
+ServiceName:  
+SeverityText: info
+ScopeName:    github.com/open-telemetry/opentelemetry-collector-contrib/receiver/k8sobjectsreceiver
+rows:         240
+example_body: {"object":{"apiVersion":"events.k8s.io/v1","deprecatedCount":4606,"deprecatedFirstTimestamp":"2026-03-31T06:49:35Z","deprecatedLastTimestamp":"2026-04-16T17:59:38Z","deprecatedSource":{"component":"kubelet","host":"gke-clickstack-demo-demo-pool-2d2b1f3a-htqq"},"eventTime":null,"kind":"Event","metadata":{"creationTimestamp":"2026-03-31T06:49:35Z","managedFields":[{"apiVersion":"v1","fieldsType":"Fi
+
+Row 2:
+──────
+ServiceName:  accounting
+SeverityText: information
+ScopeName:    Accounting.Consumer
+rows:         6353
+example_body: Order details: {@OrderResult}.
+
+Row 3:
+──────
+ServiceName:  ad
+SeverityText: info
+ScopeName:    oteldemo.AdService
+rows:         95562
+example_body: no baggage found in context
+
+Row 4:
+──────
+ServiceName:  artillery-loadgen
+SeverityText: info
+ScopeName:    
+rows:         8453
+example_body: --------------------------------------
+
+Row 5:
+──────
+ServiceName:  artillery-loadgen
+SeverityText: error
+ScopeName:    
+rows:         56
+example_body: errors.page.selectOption: Timeout 30000ms exceeded.: ........................... 1
+
+Row 6:
+──────
+ServiceName:  cart
+SeverityText: information
+ScopeName:    cart.cartstore.ValkeyCartStore
+rows:         268421
+example_body: AddItemAsync called with userId={userId}, productId={productId}, quantity={quantity}
+
+Row 7:
+──────
+ServiceName:  checkout
+SeverityText: info
+ScopeName:    
+rows:         62288
+example_body: {"app.checkout.flow":"express","app.checkout.id":"0a1331d0-5407-4abe-b5d7-1b718d70e2d1","app.client.platform":"","app.device.type":"","app.experiment.group":"","app.experiment.id":"","app.geo.city":"","app.request.correlation_id":"c8aaeec6-e4ae-450e-a48e-a3852f5717fe","app.request.idempotency_key":"24a0e39c-87bb-4a49-baf6-84c7f6f31e19","app.request.priority":"normal","app.request.timestamp_ms":177
+
+Row 8:
+──────
+ServiceName:  checkout
+SeverityText: trace
+ScopeName:    
+rows:         12
+example_body: {"app.checkout.id":"bcee7ee6-3db6-4304-948c-c96adaa0ff9c","app.email.delivery_ms":524,"app.email.provider":"sendgrid","app.email.recipient":"tracey99@example.com","app.email.status":"sent","app.email.template":"order-confirmation-v3","app.email.type":"order-confirmation","app.order.id":"baf9361b-39be-11f1-bb01-8a1563930a8c","message":"order confirmation email sent to \"tracey99@example.com\"","sev
+
+Row 9:
+───────
+ServiceName:  checkout
+SeverityText: error
+ScopeName:    
+rows:         1
+example_body: {"app.checkout.id":"9ceb3713-f2b4-44a1-9a42-50382b172fbb","app.email.error":"failed POST to email service: expected 200, got 500","app.email.provider":"mailgun","app.email.recipient":"alvaradomichael@example.net","app.email.retry_count":0,"app.email.template":"order-confirmation-v3","app.email.type":"order-confirmation","app.order.id":"1ab54444-39c4-11f1-bb01-8a1563930a8c","message":"failed to sen
+
+Row 10:
+───────
+ServiceName:  currency
+SeverityText: info
+ScopeName:    currency
+rows:         88908
+example_body: Convert conversion successful
+
+Row 11:
+───────
+ServiceName:  email
+SeverityText: info
+ScopeName:    
+rows:         12750
+example_body: Order confirmation email sent to: robinprince@example.net
+
+Row 12:
+───────
+ServiceName:  email
+SeverityText: trace
+ScopeName:    
+rows:         23
+example_body: Order confirmation email sent to: tracey99@example.com
+
+Row 13:
+───────
+ServiceName:  fraud-detection
+SeverityText: info
+ScopeName:    fraud-detection
+rows:         6353
+example_body: Consumed record with orderId: 048c9b4e-39be-11f1-bb01-8a1563930a8c, and updated total count to: 3932861
+
+Row 14:
+───────
+ServiceName:  frontend
+SeverityText: error
+ScopeName:    node-logger
+rows:         72519
+example_body: Failed to place order
+
+Row 15:
+───────
+ServiceName:  frontend
+SeverityText: info
+ScopeName:    node-logger
+rows:         30524
+example_body: Checkout
+
+Row 16:
+───────
+ServiceName:  frontend-proxy
+SeverityText: info
+ScopeName:    
+rows:         577658
+example_body: [2026-04-16T17:59:28.012Z] "GET /api/products/HQTGWGPNH4 HTTP/1.1" 200 - via_upstream - "-" 0 741 6 5 "-" "python-requests/2.32.3" "6dd9ed65-854d-9dad-b931-28cd6f00f5d0" "frontend-proxy:8080" "34.118.230.191:8080" frontend 10.116.11.86:33188 10.116.11.86:8080 10.116.2.94:52876 - - 
+
+Row 17:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    org.apache.kafka.storage.internals.log.LogSegment
+rows:         1437
+example_body: Deleted log /tmp/kafka-logs/__cluster_metadata-0/00000000000001755183.log.deleted.
+
+Row 18:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    kafka.log.UnifiedLog
+rows:         738
+example_body: [UnifiedLog partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Incremented log start offset to 1755344 due to snapshot generated
+
+Row 19:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    kafka.log.LocalLog
+rows:         480
+example_body: [LocalLog partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Rolled new log segment at offset 1755453 in 0 ms.
+
+Row 20:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    org.apache.kafka.storage.internals.log.ProducerStateManager
+rows:         480
+example_body: [ProducerStateManager partition=__cluster_metadata-0] Wrote producer snapshot at offset 1755453 with 0 producer ids in 1 ms.
+
+Row 21:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    org.apache.kafka.storage.internals.log.SnapshotFile
+rows:         479
+example_body: Deleted producer state snapshot /tmp/kafka-logs/__cluster_metadata-0/00000000000001755183.snapshot.deleted
+
+Row 22:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    kafka.log.LocalLog$
+rows:         369
+example_body: [LocalLog partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Deleting segment files LogSegment(baseOffset=1755183, size=2160, lastModifiedTime=1776362259405, largestRecordTimestamp=1776362259381)
+
+Row 23:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    org.apache.kafka.image.publisher.SnapshotEmitter
+rows:         369
+example_body: [SnapshotEmitter id=1] Successfully wrote snapshot 00000000000001755461-0000000001
+
+Row 24:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    org.apache.kafka.image.publisher.SnapshotGenerator
+rows:         369
+example_body: [SnapshotGenerator id=1] Creating new KRaft snapshot file snapshot 00000000000001755461-0000000001 because we have replayed at least 2800 bytes.
+
+Row 25:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    kafka.raft.KafkaMetadataLog
+rows:         369
+example_body: [MetadataLog partition=__cluster_metadata-0, nodeId=1] Marking snapshot OffsetAndEpoch(offset=1755305, epoch=1) for deletion
+
+Row 26:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    org.apache.kafka.snapshot.Snapshots
+rows:         369
+example_body: Deleted snapshot files for snapshot OffsetAndEpoch(offset=1755188, epoch=1).
+
+Row 27:
+───────
+ServiceName:  load-generator
+SeverityText: info
+ScopeName:    root
+rows:         427440
+example_body: Adding to cart
+
+Row 28:
+───────
+ServiceName:  load-generator
+SeverityText: warn
+ScopeName:    urllib3.connectionpool
+rows:         39859
+example_body: Connection pool is full, discarding connection: flagd. Connection pool size: 10
+
+Row 29:
+───────
+ServiceName:  load-generator
+SeverityText: error
+ScopeName:    opentelemetry.exporter.otlp.proto.grpc.exporter
+rows:         1
+example_body: Failed to export traces to my-clickstack-otel-collector:4317, error code: StatusCode.DEADLINE_EXCEEDED
+
+Row 30:
+───────
+ServiceName:  payment
+SeverityText: info
+ScopeName:    node-logger
+rows:         36879
+example_body: Charge request received.
+
+Row 31:
+───────
+ServiceName:  payment
+SeverityText: error
+ScopeName:    node-logger
+rows:         24173
+example_body: Visa cache full: cannot add new item.
+
+Row 32:
+───────
+ServiceName:  product-catalog
+SeverityText: info
+ScopeName:    
+rows:         559552
+example_body: time="2026-04-16T17:59:28Z" level=info msg="Product found" catalog.brand=Canon catalog.cache_hit=true catalog.category=accessories catalog.in_stock=true catalog.is_featured=false catalog.is_on_sale=false catalog.lookup_time_ms=16 catalog.operation=get_product catalog.price_usd=0.99 catalog.product_found=true catalog.product_id=HQTGWGPNH4 catalog.product_name="The Comet Book" catalog.rating=1.1 cat
+
+Row 33:
+───────
+ServiceName:  quote
+SeverityText: info
+ScopeName:    slim-app
+rows:         32079
+example_body: Calculated quote
+
+Row 34:
+───────
+ServiceName:  recommendation
+SeverityText: info
+ScopeName:    main
+rows:         96700
+example_body: Receive ListRecommendations for product ids:['9SIQT8TOJO', '2ZYFJ3GM2N', 'HQTGWGPNH4', '1YMWWN1N4O', 'L9ECAV7KIM']
+
+Row 35:
+───────
+ServiceName:  shipping
+SeverityText: info
+ScopeName:    
+rows:         102590
+example_body: 17:59:28 [INFO] Sending Quote | {"shipping.operation":"get_quote","shipping.carrier":"canada-post","shipping.method":"next-day","shipping.items_count":2,"shipping.weight_kg":3.84,"shipping.zip_code":"74401","shipping.destination_country":"United States","shipping.estimated_days":2,"shipping.zone":7,"shipping.distance_km":505,"shipping.base_cost_usd":22.94,"shipping.fuel_surcharge_usd":3.21,"shippi
+
+Row 36:
+───────
+ServiceName:  valkey-cart
+SeverityText: info
+ScopeName:    
+rows:         120
+example_body: 1:M 16 Apr 2026 18:02:27.081 * 100 changes in 300 seconds. Saving...

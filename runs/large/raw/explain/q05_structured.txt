@@ -1,0 +1,29 @@
+Output: toStartOfInterval(Timestamp, 6), ServiceName, count(), uniqExact(TraceId)
+
+Sorting (Sorting for ORDER BY)
+│  Sort description: toStartOfInterval(Timestamp, 6) ASC, ServiceName ASC
+└──Aggregating
+   │  Keys: toStartOfInterval(Timestamp, 6), ServiceName
+   │  Aggregates: count(), uniqExact(TraceId)
+   │  Skip merging: 0
+   └──ReadFromMergeTree (bench.logs_structured)
+         Read type: Default
+         Parts: 1 | Granules: 101858
+         Output: Timestamp, ServiceName, TraceId
+         Prewhere filter
+         Prewhere filter column:  Timestamp < \'2025-09-23 00:28:48\' AND Timestamp >= \'2025-09-23 00:00:36\' AND positionCaseInsensitive(Body, \'cache full\') > 0 AND __text_index_idx_body_hasAllTokens_2f1398e918c7fcc33d05ff8e1108e645
+         Indexes:
+           PrimaryKey
+             Keys:
+               Timestamp
+             Condition: and((Timestamp in (-Inf, \'1758587328\')), (Timestamp in [\'1758585636\', +Inf)))
+             Parts: 1/1
+             Granules: 116984/122068
+             Search Algorithm: generic exclusion search
+           Skip
+             Name: idx_body
+             Description: text GRANULARITY 100000000
+             Condition: (mode: All; tokens: ["cache", "full"])
+             Parts: 1/1
+             Granules: 101858/116984
+           Ranges: 29

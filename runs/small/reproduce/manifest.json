@@ -1,0 +1,405 @@
+{
+ "description": "Dataset of the structured vs unstructured log benchmark: the same 68,049,604 log records as typed columns (native/structured/) and as one log line per record plus its timestamp (native/unstructured/). Written by ClickHouse in the Native format, compressed with zstd, rows in time order, in 3-hour slices of Timestamp (UTC).",
+ "format": "Native",
+ "compression": "zstd",
+ "base_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark",
+ "rows": 68049604,
+ "time_range_utc": [
+  "2026-12-02 02:30:32.000000000",
+  "2026-12-04 02:30:32.972675328"
+ ],
+ "fingerprints": {
+  "rows": "68049604",
+  "row_fingerprint_sum": "2253142784097013366",
+  "other_fields_fingerprint_sum": "5274597358233123081"
+ },
+ "line_fingerprint_sum": "897006547912413107",
+ "files": {
+  "structured": [
+   {
+    "path": "native/structured/logs_structured_00.native.zst",
+    "rows": 703437,
+    "from": "2026-12-02 00:00:00",
+    "to": "2026-12-02 03:00:00",
+    "bytes": 28435256,
+    "md5_base64": "DoVSK2kxvlb4HzrqfpDRcQ==",
+    "crc32c_base64": "qwDKGg=="
+   },
+   {
+    "path": "native/structured/logs_structured_01.native.zst",
+    "rows": 4350577,
+    "from": "2026-12-02 03:00:00",
+    "to": "2026-12-02 06:00:00",
+    "bytes": 175988509,
+    "md5_base64": null,
+    "crc32c_base64": "X4bVAA=="
+   },
+   {
+    "path": "native/structured/logs_structured_02.native.zst",
+    "rows": 4376717,
+    "from": "2026-12-02 06:00:00",
+    "to": "2026-12-02 09:00:00",
+    "bytes": 177048584,
+    "md5_base64": null,
+    "crc32c_base64": "alAhKA=="
+   },
+   {
+    "path": "native/structured/logs_structured_03.native.zst",
+    "rows": 4432594,
+    "from": "2026-12-02 09:00:00",
+    "to": "2026-12-02 12:00:00",
+    "bytes": 179305396,
+    "md5_base64": null,
+    "crc32c_base64": "8/zHCw=="
+   },
+   {
+    "path": "native/structured/logs_structured_04.native.zst",
+    "rows": 4434553,
+    "from": "2026-12-02 12:00:00",
+    "to": "2026-12-02 15:00:00",
+    "bytes": 179377914,
+    "md5_base64": null,
+    "crc32c_base64": "UiZ+GA=="
+   },
+   {
+    "path": "native/structured/logs_structured_05.native.zst",
+    "rows": 4417910,
+    "from": "2026-12-02 15:00:00",
+    "to": "2026-12-02 18:00:00",
+    "bytes": 177572215,
+    "md5_base64": null,
+    "crc32c_base64": "gdFSMA=="
+   },
+   {
+    "path": "native/structured/logs_structured_06.native.zst",
+    "rows": 4277411,
+    "from": "2026-12-02 18:00:00",
+    "to": "2026-12-02 21:00:00",
+    "bytes": 171823567,
+    "md5_base64": null,
+    "crc32c_base64": "AxiBnQ=="
+   },
+   {
+    "path": "native/structured/logs_structured_07.native.zst",
+    "rows": 4261900,
+    "from": "2026-12-02 21:00:00",
+    "to": "2026-12-03 00:00:00",
+    "bytes": 169519330,
+    "md5_base64": null,
+    "crc32c_base64": "znSPbw=="
+   },
+   {
+    "path": "native/structured/logs_structured_08.native.zst",
+    "rows": 3831100,
+    "from": "2026-12-03 00:00:00",
+    "to": "2026-12-03 03:00:00",
+    "bytes": 143785777,
+    "md5_base64": null,
+    "crc32c_base64": "B0iUNQ=="
+   },
+   {
+    "path": "native/structured/logs_structured_09.native.zst",
+    "rows": 4160981,
+    "from": "2026-12-03 03:00:00",
+    "to": "2026-12-03 06:00:00",
+    "bytes": 166413373,
+    "md5_base64": null,
+    "crc32c_base64": "bQMyyQ=="
+   },
+   {
+    "path": "native/structured/logs_structured_10.native.zst",
+    "rows": 4227510,
+    "from": "2026-12-03 06:00:00",
+    "to": "2026-12-03 09:00:00",
+    "bytes": 170935227,
+    "md5_base64": null,
+    "crc32c_base64": "eUS5Ng=="
+   },
+   {
+    "path": "native/structured/logs_structured_11.native.zst",
+    "rows": 4267593,
+    "from": "2026-12-03 09:00:00",
+    "to": "2026-12-03 12:00:00",
+    "bytes": 172620501,
+    "md5_base64": null,
+    "crc32c_base64": "7WmsUQ=="
+   },
+   {
+    "path": "native/structured/logs_structured_12.native.zst",
+    "rows": 4220132,
+    "from": "2026-12-03 12:00:00",
+    "to": "2026-12-03 15:00:00",
+    "bytes": 170690689,
+    "md5_base64": null,
+    "crc32c_base64": "M70MPQ=="
+   },
+   {
+    "path": "native/structured/logs_structured_13.native.zst",
+    "rows": 4245623,
+    "from": "2026-12-03 15:00:00",
+    "to": "2026-12-03 18:00:00",
+    "bytes": 171672294,
+    "md5_base64": null,
+    "crc32c_base64": "/6sKmg=="
+   },
+   {
+    "path": "native/structured/logs_structured_14.native.zst",
+    "rows": 4199963,
+    "from": "2026-12-03 18:00:00",
+    "to": "2026-12-03 21:00:00",
+    "bytes": 169937141,
+    "md5_base64": null,
+    "crc32c_base64": "hdOBsw=="
+   },
+   {
+    "path": "native/structured/logs_structured_15.native.zst",
+    "rows": 4140328,
+    "from": "2026-12-03 21:00:00",
+    "to": "2026-12-04 00:00:00",
+    "bytes": 167599460,
+    "md5_base64": null,
+    "crc32c_base64": "blG5nA=="
+   },
+   {
+    "path": "native/structured/logs_structured_16.native.zst",
+    "rows": 3501275,
+    "from": "2026-12-04 00:00:00",
+    "to": "2026-12-04 03:00:00",
+    "bytes": 141785022,
+    "md5_base64": null,
+    "crc32c_base64": "zz6+uQ=="
+   }
+  ],
+  "unstructured": [
+   {
+    "path": "native/unstructured/logs_unstructured_00.native.zst",
+    "rows": 703437,
+    "from": "2026-12-02 00:00:00",
+    "to": "2026-12-02 03:00:00",
+    "bytes": 28713223,
+    "md5_base64": "7dW7EaCAHSfYU9LqW7vTRw==",
+    "crc32c_base64": "IugAvg=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_01.native.zst",
+    "rows": 4350577,
+    "from": "2026-12-02 03:00:00",
+    "to": "2026-12-02 06:00:00",
+    "bytes": 177709596,
+    "md5_base64": null,
+    "crc32c_base64": "rtiyNA=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_02.native.zst",
+    "rows": 4376717,
+    "from": "2026-12-02 06:00:00",
+    "to": "2026-12-02 09:00:00",
+    "bytes": 178766502,
+    "md5_base64": null,
+    "crc32c_base64": "us3ujg=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_03.native.zst",
+    "rows": 4432594,
+    "from": "2026-12-02 09:00:00",
+    "to": "2026-12-02 12:00:00",
+    "bytes": 181004833,
+    "md5_base64": null,
+    "crc32c_base64": "VDMEUg=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_04.native.zst",
+    "rows": 4434553,
+    "from": "2026-12-02 12:00:00",
+    "to": "2026-12-02 15:00:00",
+    "bytes": 181067018,
+    "md5_base64": null,
+    "crc32c_base64": "PxdvXQ=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_05.native.zst",
+    "rows": 4417910,
+    "from": "2026-12-02 15:00:00",
+    "to": "2026-12-02 18:00:00",
+    "bytes": 179406443,
+    "md5_base64": null,
+    "crc32c_base64": "2dxidQ=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_06.native.zst",
+    "rows": 4277411,
+    "from": "2026-12-02 18:00:00",
+    "to": "2026-12-02 21:00:00",
+    "bytes": 173594800,
+    "md5_base64": null,
+    "crc32c_base64": "JizSyw=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_07.native.zst",
+    "rows": 4261900,
+    "from": "2026-12-02 21:00:00",
+    "to": "2026-12-03 00:00:00",
+    "bytes": 171228953,
+    "md5_base64": null,
+    "crc32c_base64": "vqYzBw=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_08.native.zst",
+    "rows": 3831100,
+    "from": "2026-12-03 00:00:00",
+    "to": "2026-12-03 03:00:00",
+    "bytes": 144819846,
+    "md5_base64": null,
+    "crc32c_base64": "7rUQOw=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_09.native.zst",
+    "rows": 4160981,
+    "from": "2026-12-03 03:00:00",
+    "to": "2026-12-03 06:00:00",
+    "bytes": 167926641,
+    "md5_base64": null,
+    "crc32c_base64": "DK0ljQ=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_10.native.zst",
+    "rows": 4227510,
+    "from": "2026-12-03 06:00:00",
+    "to": "2026-12-03 09:00:00",
+    "bytes": 172617031,
+    "md5_base64": null,
+    "crc32c_base64": "hwGFqQ=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_11.native.zst",
+    "rows": 4267593,
+    "from": "2026-12-03 09:00:00",
+    "to": "2026-12-03 12:00:00",
+    "bytes": 174248799,
+    "md5_base64": null,
+    "crc32c_base64": "JMiJ2Q=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_12.native.zst",
+    "rows": 4220132,
+    "from": "2026-12-03 12:00:00",
+    "to": "2026-12-03 15:00:00",
+    "bytes": 172343804,
+    "md5_base64": null,
+    "crc32c_base64": "AQ1Ssg=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_13.native.zst",
+    "rows": 4245623,
+    "from": "2026-12-03 15:00:00",
+    "to": "2026-12-03 18:00:00",
+    "bytes": 173356387,
+    "md5_base64": null,
+    "crc32c_base64": "+sT2Wg=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_14.native.zst",
+    "rows": 4199963,
+    "from": "2026-12-03 18:00:00",
+    "to": "2026-12-03 21:00:00",
+    "bytes": 171585477,
+    "md5_base64": null,
+    "crc32c_base64": "Gq5IhQ=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_15.native.zst",
+    "rows": 4140328,
+    "from": "2026-12-03 21:00:00",
+    "to": "2026-12-04 00:00:00",
+    "bytes": 169236172,
+    "md5_base64": null,
+    "crc32c_base64": "coXPJQ=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_16.native.zst",
+    "rows": 3501275,
+    "from": "2026-12-04 00:00:00",
+    "to": "2026-12-04 03:00:00",
+    "bytes": 143133921,
+    "md5_base64": null,
+    "crc32c_base64": "CbPNFg=="
+   }
+  ]
+ },
+ "total_bytes": {
+  "structured": 2734510255,
+  "unstructured": 2760759446
+ },
+ "schema_as_read_by_clickhouse": {
+  "structured": [
+   {
+    "name": "Timestamp",
+    "type": "DateTime64(9, 'UTC')"
+   },
+   {
+    "name": "ServiceName",
+    "type": "LowCardinality(String)"
+   },
+   {
+    "name": "SeverityText",
+    "type": "LowCardinality(String)"
+   },
+   {
+    "name": "TraceId",
+    "type": "String"
+   },
+   {
+    "name": "K8sNamespace",
+    "type": "LowCardinality(String)"
+   },
+   {
+    "name": "K8sNodeName",
+    "type": "LowCardinality(String)"
+   },
+   {
+    "name": "K8sPodName",
+    "type": "LowCardinality(String)"
+   },
+   {
+    "name": "UrlPath",
+    "type": "String"
+   },
+   {
+    "name": "UserAgent",
+    "type": "LowCardinality(String)"
+   },
+   {
+    "name": "HttpMethod",
+    "type": "LowCardinality(String)"
+   },
+   {
+    "name": "HttpStatusCode",
+    "type": "UInt16"
+   },
+   {
+    "name": "DurationMs",
+    "type": "UInt32"
+   },
+   {
+    "name": "BytesSent",
+    "type": "UInt64"
+   },
+   {
+    "name": "Body",
+    "type": "String"
+   }
+  ],
+  "unstructured": [
+   {
+    "name": "Timestamp",
+    "type": "DateTime64(9, 'UTC')"
+   },
+   {
+    "name": "Line",
+    "type": "String"
+   }
+  ]
+ },
+ "verified_at": "2026-12-04T13:36:18Z",
+ "previous_version": "The Parquet files of version 1 remain under structured/ and unstructured/ of the same bucket; versions/v1/reproduce/manifest.json describes them."
+}

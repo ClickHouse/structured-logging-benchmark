@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structured vs unstructured logs in ClickHouse Cloud: benchmark report</title>
+<style>
+:root { color-scheme: light dark; }
+.viz-root {
+  color-scheme: light;
+  --plane: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10); --code-bg: #f3f3f3; --wash: rgba(11,11,11,0.04);
+  --series-1: #257de0; --series-2: #f47230;
+  --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d; --link: #1b64be;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --plane: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --code-bg: #242424; --wash: rgba(255,255,255,0.05);
+    --series-1: #338ced; --series-2: #e76624; --link: #6aabf1;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --plane: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --code-bg: #242424; --wash: rgba(255,255,255,0.05);
+  --series-1: #338ced; --series-2: #e76624; --link: #6aabf1;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.5; }
+.viz-root { background: var(--plane); color: var(--text-primary); min-height: 100vh; }
+.page { max-width: 1180px; margin: 0 auto; padding: 24px 20px 80px; }
+header.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; font-weight: 650; }
+h2 { font-size: 20px; margin: 0 0 4px; font-weight: 650; }
+h3 { font-size: 16px; margin: 22px 0 6px; font-weight: 650; }
+h4 { font-size: 14px; margin: 16px 0 4px; font-weight: 650; }
+h5, h6 { font-size: 13px; margin: 12px 0 4px; }
+p { margin: 6px 0 10px; }
+a { color: var(--link); }
+.sub { color: var(--text-secondary); }
+.small { font-size: 13px; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 18px; font-size: 13px; }
+nav.toc a { text-decoration: none; }
+nav.toc a:hover { text-decoration: underline; }
+.docs { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; font-size: 14px; }
+section.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin: 0 0 18px; }
+button, select { font: inherit; color: inherit; }
+.btn { white-space: nowrap; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+.btn:hover { background: var(--wash); }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 5px 12px; cursor: pointer; font-size: 13px; color: var(--text-secondary); }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--wash); color: var(--text-primary); font-weight: 600; }
+select { background: var(--surface-1); border: 1px solid var(--border); border-radius: 7px; padding: 5px 8px; font-size: 13px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 12px 0 10px; }
+.controls label { font-size: 13px; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
+.controls select { min-width: 0; max-width: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--text-secondary); margin: 6px 0; }
+.legend .key { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.s1 { background: var(--series-1); } .s2 { background: var(--series-2); }
+/* tiles */
+.tiles { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 12px; margin: 14px 0 6px; }
+.tile { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: var(--surface-1); }
+.tile .label { font-size: 13px; color: var(--text-secondary); }
+.tile .value { font-size: 28px; font-weight: 650; line-height: 1.15; margin: 4px 0 2px; }
+.tile.hero .value { font-size: 52px; }
+.tile .note { font-size: 12.5px; color: var(--text-secondary); }
+@media (max-width: 860px) { .tiles { grid-template-columns: 1fr 1fr; } .tile.hero { grid-column: 1 / -1; } }
+/* tables */
+.tablewrap { overflow-x: auto; margin: 8px 0 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.total td { font-weight: 650; border-top: 1px solid var(--axis); }
+table.results { table-layout: fixed; min-width: 820px; }
+table.results th:nth-child(2), table.results th:nth-child(3) { width: 116px; }
+table.results th:nth-child(4) { width: 196px; }
+/* values with a mark on a line of their own: the value columns are as wide as the mark */
+table.results.marks th:nth-child(2), table.results.marks th:nth-child(3) { width: 144px; }
+table.results tbody tr.q { cursor: pointer; }
+table.results tbody tr.q:hover { background: var(--wash); }
+table.results td.title { overflow-wrap: anywhere; }
+table.results .qid { color: var(--text-secondary); font-variant-numeric: tabular-nums; margin-right: 6px; }
+table.results td.chart { width: 34%; min-width: 240px; padding: 0 10px; vertical-align: middle; }
+table.results th.chart { padding: 0 10px; vertical-align: bottom; }
+tr.detail > td { background: var(--plane); padding: 14px 16px 18px; overflow: hidden; }
+tr.detail .cols2 > div { min-width: 0; }
+table.runs th, table.runs td { padding: 5px 7px; font-size: 12.5px; white-space: nowrap; }
+table.md td, table.md th { font-size: 13px; }
+table.md td { font-variant-numeric: tabular-nums; }
+.caret { display: inline-block; width: 12px; color: var(--text-secondary); transition: transform .12s; }
+tr.q.open .caret { transform: rotate(90deg); }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--border); white-space: nowrap; }
+.badge .ico { font-weight: 700; }
+.badge.good .ico { color: var(--good); } .badge.warn .ico { color: var(--serious); } .badge.bad .ico { color: var(--critical); }
+pre { background: var(--code-bg); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 12.5px; line-height: 1.45; margin: 6px 0 10px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+:not(pre) > code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+code.wrap { overflow-wrap: anywhere; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .cols2, .cols3 { grid-template-columns: 1fr; } }
+details { margin: 6px 0; }
+details > summary { cursor: pointer; color: var(--text-primary); font-weight: 600; padding: 4px 0; }
+details.plain > summary { font-weight: 500; color: var(--text-secondary); font-size: 13px; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; font-size: 13.5px; margin: 6px 0 10px; }
+.kv dt { color: var(--text-secondary); } .kv dd { margin: 0; }
+.callout { border-left: 3px solid var(--axis); background: var(--wash); padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 14px; }
+.chartbox { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px 8px; }
+.chartbox .ctitle { font-weight: 600; font-size: 14px; }
+.chartbox .csub { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 4px; }
+svg text { fill: var(--text-secondary); font-size: 11.5px; font-family: inherit; }
+svg text.val { fill: var(--text-primary); font-size: 12px; font-variant-numeric: tabular-nums; }
+svg .grid { stroke: var(--grid); stroke-width: 1; }
+svg .axis { stroke: var(--axis); stroke-width: 1; }
+#tip { position: fixed; z-index: 20; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; max-width: 340px; display: none; }
+#tip .trow { display: flex; justify-content: space-between; gap: 14px; }
+#tip .trow span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
+#tip .tt { font-weight: 650; margin-bottom: 4px; }
+ul { margin: 6px 0 10px; padding-left: 20px; } li { margin: 3px 0; }
+.missing { color: var(--text-secondary); font-style: italic; }
+footer { color: var(--text-secondary); font-size: 12.5px; margin-top: 24px; }
+/* dataset tabs: one tab per benchmark size, shown only when the page carries more than one dataset */
+.dsbar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); background: var(--surface-1); }
+.dsbar[hidden] { display: none; }
+.dsbar-in { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.dstabs { display: flex; gap: 6px; margin-bottom: -1px; }
+.dstabs [role="tab"] { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; text-align: left; cursor: pointer;
+  border: 0; border-bottom: 3px solid transparent; background: transparent; padding: 10px 18px 7px; color: var(--text-secondary); }
+.dstabs .tname { font-size: 16px; font-weight: 650; line-height: 1.3; }
+.dstabs .tnote { font-size: 12.5px; line-height: 1.35; color: var(--text-secondary); }
+.dstabs [role="tab"]:hover { background: var(--wash); }
+.dstabs [role="tab"][aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--text-primary); }
+.dstabs [role="tab"]:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+@media (max-width: 640px) { .dstabs [role="tab"] { flex: 1 1 0; padding: 8px 10px 6px; } }
+.dsbar:not([hidden]) ~ .page section.card { scroll-margin-top: calc(var(--dsbar-h, 64px) + 12px); }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="dsbar" id="dsbar" hidden><div class="dsbar-in"><div class="dstabs" id="dsseg" role="tablist" aria-label="Benchmark size"></div></div></div>
+<div class="page" id="dspanel">
+  <header class="top">
+    <div>
+      <h1>Structured vs unstructured logs in ClickHouse Cloud</h1>
+      <div class="sub" id="subtitle"></div>
+      <div class="docs" id="docs"></div>
+      <div class="sub small" id="version-note"></div>
+    </div>
+    <button class="btn" id="theme" title="Switch between light and dark">Light / dark</button>
+  </header>
+  <nav class="toc">
+    <a href="#summary">Summary</a><a href="#results">Query results</a>
+    <a href="#sweep">Resource savings</a><a href="#ingest">Ingestion</a><a href="#decomp">What causes the difference</a>
+    <a href="#dataset">Dataset and line format</a><a href="#storage">Table sizes</a><a href="#config">Configuration</a><a href="#runs">All runs</a>
+  </nav>
+  <div class="callout" id="top-note"></div>
+
+  <section class="card" id="summary">
+    <h2>Summary</h2>
+    <p class="sub" id="summary-intro"></p>
+    <div class="tiles" id="tiles"></div>
+    <p class="callout" id="findings"></p>
+  </section>
+
+  <section class="card" id="results">
+    <h2>Query results at the baseline size</h2>
+    <p class="sub" id="results-intro"></p>
+    <div class="controls">
+      <div class="seg" id="mode" role="group" aria-label="Which execution"></div>
+      <label>Show <select id="metric"></select></label>
+    </div>
+    <div class="legend">
+      <span class="key"><span class="dot s2"></span>Unstructured: timestamp + one log line per row</span>
+      <span class="key"><span class="dot s1"></span>Structured: one typed column per field</span>
+    </div>
+    <div class="tablewrap"><table class="results" id="rtable"></table></div>
+    <div id="agg"></div>
+    <div id="control-body"></div>
+  </section>
+
+  <section class="card" id="sweep">
+    <h2>Resource savings: how small can the structured service be?</h2>
+    <div id="sweep-body"></div>
+  </section>
+
+  <section class="card" id="ingest">
+    <h2>Ingestion cost</h2>
+    <div id="ingest-body"></div>
+  </section>
+
+  <section class="card" id="decomp">
+    <h2>What causes the difference: typed columns, sort order, codecs, indexes</h2>
+    <div id="decomp-body"></div>
+  </section>
+
+  <section class="card" id="dataset">
+    <h2>Dataset and line format</h2>
+    <div id="dataset-body"></div>
+  </section>
+
+  <section class="card" id="storage">
+    <h2>Table sizes, for reference</h2>
+    <div id="storage-body"></div>
+  </section>
+
+  <section class="card" id="config">
+    <h2>Configuration</h2>
+    <div id="config-body"></div>
+  </section>
+
+  <section class="card" id="runs">
+    <h2>All runs</h2>
+    <div id="runs-body"></div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+<div id="tip"></div>
+</div>
+
+<script>
+// One page can carry several datasets. ALL is either the data of one dataset, or
+// {datasets: {name: data}, order: [names], labels: {name: text}, notes: {name: text}} (scripts/build_report.py).
+// boot(D) renders one dataset into the page. Switching puts the page's original markup back and calls boot again with
+// the other dataset's data, so nothing of one dataset can stay on the page of the other.
+const ALL = /*__DATA__*/null;
+const PAGE = document.querySelector('.page'), PRISTINE = PAGE.innerHTML;
+const KEEP = {};   // what the reader chose (which execution, which measure), carried over when the dataset is switched
+function boot(D) {
+
+// ------------------------------------------------------------------ helpers
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+const fmtInt = n => n == null ? 'n/a' : Math.round(n).toLocaleString('en-US');
+const fmtMs = ms => ms == null ? 'n/a' : ms < 1000 ? Math.round(ms) + ' ms' : ms < 10000 ? (ms / 1000).toFixed(2) + ' s' : ms < 100000 ? (ms / 1000).toFixed(1) + ' s' : Math.round(ms / 1000).toLocaleString('en-US') + ' s';
+const fmtBytes = b => { if (b == null) return 'n/a'; const u = ['B', 'KiB', 'MiB', 'GiB', 'TiB']; let i = 0, v = b; while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+  return (i === 0 ? v.toFixed(0) : v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + ' ' + u[i]; };
+const fmtX = x => x == null || !isFinite(x) ? 'n/a' : (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2)) + '×';
+const fmtRatio = x => x == null || !isFinite(x) ? 'n/a' : x.toFixed(x < 0.1 ? 3 : 2);
+const fmtPct = x => x == null ? 'n/a' : (x * 100).toFixed(Math.abs(x) < 0.1 ? 1 : 0) + '%';
+const geo = a => { a = a.filter(v => v != null && v > 0 && isFinite(v)); return a.length ? Math.exp(a.reduce((s, v) => s + Math.log(v), 0) / a.length) : null; };
+const qn = id => 'Q' + parseInt(id.slice(1), 10);
+const REP = { structured: 'Structured', unstructured: 'Unstructured' };
+const badge = (kind, text) => `<span class="badge ${kind}"><span class="ico">${kind === 'good' ? '✓' : kind === 'warn' ? '▲' : '✕'}</span>${esc(text)}</span>`;
+const statusText = s => s === 'timeout' ? 'timeout' : s === 'error' ? 'error' : s === 'invalid' ? 'invalid run' : s === 'missing' ? 'not run' : s;
+
+// tooltip
+const tip = $('#tip');
+function showTip(ev, html) { tip.innerHTML = html; tip.style.display = 'block'; moveTip(ev); }
+function moveTip(ev) { const pad = 14, w = tip.offsetWidth, hh = tip.offsetHeight; let x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + w > window.innerWidth - 8) x = ev.clientX - w - pad; if (y + hh > window.innerHeight - 8) y = ev.clientY - hh - pad; tip.style.left = Math.max(4, x) + 'px'; tip.style.top = Math.max(4, y) + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+function bindTip(node, htmlFn) { node.addEventListener('mouseenter', ev => showTip(ev, htmlFn())); node.addEventListener('mousemove', moveTip); node.addEventListener('mouseleave', hideTip);
+  node.addEventListener('focus', () => { const r = node.getBoundingClientRect(); showTip({clientX: r.left + r.width / 2, clientY: r.top}, htmlFn()); }); node.addEventListener('blur', hideTip); }
+const trow = (a, b) => `<div class="trow"><span>${a}</span><span>${b}</span></div>`;
+
+$('#theme').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+});
+
+// ------------------------------------------------------------------ data access
+const B = D.baseline, base = B.size_gib, NQ = D.queries.length;
+const grp = (tag, size, q, rep) => D.groups[[tag, size, q, rep].join('|')];
+const vcpu = size => { const p = D.sweep.points.find(p => p.size_gib === size); return p ? p.vcpu : size / 4; };
+const haveBaseline = B.rows.some(r => r.structured && r.unstructured);
+const REPRO = D.context === 'repro', COLD = (D.sessions[D.sessions.length - 1] || {}).cold_method;
+// The later runs of a group: runs 2 to 5 in the published runs; a reproduction run can ask for another number.
+const NRUNS = (D.sessions[D.sessions.length - 1] || {}).runs_per_group || 5, LATER = NRUNS > 2 ? `runs 2 to ${NRUNS}` : 'run 2';
+// What differs between datasets and is in no result file. RUN: facts of this dataset's run (report/run.json of the
+// dataset, and what the builder adds: read path, paths). T: sentences that interpret this run's results; where one is
+// absent the page states the numbers alone. LEFT: why a part this dataset has no data for is left out.
+const RUN = D.run || {}, T = RUN.texts || {}, LEFT = RUN.left_out || {}, PATHS = RUN.paths || {raw: 'raw/'}, LINKS = RUN.links || {};
+// How the service reads table data: through a cache on each replica's disk, or (DIST) through the page cache in the
+// replica's memory and cache servers shared in the region. It decides what a cold run is and what is recorded per run.
+const DIST = RUN.read_path === 'distributed_cache';
+const NR = D.replicas_per_service;
+const word = n => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen'][n] || String(n);
+// A reproduction run: the replicas its session recorded (1 for a single server).
+const RN = (((D.sessions || [])[0] || {}).replicas || []).length || 1;
+const RWHERE = RN === 1 ? 'one server' : `one service with ${word(RN)} replicas`;
+const coldSet = Object.entries(RUN.cold_run_settings || {}).map(([k, v]) => `<code>${esc(k)} = ${esc(v)}</code>`).join(', ');
+// a part without data that the dataset declares as left out gets that one line; returns false when there is no such line
+const leftOut = (el, key) => { if (!LEFT[key]) return false; el.innerHTML = `<p class="sub">${LEFT[key]}</p>`; return true; };
+const METRICS = {
+  ms:     { label: 'Query time', fmt: fmtMs, note: 'Server-side duration of the query (query_duration_ms in system.query_log).' },
+  cbytes: { label: 'Compressed bytes read', fmt: fmtBytes, note: 'Bytes read from the local disk cache or from object storage, before decompression (ReadCompressedBytes).' },
+  bytes:  { label: 'Uncompressed bytes read', fmt: fmtBytes, note: 'Size in memory of the column data the query read (read_bytes in system.query_log).' },
+  rows:   { label: 'Rows read', fmt: fmtInt, note: 'Rows in the granules the query read (read_rows in system.query_log).' },
+  marks:  { label: 'Granules read', fmt: fmtInt, note: 'Index granules (8,192 rows each) selected for reading (SelectedMarks).' },
+  mem:    { label: 'Peak memory', fmt: fmtBytes, note: 'Peak memory of the query (memory_usage in system.query_log).' },
+  cpu_ms: { label: 'CPU time', fmt: fmtMs, note: 'CPU time over all threads of the query (OSCPUVirtualTimeMicroseconds).' },
+  s3:     { label: 'Read from object storage', fmt: fmtBytes, note: 'Bytes fetched from object storage because they were not in the replica\'s local cache (CachedReadBufferReadFromSourceBytes).' },
+};
+if (DIST) {
+  METRICS.cbytes.note = 'Compressed bytes of table files the query read, wherever they came from: the page cache, the cache servers or object storage (ReadCompressedBytes).';
+  METRICS.s3 = { label: 'Read from object storage by the replica', fmt: fmtBytes, note: 'Bytes the replica read from object storage itself (ReadBufferFromS3Bytes). On this service only run 1 does that; the other runs have none and so no multiplier.' };
+  METRICS.cs = { label: 'Received from the cache servers', fmt: fmtBytes, note: 'Bytes the replica received from the cache servers of the region because they were not in its page cache (DistrCacheReceivedDataPacketsBytes).' };
+  METRICS.cs_s3 = { label: 'Fetched by the cache servers from object storage', fmt: fmtBytes, note: 'Bytes the cache servers fetched from object storage at that moment for the run (DistrCacheServerCachedReadBufferObjectStorageReadBytes). They can fetch more than the run asked for.' };
+}
+// Which executions the page reports and what each one is. On the distributed read path run 1 is read from object
+// storage and run 2 is reported on its own: the first run through the regional cache.
+const MODES = REPRO ? ['cold', 'hot'] : DIST ? ['cold', 'regional', 'hot', 'second'] : ['cold', 'hot', 'second'];
+const MODE_BUTTON = DIST
+  ? { cold: 'Cold: run 1, from object storage', regional: 'Run 2: first through the regional cache', hot: 'Hot: fastest of ' + LATER, second: 'Second replica, through the regional cache' }
+  : { cold: REPRO ? 'Cold: first run' : 'Cold: first run after restart', hot: 'Hot: fastest of ' + LATER, second: 'Cold, second replica' };
+const MODE_TEXT = DIST
+  ? { cold: 'first run after a restart, read from object storage by the replica itself', regional: 'first run on the service\'s own read path, with nothing of the query in the replica\'s page cache (run 2)',
+      hot: 'fastest of ' + LATER + ' on the same replica', second: 'first run on a second replica, on the service\'s own read path' }
+  : { cold: REPRO ? (COLD === 'drop-caches' ? 'first run after the caches of the server were emptied' : 'first run') : 'first run after a restart',
+      hot: REPRO && RN === 1 ? 'fastest of ' + LATER : 'fastest of ' + LATER + ' on the same replica', second: 'first run on a second replica' };
+const MODE_SHORT = DIST ? { cold: 'cold', regional: 'first run through the regional cache', hot: 'hot', second: 'second replica' } : { cold: 'cold', hot: 'hot', second: 'cold, second replica' };
+let mode = MODES.includes(KEEP.mode) ? KEEP.mode : 'hot', metric = METRICS[KEEP.metric] ? KEEP.metric : 'ms', openRows = new Set();
+// index.html#q05 or #q05-cold opens that query; on a page with several datasets #large-q05-cold names the dataset as well
+{ const hq = location.hash.match(/^#(?:([a-z][a-z0-9_]*)-)?(q\d\d)(?:-([a-z]+))?$/);
+  if (hq && (!hq[1] || hq[1] === RUN.name)) { openRows.add(hq[2]); if (MODES.includes(hq[3])) mode = hq[3]; } }
+
+// ------------------------------------------------------------------ threads
+// TL is present when the dataset has a run that got fewer threads than it could have used: fewer than its replica has
+// vCPU and fewer than another run of the same query on the same table that read no more rows. Then every run carries
+// the threads it got (qthreads), such a run is flagged (capped), and a group lists such runs among its runs 2 to 5
+// (capped_runs). CTL is present when a control session was measured. Without TL the page says nothing about threads.
+const TL = D.thread_limit || null, CTL = D.control || null;
+const PCB = !!TL && Object.values(D.groups).some(g => g.runs.some(x => x.pc_before != null));
+const nThreads = n => n == null ? 'an unrecorded number of threads' : n + (n === 1 ? ' thread' : ' threads');
+const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const qList = ids => andList([...new Set(ids)].sort().map(qn));
+const settingsCode = o => Object.entries(o || {}).map(([k, v]) => `<code class="wrap">${esc(k)} = ${esc(v)}</code>`).join(', ');
+// The runs that make a value a marked one: its own run, or for a hot value (the fastest of runs 2 to 5) any of runs 2 to 5.
+const fewer = (g, m) => !TL || !g ? null : m === 'hot' ? (g.capped_runs && g.capped_runs.length ? g.capped_runs : null)
+  : g[m] && g[m].capped ? [{run: g[m].run, threads: g[m].qthreads}] : null;
+const FEWER = 'fewer threads', fewerMark = low => low ? '<br>' + badge('warn', FEWER) : '';   // on a line of its own under the value: the values of a column stay aligned and the column stays narrow
+const fewerWord = (g, m) => fewer(g, m) ? ' (' + FEWER + ')' : '';   // the same mark where there is room for words only: a chart's label, a tooltip
+// "runs 3 and 5 got 4 threads, run 4 got 5 threads"
+const lowRuns = low => { const by = new Map(); for (const x of low) by.set(x.threads, (by.get(x.threads) || []).concat(x.run));
+  return [...by].sort((a, b) => a[1][0] - b[1][0]).map(([t, runs]) => `${runs.length > 1 ? 'runs' : 'run'} ${andList(runs)} got ${nThreads(t)}`).join(', '); };
+// "run 2, the first run through the regional cache, with 8 threads"
+const fromRun = x => `run ${x.run}${x.first_default ? ', the first run through the regional cache,' : ''} with ${nThreads(x.qthreads)}`;
+const THREAD_RULE = 'A run counts as having got fewer threads when it got fewer than its replica has vCPU and fewer than another run of the same query on the same table that read no more rows.';
+// the cell of one run in a table of runs: the threads it got, marked when they were fewer than it could have used
+const threadCell = x => x.qthreads == null ? 'n/a' : x.capped ? badge('warn', x.qthreads + ' of ' + x.vcpu) : String(x.qthreads);
+const THREAD_TITLE = TL ? `Threads the server gave the query: the CPU slots it acquired plus one (${TL.event}). Marked when the run got fewer than its replica has vCPU and fewer than another run of the same query on the same table that read no more rows.` : '';
+const inSession = (tag, size) => x => x.tag === tag && x.size_gib === size;
+// What the page cache of the replica held before the runs of a session that got fewer threads, and before its other runs.
+function pageCacheFacts(tag, size) {
+  const mine = [], other = [];
+  for (const [key, g] of Object.entries(D.groups)) { const k = key.split('|'); if (k[0] !== tag || +k[1] !== size) continue;
+    for (const x of g.runs) if (x.pc_before != null && x.qthreads != null) (x.capped ? mine : other).push(x.pc_before); }
+  return mine.length && other.length ? ` Before these runs the page cache of the replica held ${fmtBytes(Math.min(...mine))} to ${fmtBytes(Math.max(...mine))}; before every other run of the session it held at most ${fmtBytes(Math.max(...other))}.` : '';
+}
+// Whether a control session exists, in one sentence.
+const controlSentence = () => CTL ? ` The control session below measured ${qList(CTL.rows.map(r => r.id))} again` + (Object.keys(CTL.settings).length ? ` with ${settingsCode(CTL.settings)} sent with every run.` : '.')
+  : ' No control session with the thread limit switched off was measured.';
+// The note under the table of query results: which values of the view are marked, which runs got fewer threads and how
+// many, which run gave the hot value, what the page cache held, the reason this dataset gives (T.threads_reason).
+function threadNote(m) {
+  if (!TL) return '';
+  const here = inSession(B.tag, base), capped = TL.capped_runs.filter(here), hm = TL.hot_marked.filter(here);
+  if (!capped.length) return `<div class="callout"><strong>Threads.</strong> No run of this session got fewer threads than it could have used.</div>`;
+  const vc = andList([...new Set(capped.map(x => x.vcpu))]);
+  let body;
+  if (m === 'hot') {
+    if (!hm.length) return `<div class="callout"><strong>Threads.</strong> No hot value is marked: in no group did any of runs 2 to 5 get fewer threads than it could have used.</div>`;
+    body = `${badge('warn', FEWER)} marks a hot value when any of runs 2 to 5 of its group got fewer threads, whichever of them gave the value. ${THREAD_RULE} The replicas of this session have ${vc} vCPU.<ul>` +
+      hm.map(x => { const g = grp(x.tag, x.size_gib, x.query, x.representation);
+        return `<li><strong>${REP[x.representation]} ${qn(x.query)}:</strong> ${lowRuns(x.runs)}; the hot value is ${g && g.hot ? fromRun(g.hot) : 'missing'}.</li>`; }).join('') + '</ul>';
+  } else {
+    const own = B.rows.flatMap(r => ['unstructured', 'structured'].map(rep => ({id: r.id, rep, low: fewer(r[rep], m)}))).filter(x => x.low);
+    if (!own.length) return `<div class="callout"><strong>Threads.</strong> No value of this view is from a run that got fewer threads than it could have used. ` +
+      (hm.length ? `${hm.length} hot value${hm.length === 1 ? ' is' : 's are'} marked for it: see the hot view.` : '') + `</div>`;
+    body = `${badge('warn', FEWER)} marks a value whose run got fewer threads. ${THREAD_RULE} The replicas of this session have ${vc} vCPU.<ul>` +
+      own.map(x => `<li><strong>${REP[x.rep]} ${qn(x.id)}:</strong> ${lowRuns(x.low)}.</li>`).join('') + '</ul>';
+  }
+  return `<div class="callout">${body}${(pageCacheFacts(B.tag, base) + (T.threads_reason ? ' ' + T.threads_reason : '') + controlSentence()).trim()}</div>`;
+}
+
+// ------------------------------------------------------------------ header + summary
+(function header() {
+  const ds = D.dataset;
+  $('#subtitle').innerHTML = `${fmtInt(ds.rows)} OpenTelemetry log records, ${esc(ds.time_from.slice(0, 19))} to ${esc(ds.time_to.slice(0, 19))} UTC. ` +
+    `Same records, ${word(NQ)} logically equivalent query pairs, ${D.context === 'repro' ? RWHERE + ' (a reproduction run of the published benchmark)' : 'one ClickHouse Cloud service (' + esc(RUN.region) + ')'}. Generated ${esc(D.generated_at)}.`;
+  $('#foot').innerHTML = `Built by <code>scripts/build_report.py</code> from the files under <code>${esc(PATHS.raw)}</code>. Every number on this page is computed from those files.`;
+  // What a reader has to know before reading any number of this dataset (a test run: why its times are not those of the default benchmark).
+  const tn = $('#top-note');
+  if (REPRO) tn.innerHTML = `<strong>This page is a reproduction run</strong> of the published benchmark, on ${RWHERE} at the size it has. What differs from the published run: ` +
+    `nothing was restarted (before each query and table the caches were ${COLD === 'drop-caches' ? 'emptied with <code>SYSTEM DROP ... CACHE</code> statements' : 'left as they were'}, and "cold" is the first run after that), ` +
+    `and there is no run on a second replica, no resource sweep and no ingestion measurement. Data, tables, queries, settings, run order and definitions are the same.` +
+    (RN > 1 ? ` Both forms of a query ran on the same replica, and the replica changed from query to query.` : '');
+  else if (RUN.top_note_html) tn.innerHTML = RUN.top_note_html; else tn.remove();
+  // This page shows results. What they mean, how they were measured and how to repeat them are documents of the repository.
+  $('#docs').innerHTML = [[LINKS.findings, REPRO ? 'Findings of the published benchmark' : 'Findings, method and limitations'], [LINKS.reproduce, 'How to reproduce'], [LINKS.repository, 'Repository']]
+    .filter(([u]) => u).map(([u, t]) => `<a href="${esc(u)}">${t}</a>`).join('');
+  // Version note: which version of the benchmark this page is, what changed since the previous one, where that one is kept.
+  const V = D.version, vn = $('#version-note');
+  if (V && D.context !== 'repro') vn.innerHTML = `Version ${esc(V.version)} of this benchmark (${esc(V.date)}). What changed since version ${esc(V.previous.version)} is listed in the findings; ` +
+    `version ${esc(V.previous.version)} is kept unchanged under <code>${esc(V.previous.path)}</code>.`;
+  else vn.remove();
+})();
+
+function mult(row, m, key) {
+  const u = row.unstructured && row.unstructured[m], s = row.structured && row.structured[m];
+  if (!u || !s || u[key] == null || s[key] == null) return null;
+  if (key === 'ms') return u.ms / Math.max(s.ms, 1);
+  return s[key] > 0 && u[key] > 0 ? u[key] / s[key] : null;
+}
+
+function summary() {
+  const tiles = $('#tiles'); tiles.innerHTML = '';
+  const f = $('#findings');
+  // What the numbers mean is not on this page: the findings of a benchmark are a document of the repository.
+  const link = (u, t) => u ? `<a href="${esc(u)}">${t}</a>` : t;
+  f.innerHTML = REPRO ? `These are the results of this run. The findings of the published benchmark, with its method and its limitations, are in ${link(LINKS.findings, 'its README')}.`
+    : `This page shows the results. What they mean, how they were measured and what limits them is written up in ${link(LINKS.findings, 'the findings of this benchmark')}; ` +
+      `${link(LINKS.reproduce, 'how to repeat the measurement')} on your own server or ClickHouse Cloud service is described with the script that does it.`;
+  $('#summary-intro').innerHTML = `Does parsing log lines into typed columns pay off? The same ${fmtInt(D.dataset.rows)} records were stored twice ${REPRO && RN === 1 ? 'on one server' : 'in one service'}: ` +
+    `<strong>unstructured</strong> (a timestamp column and the whole log line as one string, fields found by position at query time) and ` +
+    `<strong>structured</strong> (one typed column per field, sorted by service, severity and time). Both have a text index on their free text. ` +
+    `A multiplier is always <strong>unstructured ÷ structured</strong>: above 1 means the structured table was faster or needed less.`;
+  if (!haveBaseline) { f.innerHTML = '<span class="missing">No baseline results recorded yet.</span>'; return; }
+  const a = B.aggregate;
+  // hot values of the baseline that are marked because repeated runs of their group got fewer threads than they could have used
+  const hmBase = TL ? TL.hot_marked.filter(inSession(B.tag, base)) : [];
+  const tile = (cls, label, value, note) => tiles.appendChild(h(`<div class="tile ${cls}"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note}</div></div>`));
+  const dir = x => x >= 1 ? 'faster' : 'slower';
+  tile('hero', 'Repeated queries (hot)', fmtX(a.hot.geo_mean >= 1 ? a.hot.geo_mean : 1 / a.hot.geo_mean),
+       `structured ${dir(a.hot.geo_mean)}: geometric mean over ${a.hot.n} of ${NQ} queries, range ${fmtX(a.hot.min)} to ${fmtX(a.hot.max)}` +
+       (hmBase.length ? `; ${hmBase.length} hot value${hmBase.length === 1 ? '' : 's'} marked for fewer threads, see the note on threads under the query results` : ''));
+  tile('', REPRO ? 'First run after dropping caches (cold)' : DIST ? 'First run, read from object storage (cold)' : 'First run after restart (cold)', fmtX(a.cold.geo_mean >= 1 ? a.cold.geo_mean : 1 / a.cold.geo_mean),
+       `structured ${dir(a.cold.geo_mean)}: geometric mean over ${a.cold.n} of ${NQ}, range ${fmtX(a.cold.min)} to ${fmtX(a.cold.max)}`);
+  // Storage is not one of the questions the benchmark set out to answer, so no size appears here:
+  // the table sizes, and the note on why the structured table came out smaller, are in their own reference section.
+  const cg = geo(B.rows.map(r => mult(r, 'hot', 'cbytes'))), cc = geo(B.rows.map(r => mult(r, 'hot', 'cpu_ms'))), cm = geo(B.rows.map(r => mult(r, 'hot', 'mem')));
+  tile('', 'Data read per query (hot)', fmtX(cg), 'less compressed data read by the structured queries: geometric mean over the queries');
+  const pts = D.sweep.points.filter(p => p.aggregate.hot.n === NQ && p.aggregate.cold.n === NQ);
+  const ok = pts.filter(p => p.aggregate.hot.meets && p.aggregate.cold.meets);
+  if (REPRO || (LEFT.sweep && pts.length < 2)) {
+    if (cc) tile('', 'CPU time per query (hot)', fmtX(cc), 'less CPU time used by the structured queries: geometric mean over the queries');
+    else tile('', 'Peak memory per query (hot)', fmtX(cm), 'less peak memory used by the structured queries: geometric mean over the queries');
+  } else if (pts.length > 1 && ok.length) {
+    const small = ok.reduce((x, y) => y.size_gib < x.size_gib ? y : x);
+    tile('', 'Smallest structured service that kept up', small.size_gib + ' GiB', `per replica (${small.vcpu} vCPU), against ${base} GiB for unstructured: ` +
+      `${fmtPct(1 - small.size_gib / base)} less memory and CPU. Ratio ${fmtRatio(small.aggregate.cold.geo_mean)} cold, ${fmtRatio(small.aggregate.hot.geo_mean)} hot (limit ${D.threshold.toFixed(2)})`);
+  } else { const any = D.sweep.points.filter(p => p.aggregate.hot.n || p.aggregate.cold.n).length;
+    tile('', 'Smallest structured service that kept up', any > 1 && pts.length > 1 ? 'none' : 'n/a', any < 2 ? 'resource sweep not recorded yet'
+      : pts.length < 2 ? `no verdict: fewer than two sizes have a valid result for all ${word(NQ)} queries, cold and hot` : `no tested size met the limit of ${D.threshold.toFixed(2)} for both cold and hot`); }
+
+}
+
+// ------------------------------------------------------------------ results table
+function logScale(values, width, padL, padR) {
+  const v = values.filter(x => x > 0);
+  let lo = Math.min(...v), hi = Math.max(...v);
+  if (!isFinite(lo)) { lo = 1; hi = 10; }
+  lo = Math.pow(10, Math.floor(Math.log10(lo))); hi = Math.pow(10, Math.ceil(Math.log10(hi)));
+  if (hi === lo) hi = lo * 10;
+  const x = val => padL + (Math.log10(Math.max(val, lo)) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) * (width - padL - padR);
+  const ticks = []; for (let t = lo; t <= hi * 1.0001; t *= 10) ticks.push(t);
+  return { x, ticks };
+}
+
+function renderResults() {
+  const M = METRICS[metric], t = $('#rtable');
+  t.classList.toggle('marks', !!TL);
+  $('#results-intro').innerHTML = REPRO
+    ? `A reproduction run on ${RWHERE} (${base} GiB memory reported${RN > 1 ? ' per replica' : ''}). Before each query and representation the caches of the measuring server were ${COLD === 'drop-caches' ? 'dropped with SYSTEM DROP ... CACHE statements' : 'left as they were'}; ` +
+      `"cold" is the first run after that, not a run after a restart. Click a query for its description, both SQL statements and every run.`
+    : DIST
+    ? `All ${word(NR)} replicas at ${base} GiB and ${vcpu(base)} vCPU. Before each query and representation the service was stopped and started again and the caches of the measuring replicas were emptied. ` +
+      `Run 1 was sent with ${coldSet}: the replica read the table data from object storage itself and used neither its page cache nor the cache servers of the region. ` +
+      `Runs 2 to 5 on the same replica, and run 6 on a second replica, used the service's own read path: the page cache in the replica's memory and, behind it, the cache servers. ` +
+      `Click a query for its description, both SQL statements, index use and every run.`
+    : `All ${word(NR)} replicas at ${base} GiB and ${vcpu(base)} vCPU. Before each query and representation the service was stopped and started again and the caches of the measuring replicas were emptied; ` +
+      `the query then ran five times on one replica and once on a second replica. Click a query for its description, both SQL statements, index use and every run.`;
+  if (!haveBaseline) { t.innerHTML = '<tr><td class="missing">No baseline results recorded yet.</td></tr>'; $('#agg').innerHTML = ''; return; }
+  const vals = [];
+  for (const r of B.rows) for (const rep of ['structured', 'unstructured']) { const x = r[rep] && r[rep][mode]; if (x && x[metric] > 0) vals.push(x[metric]); }
+  const W = 360, sc = logScale(vals, W, 14, 14);
+  const head = `<svg viewBox="0 0 ${W} 22" width="100%" height="22" role="img" aria-label="Logarithmic axis">` +
+    sc.ticks.map((v, i) => `<text x="${sc.x(v)}" y="16" text-anchor="${i === 0 ? 'start' : i === sc.ticks.length - 1 ? 'end' : 'middle'}">${M.fmt(v)}</text>`).join('') + '</svg>';
+  let html = `<thead><tr><th>Query</th><th class="num">Unstructured</th><th class="num">Structured</th><th class="num">Multiplier</th>` +
+    `<th class="chart"><div class="small" style="font-weight:500">${esc(M.label)}, logarithmic scale</div>${head}</th></tr></thead><tbody>`;
+  const ms = [];
+  for (const r of B.rows) {
+    const q = D.queries.find(q => q.id === r.id);
+    const u = r.unstructured && r.unstructured[mode], s = r.structured && r.structured[mode];
+    const st = rep => { const g = r[rep]; if (!g) return 'not run'; return statusText(g[mode + '_status']); };
+    const cell = (x, rep) => x && x[metric] != null ? M.fmt(x[metric]) + fewerMark(fewer(r[rep], mode)) : `<span class="missing">${st(rep)}</span>`;
+    const m = mult(r, mode, metric); ms.push(m);
+    const slower = metric === 'ms' && m != null && m < 1;
+    let svg = `<svg viewBox="0 0 ${W} 30" width="100%" height="30" role="img" aria-label="${esc(qn(r.id))}: unstructured ${u ? M.fmt(u[metric]) + fewerWord(r.unstructured, mode) : 'n/a'}, structured ${s ? M.fmt(s[metric]) + fewerWord(r.structured, mode) : 'n/a'}">` +
+      sc.ticks.map(v => `<line class="grid" x1="${sc.x(v)}" x2="${sc.x(v)}" y1="0" y2="30"/>`).join('');
+    const xu = u && u[metric] > 0 ? sc.x(u[metric]) : null, xs = s && s[metric] > 0 ? sc.x(s[metric]) : null;
+    if (xu != null && xs != null) svg += `<line x1="${xu}" x2="${xs}" y1="15" y2="15" style="stroke:var(--axis);stroke-width:2"/>`;
+    if (xu != null) svg += `<circle cx="${xu}" cy="15" r="5.5" style="fill:var(--series-2);stroke:var(--surface-1);stroke-width:2"/>`;
+    if (xs != null) svg += `<circle cx="${xs}" cy="15" r="5.5" style="fill:var(--series-1);stroke:var(--surface-1);stroke-width:2"/>`;
+    svg += '</svg>';
+    html += `<tr class="q${openRows.has(r.id) ? ' open' : ''}" data-q="${r.id}" tabindex="0"><td class="title"><span class="caret">▸</span><span class="qid">${qn(r.id)}</span>${esc(q.title)}</td>` +
+      `<td class="num">${cell(u, 'unstructured')}</td><td class="num">${cell(s, 'structured')}</td>` +
+      `<td class="num">${m == null ? '<span class="missing">n/a</span>' : fmtX(m)}${slower ? ' ' + badge('warn', 'structured slower') : ''}</td><td class="chart" data-q="${r.id}">${svg}</td></tr>`;
+    if (openRows.has(r.id)) html += `<tr class="detail"><td colspan="5">${detailHtml(r)}</td></tr>`;
+  }
+  const g = geo(ms), n = ms.filter(v => v != null).length;
+  html += `<tr class="total"><td>Geometric mean of the multipliers (${n} of ${NQ} queries)</td><td></td><td></td><td class="num">${fmtX(g)}</td><td></td></tr>`;
+  if (metric === 'ms') { const a = B.aggregate[mode];
+    html += `<tr><td>Sum over the same queries</td><td class="num">${fmtMs(a.sum_unstructured_ms)}</td><td class="num">${fmtMs(a.sum_structured_ms)}</td><td class="num">${fmtX(a.sum_unstructured_ms / Math.max(a.sum_structured_ms, 1))}</td><td class="small sub" style="vertical-align:middle">ratio of totals, dominated by the slowest queries</td></tr>`; }
+  html += '</tbody>';
+  t.innerHTML = html;
+  t.querySelectorAll('tr.q').forEach(tr => {
+    const toggle = () => { const id = tr.dataset.q; openRows.has(id) ? openRows.delete(id) : openRows.add(id); renderResults(); };
+    tr.addEventListener('click', toggle); tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+  t.querySelectorAll('td.chart').forEach(td => { const r = B.rows.find(r => r.id === td.dataset.q); const u = r.unstructured && r.unstructured[mode], s = r.structured && r.structured[mode];
+    bindTip(td, () => `<div class="tt">${qn(r.id)}: ${esc(M.label.toLowerCase())}, ${MODE_SHORT[mode]}</div>` +
+      trow('<span class="dot s2"></span> Unstructured', u ? M.fmt(u[metric]) + fewerWord(r.unstructured, mode) : 'n/a') + trow('<span class="dot s1"></span> Structured', s ? M.fmt(s[metric]) + fewerWord(r.structured, mode) : 'n/a') +
+      trow('Unstructured ÷ structured', fmtX(mult(r, mode, metric)))); });
+  $('#agg').innerHTML = threadNote(mode) + `<div class="callout"><strong>How to read the multipliers.</strong> Multiplier = unstructured value ÷ structured value for the same query, here for the ${MODE_TEXT[mode]}. ` +
+    `${fmtX(10)} means the structured query needed one tenth; below 1 the structured query needed more. The aggregate is the <strong>geometric mean</strong> of the per-query multipliers, ` +
+    `so each query counts equally whatever its absolute duration; it is not the ratio of total times, which is shown on its own line. ` +
+    `A query that failed, timed out or was not run has no multiplier and is left out of the mean; the row says so. ${esc(M.note)}</div>`;
+}
+
+// The note under the runs of a group on the distributed read path: the page cache takes the place of the local disk cache,
+// and the group records whether run 1 was proven to have read from object storage alone.
+function restartNoteDistributed(ri, g) {
+  const c = g.runs.find(x => x.run === 1) || {}, pcb = s => fmtBytes(+((s || {}).page_cache_bytes || 0));
+  return (ri.cleared && ri.after_restart
+      ? `Replica ${esc(ri.primary)} came back holding ${pcb(ri.after_restart)} in its page cache. ${ri.cleared.accepted} of ${ri.cleared.statements} cache-clear statements were accepted on each measuring replica; ` +
+        `before run 1 the page cache held ${pcb(ri.before)} and the query condition cache ${fmtInt(+ri.before.query_condition_cache_entries)} entries (replica up ${fmtInt(ri.before.uptime_s)} s). `
+      : `Replica ${esc(ri.primary)} had been up ${fmtInt(ri.before.uptime_s)} s and held ${pcb(ri.before)} in its page cache before run 1. `) +
+    (ri.cold_proven == null ? '' : ri.cold_proven
+      ? `Run 1, sent with ${coldSet}, read ${fmtBytes(c.s3)} from object storage itself in ${fmtInt(c.s3_requests)} requests and ${c.cs ? fmtBytes(c.cs) + ' from the cache servers' + (c.rp_note ? ' (the column statistics of the part, which the server loads on its own path whatever a query sets)' : '') : 'nothing from the cache servers'}. `
+      : `<strong>Run 1 was not read from object storage alone and gives no cold figure.</strong> `) +
+    `After run 5 the page cache held ${pcb(ri.after)}` + (ri.second_before ? `; that of the second replica held ${pcb(ri.second_before)} before its run` : '') + `.`;
+}
+
+function runTable(g) {
+  if (!g) return '<p class="missing">Not run.</p>';
+  // where the bytes of a run came from: one column on a service with a local disk cache, five on the distributed read path
+  const src = DIST
+    ? [['Through the page cache', 'Bytes read through the page cache in the replica\'s memory, found there or not (PageCacheReadBytes)', x => x.pc],
+       ['From the cache servers', 'Bytes received from the cache servers of the region (DistrCacheReceivedDataPacketsBytes)', x => x.cs],
+       ['Cache servers had', 'Bytes the cache servers read out of their own cache for this run (DistrCacheServerCachedReadBufferCacheReadBytes)', x => x.cs_had],
+       ['Cache servers fetched', 'Bytes the cache servers fetched from object storage at that moment for this run; they can fetch more than was asked for, so the two columns can add up to more than was received (DistrCacheServerCachedReadBufferObjectStorageReadBytes)', x => x.cs_s3],
+       ['From object storage', 'Bytes the replica read from object storage itself (ReadBufferFromS3Bytes)', x => x.s3]]
+    : [['From object storage', 'Bytes fetched from object storage because they were not in the local disk cache', x => x.s3]];
+  let html = '<div class="tablewrap"><table class="runs"><thead><tr><th>Run</th><th>Replica</th><th class="num">Server time</th><th class="num">Client time</th>' +
+    (TL ? `<th class="num" title="${esc(THREAD_TITLE)}">Threads</th>` : '') + (PCB ? '<th class="num" title="What the page cache of the replica held just before the run">Page cache before</th>' : '') + '<th class="num">Rows read</th>' +
+    '<th class="num" title="Size in memory of the column data read (read_bytes)">Bytes read</th><th class="num" title="' + (DIST ? 'Compressed bytes of table files read, wherever they came from' : 'Compressed bytes read from the local cache or object storage') + '">Compressed</th>' +
+    src.map(([label, title]) => `<th class="num" title="${esc(title)}">${label}</th>`).join('') + '<th class="num">Granules</th><th class="num">Peak memory</th><th class="num">CPU time</th><th>Status</th></tr></thead><tbody>';
+  for (const x of g.runs) {
+    const tag = x.role === 'second' ? '2nd replica' : x.run === 1 ? 'cold' : [x.first_default ? 'first through the regional cache' : '', g.hot && g.hot.run === x.run ? 'hot' : ''].filter(Boolean).join(', ');
+    // a run that completed may still not have read its data the way the protocol means it to (distributed read path); the harness records that
+    const status = x.status === 'ok'
+      ? 'ok' + (x.rp_failed ? ' ' + badge('warn', 'read path not as intended') + ' <span class="small sub">' + esc(x.rp_failed.join('; ')) + '</span>' : '') + (x.rp_note ? ' <span class="small sub">' + esc(x.rp_note) + '</span>' : '')
+      : badge('bad', statusText(x.status)) + (x.note ? ' <span class="small sub">' + esc(x.note) + '</span>' : '');
+    html += `<tr title="query_id ${esc(x.qid)}"><td>${x.run}${tag ? ` <span class="sub small">${tag}</span>` : ''}</td><td>${esc(x.replica || '')}</td><td class="num">${fmtMs(x.ms)}</td><td class="num">${fmtMs(x.client_ms)}</td>` +
+      (TL ? `<td class="num">${threadCell(x)}</td>` : '') + (PCB ? `<td class="num">${fmtBytes(x.pc_before)}</td>` : '') +
+      `<td class="num">${fmtInt(x.rows)}</td><td class="num">${fmtBytes(x.bytes)}</td><td class="num">${fmtBytes(x.cbytes)}</td>` + src.map(([, , f]) => `<td class="num">${fmtBytes(f(x))}</td>`).join('') + `<td class="num">${fmtInt(x.marks)}</td>` +
+      `<td class="num">${fmtBytes(x.mem)}</td><td class="num">${fmtMs(x.cpu_ms)}</td><td>${status}</td></tr>`;
+  }
+  html += '</tbody></table></div>';
+  const ri = g.restart;
+  if (ri && ri.before) html += `<div class="small sub">Restart before this group: stop ${ri.stop_s} s, start ${ri.start_s} s, ready after a further ${ri.ready_s} s. ` +
+    (DIST ? restartNoteDistributed(ri, g) : ri.cleared && ri.after_restart
+      ? `Replica ${esc(ri.primary)} came back holding ${fmtBytes(+ri.after_restart.fs_cache_bytes)} in its local disk cache. ${ri.cleared.accepted} of ${ri.cleared.statements} cache-clear statements were accepted on each measuring replica; ` +
+        `before run 1 the disk cache held ${fmtBytes(+ri.before.fs_cache_bytes)} and the query condition cache ${fmtInt(+ri.before.query_condition_cache_entries)} entries (replica up ${fmtInt(ri.before.uptime_s)} s). After run 5: ${fmtBytes(+ri.after.fs_cache_bytes)} in the disk cache.`
+      : `Replica ${esc(ri.primary)} had been up ${fmtInt(ri.before.uptime_s)} s and held ${fmtBytes(+ri.before.fs_cache_bytes)} in its local disk cache before run 1; ${fmtBytes(+ri.after.fs_cache_bytes)} after run 5.`) + `</div>`;
+  return html;
+}
+
+function indexUse(q, rep) {
+  const e = (q.explain || {})[rep];
+  if (!e || !e.index_steps) return '';
+  const parts = e.index_steps.map(s => `${esc(s.type)}${s.name ? ' <code>' + esc(s.name) + '</code>' : ''}: ${fmtInt(s.granules_selected)} of ${fmtInt(s.granules_initial)} granules`);
+  return `<div class="small"><span class="sub">Index use (EXPLAIN indexes = 1):</span> ${parts.join(', then ') || 'none'}</div>`;
+}
+
+function detailHtml(r) {
+  const q = D.queries.find(q => q.id === r.id), w = D.windows[q.window];
+  let html = `<dl class="kv"><dt>Question</dt><dd>${esc(q.question)}</dd><dt>Dashboard panel</dt><dd>${esc(q.panel)}</dd>` +
+    `<dt>Time window</dt><dd>${esc(w.label)}: ${esc(w.from)} to ${esc(w.to)} UTC</dd><dt>Filters</dt><dd>${q.filters.map(esc).join('; ') || 'none'}</dd>` +
+    `<dt>Fields used</dt><dd>${q.fields.map(f => '<code>' + esc(f) + '</code>').join(' ')}</dd>` +
+    `<dt>Results</dt><dd>${r.same_result ? badge('good', 'identical result set from both representations, every run') : badge('bad', 'results differ or a run failed')}</dd></dl>`;
+  html += '<div class="cols2">';
+  for (const rep of ['unstructured', 'structured']) {
+    html += `<div><h4><span class="dot ${rep === 'structured' ? 's1' : 's2'}"></span> ${REP[rep]}</h4><pre><code>${esc(q.sql[rep])}</code></pre>${indexUse(q, rep)}` +
+      (q.explain_text && q.explain_text[rep] ? `<details class="plain"><summary>Query plan with index analysis</summary><pre><code>${esc(q.explain_text[rep])}</code></pre></details>` : '') + '</div>';
+  }
+  html += '</div>';
+  for (const rep of ['unstructured', 'structured']) html += `<h4><span class="dot ${rep === 'structured' ? 's1' : 's2'}"></span> ${REP[rep]}: every run at ${base} GiB</h4>` + runTable(r[rep]);
+  if (CTL) for (const rep of ['unstructured', 'structured']) { const g = grp(CTL.tag, CTL.size_gib, r.id, rep);
+    if (g) html += `<h4><span class="dot ${rep === 'structured' ? 's1' : 's2'}"></span> ${REP[rep]}: every run of the control session at ${CTL.size_gib} GiB` +
+      (Object.keys(CTL.settings).length ? `, sent with ${settingsCode(CTL.settings)}` : '') + `</h4>` + runTable(g); }
+  return html;
+}
+
+// ------------------------------------------------------------------ control session
+// Some queries measured again at the baseline size with the baseline's protocol and a setting sent with every run. Per
+// query: the value of each table in both sessions, the run it is taken from, the threads of that run and both multipliers.
+function control() {
+  const el = $('#control-body'); if (!el) return;
+  if (!CTL) { el.remove(); return; }
+  const C = CTL, ids = C.rows.map(r => r.id), set = settingsCode(C.settings);
+  const cell = c => !c ? '<span class="missing">no value</span>' : `${fmtMs(c.ms)}${fewerMark(c.fewer_threads)}<br><span class="sub small">run ${c.run}` +
+    (c.qthreads == null ? '' : ', ' + nThreads(c.qthreads)) + (c.first_default ? '<br>first through the regional cache' : '') + `</span>`;
+  // which runs are behind the marks of a table, per session
+  const lowOf = (m, name) => C.rows.flatMap(r => ['unstructured', 'structured'].map(rep => { const c = r[m][name][rep];
+    return c && c.fewer_threads ? `${rep} ${qn(r.id)}, ${lowRuns(c.fewer_threads)}` : null; })).filter(Boolean);
+  const lowLine = m => !TL ? '' : `<p class="small sub">Runs with fewer threads behind these values. Baseline: ${lowOf(m, 'baseline').join('; ') || 'none'}. Control: ${lowOf(m, 'control').join('; ') || 'none'}.</p>`;
+  const table = (m, total) => { let x = `<div class="tablewrap"><table><thead><tr><th>Query</th><th class="num">Unstructured, baseline</th><th class="num">Unstructured, control</th>` +
+      `<th class="num">Structured, baseline</th><th class="num">Structured, control</th><th class="num">Multiplier, baseline</th><th class="num">Multiplier, control</th></tr></thead><tbody>`;
+    for (const r of C.rows) { const q = D.queries.find(q => q.id === r.id), b = r[m].baseline, c = r[m].control;
+      x += `<tr><td><span class="sub">${qn(r.id)}</span> ${esc(q.title)}</td><td class="num">${cell(b.unstructured)}</td><td class="num">${cell(c.unstructured)}</td>` +
+        `<td class="num">${cell(b.structured)}</td><td class="num">${cell(c.structured)}</td><td class="num">${fmtX(b.mult)}</td><td class="num">${fmtX(c.mult)}</td></tr>`; }
+    return x + (total || '') + '</tbody></table></div>'; };
+  const hot = C.hot, subs = qList(hot.queries) || 'no query';
+  const total = `<tr class="total"><td colspan="5">Geometric mean of the hot multipliers over ${hot.n === NQ ? 'all ' + NQ : hot.n + ' of ' + NQ} queries: as measured, and with the control's multipliers for ${subs}</td>` +
+    `<td class="num">${fmtX(hot.measured)}</td><td class="num">${fmtX(hot.substituted)}</td></tr>`;
+  el.innerHTML = `<h3>${T.control_title || 'Control: the thread limit switched off'}</h3>` +
+    `<p class="sub">${qList(ids)} ${ids.length > 1 ? 'were' : 'was'} measured again at ${C.size_gib} GiB per replica with the protocol of the baseline` + (set ? ` and ${set} sent with every run` : '') +
+    ` (session <code>${esc(C.tag)}</code>).${T.control_intro ? ' ' + T.control_intro : ''} Each cell gives the value, the run it is taken from and the threads that run got` +
+    (TL ? `; ${badge('warn', FEWER)} marks a value as in the table above` : '') + `.</p>` +
+    `<h4>Hot: ${MODE_TEXT.hot}</h4>` + table('hot', total) + lowLine('hot') +
+    `<p>Over ${hot.n === NQ ? 'all ' + word(NQ) : hot.n + ' of ' + NQ} queries the hot geometric mean is <strong>${fmtX(hot.measured)}</strong> as measured and <strong>${fmtX(hot.substituted)}</strong> ` +
+    `with the control's hot values of both tables in place of the baseline's for ${subs}.</p>` +
+    `<h4>Cold: ${MODE_TEXT.cold}</h4><p class="sub small">One run per group in each session, so the control gives a second cold sample of these queries.</p>` + table('cold') + lowLine('cold');
+}
+
+// ------------------------------------------------------------------ generic charts
+function pairedBars(title, sub, items, fmt) {
+  // items: [{label, value, series}]  horizontal bars from a common baseline, value at the tip
+  const W = 340, rowH = 30, padL = 96, padR = 78, H = items.length * rowH + 8;
+  const max = Math.max(...items.map(i => i.value || 0)) || 1;
+  const box = h(`<div class="chartbox"><div class="ctitle">${title}</div><div class="csub">${sub || ''}</div></div>`);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(title)}">`;
+  svg += `<line class="axis" x1="${padL}" x2="${padL}" y1="2" y2="${H - 2}"/>`;
+  items.forEach((it, i) => {
+    const y = 6 + i * rowH, w = Math.max(1, (it.value || 0) / max * (W - padL - padR));
+    svg += `<text x="${padL - 8}" y="${y + 13}" text-anchor="end">${esc(it.label)}</text>` +
+      `<path data-i="${i}" d="M${padL},${y} h${Math.max(0, w - 4)} a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-${Math.max(0, w - 4)} z" style="fill:var(--series-${it.series})"/>` +
+      `<text class="val" x="${padL + w + 6}" y="${y + 13}">${it.value == null ? 'n/a' : fmt(it.value)}</text>`;
+  });
+  svg += '</svg>';
+  box.appendChild(h(svg));
+  box.querySelectorAll('path').forEach(p => { const it = items[+p.dataset.i]; bindTip(p, () => `<div class="tt">${title}</div>` + trow(esc(it.label), fmt(it.value)) + (it.tip || '')); });
+  return box;
+}
+
+function lineChart(title, sub, pts, opts) {
+  // pts: [{x: label, y: value, tip: html}] ordinal x; opts: {limit, limitLabel, fmt}
+  const W = 440, H = 230, padL = 46, padR = 64, padT = 14, padB = 34, fmt = opts.fmt || (v => v.toFixed(2));
+  const ys = pts.map(p => p.y).filter(v => v != null);
+  let top = Math.max(...ys, opts.limit || 0) * 1.12; if (!isFinite(top) || top <= 0) top = 1;
+  const step = top > 4 ? Math.ceil(top / 5) : top > 2 ? 0.5 : top > 1 ? 0.25 : top > 0.5 ? 0.2 : 0.1;
+  const X = i => padL + (pts.length === 1 ? 0.5 : i / (pts.length - 1)) * (W - padL - padR), Y = v => padT + (1 - v / top) * (H - padT - padB);
+  const box = h(`<div class="chartbox"><div class="ctitle">${title}</div><div class="csub">${sub || ''}</div></div>`);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(title)}">`;
+  for (let v = 0; v <= top + 1e-9; v += step) svg += `<line class="grid" x1="${padL}" x2="${W - padR}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${padL - 6}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+  svg += `<line class="axis" x1="${padL}" x2="${W - padR}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  if (opts.limit != null) svg += `<line x1="${padL}" x2="${W - padR}" y1="${Y(opts.limit)}" y2="${Y(opts.limit)}" style="stroke:var(--text-secondary);stroke-width:1"/>` +
+    `<text class="val" x="${W - padR + 5}" y="${Y(opts.limit) + 4}">${esc(opts.limitLabel || '')}</text>`;
+  const valid = pts.map((p, i) => ({...p, i})).filter(p => p.y != null);
+  if (valid.length > 1) svg += `<polyline points="${valid.map(p => X(p.i) + ',' + Y(p.y)).join(' ')}" style="fill:none;stroke:var(--series-1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>`;
+  pts.forEach((p, i) => { svg += `<text x="${X(i)}" y="${H - padB + 16}" text-anchor="middle">${esc(p.x)}</text>`;
+    if (p.y != null) svg += `<circle cx="${X(i)}" cy="${Y(p.y)}" r="5" style="fill:var(--series-1);stroke:var(--surface-1);stroke-width:2"/><circle data-i="${i}" cx="${X(i)}" cy="${Y(p.y)}" r="15" style="fill:transparent"/>`; });
+  const last = valid[valid.length - 1];
+  if (last) svg += `<text class="val" x="${X(last.i) + 9}" y="${Y(last.y) + 4}">${fmt(last.y)}</text>`;
+  if (opts.xTitle) svg += `<text x="${(padL + W - padR) / 2}" y="${H - 2}" text-anchor="middle">${esc(opts.xTitle)}</text>`;
+  svg += '</svg>';
+  box.appendChild(h(svg));
+  box.querySelectorAll('circle[data-i]').forEach(c => { const p = pts[+c.dataset.i]; bindTip(c, () => `<div class="tt">${title}</div>` + p.tip); });
+  return box;
+}
+
+// ------------------------------------------------------------------ storage
+function storage() {
+  const el = $('#storage-body'), C = D.compression;
+  if (!C) { if (!leftOut(el, 'storage')) el.innerHTML = '<p class="missing">Not measured yet.</p>'; return; }
+  const T = n => C.tables['bench.' + n], u = T('logs_unstructured'), s = T('logs_structured');
+  const raw = C.raw_log;
+  const other = t => +t.part.bytes_on_disk - t.derived.user_columns_compressed_bytes - t.derived.skip_index_bytes_on_disk;
+  const sc = Object.fromEntries(s.columns.map(c => [c.column, +c.compressed_bytes]));
+  const textShare = ((sc.Body || 0) + (sc.TraceId || 0)) / s.derived.user_columns_compressed_bytes;
+  const typed = D.ladder && D.ladder.length > 1 ? 1 - D.ladder[1].bytes / D.ladder[0].bytes : null;
+  const O = D.order_lab, uDisk = +u.part.bytes_on_disk, sDisk = +s.part.bytes_on_disk, saving = 1 - sDisk / uDisk;
+  const head = `<strong>The structured table is ${fmtPct(Math.abs(saving))} ${saving >= 0 ? 'smaller' : 'larger'} on disk, although it keeps every message in full:</strong> ${fmtBytes(sDisk)} against ${fmtBytes(uDisk)}. `;
+  const scope = `Storage was not a question this benchmark set out to answer, so this is one measurement on one dataset. How much the order saves depends on how alike the messages of one service are.`;
+  const than = x => x >= 1 ? fmtX(x) + ' smaller' : fmtX(1 / x) + ' larger';
+  let lead;
+  if (O) {
+    const ou = O.unstructured, ot = O.by_time, os = O.structured, total = ou.bytes_on_disk - os.bytes_on_disk;
+    const order = ot.bytes_on_disk - os.bytes_on_disk, idxScope = ou.index_bytes - ot.index_bytes, cols = ou.column_bytes - ot.column_bytes;
+    lead = `<div class="callout">${head}Most of that comes from the sort order, not from the typed columns` + (typed != null ? `, which changed the column data by ${fmtPct(typed)} on their own` : '') + `. ` +
+      `A copy of the structured table that differs only in being sorted by time, as the unstructured table is, takes ${fmtBytes(ot.bytes_on_disk)}. The ${fmtBytes(total)} saved divide as follows:` +
+      `<ul><li><strong>Sort order: ${fmtBytes(order)}, ${fmtPct(order / total)} of the saving.</strong> Records of one service and severity carry similar messages. ` +
+      `Stored next to each other, they make the text index ${fmtPct(1 - os.text_index_bytes / ot.text_index_bytes)} smaller and the message column ${fmtPct(1 - os.message_bytes / ot.message_bytes)} smaller.</li>` +
+      `<li><strong>A text index over the message instead of the whole line: ${fmtBytes(idxScope)}, ${fmtPct(idxScope / total)}.</strong> The other fields are columns and need no text index.</li>` +
+      `<li><strong>Typed columns and their codecs: ${fmtBytes(cols)}, ${fmtPct(cols / total)}.</strong></li></ul>` +
+      `The order depends on the structure: a table can be sorted by service and severity only when those are columns. ${scope}</div>`;
+  } else {
+    lead = `<div class="callout">${head}Its text index is ${than(u.derived.skip_index_bytes_on_disk / s.derived.skip_index_bytes_on_disk)} and its column data ` +
+      `${than(u.derived.user_columns_compressed_bytes / s.derived.user_columns_compressed_bytes)}. ` +
+      (REPRO ? `In the published run, a copy of the structured table sorted by time showed that most of the difference comes from the sort order ` +
+               `(records of one service and severity carry similar messages, and stored next to each other they compress better and need a smaller text index); ` +
+               `the rest comes from the text index covering the message instead of the whole line, and from typed columns and codecs. ${scope}`
+             // no control for this dataset: the sizes stand as measured, with the dataset's line on why the difference is not separated
+             : `Storage was not a question this benchmark set out to answer, so this is one measurement on one dataset.` + (LEFT.size_control ? ' ' + LEFT.size_control : '')) + `</div>`;
+  }
+  el.innerHTML = lead +
+    `<p class="sub">Active parts only; ${+u.part.active_parts === 1 && +s.part.active_parts === 1 ? 'each table is one part' : `the unstructured table has ${fmtInt(+u.part.active_parts)} parts, the structured table ${fmtInt(+s.part.active_parts)}`}. ${raw ? `The raw log is ${fmtBytes(raw.raw_bytes)}: ${esc(raw.definition)}.` : ''} ` +
+    `"Column data" is the compressed size of the table's own columns. "On disk" adds the skip and text indexes, marks and the primary index` +
+    ((u.derived.system_columns_compressed_bytes || s.derived.system_columns_compressed_bytes) ? ` and two service-managed columns (<code>_block_number</code>, <code>_block_offset</code>)` : '') + `.</p>`;
+  let html = '<div class="tablewrap"><table><thead><tr><th></th><th class="num">Unstructured</th><th class="num">Structured</th><th class="num">Unstructured ÷ structured</th></tr></thead><tbody>';
+  const line = (label, f, fmt, ratio) => { const a = f(u), b = f(s); html += `<tr><td>${label}</td><td class="num">${fmt(a)}</td><td class="num">${fmt(b)}</td><td class="num">${ratio === false ? '' : fmtX(a / b)}</td></tr>`; };
+  line('Rows', t => +t.part.rows, fmtInt, false);
+  line('Active parts', t => +t.part.active_parts, fmtInt, false);
+  line('Column data, uncompressed', t => t.derived.user_columns_uncompressed_bytes, fmtBytes);
+  line('Column data, compressed', t => t.derived.user_columns_compressed_bytes, fmtBytes);
+  line('Compression ratio of the column data (uncompressed ÷ compressed)', t => t.derived.user_columns_ratio, v => v.toFixed(2), false);
+  line('Column data, compressed bytes per row', t => t.derived.user_columns_compressed_bytes_per_row, v => v.toFixed(1), true);
+  if (raw) line('Raw log ÷ compressed column data', t => t.derived.raw_log_bytes_over_user_columns_compressed, v => v.toFixed(2), false);
+  line('Text and skip indexes', t => t.derived.skip_index_bytes_on_disk, fmtBytes);
+  line('Marks, primary index, service-managed columns, other', other, fmtBytes);
+  line('Total on disk', t => +t.part.bytes_on_disk, fmtBytes);
+  line('Total on disk, bytes per row', t => t.derived.bytes_on_disk_per_row, v => v.toFixed(1), true);
+  if (raw) line('Raw log ÷ total on disk', t => t.derived.raw_log_bytes_over_bytes_on_disk, v => v.toFixed(2), false);
+  html += '</tbody></table></div>';
+  el.appendChild(h('<div>' + html + '</div>'));
+  if (O) {
+    const ou = O.unstructured, ot = O.by_time, os = O.structured;
+    const row = (label, t, note) => `<tr><td>${label}</td><td><code>${esc(t.sorting_key)}</code></td><td class="num">${fmtBytes(t.column_bytes)}</td><td class="num">${fmtBytes(t.index_bytes)}</td>` +
+      `<td class="num">${fmtBytes(t.bytes_on_disk)}</td><td class="num">${t === ou ? '' : fmtPct(t.bytes_on_disk / ou.bytes_on_disk - 1)}</td><td>${note}</td></tr>`;
+    const others = t => t.column_bytes - t.message_bytes - t.trace_id_bytes - t.timestamp_bytes;
+    const z = O.unstructured_line_zstd6_bytes, zSave = z ? ou.message_bytes - z : null;
+    el.appendChild(h(`<div><h3>Where the difference in size on disk comes from</h3>` +
+      `<div class="tablewrap"><table><thead><tr><th>Table</th><th>Sorted by</th><th class="num">Column data</th><th class="num">Text and skip indexes</th><th class="num">Total on disk</th><th class="num">vs unstructured</th><th>What changed</th></tr></thead><tbody>` +
+      row('<span class="dot s2"></span> Unstructured, as benchmarked', ou, 'Timestamp and Line, text index over the whole line') +
+      row('Structured, sorted by time (control)', ot, 'The structured table\'s columns, types, codecs and indexes; the text index covers the message only. Same order as the unstructured table') +
+      row('<span class="dot s1"></span> Structured, as benchmarked', os, 'The same table, sorted by service and severity before time') +
+      `</tbody></table></div>` +
+      `<ul class="sub small"><li><strong>The control</strong> was built for this comparison after the benchmark runs (${esc(O.built_at.slice(0, 10))}): loaded from the same snapshot with the same insert settings as the structured table, ` +
+      `merged to one part by a replica on the same server version, and checked to hold the same ${fmtInt(ot.rows)} rows with the same content hashes. No query measurement uses it.</li>` +
+      `<li><strong>What the order does per column:</strong> the message goes from ${fmtBytes(ot.message_bytes)} to ${fmtBytes(os.message_bytes)} and the eleven small columns together from ${fmtBytes(others(ot))} to ${fmtBytes(others(os))}. ` +
+      `The trace id goes the other way, from ${fmtBytes(ot.trace_id_bytes)} to ${fmtBytes(os.trace_id_bytes)}.</li>` +
+      `<li><strong>The reasons were not measured directly.</strong> The likely ones: a text index stores, for each token, the rows that contain it, and a run of adjacent rows takes less space than scattered ones; ` +
+      `the records of one trace are close together in time order but spread over several services.</li>` +
+      (zSave ? `<li><strong>Codecs:</strong> the line is stored with ZSTD(1) and the message with ZSTD(6). With ZSTD(6) on the line the unstructured table would be ${fmtBytes(zSave)} smaller, ` +
+               `and the structured table ${fmtPct(1 - os.bytes_on_disk / (ou.bytes_on_disk - zSave))} smaller than it instead of ${fmtPct(1 - os.bytes_on_disk / ou.bytes_on_disk)}.</li>` : '') + `</ul></div>`));
+  }
+  const colTable = t => { let x = `<div class="tablewrap"><table><thead><tr><th>Column</th><th>Type</th><th>Codec</th><th class="num">Compressed</th><th class="num">Uncompressed</th><th class="num">Ratio</th><th class="num">Share of column data</th></tr></thead><tbody>`;
+    for (const c of t.columns) x += `<tr><td><code>${esc(c.column)}</code>${c.system_column ? ' <span class="sub small">service-managed</span>' : ''}</td><td>${esc(c.type)}</td><td>${esc(c.codec || (RUN.default_codec ? 'service default (' + RUN.default_codec + ')' : 'service default'))}</td>` +
+      `<td class="num">${fmtBytes(+c.compressed_bytes)}</td><td class="num">${fmtBytes(+c.uncompressed_bytes)}</td><td class="num">${(+c.uncompressed_bytes / Math.max(+c.compressed_bytes, 1)).toFixed(1)}</td>` +
+      `<td class="num">${c.system_column ? '' : fmtPct(+c.compressed_bytes / t.derived.user_columns_compressed_bytes)}</td></tr>`;
+    for (const i of t.indexes) x += `<tr><td>index <code>${esc(i.name)}</code></td><td colspan="2">${esc(i.type)} on <code>${esc(i.expr)}</code></td><td class="num">${fmtBytes(+i.compressed_bytes + +i.marks_bytes)}</td><td class="num">${fmtBytes(+i.uncompressed_bytes)}</td><td></td><td></td></tr>`;
+    return x + '</tbody></table></div>'; };
+  const ddl = t => `<details class="plain"><summary>CREATE TABLE as stored by the server</summary><pre><code>${esc(t.create_table)}</code></pre></details>`;
+  el.appendChild(h(`<div><h3><span class="dot s2"></span> Unstructured table, by column</h3><div class="small sub">Sorted by <code>${esc(u.sorting_key)}</code>.</div>${colTable(u)}${ddl(u)}` +
+    `<h3><span class="dot s1"></span> Structured table, by column</h3><div class="small sub">Sorted by <code>${esc(s.sorting_key)}</code>.</div>${colTable(s)}${ddl(s)}</div>`));
+  const onePart = (s.per_replica || []).every(r => +r.active_parts === 1);
+  const reps = (s.per_replica || []).map(r => `${esc(r.replica)}: ${r.active_parts} part${+r.active_parts === 1 ? '' : 's'}, ${fmtBytes(+r.bytes_on_disk)}`).join('; ');
+  if (!REPRO && reps) el.appendChild(h(`<div class="callout"><strong>Replicas and storage.</strong> The service has ${word(NR)} replicas, but there is one copy of the data: all replicas read the same parts from shared object storage ` +
+    `(SharedMergeTree). Every replica lists the same ${onePart ? 'part' : 'parts'} of the structured table (${reps}). The sizes above are therefore the size of the service's data, not ${NR === 3 ? 'a third' : 'a fraction'} of it. ` +
+    (DIST ? `What is per replica is memory, and with it the page cache that table data is read through; the cache servers behind it are shared in the region. A restarted replica starts with an empty page cache.`
+          : `What is per replica is the local disk cache and memory, which is why a restarted replica's first query is slower.`) + `</div>`));
+  if (D.ladder) {
+    let x = '<h3>Where the difference in column data comes from</h3><p class="sub small">Each row is a full copy of the same records built during the design experiments, merged to one part. Column data only, no skip indexes, unless stated.</p>' +
+      '<div class="tablewrap"><table><thead><tr><th>Step</th><th class="num">Column data</th><th class="num">vs unstructured</th><th>What changed</th></tr></thead><tbody>';
+    const b0 = D.ladder[0].bytes;
+    for (const st of D.ladder) x += `<tr><td>${esc(st.label)}</td><td class="num">${fmtBytes(st.bytes)}</td><td class="num">${fmtPct(st.bytes / b0 - 1)}</td><td>${st.note}</td></tr>`;
+    el.appendChild(h('<div>' + x + '</tbody></table></div></div>'));
+  }
+}
+
+// ------------------------------------------------------------------ sweep
+let sweepMode = 'hot';
+function sweep() {
+  const el = $('#sweep-body'), S = D.sweep, pts = S.points;
+  const done = pts.filter(p => p.aggregate.cold.n || p.aggregate.hot.n);
+  if (done.length < 2 && leftOut(el, 'sweep')) return;
+  el.innerHTML = `<p class="sub">The unstructured table stays on the baseline service (${base} GiB and ${vcpu(base)} vCPU per replica, ${word(NR)} replicas). The structured table is measured again on smaller services, ` +
+    `with the same restart protocol. <strong>Ratio = structured time at the smaller size ÷ unstructured time at the baseline size</strong>, per query; below 1 the smaller structured service is still faster. ` +
+    `A size counts as "equivalent or better" when the geometric mean of the ${word(NQ)} ratios is at most ${S.threshold.toFixed(2)}, judged separately for cold and hot. Note the direction: this ratio is the inverse of the multiplier used above.</p>`;
+  if (done.length < 2) { el.appendChild(h('<p class="missing">Resource sweep not recorded yet.</p>')); return; }
+  const charts = h('<div class="cols2"></div>');
+  for (const m of ['cold', 'hot']) charts.appendChild(lineChart(`${m === 'cold' ? 'Cold' : 'Hot'}: geometric mean ratio by structured service size`, 'structured at this size ÷ unstructured at ' + base + ' GiB',
+    done.map(p => ({ x: p.size_gib + ' GiB', y: p.aggregate[m].geo_mean, tip: trow('Memory per replica', p.size_gib + ' GiB') + trow('vCPU per replica', p.vcpu) + trow('Geometric mean ratio', fmtRatio(p.aggregate[m].geo_mean)) +
+      trow('Queries included', p.aggregate[m].n + ' of ' + NQ) + trow('Queries with ratio above 1', p.aggregate[m].regressions.length) })),
+    { limit: S.threshold, limitLabel: S.threshold.toFixed(2) + ' limit', fmt: v => v.toFixed(2), xTitle: 'memory per replica, structured service' }));
+  el.appendChild(charts);
+  let html = '<div class="tablewrap"><table><thead><tr><th>Structured service, per replica</th><th class="num">Cold ratio</th><th>Cold verdict</th><th class="num">Hot ratio</th><th>Hot verdict</th>' +
+    '<th class="num">Time vs structured at ' + base + ' GiB, cold</th><th class="num">hot</th><th>Ratio above 1</th></tr></thead><tbody>';
+  const verdict = a => a.n < NQ ? badge('warn', a.n + ' of ' + NQ + ' queries') : a.meets ? badge('good', 'meets ≤ ' + S.threshold.toFixed(2)) : badge('bad', 'above ' + S.threshold.toFixed(2));
+  for (const p of done) { const c = p.aggregate.cold, hh = p.aggregate.hot;
+    const reg = [...new Set([...c.regressions.map(q => qn(q) + ' cold'), ...hh.regressions.map(q => qn(q) + ' hot')])];
+    html += `<tr><td>${p.size_gib} GiB, ${p.vcpu} vCPU${p.size_gib === base ? ' <span class="sub small">(baseline size)</span>' : ''}</td><td class="num">${fmtRatio(c.geo_mean)}</td><td>${verdict(c)}</td>` +
+      `<td class="num">${fmtRatio(hh.geo_mean)}</td><td>${verdict(hh)}</td><td class="num">${fmtX(c.geo_mean_vs_structured_base)}</td><td class="num">${fmtX(hh.geo_mean_vs_structured_base)}</td><td>${reg.length ? reg.join(', ') : 'none'}</td></tr>`; }
+  html += '</tbody></table></div>';
+  // Threads: which structured runs of the sweep got fewer than they could have used (or that none did), and what the
+  // hot ratio divides by when the unstructured reference is a marked value.
+  if (TL) {
+    const at = new Set(done.map(p => p.tag + '|' + p.size_gib)), mine = x => x.representation === 'structured' && at.has(x.tag + '|' + x.size_gib);
+    const runs = TL.capped_runs.filter(mine), ref = TL.hot_marked.filter(x => x.representation === 'unstructured' && inSession(B.tag, base)(x));
+    let note = '<strong>Threads.</strong> ';
+    if (runs.length) {
+      const keys = [...new Set(runs.map(x => [x.tag, x.size_gib, x.query].join('|')))];
+      note += `${badge('warn', FEWER)} marks a structured value below when its run got fewer threads, or for a hot value any of runs 2 to 5 of its group. ${THREAD_RULE} ` +
+        keys.map(k => { const [tag, size, q] = k.split('|'), g = grp(tag, +size, q, 'structured'), all = runs.filter(x => x.tag === tag && x.size_gib === +size && x.query === q);
+          return `<strong>${qn(q)} at ${size} GiB (${g.vcpu} vCPU):</strong> ${lowRuns(all)}` + (g.capped_runs && g.hot ? `; the hot value is ${fromRun(g.hot)}` : '') + '.'; }).join(' ');
+    } else {
+      let total = 0, full = 0; const small = [];
+      for (const p of done) for (const q of D.queries) { const g = grp(p.tag, p.size_gib, q.id, 'structured'); if (!g) continue;
+        for (const x of g.runs) if (x.qthreads != null) { total++; if (x.qthreads >= g.vcpu) full++; else small.push(q.id); } }
+      note += `No run of the structured table at any size of the sweep got fewer threads than it could have used: ${fmtInt(full)} of ${fmtInt(total)} runs got as many threads as their replica has vCPU` +
+        (small.length ? `, and the other ${fmtInt(total - full)}, of ${qList(small)}, got as many as any run of the same query on the same table that read no more rows` : '') + '.';
+    }
+    if (ref.length) note += ` The hot ratio of ${qList(ref.map(x => x.query))} divides by an unstructured hot time that is marked for fewer threads under the query results.`;
+    note += CTL ? ` The table below gives the hot ratio a second time, with the control session as the reference of ${qList(CTL.reference_queries)}.`
+      : ref.length ? ` No control session was measured, so the ratio is shown with that reference only.` : '';
+    html += `<div class="callout">${note}</div>`;
+  }
+  // The hot ratio a second time: the unstructured hot time of the control session as the reference of the queries it
+  // measured; the structured times are those of each size, as measured.
+  if (CTL) {
+    html += `<h4>Hot ratio with the control session as the reference</h4><p class="sub small">For ${qList(CTL.reference_queries)} the structured hot time at each size is divided by the unstructured hot time of the control session` +
+      (Object.keys(CTL.settings).length ? ` (${settingsCode(CTL.settings)} sent with every run)` : '') + ` in place of the baseline's; for the other queries by the baseline's. The structured times are those measured at each size.</p>` +
+      '<div class="tablewrap"><table><thead><tr><th>Structured service, per replica</th><th class="num">Hot ratio as measured</th><th>Verdict</th><th class="num">Hot ratio, control as reference</th><th>Verdict</th></tr></thead><tbody>' +
+      done.map(p => { const cp = CTL.sweep.find(inSession(p.tag, p.size_gib)), hh = p.aggregate.hot;
+        return `<tr><td>${p.size_gib} GiB, ${p.vcpu} vCPU${p.size_gib === base ? ' <span class="sub small">(baseline size)</span>' : ''}</td><td class="num">${fmtRatio(hh.geo_mean)}</td><td>${verdict(hh)}</td>` +
+          (cp ? `<td class="num">${fmtRatio(cp.geo_mean)}</td><td>${verdict(cp)}</td>` : '<td class="num">n/a</td><td></td>') + '</tr>'; }).join('') + '</tbody></table></div>';
+  }
+  el.appendChild(h('<div>' + html + '</div>'));
+
+  // crossover statement
+  const full = done.filter(p => p.aggregate.cold.n === NQ && p.aggregate.hot.n === NQ).sort((a, b) => b.size_gib - a.size_gib);
+  // A size is judged for cold or hot only when every query has a valid result in that mode.
+  const state = m => { const lab = `<strong>${m === 'cold' ? 'Cold' : 'Hot'}:</strong> `, fm = done.filter(p => p.aggregate[m].n === NQ).sort((a, b) => b.size_gib - a.size_gib), gap = done.length - fm.length;
+    if (!fm.length) return lab + `no size has a valid result for all ${word(NQ)} queries, so none is judged.`;
+    const ok = fm.filter(p => p.aggregate[m].meets), bad = fm.filter(p => !p.aggregate[m].meets);
+    const rest = gap ? ` ${gap} of the ${done.length} sizes ${gap > 1 ? 'lack' : 'lacks'} a valid result for at least one query and ${gap > 1 ? 'are' : 'is'} not judged.` : '';
+    if (!bad.length) { const sm = ok[ok.length - 1], last = sm.size_gib === Math.min(...done.map(p => p.size_gib));
+      return lab + `every ${gap ? 'size judged' : 'tested size'} met the limit, down to ${sm.size_gib} GiB and ${sm.vcpu} vCPU per replica (ratio ${fmtRatio(sm.aggregate[m].geo_mean)}). ` +
+        (last ? `The crossover was <strong>not reached</strong>: it lies below ${sm.size_gib} GiB per replica, the smallest size tested` +
+          (D.min_replica_gib && sm.size_gib <= D.min_replica_gib ? ` and the smallest this service accepts, so it cannot be located by shrinking the service further.` : `.`)
+          : `The crossover was <strong>not reached</strong> among the sizes judged.`) + rest; }
+    const firstBad = bad[0], lastOk = ok.filter(p => p.size_gib > firstBad.size_gib).pop();
+    return lab + (lastOk ? `met at ${lastOk.size_gib} GiB (ratio ${fmtRatio(lastOk.aggregate[m].geo_mean)}), not met at ${firstBad.size_gib} GiB (ratio ${fmtRatio(firstBad.aggregate[m].geo_mean)}). ` +
+      `The crossover lies between ${firstBad.size_gib} and ${lastOk.size_gib} GiB per replica; sizes in between were not ${gap ? 'judged' : 'tested'}.`
+      : ok.length ? `not met at ${firstBad.size_gib} GiB (ratio ${fmtRatio(firstBad.aggregate[m].geo_mean)}), although met at ${ok.map(p => p.size_gib).join(', ')} GiB. The verdicts do not follow the size, so no crossover is stated.`
+      : `not met at any ${gap ? 'size judged' : 'tested size'}.`) + rest; };
+  el.appendChild(h(`<div class="callout"><strong>Crossover, as tested.</strong><br>${state('cold')}<br>${state('hot')}</div>`));
+
+  // per-query ratios
+  const wrap = h(`<div><h3>Per-query ratios</h3><div class="controls"><div class="seg" id="smode"><button data-v="cold" aria-pressed="${sweepMode === 'cold'}">Cold</button><button data-v="hot" aria-pressed="${sweepMode === 'hot'}">Hot</button></div>` +
+    `<span class="small sub">Each cell: structured time at that size, and its ratio to the unstructured time at ${base} GiB. Ratios above 1 are flagged.</span></div><div id="sq"></div></div>`);
+  el.appendChild(wrap);
+  const drawQ = () => { let x = '<div class="tablewrap"><table><thead><tr><th>Query</th><th class="num">Unstructured at ' + base + ' GiB</th>' + done.map(p => `<th class="num">Structured at ${p.size_gib} GiB</th>`).join('') + '</tr></thead><tbody>';
+    for (const q of D.queries) { const b = done[0].per_query[q.id][sweepMode].base_ms;
+      x += `<tr><td><span class="sub">${qn(q.id)}</span> ${esc(q.title)}</td><td class="num">${fmtMs(b)}${b == null ? '' : fewerMark(fewer(grp(B.tag, base, q.id, 'unstructured'), sweepMode))}</td>` + done.map(p => { const c = p.per_query[q.id], v = c[sweepMode];
+        if (v.ms == null) return `<td class="num"><span class="missing">${statusText(c.status[sweepMode])}</span></td>`;
+        return `<td class="num">${fmtMs(v.ms)} <span class="sub">${fmtRatio(v.ratio)}</span>${v.ratio > 1 ? ' ' + badge(v.ratio > S.threshold ? 'bad' : 'warn', 'slower') : ''}${fewerMark(fewer(grp(p.tag, p.size_gib, q.id, 'structured'), sweepMode))}</td>`; }).join('') + '</tr>'; }
+    x += `<tr class="total"><td>Geometric mean ratio</td><td></td>` + done.map(p => `<td class="num">${fmtRatio(p.aggregate[sweepMode].geo_mean)}</td>`).join('') + '</tr></tbody></table></div>';
+    $('#sq').innerHTML = x; };
+  drawQ();
+  wrap.querySelectorAll('#smode button').forEach(b => b.addEventListener('click', () => { sweepMode = b.dataset.v; wrap.querySelectorAll('#smode button').forEach(o => o.setAttribute('aria-pressed', o === b)); drawQ(); }));
+
+  // savings
+  // Prices of the region the dataset's service runs in (run.json, pricing_region): the pricing record has one block per region.
+  const PK = RUN.pricing_region || 'aws_us_east_1', P = D.pricing && D.pricing[PK + '_usd_per_compute_unit_hour'] ? D.pricing : null;
+  const okBoth = full.filter(p => p.aggregate.cold.meets && p.aggregate.hot.meets);
+  // The Basic tier is a single replica of at most 12 GiB, so it cannot run any of these services with several replicas.
+  const tiers = P ? Object.entries(P[PK + '_usd_per_compute_unit_hour']).filter(([t]) => t !== 'basic') : [];
+  let sv = '<h3>What the reduction is worth</h3>';
+  if (!okBoth.some(p => p.size_gib !== base)) sv += '<p>No reduced size ' + (full.length < done.length ? 'with a valid result for every query ' : '') + 'met the limit for both cold and hot, so no saving is claimed.</p>';
+  else {
+    const R = D.replicas_per_service;
+    sv += `<p class="sub small">Memory and CPU are what was measured: the service was pinned to each size and every replica reported that allocation. Money is a conversion of those sizes at the published list price` +
+      (P ? ` (read from ${P.sources.map(u => `<a href="${esc(u)}">${esc(u.replace('https://', ''))}</a>`).join(' and ')} on ${esc(P.fetched_on)}; ${esc(RUN.region)}; one compute unit = ${P.compute_unit.ram_gib} GiB and ${P.compute_unit.vcpu} vCPU; ` +
+      `cost = GiB ÷ 8 × replicas × hours × unit price)` : '') + `. Compute only, running 730 hours a month, ${R} replicas` + (P ? `, at USD ${tiers.map(([t, pr]) => pr + ' per unit-hour (' + t + ')').join(' and ')}. The Basic tier is not listed: it is limited to one replica of 8 to 12 GiB` : '') + `.</p>`;
+    sv += '<div class="tablewrap"><table><thead><tr><th>Service</th><th class="num">Memory, whole service</th><th class="num">vCPU, whole service</th><th class="num">Reduction</th>' +
+      tiers.map(([t]) => `<th class="num">${t[0].toUpperCase() + t.slice(1)} tier, USD per month</th>`).join('') + '</tr></thead><tbody>';
+    const rowFor = (label, size) => `<tr><td>${label}</td><td class="num">${size * R} GiB</td><td class="num">${vcpu(size) * R}</td><td class="num">${size === base ? '' : fmtPct(1 - size / base)}</td>` +
+      tiers.map(([, pr]) => `<td class="num">${(size / 8 * R * 730 * pr).toLocaleString('en-US', {maximumFractionDigits: 0})}</td>`).join('') + '</tr>';
+    sv += rowFor(`Unstructured baseline: ${base} GiB × ${R}`, base);
+    for (const p of okBoth.filter(p => p.size_gib !== base)) sv += rowFor(`Structured: ${p.size_gib} GiB × ${R}`, p.size_gib);
+    sv += '</tbody></table></div>';
+    if (P) sv += `<ul class="small">${P.caveats.map(c => `<li>${esc(c)}</li>`).join('')}<li>These figures compare compute sizes that gave equivalent-or-better query latency for these ten queries run one at a time. They say nothing about concurrency, ingestion headroom or merges at the smaller size.</li>` +
+      (D.compression && P['storage_' + PK + '_usd_per_tb_month'] != null ? (() => { const sp = P['storage_' + PK + '_usd_per_tb_month'];
+        const usd = t => +D.compression.tables['bench.' + t].part.bytes_on_disk / 1e12 * sp, cu = usd('logs_unstructured'), cs = usd('logs_structured');
+        return Math.max(cu, cs) < 1 ? `<li>Storage at the list price of USD ${sp} per TB-month is negligible at this data size for either table.</li>`
+          : `<li>Storage at the list price of USD ${sp} per TB-month comes to about USD ${cu.toFixed(1)} a month for the unstructured table and USD ${cs.toFixed(1)} for the structured one.</li>`; })() : '') + '</ul>';
+  }
+  el.appendChild(h('<div>' + sv + '</div>'));
+}
+
+// ------------------------------------------------------------------ ingest
+function ingest() {
+  const el = $('#ingest-body'), I = D.ingest;
+  if (!I) { if (!leftOut(el, 'ingest')) el.innerHTML = '<p class="missing">Not measured yet.</p>'; return; }
+  const cases = I.cases, by = Object.fromEntries(cases.map(c => [c.case, c]));
+  // Where the records come from: Native files (the default since version 2) or tables inside the service (version 1).
+  const fromFiles = I.input === 'native', F = fromFiles && I.files && I.files.native;
+  const fileNote = F ? ` (${F.structured.files + F.unstructured.files} files: ${fmtBytes(F.structured.bytes)} with the typed columns, ${fmtBytes(F.unstructured.bytes)} with the lines; in each file the rows are in the order of arrival)` : '';
+  el.innerHTML = `<p class="sub">Does structuring move cost from query time to insert time? Every case inserts ${+I.rows === +D.dataset.rows ? 'all ' + fmtInt(I.rows) : fmtInt(I.rows) + ' of the ' + fmtInt(D.dataset.rows)} records${fromFiles ? '' : ', in time order,'} with one <code>INSERT ... SELECT</code> executed by one replica ` +
+    `(${I.replica_mem_gib} GiB, ${esc(I.replica_cpu)} vCPU) of ${T.ingest_service || 'an otherwise idle service'}, into an empty table with the benchmark table's definition. ` +
+    (fromFiles ? `The records are read from <strong>Native files compressed with zstd</strong>${fileNote}, which the replica downloads from ${T.ingest_files_from || 'a bucket'}. Native is the format in which a client such as a log collector sends blocks of rows to ClickHouse, so the insert starts from what a collector would deliver. ` : '') +
+    `Insert settings are the same for every case: ` +
+    `${Object.entries(I.insert_settings).map(([k, v]) => `<code>${esc(k)} = ${esc(v)}</code>`).join(', ')}. CPU time and peak memory are those of the INSERT statement as recorded in <code>system.query_log</code>. ` +
+    (fromFiles ? `They include producing the input: downloading and decompressing the files and decoding the blocks, and in the parsed case extracting every field from the line. `
+               : `They include producing the input from a table on the same replica: reading it, and in the parsed case extracting every field from the line. `) +
+    `The merges that follow an insert run in the background and are counted separately.</p>`;
+  const charts = h('<div class="cols3"></div>');
+  const sel = I.chart_cases.map(k => by[k]).filter(Boolean);
+  const bars = (title, sub, f, fmt) => charts.appendChild(pairedBars(title, sub, sel.map(c => ({label: c.short, value: f(c), series: c.series})), fmt));
+  bars('CPU time of the insert', 'all threads, producing the input included', c => c.cpu_ms, fmtMs);
+  bars('Peak memory of the insert', 'highest of the runs', c => c.peak_memory_bytes, fmtBytes);
+  bars('Elapsed time of the insert', 'server-side duration', c => c.duration_ms, fmtMs);
+  el.appendChild(charts);
+  const dot = c => `<span class="dot s${c.series}"></span>`;
+  const measures = [
+    ['Runs', c => c.runs],
+    ['Elapsed time of the insert', c => fmtMs(c.duration_ms)],
+    ['Rows per second', c => fmtInt(c.rows / (c.duration_ms / 1000))],
+    ['CPU time of the insert', c => fmtMs(c.cpu_ms)],
+    ['of which producing the input', c => fmtMs(c.read_only_cpu_ms)],
+    ...(fromFiles ? [['Producing the input alone, elapsed time', c => c.read_only_duration_ms == null ? 'n/a' : fmtMs(c.read_only_duration_ms)]] : []),
+    ['Building indexes, thread time', c => c.index_ms ? fmtMs(c.index_ms) : 'none'],
+    ['Sorting blocks, thread time', c => fmtMs(c.sort_ms)],
+    ['Peak memory of the insert', c => fmtBytes(c.peak_memory_bytes)],
+    ['Cores busy on the inserting replica, average', c => c.avg_cores == null ? 'n/a' : c.avg_cores.toFixed(2)],
+    ['Peak memory of the inserting replica', c => fmtBytes(c.peak_replica_memory_bytes)],
+    ['CPU time of the merges to one part', c => fmtMs(c.merge_cpu_ms)],
+    ['Peak memory of a merge', c => fmtBytes(Math.max(...c.reps.map(r => r.merge_peak_memory_bytes)))],
+    ['CPU time, insert plus merges', c => fmtMs(c.cpu_ms + c.merge_cpu_ms)],
+  ];
+  let html = '<div class="tablewrap"><table><thead><tr><th>Measure</th>' + cases.map(c => `<th class="num">${dot(c)} ${esc(c.label)}</th>`).join('') + '</tr></thead><tbody>';
+  for (const [name, f] of measures) html += `<tr><td>${name}</td>` + cases.map(c => `<td class="num">${f(c)}</td>`).join('') + '</tr>';
+  html += '</tbody></table></div>';
+  html += '<ul class="small sub">' + cases.map(c => `<li>${dot(c)} <strong>${esc(c.label)}:</strong> ${esc(c.note)}.</li>`).join('') + '</ul>';
+  html += `<p class="small sub">Values are means of the runs; peak memory is the highest of the runs. Building indexes and sorting blocks are thread time, summed over the insert threads. Cores busy and replica memory are per-second samples of the inserting replica during the insert; ` +
+    `they include the merges that started before the insert ended. Merges ran on all ${word(NR)} replicas until each table was one part; their CPU time is summed.` +
+    (I.replicas && I.insert_replica ? ` Every insert ran on replica ${esc(I.insert_replica)}; server versions: ${I.replicas.map(r => `${esc(r.replica)} ${esc(r.version)}`).join(', ')}.` : '') + `</p>`;
+  // The same inserts with the records taken from somewhere else: controls run in the same session, and version 1's figures.
+  // the file control first, so that the two rows that read tables (the control and version 1) end up next to each other
+  const V1 = D.ingest_v1, ctl = [...(I.controls || [])].sort((a, b) => (a.input === 'tables') - (b.input === 'tables'));
+  const sources = k => {
+    const out = [{input: I.input, name: I.input_label || 'This measurement', tag: 'this version', c: by[k]}];
+    for (const g of ctl) { const c = g.cases.find(x => x.case === k); if (c) out.push({input: g.input, name: g.label, tag: 'control, same session', c}); }
+    const c1 = V1 && V1.cases.find(x => x.case === k);
+    if (c1) out.push({input: 'v1', name: 'Tables in the service', tag: 'version 1, earlier session', c: c1});
+    return out;
+  };
+  const cmp = cases.map(c => ({k: c.case, rows: sources(c.case)})).filter(x => x.rows.length > 1);
+  let src = '';
+  if (fromFiles && cmp.length) {
+    src += `<h3>Does the source of the records change the result?</h3><p class="sub">The same inserts with the records taken from somewhere else. ` +
+      ctl.map(g => `<strong>${esc(g.label)}</strong>: ${esc(g.note)}.`).join(' ') +
+      (ctl.length ? ` These controls ran once each for the two main cases, in the same session, between the first and the second run with the Native files. ` : ' ') +
+      (V1 ? `<strong>Version 1</strong> of this benchmark took the records of every case from the two tables, in an earlier session on the same replica` +
+        (V1.replicas && I.replicas ? (JSON.stringify(V1.replicas) === JSON.stringify(I.replicas.map(r => [r.replica, r.version]).sort()) ? `, with the same server version on every replica as in this one` : `; the server versions of the replicas were not the same as in this one`) : '') + `.` : '') + `</p>`;
+    src += '<div class="tablewrap"><table><thead><tr><th>Records read from</th><th class="num">Runs</th><th class="num">Insert, elapsed</th><th class="num">Insert, CPU</th>' +
+      '<th class="num">Input alone, elapsed</th><th class="num">Input alone, CPU</th><th class="num">Downloaded</th><th class="num">Peak memory</th><th class="num">Merges, CPU</th></tr></thead><tbody>';
+    for (const {k, rows} of cmp) {
+      src += `<tr><td colspan="9">${dot(by[k])} <strong>${esc(by[k].label)}</strong></td></tr>`;
+      for (const r of rows) src += `<tr><td>${esc(r.name)} <span class="sub small">(${esc(r.tag)})</span></td><td class="num">${r.c.runs}</td><td class="num">${fmtMs(r.c.duration_ms)}</td><td class="num">${fmtMs(r.c.cpu_ms)}</td>` +
+        `<td class="num">${fmtMs(r.c.read_only_duration_ms)}</td><td class="num">${fmtMs(r.c.read_only_cpu_ms)}</td><td class="num">${r.c.downloaded_bytes ? fmtBytes(r.c.downloaded_bytes) : 'none'}</td>` +
+        `<td class="num">${fmtBytes(r.c.peak_memory_bytes)}</td><td class="num">${fmtMs(r.c.merge_cpu_ms)}</td></tr>`;
+    }
+    src += '</tbody></table></div>';
+    src += `<p class="small sub">"Input alone" is the SELECT of the insert executed by itself before the insert, with the rows discarded: for the files it is the download, the decompression and the decoding. "Downloaded" is what the insert ${I.files_access === 'private' ? 'read from the bucket' : 'fetched over HTTP'}` +
+      (ctl.some(g => g.input === 'parquet') && I.files && I.files.parquet ? `; for Parquet that is less than the size of the files (${fmtBytes(I.files.parquet.unstructured.bytes)} with the lines, ${fmtBytes(I.files.parquet.structured.bytes)} with the typed columns), because a Parquet reader fetches only the parts of a file it needs. ` : `. `) +
+      `Values are means where there are two runs. The CPU time of the merges depends on which merges the service happened to schedule, and differs between runs of the same case.</p>`;
+  }
+  el.appendChild(h('<div>' + html + src + '</div>'));
+}
+
+// ------------------------------------------------------------------ decomposition
+function decomp() {
+  const el = $('#decomp-body'), X = D.decomposition;
+  if (!X) { if (!leftOut(el, 'decomp')) el.innerHTML = '<p class="missing">Not measured yet.</p>'; return; }
+  const S = X.steps;
+  let html = `<p class="sub">The two benchmarked tables differ in several ways at once. To separate them, the ten structured queries were also run on the intermediate tables built during the design work, ` +
+    `each a full copy of the same records in one part. Same replica (${esc(X.replica)}), same settings as the benchmark. This is a side measurement, outside the restart protocol: ` +
+    `"first run" is the first execution after dropping that replica's caches (disk cache, mark, index and condition caches), an approximation of a restarted replica; ` +
+    `"repeated" is the fastest of the next three. ${X.all_results_identical ? 'Every table returned the identical result for every query.' : '<strong>Results differed between tables for at least one query.</strong>'}</p>`;
+  html += '<dl class="kv">' + S.map(s => `<dt>${esc(s.label)}</dt><dd>${esc(s.what)}</dd>`).join('') + '</dl>';
+  for (const [m, title] of [['hot', 'Repeated run'], ['cold', 'First run after dropping the caches']]) {
+    html += `<h3>${title}</h3><div class="tablewrap"><table><thead><tr><th>Query</th>` + S.map(s => `<th class="num">${esc(s.label)}</th>`).join('') + '</tr></thead><tbody>';
+    for (const q of D.queries) html += `<tr><td><span class="sub">${qn(q.id)}</span> ${esc(q.title)}</td>` + S.map(s => `<td class="num">${fmtMs(s[m + '_ms'][q.id])}</td>`).join('') + '</tr>';
+    html += '<tr class="total"><td>Speed-up over unstructured, geometric mean</td>' + S.map((s, i) => `<td class="num">${i === 0 ? '' : fmtX(s[m + '_speedup_vs_first'])}</td>`).join('') + '</tr>';
+    html += '<tr><td>Change in time from the previous step, geometric mean</td>' + S.map((s, i) => `<td class="num">${i < 1 ? '' : (s[m + '_time_vs_previous'] < 1 ? '−' : '+') + fmtPct(Math.abs(s[m + '_time_vs_previous'] - 1))}</td>`).join('') + '</tr></tbody></table></div>';
+  }
+  el.innerHTML = html;
+}
+
+// ------------------------------------------------------------------ dataset
+function dataset() {
+  const el = $('#dataset-body'), ds = D.dataset, E = D.example;
+  let html = `<dl class="kv"><dt>Source</dt><dd>${RUN.source_html || ''}</dd>` +
+    `<dt>Rows</dt><dd>${fmtInt(ds.rows)} in both tables (checked before every measured group)</dd><dt>Time bounds</dt><dd>${esc(ds.time_from)} to ${esc(ds.time_to)} UTC</dd>` +
+    `<dt>Tables</dt><dd><code>${esc(ds.database)}.${esc(ds.tables.unstructured)}</code>, <code>${esc(ds.database)}.${esc(ds.tables.structured)}</code></dd></dl>`;
+  html += '<h3>Query time windows</h3><div class="tablewrap"><table><thead><tr><th>Window</th><th>From (UTC)</th><th>To (UTC), exclusive</th><th>Used by</th></tr></thead><tbody>';
+  for (const [k, w] of Object.entries(D.windows)) html += `<tr><td>${esc(w.label)}</td><td>${esc(w.from)}</td><td>${esc(w.to)}</td><td>${D.queries.filter(q => q.window === k).map(q => qn(q.id)).join(', ')}</td></tr>`;
+  html += '</tbody></table></div>';
+  if (E) {
+    html += `<h3>How a record becomes a log line</h3><p class="sub">${E.intro}</p><div class="tablewrap"><table><thead><tr><th class="num">Position</th><th>Field</th><th>Structured column</th><th>How it is written in the line</th><th>Used by</th></tr></thead><tbody>`;
+    for (const f of E.fields) html += `<tr><td class="num">${f.position}</td><td>${esc(f.meaning)}</td><td><code>${esc(f.column)}</code> <span class="sub">${esc(f.type)}</span></td><td>${f.encoding}</td><td>${D.queries.filter(q => q.fields.includes(f.column)).map(q => qn(q.id)).join(', ') || '<span class="sub">no query</span>'}</td></tr>`;
+    html += '</tbody></table></div>';
+    for (const [i, r] of E.rows.entries()) {
+      html += `<h4>Example ${i + 1}: ${esc(r.caption)}</h4><div class="small sub">Unstructured row: <code>Timestamp</code> = ${esc(r.timestamp)}, <code>Line</code> =</div><pre><code>${esc(r.line)}</code></pre>` +
+        '<div class="small sub">Structured row:</div><div class="tablewrap"><table><tbody>' + Object.entries(r.structured).map(([k, v]) => `<tr><td style="width:160px"><code>${esc(k)}</code></td><td><code>${esc(v)}</code></td></tr>`).join('') + '</tbody></table></div>';
+    }
+  }
+  else if (LEFT.example) html += `<h3>How a record becomes a log line</h3><p class="sub">${LEFT.example}</p>`;
+  if (D.validation) { const v = D.validation, qs = Object.values(v.queries), okc = qs.filter(q => q.equivalent).length;
+    const nCols = D.compression ? D.compression.tables['bench.logs_structured'].columns.filter(c => !c.system_column).length : 0;
+    // The outcome of the comparison with the snapshot is stated when its three results are in the data (the snapshot,
+    // the structured table, the lines parsed back). A reproduction run has compared its tables with the published
+    // content hashes before it measured anything.
+    const RT = D.round_trip, same = RT && ['rows', 'row_fingerprint_sum', 'other_fields_fingerprint_sum'].every(k => RT.structured[k] === RT.snapshot[k] && RT.lines_parsed_back[k] === RT.snapshot[k]) && +RT.snapshot.rows === +ds.rows;
+    const records = same && RT.lines_parsed_back.unparsed_lines === '0' || REPRO && !RT
+      ? `<li>Every structured value of every row equals the snapshot, and every log line parses back to the same ${nCols ? word(nCols) + ' ' : ''}values (hash sums over all ${fmtInt(ds.rows)} rows; 0 unparsed lines).</li>`
+      : RT ? `<li>${badge('bad', 'not equal')} The row counts and content hashes of the snapshot, of the structured table and of the log lines parsed back are not the same${RT.lines_parsed_back.unparsed_lines === '0' ? '' : `, and ${fmtInt(RT.lines_parsed_back.unparsed_lines)} lines could not be parsed`}. The two tables do not hold the same records.</li>` : '';
+    html += `<h3>Equivalence of the two representations</h3><ul>${records}` +
+      (REPRO
+        ? `<li>Query pairs on the full tables (${esc(v.run_at)}): ${okc} of ${qs.length} returned the identical result set from both tables (the hash of the complete result is the same), with a deterministic ORDER BY in every query.</li>` +
+          (qs.some(q => q.equal_to_published !== undefined) ? `<li>${qs.filter(q => q.equal_to_published).length} of ${qs.filter(q => q.equal_to_published !== undefined).length} of these results are the results of the published run, row for row${qs.some(q => q.other_decimal_places) ? ` (${Object.entries(v.queries).filter(([, q]) => q.other_decimal_places).map(([id]) => qn(id)).join(', ')}: the same values, with timestamps that this server writes with another number of decimal places)` : ''}.</li>` : '')
+        : `<li>Query pairs on the full tables (${esc(v.run_at)}): ${okc} of ${qs.length} returned the same result set, compared row by row (integers and strings exactly, floats within a relative tolerance of 1e-9), with a deterministic ORDER BY in every query.</li>`) +
+      `<li>During the benchmark the result of every single run was hashed; the hashes are compared across runs, representations and service sizes.</li></ul>`; }
+  else if (LEFT.validation) html += `<h3>Equivalence of the two representations</h3><p class="sub">${LEFT.validation}</p>`;
+  el.innerHTML = html;
+}
+
+// ------------------------------------------------------------------ config
+function config() {
+  const el = $('#config-body');
+  let html = '';
+  const bs = D.sessions.find(s => s.tag === B.tag && s.size_gib === base) || D.sessions[0];
+  if (!bs) { el.innerHTML = '<p class="missing">No session recorded yet.</p>'; return; }
+  const R = bs.replicas.length;
+  // sessions that sent settings of their own with every run (a control session), once per tag
+  const own = D.sessions.filter((x, i, a) => x.session_settings && Object.keys(x.session_settings).length && a.findIndex(y => y.tag === x.tag) === i);
+  if (REPRO) { el.innerHTML = `<dl class="kv">` + (R === 1
+      ? `<dt>Server</dt><dd>${esc(bs.replicas[0].replica)}, version ${esc(bs.replicas[0].version)}</dd><dt>Memory, CPU</dt><dd>${bs.replicas[0].mem_gib} GiB, ${esc(bs.replicas[0].cpu)} cores, as the server reports them</dd>`
+      : `<dt>Replicas</dt><dd>${R}: ` + bs.replicas.map(x => `${esc(x.replica)} (version ${esc(x.version)}, ${x.mem_gib} GiB, ${esc(x.cpu)} cores)`).join('; ') +
+        `, as each server reports them. Both forms of a query ran on the same replica, and the replica changed from query to query.</dd>`) +
+    `<dt>Settings sent with every query</dt><dd>${Object.entries(bs.query_settings || {}).map(([k, v]) => `<code>${esc(k)} = ${esc(v)}</code>`).join(', ')}</dd>` +
+    `<dt>Runs per group</dt><dd>${bs.runs_per_group}; caches before each group: ${esc(bs.cold_method)}</dd></dl>`; return; }
+  html += `<h3>Baseline service</h3><dl class="kv"><dt>Provider, region</dt><dd>${esc(RUN.environment)}, ${esc(RUN.region)}</dd>` +
+    `<dt>Replicas</dt><dd>${R}, fixed (no autoscaling, no idling during the benchmark)</dd><dt>Per replica</dt><dd>${bs.replicas[0].mem_gib} GiB memory, ${bs.replicas[0].cpu} vCPU, as reported by each server's cgroup limits</dd>` +
+    `<dt>Whole service</dt><dd>${bs.replicas[0].mem_gib * R} GiB memory, ${bs.replicas[0].cpu * R} vCPU. One query is executed by one replica.</dd>` +
+    `<dt>Server versions</dt><dd>${bs.replicas.map(r => `${esc(r.replica)}: ${esc(r.version)}`).join('; ')}. Queries were measured only on ${bs.measured_replicas.map(esc).join(' and ')}.</dd>` +
+    `<dt>Storage</dt><dd>${DIST ? 'Shared object storage (S3), read through the page cache in each replica\'s memory and cache servers shared in the region; no cache on a replica\'s disk; SharedMergeTree tables'
+                                  : 'Shared object storage (S3) with a local disk cache on each replica; SharedMergeTree tables'}</dd>` +
+    `<dt>Settings sent with every query</dt><dd>${Object.entries(bs.query_settings || {}).map(([k, v]) => `<code>${esc(k)} = ${esc(v)}</code>`).join(', ')}. Everything else is the service default; the query condition cache is on, the query result cache is off.${coldSet ? ` Run 1 of every group was sent with ${coldSet} in addition.` : ''}` +
+      own.map(x => ` Every run of the session <code>${esc(x.tag)}</code> was sent with ${settingsCode(x.session_settings)} in addition.`).join('') + `</dd>` +
+    `<dt>Runs per group</dt><dd>${bs.runs_per_group} on one replica, then 1 on a second replica, after a stop and start of the service</dd></dl>`;
+  const cfg = D.config[B.tag + '_' + base + 'g'];
+  if (cfg) {
+    html += '<div class="tablewrap"><table><thead><tr><th>Replica</th><th>Version</th><th class="num">Memory limit</th><th class="num">CPU limit</th><th class="num">max_threads</th><th class="num">max_memory_usage</th><th class="num">max_server_memory_usage</th><th class="num">Mark cache</th><th class="num">' + (DIST ? 'Page cache limit' : 'Local disk cache size') + '</th></tr></thead><tbody>';
+    const sval = x => x && typeof x === 'object' ? x.value : x;   // a query setting is recorded as {value, changed_from_upstream_default}
+    for (const [n, r] of Object.entries(cfg.replicas)) { const fc = (r.filesystem_cache || [])[0] || {};
+      html += `<tr><td>${esc(n)}</td><td>${esc(r.version)}</td><td class="num">${fmtBytes(+r.cgroup_mem_bytes)}</td><td class="num">${esc(r.cgroup_cpu)}</td><td class="num">${esc(sval(r.max_threads))}</td><td class="num">${+sval(r.max_memory_usage) ? fmtBytes(+sval(r.max_memory_usage)) : 'unlimited'}</td>` +
+        `<td class="num">${r.max_server_memory_usage ? fmtBytes(+r.max_server_memory_usage) : 'n/a'}</td><td class="num">${r.mark_cache_size ? fmtBytes(+r.mark_cache_size) : 'n/a'}</td><td class="num">${DIST ? (+(r.server_settings || {}).page_cache_max_size ? fmtBytes(+r.server_settings.page_cache_max_size) : 'n/a') : fc.max_size ? fmtBytes(+fc.max_size) : 'n/a'}</td></tr>`; }
+    html += '</tbody></table></div>';
+  }
+  html += '<h3>Every measurement session</h3><div class="tablewrap"><table><thead><tr><th>Started (UTC)</th><th>Session</th><th>Per replica</th><th>Replicas and versions</th><th>Representations</th><th>Queries</th>' + (own.length ? '<th>Sent with every run in addition</th>' : '') + '</tr></thead><tbody>';
+  for (const s of D.sessions) html += `<tr><td>${esc(s.started)}</td><td>${esc(s.tag)}</td><td>${s.size_gib} GiB, ${s.replicas[0] ? s.replicas[0].cpu : '?'} vCPU</td><td>${s.replicas.map(r => `${esc(r.replica)} ${esc(r.version)}`).join('; ')}</td><td>${(s.reps || []).join(', ')}</td><td>${(s.queries || []).length}</td>${own.length ? '<td>' + (settingsCode(s.session_settings) || 'nothing') + '</td>' : ''}</tr>`;
+  html += '</tbody></table></div>';
+  if (D.resizes && D.resizes.length) { html += '<h3>Resizes</h3><div class="tablewrap"><table><thead><tr><th>At (UTC)</th><th>Requested per replica</th><th>Reported by the replicas after restart</th><th class="num">Stop, resize, start, ready</th></tr></thead><tbody>';
+    for (const r of D.resizes) html += `<tr><td>${esc(r.at)}</td><td>${r.size_gib} GiB</td><td>${r.replicas.map(x => `${esc(x.replica)}: ${Math.round(x.cgroup_mem_bytes / 2 ** 30)} GiB, ${esc(x.cgroup_cpu)} vCPU`).join('; ')}</td><td class="num">${r.total_s} s</td></tr>`;
+    html += '</tbody></table></div>'; }
+  el.innerHTML = html;
+}
+
+// ------------------------------------------------------------------ all runs
+function allRuns() {
+  const el = $('#runs-body');
+  const rows = [];
+  for (const [key, g] of Object.entries(D.groups)) { const [tag, size, q, rep] = key.split('|');
+    for (const x of g.runs) rows.push({tag, size: +size, q, rep, ...x, label: x.role === 'second' ? 'second replica' : x.run === 1 ? 'cold' : [x.first_default ? 'first through the regional cache' : '', g.hot && g.hot.run === x.run ? 'hot' : ''].filter(Boolean).join(', ')}); }
+  rows.sort((a, b) => a.tag.localeCompare(b.tag) || b.size - a.size || a.q.localeCompare(b.q) || a.rep.localeCompare(b.rep) || a.run - b.run);
+  if (!rows.length) { el.innerHTML = '<p class="missing">No runs recorded yet.</p>'; return; }
+  const cols = ['session', 'gib_per_replica', 'query', 'representation', 'run', 'role', 'replica', 'status', 'server_ms', 'client_ms', 'read_rows', 'read_bytes', 'compressed_bytes_read', 'bytes_from_object_storage', 'granules', 'peak_memory_bytes', 'cpu_ms', 'result_hash', 'query_id'];
+  const line = r => [r.tag, r.size, r.q, r.rep, r.run, r.label, r.replica, r.status, r.ms, r.client_ms, r.rows, r.bytes, r.cbytes, r.s3, r.marks, r.mem, r.cpu_ms, r.hash, r.qid];
+  // distributed read path: four more columns, in front of the bytes the replica read from object storage itself
+  // threads of each run, where the page reports them: after the CPU time
+  const ti = cols.indexOf('cpu_ms') + 1, tcols = TL ? ['threads', 'fewer_threads_than_it_could_use'].concat(PCB ? ['page_cache_bytes_before_run'] : []) : [];
+  cols.splice(ti, 0, ...tcols);
+  const at = cols.indexOf('bytes_from_object_storage');
+  if (DIST) cols.splice(at, 0, 'bytes_through_page_cache', 'bytes_from_cache_servers', 'bytes_cache_servers_read_from_their_cache', 'bytes_cache_servers_fetched_from_object_storage');
+  const lineOf = r => { const v = line(r); if (TL) v.splice(ti, 0, ...[r.qthreads, r.capped ? 'yes' : ''].concat(PCB ? [r.pc_before] : []));
+    if (DIST) v.splice(at, 0, r.pc, r.cs, r.cs_had, r.cs_s3); return v; };
+  el.innerHTML = `<p class="sub">${fmtInt(rows.length)} executions: every run of every group, including failed ones. Server time is <code>query_duration_ms</code>; the result hash is the first 12 hex digits of the SHA-256 of the result rows.</p>` +
+    `<div class="controls"><button class="btn" id="csv">Download as CSV</button><button class="btn" id="csvcopy">Copy as CSV</button><label>Session <select id="fsess"></select></label><label>Representation <select id="frep"><option value="">both</option><option>structured</option><option>unstructured</option></select></label></div>` +
+    `<details class="plain"><summary>Show the table</summary><div class="tablewrap" id="runs-table" style="max-height:560px;overflow:auto"></div></details>`;
+  const sess = [...new Set(rows.map(r => r.tag + ' ' + r.size + ' GiB'))];
+  $('#fsess').innerHTML = '<option value="">all</option>' + sess.map(s => `<option>${esc(s)}</option>`).join('');
+  const draw = () => { const fs = $('#fsess').value, fr = $('#frep').value;
+    const sel = rows.filter(r => (!fs || r.tag + ' ' + r.size + ' GiB' === fs) && (!fr || r.rep === fr));
+    $('#runs-table').innerHTML = '<table><thead><tr><th>Session</th><th>Query</th><th>Representation</th><th>Run</th><th>Replica</th><th class="num">Server time</th><th class="num">Client time</th>' + (TL ? `<th class="num" title="${esc(THREAD_TITLE)}">Threads</th>` : '') + '<th class="num">Rows read</th><th class="num">Compressed read</th><th class="num">Peak memory</th><th class="num">CPU time</th><th>Status</th><th>Result hash</th></tr></thead><tbody>' +
+      sel.map(r => `<tr title="${esc(r.qid)}"><td>${esc(r.tag)} ${r.size} GiB</td><td>${qn(r.q)}</td><td>${r.rep}</td><td>${r.run}${r.label ? ' <span class="sub small">' + r.label + '</span>' : ''}</td><td>${esc(r.replica || '')}</td><td class="num">${fmtMs(r.ms)}</td><td class="num">${fmtMs(r.client_ms)}</td>` + (TL ? `<td class="num">${threadCell(r)}</td>` : '') +
+        `<td class="num">${fmtInt(r.rows)}</td><td class="num">${fmtBytes(r.cbytes)}</td><td class="num">${fmtBytes(r.mem)}</td><td class="num">${fmtMs(r.cpu_ms)}</td><td>${r.status === 'ok' ? 'ok' : badge('bad', statusText(r.status))}</td><td><code>${esc(r.hash)}</code></td></tr>`).join('') + '</tbody></table>'; };
+  draw(); $('#fsess').addEventListener('change', draw); $('#frep').addEventListener('change', draw);
+  const toCsv = () => [cols.join(',')].concat(rows.map(r => lineOf(r).map(v => v == null ? '' : /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(','))).join('\n');
+  // A page shown inside another page's frame (a hosted viewer) is not allowed to start downloads: offer only the copy there.
+  if (window.self !== window.top) $('#csv').remove();
+  else $('#csv').addEventListener('click', () => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toCsv()], {type: 'text/csv'})); a.download = 'benchmark_runs.csv'; a.click(); });
+  $('#csvcopy').addEventListener('click', ev => {
+    const b = ev.currentTarget, done = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Copy as CSV'; }, 1800); };
+    try { navigator.clipboard.writeText(toCsv()).then(() => done('Copied'), () => done('Copy not allowed here')); } catch (e) { done('Copy not allowed here'); }
+  });
+}
+
+// ------------------------------------------------------------------ wire up
+if (REPRO) { for (const id of ['sweep', 'ingest', 'decomp']) { const sec = document.getElementById(id); if (sec) sec.remove(); const a = document.querySelector(`nav.toc a[href="#${id}"]`); if (a) a.remove(); }
+  document.querySelector('h1').textContent = 'Structured vs unstructured logs in ClickHouse: reproduction run'; }
+$('#mode').innerHTML = MODES.map(m => `<button data-v="${m}" aria-pressed="${m === mode}">${esc(MODE_BUTTON[m])}</button>`).join('');
+$('#metric').innerHTML = Object.entries(METRICS).map(([k, m]) => `<option value="${k}">${m.label}</option>`).join('');
+$('#metric').value = metric;
+$('#metric').addEventListener('change', e => { metric = KEEP.metric = e.target.value; renderResults(); });
+document.querySelectorAll('#mode button').forEach(b => b.addEventListener('click', () => { mode = KEEP.mode = b.dataset.v;
+  document.querySelectorAll('#mode button').forEach(o => o.setAttribute('aria-pressed', o === b)); renderResults(); }));
+for (const [name, fn] of Object.entries(REPRO ? {summary, renderResults, control, storage, dataset, config, allRuns} : {summary, renderResults, control, storage, sweep, ingest, decomp, dataset, config, allRuns})) {
+  try { fn(); } catch (err) { console.error(name, err); const s = document.createElement('p'); s.className = 'missing'; s.textContent = 'This section could not be rendered: ' + err.message; document.querySelector('.page').appendChild(s); }
+}
+}   // end of boot
+
+// ------------------------------------------------------------------ one page, one or several datasets
+(function () {
+  if (!ALL.datasets) { boot(ALL); return; }   // one dataset: no tabs, the bar stays hidden
+  // One tab per dataset (ALL.labels: the benchmark size, ALL.notes: what the run is). The page below the bar is the panel of the chosen tab.
+  const bar = document.getElementById('dsbar'), seg = document.getElementById('dsseg'), tabs = [];
+  const barH = () => bar.offsetHeight || 0;
+  const keepBarH = () => document.querySelector('.viz-root').style.setProperty('--dsbar-h', barH() + 'px');
+  let current = null;
+  // index.html#large shows that dataset and #large-q05-cold also opens a query there; a link to a section (#results) names no dataset
+  const fromHash = () => { const m = location.hash.match(/^#([a-z][a-z0-9_]*)(-q\d\d(-[a-z]+)?)?$/); return m && ALL.datasets[m[1]] ? m[1] : null; };
+  // A reload keeps the dataset when the address names none (after a click on a section link the address is #results).
+  // A first visit always starts with the first dataset. Storage is not available in every embedded view.
+  const KEY = 'benchmark-report-dataset';
+  const kept = () => { try { const nav = performance.getEntriesByType('navigation')[0], n = sessionStorage.getItem(KEY);
+    return nav && nav.type === 'reload' && n && ALL.datasets[n] ? n : null; } catch (e) { return null; } };
+  function show(name, byUser, again) {
+    if (name === current && !again) return;
+    // the reader stays where they are: the first section in view is at the same height after the switch
+    let anchor = null;
+    if (current) for (const s of PAGE.querySelectorAll('section.card')) { const r = s.getBoundingClientRect(); if (r.bottom > barH()) { anchor = {id: s.id, top: r.top}; break; } }
+    document.getElementById('tip').style.display = 'none';
+    PAGE.innerHTML = PRISTINE;
+    current = name;
+    tabs.forEach(b => { const on = b.dataset.v === name; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    PAGE.setAttribute('aria-labelledby', 'dstab-' + name);
+    boot(ALL.datasets[name]);
+    if (anchor) { const s = document.getElementById(anchor.id); if (s) window.scrollBy(0, s.getBoundingClientRect().top - anchor.top); }
+    if (byUser) { try { history.replaceState(null, '', '#' + name); } catch (e) { /* not allowed in some embedded views */ } }
+    try { sessionStorage.setItem(KEY, name); } catch (e) { /* no storage in some embedded views */ }
+  }
+  for (const n of ALL.order) {
+    const b = document.createElement('button'), note = (ALL.notes || {})[n];
+    b.type = 'button'; b.id = 'dstab-' + n; b.dataset.v = n; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'dspanel');
+    const t = document.createElement('span'); t.className = 'tname'; t.textContent = ALL.labels[n]; b.appendChild(t);
+    if (note) { const s = document.createElement('span'); s.className = 'tnote'; s.textContent = note; b.appendChild(s); }
+    b.addEventListener('click', () => show(n, true));
+    // left and right arrow, Home and End move between the tabs and show the tab they reach
+    b.addEventListener('keydown', e => { const i = tabs.indexOf(b), last = tabs.length - 1;
+      const to = e.key === 'ArrowRight' ? (i === last ? 0 : i + 1) : e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1) : e.key === 'Home' ? 0 : e.key === 'End' ? last : -1;
+      if (to >= 0) { e.preventDefault(); tabs[to].focus(); show(tabs[to].dataset.v, true); } });
+    seg.appendChild(b); tabs.push(b);
+  }
+  PAGE.setAttribute('role', 'tabpanel');
+  bar.hidden = false; keepBarH(); window.addEventListener('resize', keepBarH);
+  show(fromHash() || kept() || ALL.order[0], false);
+  window.addEventListener('hashchange', () => { const n = fromHash(); if (n) show(n, false, /-q\d\d/.test(location.hash)); });
+})();
+</script>
+</body>
+</html>

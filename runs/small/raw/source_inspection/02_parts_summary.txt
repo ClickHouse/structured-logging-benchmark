@@ -1,0 +1,18 @@
+-- 02_parts_summary | SRC | run at 2026-12-03T11:29:06Z | ok in 0.27s
+-- SELECT count() AS parts, sum(rows) AS rows,
+--        sum(data_compressed_bytes) AS compressed_bytes, sum(data_uncompressed_bytes) AS uncompressed_bytes,
+--        min(min_time) AS min_time, max(max_time) AS max_time, uniqExact(partition) AS partitions,
+--        max(modification_time) AS last_part_modification
+-- FROM system.parts WHERE database = 'otel' AND table = 'otel_logs' AND active
+-- FORMAT Vertical
+
+Row 1:
+──────
+parts:                  21
+rows:                   68049604 -- 68.05 million
+compressed_bytes:       9699382170 -- 9.70 billion
+uncompressed_bytes:     93945201062 -- 93.95 billion
+min_time:               2026-12-02 02:30:32
+max_time:               2026-12-04 02:30:32
+partitions:             3
+last_part_modification: 2026-12-02 23:41:59

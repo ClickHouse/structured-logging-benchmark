@@ -1,0 +1,20 @@
+-- q10_no_index: q10 with {"ignore_data_skipping_indices": "idx_trace_bloom,idx_trace_bloom3,idx_trace_text"}
+Output: Timestamp, ServiceName, SeverityText, Body
+
+Sorting (Sorting for ORDER BY)
+│  Sort description: Timestamp ASC, ServiceName ASC, Body ASC
+└──ReadFromMergeTree (bench.logs_structured)
+      Read type: Default
+      Parts: 1 | Granules: 60843
+      Output: Timestamp, ServiceName, SeverityText, Body
+      Prewhere filter
+      Prewhere filter column:  Timestamp < \'2025-09-23 00:27:18\' AND Timestamp >= \'2025-09-23 00:12:54\' AND TraceId = \'00480495dbe6561dc1e5474c155811a6\'
+      Indexes:
+        PrimaryKey
+          Keys:
+            Timestamp
+          Condition: and((Timestamp in (-Inf, \'1758587238\')), (Timestamp in [\'1758586374\', +Inf)))
+          Parts: 1/1
+          Granules: 60843/122068
+          Search Algorithm: generic exclusion search
+        Ranges: 57

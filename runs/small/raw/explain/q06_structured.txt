@@ -1,0 +1,17 @@
+Expression (Project names)
+  Limit (preliminary LIMIT)
+    Sorting (Sorting for ORDER BY)
+      Expression ((Before ORDER BY + Projection))
+        Expression ((WHERE + Change column names to column identifiers))
+          ReadFromMergeTree (bench.logs_structured)
+          Indexes:
+            PrimaryKey
+              Keys:
+                ServiceName
+                SeverityText
+                Timestamp
+              Condition: and((SeverityText in [\'error\', \'error\']), and((ServiceName in [\'payment\', \'payment\']), and((Timestamp in (-Inf, \'1796260500\')), (Timestamp in [\'1796259600\', +Inf)))))
+              Parts: 1/1
+              Granules: 1/8307
+              Search Algorithm: binary search
+            Ranges: 1

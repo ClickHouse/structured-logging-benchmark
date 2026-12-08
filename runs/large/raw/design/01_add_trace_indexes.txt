@@ -1,0 +1,9 @@
+-- 01_add_trace_indexes | BENCH | replica 4fh94bn | query_id sqlfile-04_design_tests-01_add_trace_indexes-1850fea9 | run at 2026-12-04T16:09:39Z | ok in 0.09s
+-- -- (a) Three candidates for the trace lookup of Q10: a bloom filter per granule with a false positive rate of
+-- -- 1 in 100 (the one LD7 names), the same with 1 in 1000 (fewer granules read for nothing, a larger index), and a
+-- -- text index that takes each trace id as one token (tokenizer = array: no splitting).
+-- ALTER TABLE bench.logs_structured
+--     ADD INDEX idx_trace_bloom TraceId TYPE bloom_filter(0.01) GRANULARITY 1,
+--     ADD INDEX idx_trace_bloom3 TraceId TYPE bloom_filter(0.001) GRANULARITY 1,
+--     ADD INDEX idx_trace_text TraceId TYPE text(tokenizer = array)
+

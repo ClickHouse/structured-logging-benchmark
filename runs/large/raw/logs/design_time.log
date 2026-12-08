@@ -1,0 +1,38 @@
+2026-12-04T16:26:05Z the job build_tables has ended
+2026-12-04T16:26:05Z the job design_add has ended
+2026-12-04T16:26:05Z before the timing: 0 merges or mutations running on the tables of the run; load average of the replicas: 4fh94bn 2.5, mxke3jv 15.3, uj212n6 33.4
+round 1 q10_no_index                 cold-like 7642 ms, then [171, 10, 9] ms
+round 1 q10_bloom_1_in_100           cold-like 3523 ms, then [186, 11, 10] ms
+round 1 q10_bloom_1_in_1000          cold-like 3634 ms, then [172, 10, 10] ms
+round 1 q10_text                     cold-like 1805 ms, then [102, 19, 31] ms
+round 1 q07_with_minmax              cold-like 1376 ms, then [302, 267, 264] ms
+round 1 q07_without_minmax           cold-like 1091 ms, then [285, 286, 270] ms
+round 1 q08_with_minmax              cold-like 708 ms, then [47, 12, 11] ms
+round 1 q08_without_minmax           cold-like 493 ms, then [48, 12, 12] ms
+round 2 q08_without_minmax           cold-like 552 ms, then [29, 12, 12] ms
+round 2 q08_with_minmax              cold-like 441 ms, then [29, 11, 11] ms
+round 2 q07_without_minmax           cold-like 1043 ms, then [279, 265, 262] ms
+round 2 q07_with_minmax              cold-like 1174 ms, then [292, 265, 267] ms
+round 2 q10_text                     cold-like 1897 ms, then [81, 16, 32] ms
+round 2 q10_bloom_1_in_1000          cold-like 4399 ms, then [162, 11, 11] ms
+round 2 q10_bloom_1_in_100           cold-like 4318 ms, then [168, 11, 10] ms
+round 2 q10_no_index                 cold-like 6112 ms, then [132, 10, 9] ms
+round 3 q10_no_index                 cold-like 5220 ms, then [132, 10, 9] ms
+round 3 q10_bloom_1_in_100           cold-like 3260 ms, then [166, 10, 10] ms
+round 3 q10_bloom_1_in_1000          cold-like 4007 ms, then [184, 12, 10] ms
+round 3 q10_text                     cold-like 1662 ms, then [102, 19, 15] ms
+round 3 q07_with_minmax              cold-like 1137 ms, then [296, 265, 262] ms
+round 3 q07_without_minmax           cold-like 1078 ms, then [280, 263, 261] ms
+round 3 q08_with_minmax              cold-like 528 ms, then [47, 11, 11] ms
+round 3 q08_without_minmax           cold-like 587 ms, then [46, 13, 12] ms
+q10_no_index                 cold-like [7642, 6112, 5220] ms  hot [9, 9, 9] ms  marks 60843  read rows 498423801  compressed bytes read cold-like 1792328407  rows 13
+q10_bloom_1_in_100           cold-like [3523, 4318, 3260] ms  hot [10, 10, 10] ms  marks 317  read rows 2596864  compressed bytes read cold-like 146926234  rows 13
+q10_bloom_1_in_1000          cold-like [3634, 4399, 4007] ms  hot [10, 11, 10] ms  marks 45  read rows 368640  compressed bytes read cold-like 187229296  rows 13
+q10_text                     cold-like [1805, 1897, 1662] ms  hot [19, 16, 15] ms  marks 7  read rows 57344  compressed bytes read cold-like 6652695  rows 13
+q07_with_minmax              cold-like [1376, 1174, 1137] ms  hot [264, 265, 262] ms  marks 6522  read rows 53428224  compressed bytes read cold-like 95003225  rows 599
+q07_without_minmax           cold-like [1091, 1043, 1078] ms  hot [270, 262, 261] ms  marks 18005  read rows 147496960  compressed bytes read cold-like 95488716  rows 599
+q08_with_minmax              cold-like [708, 441, 528] ms  hot [11, 11, 11] ms  marks 60  read rows 491520  compressed bytes read cold-like 3985664  rows 106
+q08_without_minmax           cold-like [493, 552, 587] ms  hot [12, 12, 12] ms  marks 98  read rows 802816  compressed bytes read cold-like 3892273  rows 106
+one result per query: {'q10': True, 'q07': True, 'q08': True}
+2026-12-04T16:28:05Z after the timing: 0 merges or mutations running on the tables of the run; load average of the replicas: 4fh94bn 3.3, mxke3jv 5.7, uj212n6 37.6
+2026-12-04T16:28:05Z step time done

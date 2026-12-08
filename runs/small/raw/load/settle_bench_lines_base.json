@@ -1,0 +1,22 @@
+{
+ "table": "bench.lines_base",
+ "rows": 68049604,
+ "active_parts": 1,
+ "optimize_statements": 1,
+ "waited_s": 100.6,
+ "final_part_written_by": [
+  {
+   "part_name": "all_0_108_3",
+   "event_type": "MergeParts",
+   "event_time": "2026-12-03 14:05:05",
+   "duration_ms": 65107,
+   "peak_memory_usage": 260626129,
+   "rows": 68049604,
+   "size_in_bytes": 2921440126,
+   "replica": "zq4czmt",
+   "server_version": "26.4.1.2509"
+  }
+ ],
+ "settled_at": "2026-12-03T14:05:13Z",
+ "optimize_issued_on": "zq4czmt"
+}

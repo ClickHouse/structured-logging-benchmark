@@ -1,0 +1,12 @@
+structured table against the snapshot:
+equal   rows: 999979001
+equal   row_fingerprint_sum: 1501959136985030123
+equal   other_fields_fingerprint_sum: 3017837530971038992
+3 shared fields, 0 differ
+unstructured table, every line parsed back, against the snapshot:
+equal   rows: 999979001
+equal   row_fingerprint_sum: 1501959136985030123
+equal   other_fields_fingerprint_sum: 3017837530971038992
+only in runs/large/raw/load/04_round_trip_check.final.txt:
+        unparsed_lines: 0
+3 shared fields, 0 differ

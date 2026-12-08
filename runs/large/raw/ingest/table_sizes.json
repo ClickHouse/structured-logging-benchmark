@@ -1,0 +1,737 @@
+{
+ "written_at": "2026-12-05T03:20:13Z",
+ "what": "Sizes of tables built by the ingestion statements from the files of the set, next to the benchmark tables of the first service, per row. Measured: the tables of the set. Scaled: their bytes per row times the rows of the whole dataset.",
+ "file_set": "native_first4",
+ "first_service": {
+  "source": "raw/compression/compression.json",
+  "measured_at": "2026-12-04T17:12:54Z",
+  "default_codec_of_its_parts": "ZSTD(1), raw/config/final_parts_default_codec.txt",
+  "merge_tree_settings_for_the_block_columns": "not in the kept records; its tables hold both columns"
+ },
+ "ingestion_service": {
+  "merge_tree_settings_for_the_block_columns": [
+   {
+    "name": "add_minmax_index_for_block_number_column",
+    "value": "0",
+    "default": "0",
+    "changed": 0,
+    "min": null,
+    "max": null,
+    "disallowed_values": [],
+    "readonly": 1,
+    "type": "Bool",
+    "is_obsolete": 0,
+    "tier": "Production"
+   },
+   {
+    "name": "add_minmax_index_for_block_offset_column",
+    "value": "0",
+    "default": "0",
+    "changed": 0,
+    "min": null,
+    "max": null,
+    "disallowed_values": [],
+    "readonly": 1,
+    "type": "Bool",
+    "is_obsolete": 0,
+    "tier": "Production"
+   },
+   {
+    "name": "enable_block_number_column",
+    "value": "1",
+    "default": "0",
+    "changed": 1,
+    "min": null,
+    "max": null,
+    "disallowed_values": [],
+    "readonly": 0,
+    "type": "Bool",
+    "is_obsolete": 0,
+    "tier": "Production"
+   },
+   {
+    "name": "enable_block_offset_column",
+    "value": "1",
+    "default": "0",
+    "changed": 1,
+    "min": null,
+    "max": null,
+    "disallowed_values": [],
+    "readonly": 0,
+    "type": "Bool",
+    "is_obsolete": 0,
+    "tier": "Production"
+   },
+   {
+    "name": "notify_newest_block_number",
+    "value": "0",
+    "default": "0",
+    "changed": 0,
+    "min": null,
+    "max": null,
+    "disallowed_values": [],
+    "readonly": 0,
+    "type": "Bool",
+    "is_obsolete": 0,
+    "tier": "Experimental"
+   }
+  ],
+  "default_codec_of_the_parts": [
+   "ZSTD(1)"
+  ],
+  "block_columns_in_the_part": {
+   "unstructured_noindex": {
+    "_block_number": true,
+    "_block_offset": true
+   },
+   "structured_noindex": {
+    "_block_number": true,
+    "_block_offset": true
+   },
+   "structured": {
+    "_block_number": true,
+    "_block_offset": true
+   },
+   "unstructured": {
+    "_block_number": true,
+    "_block_offset": true
+   }
+  }
+ },
+ "tables": {
+  "unstructured": {
+   "first_service": {
+    "rows": 999979001,
+    "bytes_on_disk": 63498539872,
+    "bytes": {
+     "declared_columns": 25442647720,
+     "block_columns": 6115506797,
+     "indexes": 31938277154,
+     "marks_and_primary_key": 2103031,
+     "other_files": 5170
+    },
+    "declared_columns_bytes": {
+     "Line": 23484282012,
+     "Timestamp": 1958365708
+    },
+    "block_columns_bytes": {
+     "_block_number": 2542335796,
+     "_block_offset": 3573171001
+    },
+    "indexes_bytes": {
+     "idx_line": 31938277154
+    },
+    "per_row": {
+     "declared_columns": 25.443182001378847,
+     "block_columns": 6.115635219223969,
+     "indexes": 31.938947839965692,
+     "marks_and_primary_key": 0.002103075162475337,
+     "other_files": 5.170108567109801e-06,
+     "all": 63.49987330583955
+    },
+    "block_columns_per_row": {
+     "_block_number": 2.542389183630467,
+     "_block_offset": 3.5732460355935016
+    },
+    "indexes_per_row": {
+     "idx_line": 31.938947839965692
+    },
+    "declared_columns_per_row": {
+     "Line": 23.48477516879377,
+     "Timestamp": 1.9584068325850774
+    }
+   },
+   "ingestion_indexed": {
+    "rows": 130274702,
+    "bytes_on_disk": 7400385712,
+    "bytes": {
+     "declared_columns": 3305547945,
+     "block_columns": 10251283,
+     "indexes": 4084326572,
+     "marks_and_primary_key": 254366,
+     "other_files": 5546
+    },
+    "declared_columns_bytes": {
+     "Line": 3049576282,
+     "Timestamp": 255971663
+    },
+    "block_columns_bytes": {
+     "_block_number": 5025314,
+     "_block_offset": 5225969
+    },
+    "indexes_bytes": {
+     "idx_line": 4084326572
+    },
+    "per_row": {
+     "declared_columns": 25.373674967224257,
+     "block_columns": 0.0786897443833723,
+     "indexes": 31.351647781930833,
+     "marks_and_primary_key": 0.001952535650398187,
+     "other_files": 4.257158078166243e-05,
+     "all": 56.80600760076964
+    },
+    "block_columns_per_row": {
+     "_block_number": 0.03857474953195441,
+     "_block_offset": 0.04011499485141789
+    },
+    "indexes_per_row": {
+     "idx_line": 31.351647781930833
+    },
+    "declared_columns_per_row": {
+     "Line": 23.408814107285387,
+     "Timestamp": 1.9648608599388697
+    },
+    "read_at": "2026-12-05T03:12:33Z",
+    "file_set": "native_first4"
+   },
+   "ingestion_not_indexed": {
+    "rows": 130274702,
+    "bytes_on_disk": 3316059464,
+    "bytes": {
+     "declared_columns": 3305547945,
+     "block_columns": 10251341,
+     "indexes": 0,
+     "marks_and_primary_key": 254632,
+     "other_files": 5546
+    },
+    "declared_columns_bytes": {
+     "Line": 3049576282,
+     "Timestamp": 255971663
+    },
+    "block_columns_bytes": {
+     "_block_number": 5025339,
+     "_block_offset": 5226002
+    },
+    "indexes_bytes": {},
+    "per_row": {
+     "declared_columns": 25.373674967224257,
+     "block_columns": 0.07869018959644214,
+     "indexes": 0.0,
+     "marks_and_primary_key": 0.0019545774896495252,
+     "other_files": 4.257158078166243e-05,
+     "all": 25.45436230589113
+    },
+    "block_columns_per_row": {
+     "_block_number": 0.038574941434139684,
+     "_block_offset": 0.040115248162302455
+    },
+    "indexes_per_row": {},
+    "declared_columns_per_row": {
+     "Line": 23.408814107285387,
+     "Timestamp": 1.9648608599388697
+    },
+    "read_at": "2026-12-05T02:57:48Z",
+    "file_set": "native_first4"
+   }
+  },
+  "structured": {
+   "first_service": {
+    "rows": 999979001,
+    "bytes_on_disk": 27138192463,
+    "bytes": {
+     "declared_columns": 13400291117,
+     "block_columns": 4591269566,
+     "indexes": 9142787677,
+     "marks_and_primary_key": 3829893,
+     "other_files": 14210
+    },
+    "declared_columns_bytes": {
+     "Body": 6297120356,
+     "TraceId": 3601700736,
+     "Timestamp": 2097084442,
+     "K8sPodName": 776282358,
+     "K8sNodeName": 485822225,
+     "ProductId": 50185054,
+     "Quantity": 43080039,
+     "K8sNamespace": 15342168,
+     "GrpcStatusCode": 11676694,
+     "LoyaltyLevel": 6486239,
+     "CardType": 5511580,
+     "AmountCents": 5103892,
+     "ServiceName": 2447813,
+     "SeverityText": 2447521
+    },
+    "block_columns_bytes": {
+     "_block_number": 1932708171,
+     "_block_offset": 2658561395
+    },
+    "indexes_bytes": {
+     "idx_body": 8896556468,
+     "idx_amount": 107301,
+     "idx_status": 110065,
+     "idx_trace_id": 246013843
+    },
+    "per_row": {
+     "declared_columns": 13.400572515622256,
+     "block_columns": 4.591365980094216,
+     "indexes": 9.1429796704301,
+     "marks_and_primary_key": 0.0038299734256119645,
+     "other_files": 1.4210298402056145e-05,
+     "all": 27.138762349870586
+    },
+    "block_columns_per_row": {
+     "_block_number": 1.9327487567911439,
+     "_block_offset": 2.658617223303072
+    },
+    "indexes_per_row": {
+     "idx_body": 8.896743290712362,
+     "idx_amount": 0.00010730325326101523,
+     "idx_status": 0.00011006731130347006,
+     "idx_trace_id": 0.2460190091531732
+    },
+    "declared_columns_per_row": {
+     "Body": 6.29725259200718,
+     "TraceId": 3.6017763697019873,
+     "Timestamp": 2.097128479600943,
+     "K8sPodName": 0.7762986594955508,
+     "K8sNodeName": 0.48583242699513446,
+     "ProductId": 0.050186107858078914,
+     "Quantity": 0.04308094365673585,
+     "K8sNamespace": 0.015342490176951227,
+     "GrpcStatusCode": 0.011676939204046347,
+     "LoyaltyLevel": 0.00648637520739298,
+     "CardType": 0.005511695740098846,
+     "AmountCents": 0.005103999178878757,
+     "ServiceName": 0.0024478644027045924,
+     "SeverityText": 0.002447572396572756
+    }
+   },
+   "ingestion_indexed": {
+    "rows": 130274702,
+    "bytes_on_disk": 2974032606,
+    "bytes": {
+     "declared_columns": 1758986418,
+     "block_columns": 10500990,
+     "indexes": 1204045079,
+     "marks_and_primary_key": 485851,
+     "other_files": 14268
+    },
+    "declared_columns_bytes": {
+     "Body": 819154201,
+     "TraceId": 477340949,
+     "Timestamp": 274814625,
+     "K8sPodName": 106245269,
+     "K8sNodeName": 63527200,
+     "ProductId": 6624860,
+     "Quantity": 5802575,
+     "K8sNamespace": 1901587,
+     "GrpcStatusCode": 1466284,
+     "LoyaltyLevel": 691093,
+     "AmountCents": 629265,
+     "CardType": 558018,
+     "SeverityText": 115330,
+     "ServiceName": 115162
+    },
+    "block_columns_bytes": {
+     "_block_number": 5123212,
+     "_block_offset": 5377778
+    },
+    "indexes_bytes": {
+     "idx_body": 1171386510,
+     "idx_amount": 14062,
+     "idx_status": 14302,
+     "idx_trace_id": 32630205
+    },
+    "per_row": {
+     "declared_columns": 13.502133499411114,
+     "block_columns": 0.08060651714252243,
+     "indexes": 9.24235527324407,
+     "marks_and_primary_key": 0.0037294347447442253,
+     "other_files": 0.0001095224151808077,
+     "all": 22.828934246957633
+    },
+    "block_columns_per_row": {
+     "_block_number": 0.039326223137321016,
+     "_block_offset": 0.04128029400520141
+    },
+    "indexes_per_row": {
+     "idx_body": 8.991665242880387,
+     "idx_amount": 0.00010794114117413219,
+     "idx_status": 0.00010978340215278327,
+     "idx_trace_id": 0.25047230582035795
+    },
+    "declared_columns_per_row": {
+     "Body": 6.287899250001739,
+     "TraceId": 3.664110849395764,
+     "Timestamp": 2.1095010833338925,
+     "K8sPodName": 0.815547971854121,
+     "K8sNodeName": 0.4876403401790165,
+     "ProductId": 0.050853004445943775,
+     "Quantity": 0.044541072909151616,
+     "K8sNamespace": 0.01459674803170918,
+     "GrpcStatusCode": 0.01125532415341852,
+     "LoyaltyLevel": 0.0053048902771621765,
+     "AmountCents": 0.00483029314471201,
+     "CardType": 0.004283394944937199,
+     "SeverityText": 0.0008852831611159625,
+     "ServiceName": 0.0008839935784309067
+    },
+    "read_at": "2026-12-05T03:06:47Z",
+    "file_set": "native_first4"
+   },
+   "ingestion_not_indexed": {
+    "rows": 130274702,
+    "bytes_on_disk": 1769985983,
+    "bytes": {
+     "declared_columns": 1758986814,
+     "block_columns": 10498732,
+     "indexes": 0,
+     "marks_and_primary_key": 486372,
+     "other_files": 14065
+    },
+    "declared_columns_bytes": {
+     "Body": 819154201,
+     "TraceId": 477340949,
+     "Timestamp": 274814625,
+     "K8sPodName": 106247094,
+     "K8sNodeName": 63528416,
+     "ProductId": 6623759,
+     "Quantity": 5802749,
+     "K8sNamespace": 1900889,
+     "GrpcStatusCode": 1466159,
+     "LoyaltyLevel": 689967,
+     "AmountCents": 629586,
+     "CardType": 556870,
+     "SeverityText": 115859,
+     "ServiceName": 115691
+    },
+    "block_columns_bytes": {
+     "_block_number": 5120976,
+     "_block_offset": 5377756
+    },
+    "indexes_bytes": {},
+    "per_row": {
+     "declared_columns": 13.502136539141729,
+     "block_columns": 0.08058918453714828,
+     "indexes": 0.0,
+     "marks_and_primary_key": 0.00373343398628538,
+     "other_files": 0.00010796416943636531,
+     "all": 13.586567121834598
+    },
+    "block_columns_per_row": {
+     "_block_number": 0.039309059405869914,
+     "_block_offset": 0.041280125131278364
+    },
+    "indexes_per_row": {},
+    "declared_columns_per_row": {
+     "Body": 6.287899250001739,
+     "TraceId": 3.664110849395764,
+     "Timestamp": 2.1095010833338925,
+     "K8sPodName": 0.8155619807136462,
+     "K8sNodeName": 0.48764967430130834,
+     "ProductId": 0.05084455307370421,
+     "Quantity": 0.04454240854836114,
+     "K8sNamespace": 0.01459139012269627,
+     "GrpcStatusCode": 0.011254364642492139,
+     "LoyaltyLevel": 0.005296247002737339,
+     "AmountCents": 0.0048327571687709564,
+     "CardType": 0.004274582796589318,
+     "SeverityText": 0.0008893438113564059,
+     "ServiceName": 0.0008880542286713502
+    },
+    "read_at": "2026-12-05T03:01:34Z",
+    "file_set": "native_first4"
+   }
+  }
+ },
+ "comparison": {
+  "unstructured": {
+   "rows_of_the_whole_dataset": 999979001,
+   "per_row_first_service": {
+    "declared_columns": 25.443182001378847,
+    "block_columns": 6.115635219223969,
+    "indexes": 31.938947839965692,
+    "marks_and_primary_key": 0.002103075162475337,
+    "other_files": 5.170108567109801e-06,
+    "all": 63.49987330583955
+   },
+   "per_row_ingestion_table_of_the_set": {
+    "declared_columns": 25.373674967224257,
+    "block_columns": 0.0786897443833723,
+    "indexes": 31.351647781930833,
+    "marks_and_primary_key": 0.001952535650398187,
+    "other_files": 4.257158078166243e-05,
+    "all": 56.80600760076964
+   },
+   "difference_per_row": {
+    "declared_columns": 0.06950703415459003,
+    "block_columns": 6.036945474840596,
+    "indexes": 0.5873000580348595,
+    "marks_and_primary_key": 0.00015053951207714988,
+    "other_files": -3.740147221455263e-05,
+    "all": 6.693865705069911
+   },
+   "difference_scaled_to_the_whole_dataset_bytes": {
+    "declared_columns": 69505574.57637982,
+    "block_columns": 6036818705.022571,
+    "indexes": 587287725.3209409,
+    "marks_and_primary_key": 150536.35089793577,
+    "other_files": -37400.68682103759,
+    "all": 6693725140.58397
+   },
+   "columns_per_row": {
+    "Line": {
+     "first_service": 23.48477516879377,
+     "ingestion": 23.408814107285387
+    },
+    "Timestamp": {
+     "first_service": 1.9584068325850774,
+     "ingestion": 1.9648608599388697
+    }
+   },
+   "block_columns_per_row": {
+    "_block_number": {
+     "first_service": 2.542389183630467,
+     "ingestion": 0.03857474953195441
+    },
+    "_block_offset": {
+     "first_service": 3.5732460355935016,
+     "ingestion": 0.04011499485141789
+    }
+   },
+   "indexes_per_row": {
+    "idx_line": {
+     "first_service": 31.938947839965692,
+     "ingestion": 31.351647781930833
+    }
+   },
+   "whole_tables_of_the_measurement": [
+    {
+     "run": 1,
+     "rows": 999979001,
+     "bytes_on_disk": 56946178076,
+     "per_row": 56.94737391390482
+    },
+    {
+     "run": 2,
+     "rows": 999979001,
+     "bytes_on_disk": 56946177623,
+     "per_row": 56.94737346089531
+    }
+   ],
+   "whole_table_difference_bytes": {
+    "first_service": 63498539872,
+    "measurement_mean_of_its_runs": 56946177849.5,
+    "difference": 6552362022.5
+   },
+   "of_it_scaled_from_the_set": {
+    "declared_columns": 69505574.57637982,
+    "block_columns": 6036818705.022571,
+    "indexes": 587287725.3209409,
+    "marks_and_primary_key": 150536.35089793577,
+    "other_files": -37400.68682103759
+   },
+   "not_accounted_for_bytes": -141363118.08397007,
+   "bytes_per_row_whole_table_over_table_of_the_set": 1.0024885763425575,
+   "bytes_per_row_whole_table_over_rehearsal_table": 1.002488586773314,
+   "whole_tables_with_and_without_indexes": {
+    "tables_of_the_set_indexed_minus_its_indexes_minus_not_indexed_bytes": -324,
+    "measurement_without_indexes": [
+     {
+      "run": 1,
+      "rows": 999979001,
+      "bytes_on_disk": 25359021353,
+      "per_row": 25.35955387827189
+     }
+    ],
+    "bytes_per_row_whole_table_over_table_of_the_set_without_indexes": 0.9962753564013938,
+    "indexes_bytes": {
+     "first_service": 31938277154,
+     "measurement_indexed_minus_not_indexed": 31587156496.5,
+     "difference": 351120657.5
+    },
+    "everything_but_the_indexes_bytes": {
+     "first_service": 31560262718,
+     "measurement_table_without_indexes": 25359021353.0,
+     "difference": 6201241365.0,
+     "of_it_block_columns_scaled_from_the_set": 6036818705.022571,
+     "not_attributed": 164422659.9774294
+    },
+    "share_of_the_whole_difference": {
+     "block_columns_scaled_from_the_set": 0.9213194698786304,
+     "indexes": 0.05358688306511379,
+     "not_attributed": 0.025093647056255795
+    }
+   }
+  },
+  "structured": {
+   "rows_of_the_whole_dataset": 999979001,
+   "per_row_first_service": {
+    "declared_columns": 13.400572515622256,
+    "block_columns": 4.591365980094216,
+    "indexes": 9.1429796704301,
+    "marks_and_primary_key": 0.0038299734256119645,
+    "other_files": 1.4210298402056145e-05,
+    "all": 27.138762349870586
+   },
+   "per_row_ingestion_table_of_the_set": {
+    "declared_columns": 13.502133499411114,
+    "block_columns": 0.08060651714252243,
+    "indexes": 9.24235527324407,
+    "marks_and_primary_key": 0.0037294347447442253,
+    "other_files": 0.0001095224151808077,
+    "all": 22.828934246957633
+   },
+   "difference_per_row": {
+    "declared_columns": -0.10156098378885758,
+    "block_columns": 4.510759462951694,
+    "indexes": -0.0993756028139714,
+    "marks_and_primary_key": 0.0001005386808677392,
+    "other_files": -9.531211677875156e-05,
+    "all": 4.309828102912952
+   },
+   "difference_scaled_to_the_whole_dataset_bytes": {
+    "declared_columns": -101558851.109759,
+    "block_columns": 4510664741.513732,
+    "indexes": -99373516.0256879,
+    "marks_and_primary_key": 100536.56965597966,
+    "other_files": -95310.11531961132,
+    "all": 4309737600.83262
+   },
+   "columns_per_row": {
+    "Body": {
+     "first_service": 6.29725259200718,
+     "ingestion": 6.287899250001739
+    },
+    "TraceId": {
+     "first_service": 3.6017763697019873,
+     "ingestion": 3.664110849395764
+    },
+    "Timestamp": {
+     "first_service": 2.097128479600943,
+     "ingestion": 2.1095010833338925
+    },
+    "K8sPodName": {
+     "first_service": 0.7762986594955508,
+     "ingestion": 0.815547971854121
+    },
+    "K8sNodeName": {
+     "first_service": 0.48583242699513446,
+     "ingestion": 0.4876403401790165
+    },
+    "ProductId": {
+     "first_service": 0.050186107858078914,
+     "ingestion": 0.050853004445943775
+    },
+    "Quantity": {
+     "first_service": 0.04308094365673585,
+     "ingestion": 0.044541072909151616
+    },
+    "K8sNamespace": {
+     "first_service": 0.015342490176951227,
+     "ingestion": 0.01459674803170918
+    },
+    "GrpcStatusCode": {
+     "first_service": 0.011676939204046347,
+     "ingestion": 0.01125532415341852
+    },
+    "LoyaltyLevel": {
+     "first_service": 0.00648637520739298,
+     "ingestion": 0.0053048902771621765
+    },
+    "CardType": {
+     "first_service": 0.005511695740098846,
+     "ingestion": 0.004283394944937199
+    },
+    "AmountCents": {
+     "first_service": 0.005103999178878757,
+     "ingestion": 0.00483029314471201
+    },
+    "ServiceName": {
+     "first_service": 0.0024478644027045924,
+     "ingestion": 0.0008839935784309067
+    },
+    "SeverityText": {
+     "first_service": 0.002447572396572756,
+     "ingestion": 0.0008852831611159625
+    }
+   },
+   "block_columns_per_row": {
+    "_block_number": {
+     "first_service": 1.9327487567911439,
+     "ingestion": 0.039326223137321016
+    },
+    "_block_offset": {
+     "first_service": 2.658617223303072,
+     "ingestion": 0.04128029400520141
+    }
+   },
+   "indexes_per_row": {
+    "idx_body": {
+     "first_service": 8.896743290712362,
+     "ingestion": 8.991665242880387
+    },
+    "idx_amount": {
+     "first_service": 0.00010730325326101523,
+     "ingestion": 0.00010794114117413219
+    },
+    "idx_status": {
+     "first_service": 0.00011006731130347006,
+     "ingestion": 0.00010978340215278327
+    },
+    "idx_trace_id": {
+     "first_service": 0.2460190091531732,
+     "ingestion": 0.25047230582035795
+    }
+   },
+   "whole_tables_of_the_measurement": [
+    {
+     "run": 1,
+     "rows": 999979001,
+     "bytes_on_disk": 22609182108,
+     "per_row": 22.609656888184993
+    },
+    {
+     "run": 2,
+     "rows": 999979001,
+     "bytes_on_disk": 22609139065,
+     "per_row": 22.609613844281117
+    }
+   ],
+   "whole_table_difference_bytes": {
+    "first_service": 27138192463,
+    "measurement_mean_of_its_runs": 22609160586.5,
+    "difference": 4529031876.5
+   },
+   "of_it_scaled_from_the_set": {
+    "declared_columns": -101558851.109759,
+    "block_columns": 4510664741.513732,
+    "indexes": -99373516.0256879,
+    "marks_and_primary_key": 100536.56965597966,
+    "other_files": -95310.11531961132
+   },
+   "not_accounted_for_bytes": 219294275.66738033,
+   "bytes_per_row_whole_table_over_table_of_the_set": 0.9903938187235437,
+   "bytes_per_row_whole_table_over_rehearsal_table": 0.9903937094950384,
+   "whole_tables_with_and_without_indexes": {
+    "tables_of_the_set_indexed_minus_its_indexes_minus_not_indexed_bytes": 1544,
+    "measurement_without_indexes": [
+     {
+      "run": 1,
+      "rows": 999979001,
+      "bytes_on_disk": 13466272510,
+      "per_row": 13.466555294194622
+     }
+    ],
+    "bytes_per_row_whole_table_over_table_of_the_set_without_indexes": 0.9911668763298488,
+    "indexes_bytes": {
+     "first_service": 9142787677,
+     "measurement_indexed_minus_not_indexed": 9142888076.5,
+     "difference": -100399.5
+    },
+    "everything_but_the_indexes_bytes": {
+     "first_service": 17995404786,
+     "measurement_table_without_indexes": 13466272510.0,
+     "difference": 4529132276.0,
+     "of_it_block_columns_scaled_from_the_set": 4510664741.513732,
+     "not_attributed": 18467534.486268044
+    },
+    "share_of_the_whole_difference": {
+     "block_columns_scaled_from_the_set": 0.9959445781157844,
+     "indexes": -2.216798263685173e-05,
+     "not_attributed": 0.00407758986685243
+    }
+   }
+  }
+ }
+}

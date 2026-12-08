@@ -1,0 +1,1 @@
+2026-12-05T00:57:29Z {'name': 'structured-logs-bench-large', 'state': 'stopped', 'provider': 'aws', 'region': 'us-east-2', 'minReplicaMemoryGb': 32, 'maxReplicaMemoryGb': 32, 'numReplicas': 3, 'idleScaling': False}

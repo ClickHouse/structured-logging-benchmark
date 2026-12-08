@@ -1,0 +1,9 @@
+-- 06_function_surrogate_number | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-06_function_surrogate_number-ebccd3b5 | run at 2026-12-04T15:18:44Z | ok in 0.01s
+-- -- The number c as it is written in the body, with every digit replaced by the next surrogate digit and every
+-- -- other character (the separators) kept where it is.
+-- CREATE OR REPLACE FUNCTION bench_surrogate_number AS (c, ts, trace, k) ->
+--     arrayStringConcat(arrayMap(
+--         (ch, j) -> if(ch >= '0' AND ch <= '9', substring(bench_surrogate_digits(length(replaceRegexpAll(c, '[^0-9]', '')), ts, trace, k), j, 1), ch),
+--         arrayMap(i -> substring(c, i, 1), range(1, length(c) + 1)),
+--         arrayCumSum(arrayMap(i -> toUInt32(substring(c, i, 1) >= '0' AND substring(c, i, 1) <= '9'), range(1, length(c) + 1)))))
+

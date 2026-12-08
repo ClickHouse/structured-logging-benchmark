@@ -1,0 +1,14 @@
+Expression (Project names)
+  Sorting (Sorting for ORDER BY)
+    Expression ((Before ORDER BY + Projection))
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (bench.logs_structured)
+        Indexes:
+          PrimaryKey
+            Keys:
+              Timestamp
+            Condition: and((Timestamp in (-Inf, \'1796342400\')), (Timestamp in [\'1796256000\', +Inf)))
+            Parts: 1/1
+            Granules: 4102/8307
+            Search Algorithm: generic exclusion search
+          Ranges: 36

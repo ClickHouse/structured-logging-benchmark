@@ -1,0 +1,10 @@
+q01: EQUIVALENT rows=3068 identical_bytes=True s=18.733s u=89.326s
+q02: EQUIVALENT rows=1468 identical_bytes=True s=7.486s u=29.34s
+q03: EQUIVALENT rows=17 identical_bytes=True s=2.852s u=27.95s
+q04: EQUIVALENT rows=20 identical_bytes=True s=2.123s u=8.791s
+q05: EQUIVALENT rows=564 identical_bytes=True s=12.831s u=85.741s
+q06: EQUIVALENT rows=100 identical_bytes=True s=0.026s u=1.783s
+q07: EQUIVALENT rows=599 identical_bytes=True s=0.833s u=40.358s
+q08: EQUIVALENT rows=106 identical_bytes=True s=0.702s u=0.975s
+q09: EQUIVALENT rows=10 identical_bytes=True s=3.144s u=98.926s
+q10: EQUIVALENT rows=13 identical_bytes=True s=9.282s u=0.254s

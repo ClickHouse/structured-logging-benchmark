@@ -1,0 +1,11 @@
+-- 03_lines_base_check | BENCH | replica zq4czmt | query_id sqlfile-04_ingest_sources-03_lines_base_check-36cafc02 | run at 2026-12-03T14:03:25Z | ok in 7.64s
+-- SELECT count() AS rows, sum(cityHash64(Timestamp, Line)) AS fingerprint,
+--        (SELECT sum(cityHash64(Timestamp, Line)) FROM bench.logs_unstructured) AS fingerprint_of_unstructured
+-- FROM bench.lines_base
+-- FORMAT Vertical
+
+Row 1:
+──────
+rows:                        68049604 -- 68.05 million
+fingerprint:                 897006547912413107
+fingerprint_of_unstructured: 897006547912413107

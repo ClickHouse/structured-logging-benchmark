@@ -1,0 +1,16 @@
+-- 23_exact_duplicates | BENCH | replica any | query_id sqlfile-00_source_inspection-23_exact_duplicates-370f2763 | run at 2026-12-04T14:15:05Z | ok in 21.39s
+-- -- Rows that repeat another row in (Timestamp, ServiceName, Body, TraceId), in three sample minutes (a tenth of the
+-- -- dataset; the exact count over a billion rows does not fit in the memory of one replica).
+-- SELECT toStartOfMinute(Timestamp) AS minute, count() AS rows,
+--        rows - uniqExact(Timestamp, ServiceName, Body, TraceId) AS duplicate_rows
+-- FROM otel.otel_logs
+-- WHERE (Timestamp >= '2025-09-23 00:03:00' AND Timestamp < '2025-09-23 00:04:00')
+--    OR (Timestamp >= '2025-09-23 00:13:00' AND Timestamp < '2025-09-23 00:14:00')
+--    OR (Timestamp >= '2025-09-23 00:23:00' AND Timestamp < '2025-09-23 00:24:00')
+-- GROUP BY minute ORDER BY minute
+-- FORMAT TSVWithNames
+
+minute	rows	duplicate_rows
+2025-09-23 00:03:00	32605195	341
+2025-09-23 00:13:00	34393916	361
+2025-09-23 00:23:00	33266167	321

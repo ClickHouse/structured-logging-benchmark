@@ -1,0 +1,3384 @@
+{
+ "probed_at": "2026-12-04T00:12:46Z",
+ "label": "after resize to 32 GiB, post sweep",
+ "replicas": {
+  "yogc21c": {
+   "as_found": {
+    "uptime": [
+     {
+      "uptime_s": 48,
+      "version": "26.4.1.2509"
+     }
+    ],
+    "fs_cache_total": [
+     {
+      "segments": 821,
+      "bytes": 110329023,
+      "objects": 820,
+      "rows_in_system_table": 2463
+     }
+    ],
+    "fs_cache_columns": [
+     {
+      "name": "cache_name",
+      "type": "String"
+     },
+     {
+      "name": "cache_base_path",
+      "type": "String"
+     },
+     {
+      "name": "cache_path",
+      "type": "String"
+     },
+     {
+      "name": "key",
+      "type": "String"
+     },
+     {
+      "name": "file_segment_range_begin",
+      "type": "UInt64"
+     },
+     {
+      "name": "file_segment_range_end",
+      "type": "UInt64"
+     },
+     {
+      "name": "size",
+      "type": "UInt64"
+     },
+     {
+      "name": "state",
+      "type": "String"
+     },
+     {
+      "name": "finished_download_time",
+      "type": "DateTime"
+     },
+     {
+      "name": "cache_hits",
+      "type": "UInt64"
+     },
+     {
+      "name": "references",
+      "type": "UInt64"
+     },
+     {
+      "name": "downloaded_size",
+      "type": "UInt64"
+     },
+     {
+      "name": "kind",
+      "type": "String"
+     },
+     {
+      "name": "unbound",
+      "type": "UInt8"
+     },
+     {
+      "name": "user_id",
+      "type": "String"
+     },
+     {
+      "name": "segment_type",
+      "type": "String"
+     },
+     {
+      "name": "file_size",
+      "type": "Nullable(UInt64)"
+     }
+    ],
+    "fs_cache_by_cache_name": [
+     {
+      "cache_name": "diskPlainRewritableForSystemTablesWithCache",
+      "rows": 821,
+      "bytes": 110329023
+     },
+     {
+      "cache_name": "s3WithKeeperDiskWithCache",
+      "rows": 821,
+      "bytes": 110329023
+     },
+     {
+      "cache_name": "s3diskWithCache",
+      "rows": 821,
+      "bytes": 110329023
+     }
+    ],
+    "fs_cache_by_table_and_file": [
+     {
+      "tbl": "system.metric_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 38,
+      "objects": 38,
+      "bytes": 27852532,
+      "example": "store/cd8/cd8005f8-b65b-4c5e-bacb-feb5119c3933/202612_78_78_0/data.packed"
+     },
+     {
+      "tbl": "system.text_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 42,
+      "objects": 42,
+      "bytes": 11847036,
+      "example": "store/7d2/7d26a6e4-fc4c-4203-afc7-9902b5bb68c4/202612_63_63_0/data.packed"
+     },
+     {
+      "tbl": "system.processors_profile_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 38,
+      "objects": 38,
+      "bytes": 7318473,
+      "example": "store/95d/95d3b272-699e-41f0-88d4-c25ec7a9350b/202612_90_90_0/data.packed"
+     },
+     {
+      "tbl": "system.trace_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 38,
+      "objects": 38,
+      "bytes": 7204202,
+      "example": "store/c0b/c0b47ed1-289a-44dc-9d36-6d8d2521b2a4/202612_66_66_0/data.packed"
+     },
+     {
+      "tbl": "system.query_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 38,
+      "objects": 38,
+      "bytes": 7140797,
+      "example": "store/965/96519425-6e7c-406b-bb69-2d281a30193e/202612_79_79_0/data.packed"
+     },
+     {
+      "tbl": "system.asynchronous_metric_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 54,
+      "objects": 54,
+      "bytes": 6109682,
+      "example": "store/0d1/0d147cef-d315-4b7b-a182-b4fab6e209e3/202612_75_75_0/data.packed"
+     },
+     {
+      "tbl": "bench_exp.codec_lab",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 2,
+      "objects": 1,
+      "bytes": 4347001,
+      "example": "data/2aa72a09-0cd6-40f0-a99e-d15c5c4a7dfd/all_0_494_4/statistics.packed"
+     },
+     {
+      "tbl": "bench_dev.logs_structured",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 4194304,
+      "example": "data/36dca21a-2aea-4125-a7ad-ebf59c953740/all_0_0_0/data.packed"
+     },
+     {
+      "tbl": "bench_dev.logs_unstructured",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 4194304,
+      "example": "data/a9e3884b-3876-496f-810c-f6e97a3d6e2e/all_4_4_0/data.packed"
+     },
+     {
+      "tbl": "bench_dev.logs_base",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 4194304,
+      "example": "data/5ede30dc-4211-4a8b-ae50-eacd0d4e63a9/all_0_0_0/data.packed"
+     },
+     {
+      "tbl": "system.opentelemetry_span_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 41,
+      "objects": 41,
+      "bytes": 2224883,
+      "example": "store/41b/41b868c5-e0a8-4865-9775-1222203e6587/202612_55_55_0/data.packed"
+     },
+     {
+      "tbl": "system.part_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 38,
+      "objects": 38,
+      "bytes": 1663328,
+      "example": "store/f83/f83a9987-5bd5-4bf2-859a-23addb82d5de/202612_88_88_0/data.packed"
+     },
+     {
+      "tbl": "system.blob_storage_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 58,
+      "objects": 58,
+      "bytes": 1277279,
+      "example": "store/db2/db21c85f-4272-43ff-9863-09b1c0598288/202612_50_50_0/data.packed"
+     },
+     {
+      "tbl": "bench_exp.line_codec_lab",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1106818,
+      "example": "data/8061666a-fddb-4bde-9606-0cac2c09b0d0/all_0_416_4/statistics.packed"
+     },
+     {
+      "tbl": "system.session_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 41,
+      "objects": 41,
+      "bytes": 897943,
+      "example": "store/f43/f43506d1-9d27-4fcb-838c-5742bb580a37/202612_77_77_0/data.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_http_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777035,
+      "example": "data/81c17345-970f-47f4-ba0b-79bed272c776/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_hour_ror",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777035,
+      "example": "data/d7654ba0-0a84-45de-8837-48ceb61f6bc2/all_0_16_2/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.t_trace_text",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/4520dfd9-6a6f-4f84-b514-1fb6a419b62f/all_0_87_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/8ba40090-54b8-464e-a4a1-aa41dc069e5f/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_pod_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/10c6cea4-cb72-47d7-8488-18b556c46541/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.f_idx_bloom01",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/97d64341-667b-4787-8aaf-03f85c0fc104/all_0_87_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_body24",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/be9dd5df-322e-415a-8625-1a4a27187359/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/5c7a58cd-6352-41ef-b950-84cb8260ab2f/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_hour_svc_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/74b9b352-db74-4d0d-a9f2-05ef0084cd41/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/41fb8382-bb81-4545-b68f-59af9035b7ac/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.f_body_zstd9",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/0ce8b104-da11-4a04-9da5-6903a6d510b6/all_0_88_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.t_trace_proj",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/c1f6c2f6-fadc-4030-aee9-fad3caff24f2/all_0_87_3/statistics.packed"
+     },
+     {
+      "tbl": "bench.logs_structured",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777033,
+      "example": "data/ed2121ea-2540-4215-8769-c28d01939eee/all_0_87_3/statistics.packed"
+     },
+     {
+      "tbl": "bench.logs_base",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777032,
+      "example": "data/3c1a7189-5b70-4ee9-a3f5-93e5989c839a/all_0_91_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.f_codecs",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777032,
+      "example": "data/23238b05-81a5-4a5c-af55-32832e385369/all_0_87_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.f_idx_bloom001",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777032,
+      "example": "data/82912cd7-b61b-4157-abf1-da39737eea69/all_0_87_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_ror",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777032,
+      "example": "data/3c299350-314a-431a-802b-f5a3b344ef9b/all_0_16_2/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_ror",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777032,
+      "example": "data/292d8048-54df-468f-a4b9-1f1d6093ca13/all_0_16_2/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_pod_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777032,
+      "example": "data/6ad7b30c-dd4a-4b4e-811e-c3d3778be10b/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_hour_sev_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777032,
+      "example": "data/38825169-cd9b-489f-8f73-696a92970452/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "system.query_metric_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 474506,
+      "example": "store/d3d/d3de1dd3-985c-4f26-b049-3e4a4ff9bb61/202612_1_1_0/data.packed"
+     },
+     {
+      "tbl": "system.background_schedule_pool_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 48,
+      "objects": 48,
+      "bytes": 387509,
+      "example": "store/799/799ff3d9-8a06-4cfe-aa36-51fe111e1341/delete_tmp_202612_46_46_0/data.packed"
+     },
+     {
+      "tbl": "bench.logs_unstructured",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 383099,
+      "example": "data/0be64510-5c24-4e63-85d3-bd5c525f6407/all_0_107_3/statistics.packed"
+     },
+     {
+      "tbl": "bench.lines_base",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 383098,
+      "example": "data/5f908e6b-77df-414e-9f0b-6f356c28af16/all_0_108_3/statistics.packed"
+     },
+     {
+      "tbl": "system.aggregated_zookeeper_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 13,
+      "objects": 13,
+      "bytes": 279336,
+      "example": "store/0f9/0f9cdee8-5d21-44da-9b22-91247299cc94/202612_1_6_1/data.packed"
+     },
+     {
+      "tbl": "system.system_tables_tracking_<cell>",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 4,
+      "objects": 4,
+      "bytes": 279186,
+      "example": "data/7e8dfe1f-362e-3eca-88f0-8bba09bd4a0a/all_47_47_0_55/data.packed"
+     },
+     {
+      "tbl": "system.error_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 47,
+      "objects": 47,
+      "bytes": 230946,
+      "example": "store/9e6/9e6f1c22-e4b2-410c-9439-b1ef6cdd239b/202612_1_73_16/data.packed"
+     },
+     {
+      "tbl": "system.billing_metric_log_<cell>",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 18,
+      "objects": 18,
+      "bytes": 70616,
+      "example": "data/5ebe0bab-0a1d-35b5-afab-e265fd34ee1c/202612_8488_8488_1/data.packed"
+     },
+     {
+      "tbl": "bench_exp.t_trace_proj",
+      "file_kind": "marks",
+      "segments": 2,
+      "objects": 2,
+      "bytes": 37122,
+      "example": "data/c1f6c2f6-fadc-4030-aee9-fad3caff24f2/all_0_87_3/prj_trace_id.proj/TraceId.size.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_ror",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 24458,
+      "example": "data/3c299350-314a-431a-802b-f5a3b344ef9b/all_0_16_2/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_ror",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 24042,
+      "example": "data/292d8048-54df-468f-a4b9-1f1d6093ca13/all_0_16_2/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_hour_ror",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 23896,
+      "example": "data/d7654ba0-0a84-45de-8837-48ceb61f6bc2/all_0_16_2/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_body24",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22840,
+      "example": "data/be9dd5df-322e-415a-8625-1a4a27187359/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_http_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22683,
+      "example": "data/81c17345-970f-47f4-ba0b-79bed272c776/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_hour_svc_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22469,
+      "example": "data/74b9b352-db74-4d0d-a9f2-05ef0084cd41/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_pod_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22468,
+      "example": "data/6ad7b30c-dd4a-4b4e-811e-c3d3778be10b/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_pod_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22457,
+      "example": "data/10c6cea4-cb72-47d7-8488-18b556c46541/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22451,
+      "example": "data/8ba40090-54b8-464e-a4a1-aa41dc069e5f/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_hour_sev_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22448,
+      "example": "data/38825169-cd9b-489f-8f73-696a92970452/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22439,
+      "example": "data/5c7a58cd-6352-41ef-b950-84cb8260ab2f/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench.logs_unstructured",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22171,
+      "example": "data/0be64510-5c24-4e63-85d3-bd5c525f6407/all_0_107_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench.logs_base",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22171,
+      "example": "data/3c1a7189-5b70-4ee9-a3f5-93e5989c839a/all_0_91_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22171,
+      "example": "data/41fb8382-bb81-4545-b68f-59af9035b7ac/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench.lines_base",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22171,
+      "example": "data/5f908e6b-77df-414e-9f0b-6f356c28af16/all_0_108_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.f_idx_bloom001",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22154,
+      "example": "data/82912cd7-b61b-4157-abf1-da39737eea69/all_0_87_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.t_trace_text",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22154,
+      "example": "data/4520dfd9-6a6f-4f84-b514-1fb6a419b62f/all_0_87_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.f_idx_bloom01",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22154,
+      "example": "data/97d64341-667b-4787-8aaf-03f85c0fc104/all_0_87_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench.logs_structured",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22154,
+      "example": "data/ed2121ea-2540-4215-8769-c28d01939eee/all_0_87_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.f_codecs",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22154,
+      "example": "data/23238b05-81a5-4a5c-af55-32832e385369/all_0_87_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.f_body_zstd9",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22154,
+      "example": "data/0ce8b104-da11-4a04-9da5-6903a6d510b6/all_0_88_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.line_codec_lab",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 21306,
+      "example": "data/8061666a-fddb-4bde-9606-0cac2c09b0d0/all_0_416_4/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "not mapped",
+      "file_kind": "-",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 17600,
+      "example": ""
+     },
+     {
+      "tbl": "bench_exp.codec_lab",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 11335,
+      "example": "data/2aa72a09-0cd6-40f0-a99e-d15c5c4a7dfd/all_0_494_4/metadata_version.txt"
+     },
+     {
+      "tbl": "bench_exp.t_trace_proj",
+      "file_kind": "part metadata",
+      "segments": 14,
+      "objects": 14,
+      "bytes": 6677,
+      "example": "data/c1f6c2f6-fadc-4030-aee9-fad3caff24f2/all_0_87_3/count.txt"
+     },
+     {
+      "tbl": "bench_exp.f_idx_bloom001",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5559,
+      "example": "data/82912cd7-b61b-4157-abf1-da39737eea69/all_0_87_3/default_compression_codec.txt"
+     },
+     {
+      "tbl": "bench_exp.f_idx_bloom01",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5557,
+      "example": "data/97d64341-667b-4787-8aaf-03f85c0fc104/all_0_87_3/default_compression_codec.txt"
+     },
+     {
+      "tbl": "bench.logs_structured",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5452,
+      "example": "data/ed2121ea-2540-4215-8769-c28d01939eee/all_0_87_3/columns.txt"
+     },
+     {
+      "tbl": "bench_exp.t_trace_text",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5262,
+      "example": "data/4520dfd9-6a6f-4f84-b514-1fb6a419b62f/all_0_87_3/columns_substreams.txt"
+     },
+     {
+      "tbl": "bench_exp.k_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5132,
+      "example": "data/41fb8382-bb81-4545-b68f-59af9035b7ac/all_0_90_3/count.txt"
+     },
+     {
+      "tbl": "bench.logs_base",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5130,
+      "example": "data/3c1a7189-5b70-4ee9-a3f5-93e5989c839a/all_0_91_3/checksums.txt"
+     },
+     {
+      "tbl": "bench_exp.k_hour_svc_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5124,
+      "example": "data/74b9b352-db74-4d0d-a9f2-05ef0084cd41/all_0_90_3/columns_substreams.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5123,
+      "example": "data/5c7a58cd-6352-41ef-b950-84cb8260ab2f/all_0_90_3/metadata_version.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_ror",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5120,
+      "example": "data/292d8048-54df-468f-a4b9-1f1d6093ca13/all_0_16_2/metadata_version.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_hour_ror",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5120,
+      "example": "data/d7654ba0-0a84-45de-8837-48ceb61f6bc2/all_0_16_2/checksums.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_hour_sev_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5120,
+      "example": "data/38825169-cd9b-489f-8f73-696a92970452/all_0_90_3/columns_substreams.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5119,
+      "example": "data/8ba40090-54b8-464e-a4a1-aa41dc069e5f/all_0_90_3/metadata_version.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_http_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5119,
+      "example": "data/81c17345-970f-47f4-ba0b-79bed272c776/all_0_90_3/serialization.json"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_body24",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5118,
+      "example": "data/be9dd5df-322e-415a-8625-1a4a27187359/all_0_90_3/default_compression_codec.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_pod_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5116,
+      "example": "data/6ad7b30c-dd4a-4b4e-811e-c3d3778be10b/all_0_90_3/count.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_pod_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5114,
+      "example": "data/10c6cea4-cb72-47d7-8488-18b556c46541/all_0_90_3/default_compression_codec.txt"
+     },
+     {
+      "tbl": "bench_exp.k_ror",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5066,
+      "example": "data/3c299350-314a-431a-802b-f5a3b344ef9b/all_0_16_2/metadata_version.txt"
+     },
+     {
+      "tbl": "bench_exp.f_body_zstd9",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5056,
+      "example": "data/0ce8b104-da11-4a04-9da5-6903a6d510b6/all_0_88_3/metadata_version.txt"
+     },
+     {
+      "tbl": "bench_exp.f_codecs",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5054,
+      "example": "data/23238b05-81a5-4a5c-af55-32832e385369/all_0_87_3/serialization.json"
+     },
+     {
+      "tbl": "system.zookeeper_connection_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 4926,
+      "example": "store/103/1038b33b-3c06-4ee5-bd02-2a9d1c797a3e/202612_1_1_0/data.packed"
+     },
+     {
+      "tbl": "bench_exp.line_codec_lab",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 2816,
+      "example": "data/8061666a-fddb-4bde-9606-0cac2c09b0d0/all_0_416_4/columns.txt"
+     },
+     {
+      "tbl": "bench.logs_unstructured",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 1772,
+      "example": "data/0be64510-5c24-4e63-85d3-bd5c525f6407/all_0_107_3/columns.txt"
+     },
+     {
+      "tbl": "bench.lines_base",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 1566,
+      "example": "data/5f908e6b-77df-414e-9f0b-6f356c28af16/all_0_108_3/metadata_version.txt"
+     },
+     {
+      "tbl": "bench_exp.codec_lab",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 281,
+      "example": "data/2aa72a09-0cd6-40f0-a99e-d15c5c4a7dfd/all_0_494_4/ServiceName.dict.cmrk2"
+     },
+     {
+      "tbl": "system.crash_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/939/939e8b6f-e429-47c1-8375-ed06b5b94bea/format_version.txt"
+     },
+     {
+      "tbl": "system.query_metric_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/d3d/d3de1dd3-985c-4f26-b049-3e4a4ff9bb61/format_version.txt"
+     },
+     {
+      "tbl": "system.asynchronous_metric_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/0d1/0d147cef-d315-4b7b-a182-b4fab6e209e3/format_version.txt"
+     },
+     {
+      "tbl": "system.opentelemetry_span_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/41b/41b868c5-e0a8-4865-9775-1222203e6587/format_version.txt"
+     },
+     {
+      "tbl": "system.query_views_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/b27/b27730a4-a7b9-4243-9608-b8201edc94e8/format_version.txt"
+     },
+     {
+      "tbl": "system.filesystem_cache_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/8b3/8b3442a5-91e3-40c3-970c-cdf19aef0aab/format_version.txt"
+     },
+     {
+      "tbl": "system.query_thread_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/0f4/0f4007c1-b051-4106-b295-47826bc7ebe4/format_version.txt"
+     },
+     {
+      "tbl": "system.clickpipes_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/513/5138df3b-3fc1-4752-ad4f-8f12454ba692/format_version.txt"
+     },
+     {
+      "tbl": "system.s3queue_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/c64/c640d166-148a-496c-86e7-bd673be2762a/format_version.txt"
+     },
+     {
+      "tbl": "system.part_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/f83/f83a9987-5bd5-4bf2-859a-23addb82d5de/format_version.txt"
+     },
+     {
+      "tbl": "system.background_schedule_pool_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/799/799ff3d9-8a06-4cfe-aa36-51fe111e1341/format_version.txt"
+     },
+     {
+      "tbl": "system.text_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/7d2/7d26a6e4-fc4c-4203-afc7-9902b5bb68c4/format_version.txt"
+     },
+     {
+      "tbl": "system.processors_profile_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/95d/95d3b272-699e-41f0-88d4-c25ec7a9350b/format_version.txt"
+     },
+     {
+      "tbl": "system.filesystem_read_prefetches_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/0b9/0b907a3f-a584-41f8-891d-1d89c5167e37/format_version.txt"
+     },
+     {
+      "tbl": "system.aggregated_zookeeper_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/0f9/0f9cdee8-5d21-44da-9b22-91247299cc94/format_version.txt"
+     },
+     {
+      "tbl": "system.blob_storage_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/db2/db21c85f-4272-43ff-9863-09b1c0598288/format_version.txt"
+     },
+     {
+      "tbl": "system.iceberg_metadata_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/c17/c1752ee9-d31c-4d4b-bfd3-2c5a77944154/format_version.txt"
+     },
+     {
+      "tbl": "system.backup_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/515/5154c067-a955-4d7b-9195-f41c06b0c9c9/format_version.txt"
+     },
+     {
+      "tbl": "system.query_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/965/96519425-6e7c-406b-bb69-2d281a30193e/format_version.txt"
+     },
+     {
+      "tbl": "system.delta_lake_metadata_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/bcc/bcc78a98-3ec6-419b-beef-a3534bebcb9f/format_version.txt"
+     },
+     {
+      "tbl": "system.trace_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/c0b/c0b47ed1-289a-44dc-9d36-6d8d2521b2a4/format_version.txt"
+     },
+     {
+      "tbl": "system.error_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/9e6/9e6f1c22-e4b2-410c-9439-b1ef6cdd239b/format_version.txt"
+     },
+     {
+      "tbl": "system.asynchronous_insert_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/553/5539454b-c8a0-4271-82ea-ffcd040fadd8/format_version.txt"
+     },
+     {
+      "tbl": "system.session_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/f43/f43506d1-9d27-4fcb-838c-5742bb580a37/format_version.txt"
+     },
+     {
+      "tbl": "system.metric_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/cd8/cd8005f8-b65b-4c5e-bacb-feb5119c3933/format_version.txt"
+     },
+     {
+      "tbl": "system.zookeeper_connection_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/103/1038b33b-3c06-4ee5-bd02-2a9d1c797a3e/format_version.txt"
+     }
+    ],
+    "fs_cache_by_owner": [
+     {
+      "owner": "the server's own log tables (system.*)",
+      "segments": 580,
+      "bytes": 75234907
+     },
+     {
+      "owner": "other tables: statistics.packed",
+      "segments": 23,
+      "bytes": 20600551
+     },
+     {
+      "owner": "other tables: other files",
+      "segments": 187,
+      "bytes": 13186958
+     },
+     {
+      "owner": "benchmark tables: statistics.packed",
+      "segments": 2,
+      "bytes": 1160132
+     },
+     {
+      "owner": "benchmark tables: any other file",
+      "segments": 16,
+      "bytes": 51549
+     },
+     {
+      "owner": "not mapped",
+      "segments": 7,
+      "bytes": 45899
+     }
+    ],
+    "condition_cache_total": [
+     {
+      "entries": 14,
+      "bytes": 896
+     }
+    ],
+    "condition_cache_sample": [
+     {
+      "key_hash": 318642083949532134475394264159224428413,
+      "entry_size": 64,
+      "matching_marks": "00"
+     },
+     {
+      "key_hash": 139386578925598512355597006453626666364,
+      "entry_size": 64,
+      "matching_marks": "00"
+     },
+     {
+      "key_hash": 299257425142277651784733685033647845018,
+      "entry_size": 64,
+      "matching_marks": "00"
+     },
+     {
+      "key_hash": 206769479466488152002682279522317159757,
+      "entry_size": 64,
+      "matching_marks": "010"
+     },
+     {
+      "key_hash": 47736517080291162238975377908660639231,
+      "entry_size": 64,
+      "matching_marks": "00"
+     }
+    ],
+    "tables_and_parts": [
+     {
+      "database": "bench_exp",
+      "active_parts": 20,
+      "tables": 20,
+      "bytes_on_disk": 75413458090
+     },
+     {
+      "database": "bench",
+      "active_parts": 4,
+      "tables": 4,
+      "bytes_on_disk": 17054106434
+     },
+     {
+      "database": "bench_dev",
+      "active_parts": 3,
+      "tables": 3,
+      "bytes_on_disk": 43249022
+     },
+     {
+      "database": "system",
+      "active_parts": 51,
+      "tables": 17,
+      "bytes_on_disk": 12146493
+     }
+    ],
+    "recent_queries_on_this_replica": [
+     {
+      "user": "operator-internal",
+      "query_kind": "Select",
+      "statements": 153
+     },
+     {
+      "user": "monitoring-internal",
+      "query_kind": "Select",
+      "statements": 70
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Drop",
+      "statements": 61
+     },
+     {
+      "user": "management-internal",
+      "query_kind": "Select",
+      "statements": 61
+     },
+     {
+      "user": "observability-internal",
+      "query_kind": "Select",
+      "statements": 29
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Create",
+      "statements": 18
+     },
+     {
+      "user": "operator-internal",
+      "query_kind": "Insert",
+      "statements": 15
+     },
+     {
+      "user": "operator-internal",
+      "query_kind": "System",
+      "statements": 12
+     },
+     {
+      "user": "management-internal",
+      "query_kind": "System",
+      "statements": 11
+     },
+     {
+      "user": "operator-internal",
+      "query_kind": "Drop",
+      "statements": 10
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Insert",
+      "statements": 5
+     },
+     {
+      "user": "operator-internal",
+      "query_kind": "Revoke",
+      "statements": 5
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "System",
+      "statements": 1
+     },
+     {
+      "user": "prometheus-certauth-internal",
+      "query_kind": "Select",
+      "statements": 1
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Select",
+      "statements": 1
+     }
+    ]
+   },
+   "clear_statements": [
+    {
+     "statement": "SYSTEM DROP FILESYSTEM CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP MARK CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP INDEX MARK CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP PRIMARY INDEX CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP UNCOMPRESSED CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP INDEX UNCOMPRESSED CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP TEXT INDEX CACHES",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP QUERY CONDITION CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP QUERY CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP PAGE CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP MMAP CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP COMPILED EXPRESSION CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM UNLOAD PRIMARY KEY",
+     "ok": true
+    }
+   ],
+   "after_clear": {
+    "uptime": [
+     {
+      "uptime_s": 57,
+      "version": "26.4.1.2509"
+     }
+    ],
+    "fs_cache_total": [
+     {
+      "segments": 9,
+      "bytes": 1192835,
+      "objects": 9,
+      "rows_in_system_table": 27
+     }
+    ],
+    "fs_cache_columns": [
+     {
+      "name": "cache_name",
+      "type": "String"
+     },
+     {
+      "name": "cache_base_path",
+      "type": "String"
+     },
+     {
+      "name": "cache_path",
+      "type": "String"
+     },
+     {
+      "name": "key",
+      "type": "String"
+     },
+     {
+      "name": "file_segment_range_begin",
+      "type": "UInt64"
+     },
+     {
+      "name": "file_segment_range_end",
+      "type": "UInt64"
+     },
+     {
+      "name": "size",
+      "type": "UInt64"
+     },
+     {
+      "name": "state",
+      "type": "String"
+     },
+     {
+      "name": "finished_download_time",
+      "type": "DateTime"
+     },
+     {
+      "name": "cache_hits",
+      "type": "UInt64"
+     },
+     {
+      "name": "references",
+      "type": "UInt64"
+     },
+     {
+      "name": "downloaded_size",
+      "type": "UInt64"
+     },
+     {
+      "name": "kind",
+      "type": "String"
+     },
+     {
+      "name": "unbound",
+      "type": "UInt8"
+     },
+     {
+      "name": "user_id",
+      "type": "String"
+     },
+     {
+      "name": "segment_type",
+      "type": "String"
+     },
+     {
+      "name": "file_size",
+      "type": "Nullable(UInt64)"
+     }
+    ],
+    "fs_cache_by_cache_name": [
+     {
+      "cache_name": "diskPlainRewritableForSystemTablesWithCache",
+      "rows": 15,
+      "bytes": 2166919
+     },
+     {
+      "cache_name": "s3WithKeeperDiskWithCache",
+      "rows": 15,
+      "bytes": 2166919
+     },
+     {
+      "cache_name": "s3diskWithCache",
+      "rows": 15,
+      "bytes": 2166919
+     }
+    ],
+    "fs_cache_by_table_and_file": [
+     {
+      "tbl": "system.query_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 2,
+      "objects": 2,
+      "bytes": 1171330,
+      "example": "store/965/96519425-6e7c-406b-bb69-2d281a30193e/202612_1_91_18/data.packed"
+     },
+     {
+      "tbl": "system.metric_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 655360,
+      "example": "store/cd8/cd8005f8-b65b-4c5e-bacb-feb5119c3933/tmp_insert_202612_9_9_0/data.packed"
+     },
+     {
+      "tbl": "system.processors_profile_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 117722,
+      "example": "store/95d/95d3b272-699e-41f0-88d4-c25ec7a9350b/tmp_insert_202612_9_9_0/data.packed"
+     },
+     {
+      "tbl": "not mapped",
+      "file_kind": "-",
+      "segments": 2,
+      "objects": 2,
+      "bytes": 90445,
+      "example": ""
+     },
+     {
+      "tbl": "system.background_schedule_pool_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 4,
+      "objects": 4,
+      "bytes": 50627,
+      "example": "store/799/799ff3d9-8a06-4cfe-aa36-51fe111e1341/202612_85_85_0/data.packed"
+     },
+     {
+      "tbl": "system.opentelemetry_span_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 31422,
+      "example": "store/41b/41b868c5-e0a8-4865-9775-1222203e6587/202612_79_79_0/data.packed"
+     },
+     {
+      "tbl": "system.blob_storage_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 21164,
+      "example": "store/db2/db21c85f-4272-43ff-9863-09b1c0598288/202612_94_94_0/data.packed"
+     },
+     {
+      "tbl": "system.asynchronous_metric_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 19613,
+      "example": "store/0d1/0d147cef-d315-4b7b-a182-b4fab6e209e3/202612_95_95_0/data.packed"
+     },
+     {
+      "tbl": "system.part_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 17335,
+      "example": "store/f83/f83a9987-5bd5-4bf2-859a-23addb82d5de/202612_94_94_0/data.packed"
+     },
+     {
+      "tbl": "system.billing_metric_log_<cell>",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 12495,
+      "example": "data/5ebe0bab-0a1d-35b5-afab-e265fd34ee1c/202612_0_8496_1515/data.packed"
+     },
+     {
+      "tbl": "system.aggregated_zookeeper_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 10680,
+      "example": "store/0f9/0f9cdee8-5d21-44da-9b22-91247299cc94/202612_12_12_0/data.packed"
+     },
+     {
+      "tbl": "system.text_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 9719,
+      "example": "store/7d2/7d26a6e4-fc4c-4203-afc7-9902b5bb68c4/202612_94_94_0/data.packed"
+     },
+     {
+      "tbl": "system.error_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 4186,
+      "example": "store/9e6/9e6f1c22-e4b2-410c-9439-b1ef6cdd239b/202612_77_77_0/data.packed"
+     }
+    ],
+    "fs_cache_by_owner": [
+     {
+      "owner": "the server's own log tables (system.*)",
+      "segments": 19,
+      "bytes": 2221195
+     },
+     {
+      "owner": "not mapped",
+      "segments": 1,
+      "bytes": 1
+     }
+    ],
+    "condition_cache_total": [
+     {
+      "entries": 0,
+      "bytes": 0
+     }
+    ],
+    "condition_cache_sample": [],
+    "tables_and_parts": [
+     {
+      "database": "bench_exp",
+      "active_parts": 20,
+      "tables": 20,
+      "bytes_on_disk": 75413458090
+     },
+     {
+      "database": "bench",
+      "active_parts": 4,
+      "tables": 4,
+      "bytes_on_disk": 17054106434
+     },
+     {
+      "database": "bench_dev",
+      "active_parts": 3,
+      "tables": 3,
+      "bytes_on_disk": 43249022
+     },
+     {
+      "database": "system",
+      "active_parts": 58,
+      "tables": 17,
+      "bytes_on_disk": 12803531
+     }
+    ],
+    "recent_queries_on_this_replica": [
+     {
+      "user": "operator-internal",
+      "query_kind": "Select",
+      "statements": 161
+     },
+     {
+      "user": "monitoring-internal",
+      "query_kind": "Select",
+      "statements": 96
+     },
+     {
+      "user": "observability-internal",
+      "query_kind": "Select",
+      "statements": 90
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Drop",
+      "statements": 61
+     },
+     {
+      "user": "management-internal",
+      "query_kind": "Select",
+      "statements": 61
+     },
+     {
+      "user": "default",
+      "query_kind": "Select",
+      "statements": 35
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Create",
+      "statements": 18
+     },
+     {
+      "user": "operator-internal",
+      "query_kind": "Insert",
+      "statements": 17
+     },
+     {
+      "user": "operator-internal",
+      "query_kind": "System",
+      "statements": 14
+     },
+     {
+      "user": "default",
+      "query_kind": "System",
+      "statements": 13
+     },
+     {
+      "user": "management-internal",
+      "query_kind": "System",
+      "statements": 11
+     },
+     {
+      "user": "operator-internal",
+      "query_kind": "Drop",
+      "statements": 10
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Insert",
+      "statements": 7
+     },
+     {
+      "user": "operator-internal",
+      "query_kind": "Revoke",
+      "statements": 5
+     },
+     {
+      "user": "prometheus-certauth-internal",
+      "query_kind": "Select",
+      "statements": 3
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "System",
+      "statements": 1
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Select",
+      "statements": 1
+     }
+    ]
+   }
+  },
+  "zq4czmt": {
+   "as_found": {
+    "uptime": [
+     {
+      "uptime_s": 60,
+      "version": "26.4.1.2509"
+     }
+    ],
+    "fs_cache_total": [
+     {
+      "segments": 964,
+      "bytes": 183406171,
+      "objects": 960,
+      "rows_in_system_table": 2892
+     }
+    ],
+    "fs_cache_columns": [
+     {
+      "name": "cache_name",
+      "type": "String"
+     },
+     {
+      "name": "cache_base_path",
+      "type": "String"
+     },
+     {
+      "name": "cache_path",
+      "type": "String"
+     },
+     {
+      "name": "key",
+      "type": "String"
+     },
+     {
+      "name": "file_segment_range_begin",
+      "type": "UInt64"
+     },
+     {
+      "name": "file_segment_range_end",
+      "type": "UInt64"
+     },
+     {
+      "name": "size",
+      "type": "UInt64"
+     },
+     {
+      "name": "state",
+      "type": "String"
+     },
+     {
+      "name": "finished_download_time",
+      "type": "DateTime"
+     },
+     {
+      "name": "cache_hits",
+      "type": "UInt64"
+     },
+     {
+      "name": "references",
+      "type": "UInt64"
+     },
+     {
+      "name": "downloaded_size",
+      "type": "UInt64"
+     },
+     {
+      "name": "kind",
+      "type": "String"
+     },
+     {
+      "name": "unbound",
+      "type": "UInt8"
+     },
+     {
+      "name": "user_id",
+      "type": "String"
+     },
+     {
+      "name": "segment_type",
+      "type": "String"
+     },
+     {
+      "name": "file_size",
+      "type": "Nullable(UInt64)"
+     }
+    ],
+    "fs_cache_by_cache_name": [
+     {
+      "cache_name": "diskPlainRewritableForSystemTablesWithCache",
+      "rows": 966,
+      "bytes": 183480591
+     },
+     {
+      "cache_name": "s3WithKeeperDiskWithCache",
+      "rows": 966,
+      "bytes": 183480591
+     },
+     {
+      "cache_name": "s3diskWithCache",
+      "rows": 966,
+      "bytes": 183480591
+     }
+    ],
+    "fs_cache_by_table_and_file": [
+     {
+      "tbl": "system.metric_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 31,
+      "objects": 31,
+      "bytes": 29611593,
+      "example": "store/514/514c1590-4093-4453-bde4-a83531b292e9/202612_2318_2318_0/data.packed"
+     },
+     {
+      "tbl": "system.asynchronous_metric_log",
+      "file_kind": "column data",
+      "segments": 6,
+      "objects": 3,
+      "bytes": 25165824,
+      "example": "store/334/3349a8c1-a04c-4818-b2f7-4dfd0797c676/202612_1532_2080_44/data.bin"
+     },
+     {
+      "tbl": "system.text_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 35,
+      "objects": 35,
+      "bytes": 15999173,
+      "example": "store/aa7/aa76208a-1a7e-4a03-8af4-ab3f54ef900a/202612_2271_2271_0/data.packed"
+     },
+     {
+      "tbl": "system.query_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 34,
+      "objects": 34,
+      "bytes": 14341841,
+      "example": "store/75b/75b832a4-4806-4e0d-9d6e-a76a5ee91171/202612_2328_2328_0/data.packed"
+     },
+     {
+      "tbl": "system.background_schedule_pool_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 50,
+      "objects": 50,
+      "bytes": 13382985,
+      "example": "store/ee5/ee5e6b4b-0664-4937-8279-56bab825316f/202612_2177_2177_0/data.packed"
+     },
+     {
+      "tbl": "system.part_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 50,
+      "objects": 50,
+      "bytes": 10142069,
+      "example": "store/1e5/1e501e5e-efa5-4355-a087-0aae421e6d0a/202612_2293_2293_0/data.packed"
+     },
+     {
+      "tbl": "system.asynchronous_metric_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 52,
+      "objects": 52,
+      "bytes": 9632191,
+      "example": "store/334/3349a8c1-a04c-4818-b2f7-4dfd0797c676/202612_2299_2299_0/data.packed"
+     },
+     {
+      "tbl": "system.blob_storage_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 35,
+      "objects": 35,
+      "bytes": 7843074,
+      "example": "store/292/2922d07c-b80d-4d3c-899e-350aee273f7f/202612_2327_2327_0/data.packed"
+     },
+     {
+      "tbl": "system.trace_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 45,
+      "objects": 45,
+      "bytes": 7426345,
+      "example": "store/960/960dfd0c-36a7-4605-8dd1-74bf5f72c19b/202612_2303_2303_0/data.packed"
+     },
+     {
+      "tbl": "system.processors_profile_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 44,
+      "objects": 44,
+      "bytes": 6075362,
+      "example": "store/2cb/2cbea74a-e1a4-496c-88c5-c2c41b3e519b/202612_2210_2318_11/data.packed"
+     },
+     {
+      "tbl": "bench_exp.codec_lab",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 2,
+      "objects": 1,
+      "bytes": 4347001,
+      "example": "data/2aa72a09-0cd6-40f0-a99e-d15c5c4a7dfd/all_0_494_4/statistics.packed"
+     },
+     {
+      "tbl": "bench_dev.logs_unstructured",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 4194304,
+      "example": "data/a9e3884b-3876-496f-810c-f6e97a3d6e2e/all_4_4_0/data.packed"
+     },
+     {
+      "tbl": "bench_dev.logs_base",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 4194304,
+      "example": "data/5ede30dc-4211-4a8b-ae50-eacd0d4e63a9/all_0_0_0/data.packed"
+     },
+     {
+      "tbl": "bench_dev.logs_structured",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 4194304,
+      "example": "data/36dca21a-2aea-4125-a7ad-ebf59c953740/all_0_0_0/data.packed"
+     },
+     {
+      "tbl": "system.session_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 38,
+      "objects": 38,
+      "bytes": 3625569,
+      "example": "store/d8d/d8da6da8-3651-4770-939c-78f9aed27807/202612_1818_1818_0/data.packed"
+     },
+     {
+      "tbl": "system.opentelemetry_span_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 33,
+      "objects": 33,
+      "bytes": 2616878,
+      "example": "store/94f/94f0ffa8-ed7f-4e56-9b02-1b6de5f56981/202612_1911_1911_0/data.packed"
+     },
+     {
+      "tbl": "bench_exp.line_codec_lab",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1106818,
+      "example": "data/8061666a-fddb-4bde-9606-0cac2c09b0d0/all_0_416_4/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_hour_ror",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777035,
+      "example": "data/d7654ba0-0a84-45de-8837-48ceb61f6bc2/all_0_16_2/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_http_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777035,
+      "example": "data/81c17345-970f-47f4-ba0b-79bed272c776/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.f_body_zstd9",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/0ce8b104-da11-4a04-9da5-6903a6d510b6/all_0_88_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_body24",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/be9dd5df-322e-415a-8625-1a4a27187359/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/8ba40090-54b8-464e-a4a1-aa41dc069e5f/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.t_trace_proj",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/c1f6c2f6-fadc-4030-aee9-fad3caff24f2/all_0_87_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/41fb8382-bb81-4545-b68f-59af9035b7ac/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_pod_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/10c6cea4-cb72-47d7-8488-18b556c46541/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_hour_svc_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/74b9b352-db74-4d0d-a9f2-05ef0084cd41/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.f_idx_bloom01",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/97d64341-667b-4787-8aaf-03f85c0fc104/all_0_87_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.t_trace_text",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/4520dfd9-6a6f-4f84-b514-1fb6a419b62f/all_0_87_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777034,
+      "example": "data/5c7a58cd-6352-41ef-b950-84cb8260ab2f/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench.logs_structured",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777033,
+      "example": "data/ed2121ea-2540-4215-8769-c28d01939eee/all_0_87_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.f_idx_bloom001",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777032,
+      "example": "data/82912cd7-b61b-4157-abf1-da39737eea69/all_0_87_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_ror",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777032,
+      "example": "data/292d8048-54df-468f-a4b9-1f1d6093ca13/all_0_16_2/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_ror",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777032,
+      "example": "data/3c299350-314a-431a-802b-f5a3b344ef9b/all_0_16_2/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_hour_sev_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777032,
+      "example": "data/38825169-cd9b-489f-8f73-696a92970452/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench.logs_base",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777032,
+      "example": "data/3c1a7189-5b70-4ee9-a3f5-93e5989c839a/all_0_91_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_pod_ts",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777032,
+      "example": "data/6ad7b30c-dd4a-4b4e-811e-c3d3778be10b/all_0_90_3/statistics.packed"
+     },
+     {
+      "tbl": "bench_exp.f_codecs",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 777032,
+      "example": "data/23238b05-81a5-4a5c-af55-32832e385369/all_0_87_3/statistics.packed"
+     },
+     {
+      "tbl": "system.error_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 31,
+      "objects": 31,
+      "bytes": 643818,
+      "example": "store/c1c/c1c50fc4-3246-4489-8c0a-466fbd4555bb/202612_1786_1786_0/data.packed"
+     },
+     {
+      "tbl": "system.metric_log",
+      "file_kind": "part metadata",
+      "segments": 10,
+      "objects": 10,
+      "bytes": 555055,
+      "example": "store/514/514c1590-4093-4453-bde4-a83531b292e9/202612_1_2088_38/default_compression_codec.txt"
+     },
+     {
+      "tbl": "bench.logs_unstructured",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 383099,
+      "example": "data/0be64510-5c24-4e63-85d3-bd5c525f6407/all_0_107_3/statistics.packed"
+     },
+     {
+      "tbl": "bench.lines_base",
+      "file_kind": "statistics.packed (column statistics of a part)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 383098,
+      "example": "data/5f908e6b-77df-414e-9f0b-6f356c28af16/all_0_108_3/statistics.packed"
+     },
+     {
+      "tbl": "system.metric_log",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 373791,
+      "example": "store/514/514c1590-4093-4453-bde4-a83531b292e9/202612_1_2088_38/data.cmrk4"
+     },
+     {
+      "tbl": "system.system_tables_tracking_<cell>",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 4,
+      "objects": 4,
+      "bytes": 279186,
+      "example": "data/7e8dfe1f-362e-3eca-88f0-8bba09bd4a0a/all_47_47_0_55/data.packed"
+     },
+     {
+      "tbl": "not mapped",
+      "file_kind": "-",
+      "segments": 6,
+      "objects": 6,
+      "bytes": 185151,
+      "example": ""
+     },
+     {
+      "tbl": "system.aggregated_zookeeper_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 11,
+      "objects": 11,
+      "bytes": 165108,
+      "example": "store/c4d/c4d28888-cc98-49b2-a8e1-ac8dfc17d508/202612_4_4_0/data.packed"
+     },
+     {
+      "tbl": "system.billing_metric_log_<cell>",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 22,
+      "objects": 22,
+      "bytes": 89837,
+      "example": "data/5ebe0bab-0a1d-35b5-afab-e265fd34ee1c/202612_8488_8488_1/data.packed"
+     },
+     {
+      "tbl": "system.asynchronous_metric_log",
+      "file_kind": "marks",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 81182,
+      "example": "store/334/3349a8c1-a04c-4818-b2f7-4dfd0797c676/202612_1532_2080_44/data.cmrk4"
+     },
+     {
+      "tbl": "system.trace_log",
+      "file_kind": "marks",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 51505,
+      "example": "store/960/960dfd0c-36a7-4605-8dd1-74bf5f72c19b/202612_1_847_19/data.cmrk4"
+     },
+     {
+      "tbl": "bench_exp.t_trace_proj",
+      "file_kind": "marks",
+      "segments": 2,
+      "objects": 2,
+      "bytes": 37122,
+      "example": "data/c1f6c2f6-fadc-4030-aee9-fad3caff24f2/all_0_87_3/prj_trace_id.proj/TraceId.size.cmrk2"
+     },
+     {
+      "tbl": "system.processors_profile_log",
+      "file_kind": "marks",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 36334,
+      "example": "store/2cb/2cbea74a-e1a4-496c-88c5-c2c41b3e519b/202612_1315_2209_19/data.cmrk4"
+     },
+     {
+      "tbl": "system.text_log",
+      "file_kind": "marks",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 28239,
+      "example": "store/aa7/aa76208a-1a7e-4a03-8af4-ab3f54ef900a/202612_1_1266_110/data.cmrk4"
+     },
+     {
+      "tbl": "bench_exp.k_ror",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 24458,
+      "example": "data/3c299350-314a-431a-802b-f5a3b344ef9b/all_0_16_2/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_ror",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 24042,
+      "example": "data/292d8048-54df-468f-a4b9-1f1d6093ca13/all_0_16_2/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_hour_ror",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 23896,
+      "example": "data/d7654ba0-0a84-45de-8837-48ceb61f6bc2/all_0_16_2/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "system.asynchronous_metric_log",
+      "file_kind": "primary index",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 23693,
+      "example": "store/334/3349a8c1-a04c-4818-b2f7-4dfd0797c676/202612_1061_1531_35/primary.cidx"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_body24",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22840,
+      "example": "data/be9dd5df-322e-415a-8625-1a4a27187359/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_http_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22683,
+      "example": "data/81c17345-970f-47f4-ba0b-79bed272c776/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_hour_svc_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22469,
+      "example": "data/74b9b352-db74-4d0d-a9f2-05ef0084cd41/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_pod_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22468,
+      "example": "data/6ad7b30c-dd4a-4b4e-811e-c3d3778be10b/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_pod_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22457,
+      "example": "data/10c6cea4-cb72-47d7-8488-18b556c46541/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22451,
+      "example": "data/8ba40090-54b8-464e-a4a1-aa41dc069e5f/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_hour_sev_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22448,
+      "example": "data/38825169-cd9b-489f-8f73-696a92970452/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_svc_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22439,
+      "example": "data/5c7a58cd-6352-41ef-b950-84cb8260ab2f/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.k_ts",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22171,
+      "example": "data/41fb8382-bb81-4545-b68f-59af9035b7ac/all_0_90_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench.logs_base",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22171,
+      "example": "data/3c1a7189-5b70-4ee9-a3f5-93e5989c839a/all_0_91_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench.lines_base",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22171,
+      "example": "data/5f908e6b-77df-414e-9f0b-6f356c28af16/all_0_108_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench.logs_unstructured",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22171,
+      "example": "data/0be64510-5c24-4e63-85d3-bd5c525f6407/all_0_107_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.f_idx_bloom01",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22154,
+      "example": "data/97d64341-667b-4787-8aaf-03f85c0fc104/all_0_87_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench.logs_structured",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22154,
+      "example": "data/ed2121ea-2540-4215-8769-c28d01939eee/all_0_87_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.f_body_zstd9",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22154,
+      "example": "data/0ce8b104-da11-4a04-9da5-6903a6d510b6/all_0_88_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.f_idx_bloom001",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22154,
+      "example": "data/82912cd7-b61b-4157-abf1-da39737eea69/all_0_87_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.f_codecs",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22154,
+      "example": "data/23238b05-81a5-4a5c-af55-32832e385369/all_0_87_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.t_trace_text",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 22154,
+      "example": "data/4520dfd9-6a6f-4f84-b514-1fb6a419b62f/all_0_87_3/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "bench_exp.line_codec_lab",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 21306,
+      "example": "data/8061666a-fddb-4bde-9606-0cac2c09b0d0/all_0_416_4/Timestamp.cmrk2"
+     },
+     {
+      "tbl": "system.query_log",
+      "file_kind": "part metadata",
+      "segments": 10,
+      "objects": 10,
+      "bytes": 16781,
+      "example": "store/75b/75b832a4-4806-4e0d-9d6e-a76a5ee91171/202612_1_1060_39/ttl.txt"
+     },
+     {
+      "tbl": "system.trace_log",
+      "file_kind": "part metadata",
+      "segments": 28,
+      "objects": 28,
+      "bytes": 15197,
+      "example": "store/960/960dfd0c-36a7-4605-8dd1-74bf5f72c19b/202612_1_847_19/columns_substreams.txt"
+     },
+     {
+      "tbl": "system.text_log",
+      "file_kind": "part metadata",
+      "segments": 28,
+      "objects": 28,
+      "bytes": 15147,
+      "example": "store/aa7/aa76208a-1a7e-4a03-8af4-ab3f54ef900a/202612_1557_1942_79/columns_substreams.txt"
+     },
+     {
+      "tbl": "system.processors_profile_log",
+      "file_kind": "part metadata",
+      "segments": 28,
+      "objects": 28,
+      "bytes": 14766,
+      "example": "store/2cb/2cbea74a-e1a4-496c-88c5-c2c41b3e519b/202612_532_1314_23/metadata_version.txt"
+     },
+     {
+      "tbl": "bench_exp.codec_lab",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 11335,
+      "example": "data/2aa72a09-0cd6-40f0-a99e-d15c5c4a7dfd/all_0_494_4/metadata_version.txt"
+     },
+     {
+      "tbl": "system.opentelemetry_span_log",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 10276,
+      "example": "store/94f/94f0ffa8-ed7f-4e56-9b02-1b6de5f56981/202612_1_1750_39/data.cmrk4"
+     },
+     {
+      "tbl": "system.query_log",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 9868,
+      "example": "store/75b/75b832a4-4806-4e0d-9d6e-a76a5ee91171/202612_1_1060_39/data.cmrk4"
+     },
+     {
+      "tbl": "system.asynchronous_metric_log",
+      "file_kind": "skip or text index",
+      "segments": 6,
+      "objects": 6,
+      "bytes": 9153,
+      "example": "store/334/3349a8c1-a04c-4818-b2f7-4dfd0797c676/202612_1532_2080_44/skp_idx_event_time_index.idx2"
+     },
+     {
+      "tbl": "bench_exp.t_trace_proj",
+      "file_kind": "part metadata",
+      "segments": 14,
+      "objects": 14,
+      "bytes": 6677,
+      "example": "data/c1f6c2f6-fadc-4030-aee9-fad3caff24f2/all_0_87_3/count.txt"
+     },
+     {
+      "tbl": "bench_exp.f_idx_bloom001",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5559,
+      "example": "data/82912cd7-b61b-4157-abf1-da39737eea69/all_0_87_3/default_compression_codec.txt"
+     },
+     {
+      "tbl": "bench_exp.f_idx_bloom01",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5557,
+      "example": "data/97d64341-667b-4787-8aaf-03f85c0fc104/all_0_87_3/default_compression_codec.txt"
+     },
+     {
+      "tbl": "bench.logs_structured",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5452,
+      "example": "data/ed2121ea-2540-4215-8769-c28d01939eee/all_0_87_3/columns.txt"
+     },
+     {
+      "tbl": "system.asynchronous_metric_log",
+      "file_kind": "part metadata",
+      "segments": 28,
+      "objects": 28,
+      "bytes": 5276,
+      "example": "store/334/3349a8c1-a04c-4818-b2f7-4dfd0797c676/202612_1_1060_44/metadata_version.txt"
+     },
+     {
+      "tbl": "bench_exp.t_trace_text",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5262,
+      "example": "data/4520dfd9-6a6f-4f84-b514-1fb6a419b62f/all_0_87_3/columns_substreams.txt"
+     },
+     {
+      "tbl": "bench_exp.k_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5132,
+      "example": "data/41fb8382-bb81-4545-b68f-59af9035b7ac/all_0_90_3/count.txt"
+     },
+     {
+      "tbl": "bench.logs_base",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5130,
+      "example": "data/3c1a7189-5b70-4ee9-a3f5-93e5989c839a/all_0_91_3/checksums.txt"
+     },
+     {
+      "tbl": "bench_exp.k_hour_svc_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5124,
+      "example": "data/74b9b352-db74-4d0d-a9f2-05ef0084cd41/all_0_90_3/columns_substreams.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5123,
+      "example": "data/5c7a58cd-6352-41ef-b950-84cb8260ab2f/all_0_90_3/metadata_version.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_ror",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5120,
+      "example": "data/292d8048-54df-468f-a4b9-1f1d6093ca13/all_0_16_2/metadata_version.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_hour_sev_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5120,
+      "example": "data/38825169-cd9b-489f-8f73-696a92970452/all_0_90_3/columns_substreams.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_hour_ror",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5120,
+      "example": "data/d7654ba0-0a84-45de-8837-48ceb61f6bc2/all_0_16_2/checksums.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_http_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5119,
+      "example": "data/81c17345-970f-47f4-ba0b-79bed272c776/all_0_90_3/serialization.json"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5119,
+      "example": "data/8ba40090-54b8-464e-a4a1-aa41dc069e5f/all_0_90_3/metadata_version.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_body24",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5118,
+      "example": "data/be9dd5df-322e-415a-8625-1a4a27187359/all_0_90_3/default_compression_codec.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_sev_pod_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5116,
+      "example": "data/6ad7b30c-dd4a-4b4e-811e-c3d3778be10b/all_0_90_3/count.txt"
+     },
+     {
+      "tbl": "bench_exp.k_svc_pod_ts",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5114,
+      "example": "data/10c6cea4-cb72-47d7-8488-18b556c46541/all_0_90_3/default_compression_codec.txt"
+     },
+     {
+      "tbl": "bench_exp.k_ror",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5066,
+      "example": "data/3c299350-314a-431a-802b-f5a3b344ef9b/all_0_16_2/metadata_version.txt"
+     },
+     {
+      "tbl": "bench_exp.f_body_zstd9",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5056,
+      "example": "data/0ce8b104-da11-4a04-9da5-6903a6d510b6/all_0_88_3/metadata_version.txt"
+     },
+     {
+      "tbl": "bench_exp.f_codecs",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 5054,
+      "example": "data/23238b05-81a5-4a5c-af55-32832e385369/all_0_87_3/serialization.json"
+     },
+     {
+      "tbl": "system.zookeeper_connection_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 4929,
+      "example": "store/5b2/5b2c7733-0295-4a48-a12a-a3065c991a43/202612_1_1_0/data.packed"
+     },
+     {
+      "tbl": "system.opentelemetry_span_log",
+      "file_kind": "primary index",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 3163,
+      "example": "store/94f/94f0ffa8-ed7f-4e56-9b02-1b6de5f56981/202612_1_1750_39/primary.cidx"
+     },
+     {
+      "tbl": "system.opentelemetry_span_log",
+      "file_kind": "part metadata",
+      "segments": 10,
+      "objects": 10,
+      "bytes": 2961,
+      "example": "store/94f/94f0ffa8-ed7f-4e56-9b02-1b6de5f56981/format_version.txt"
+     },
+     {
+      "tbl": "bench_exp.line_codec_lab",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 2816,
+      "example": "data/8061666a-fddb-4bde-9606-0cac2c09b0d0/all_0_416_4/columns.txt"
+     },
+     {
+      "tbl": "bench.logs_unstructured",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 1772,
+      "example": "data/0be64510-5c24-4e63-85d3-bd5c525f6407/all_0_107_3/columns.txt"
+     },
+     {
+      "tbl": "bench.lines_base",
+      "file_kind": "part metadata",
+      "segments": 7,
+      "objects": 7,
+      "bytes": 1566,
+      "example": "data/5f908e6b-77df-414e-9f0b-6f356c28af16/all_0_108_3/metadata_version.txt"
+     },
+     {
+      "tbl": "system.trace_log",
+      "file_kind": "primary index",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 838,
+      "example": "store/960/960dfd0c-36a7-4605-8dd1-74bf5f72c19b/202612_848_1560_20/primary.cidx"
+     },
+     {
+      "tbl": "system.processors_profile_log",
+      "file_kind": "primary index",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 758,
+      "example": "store/2cb/2cbea74a-e1a4-496c-88c5-c2c41b3e519b/202612_1_531_19/primary.cidx"
+     },
+     {
+      "tbl": "system.text_log",
+      "file_kind": "primary index",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 572,
+      "example": "store/aa7/aa76208a-1a7e-4a03-8af4-ab3f54ef900a/202612_1267_1556_20/primary.cidx"
+     },
+     {
+      "tbl": "bench_exp.codec_lab",
+      "file_kind": "marks",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 281,
+      "example": "data/2aa72a09-0cd6-40f0-a99e-d15c5c4a7dfd/all_0_494_4/ServiceName.dict.cmrk2"
+     },
+     {
+      "tbl": "system.metric_log",
+      "file_kind": "primary index",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 201,
+      "example": "store/514/514c1590-4093-4453-bde4-a83531b292e9/202612_1_2088_38/primary.cidx"
+     },
+     {
+      "tbl": "system.query_log",
+      "file_kind": "primary index",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 117,
+      "example": "store/75b/75b832a4-4806-4e0d-9d6e-a76a5ee91171/202612_1_1060_39/primary.cidx"
+     },
+     {
+      "tbl": "system.text_log",
+      "file_kind": "other",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 12,
+      "example": "store/aa7/aa76208a-1a7e-4a03-8af4-ab3f54ef900a/202612_1_1266_110/minmax_event_date.idx"
+     },
+     {
+      "tbl": "system.asynchronous_metric_log",
+      "file_kind": "other",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 12,
+      "example": "store/334/3349a8c1-a04c-4818-b2f7-4dfd0797c676/202612_1061_1531_35/minmax_event_date.idx"
+     },
+     {
+      "tbl": "system.processors_profile_log",
+      "file_kind": "other",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 12,
+      "example": "store/2cb/2cbea74a-e1a4-496c-88c5-c2c41b3e519b/202612_1_531_19/minmax_event_date.idx"
+     },
+     {
+      "tbl": "system.trace_log",
+      "file_kind": "other",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 12,
+      "example": "store/960/960dfd0c-36a7-4605-8dd1-74bf5f72c19b/202612_1561_2216_21/minmax_event_date.idx"
+     },
+     {
+      "tbl": "system.opentelemetry_span_log",
+      "file_kind": "other",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 4,
+      "example": "store/94f/94f0ffa8-ed7f-4e56-9b02-1b6de5f56981/202612_1_1750_39/minmax_finish_date.idx"
+     },
+     {
+      "tbl": "system.query_log",
+      "file_kind": "other",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 4,
+      "example": "store/75b/75b832a4-4806-4e0d-9d6e-a76a5ee91171/202612_1_1060_39/minmax_event_date.idx"
+     },
+     {
+      "tbl": "system.metric_log",
+      "file_kind": "other",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 4,
+      "example": "store/514/514c1590-4093-4453-bde4-a83531b292e9/202612_1_2088_38/minmax_event_date.idx"
+     },
+     {
+      "tbl": "system.session_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/d8d/d8da6da8-3651-4770-939c-78f9aed27807/format_version.txt"
+     },
+     {
+      "tbl": "system.backup_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/7ad/7ade9cc8-3e3b-4aa8-8ddb-8f4ea8811d7e/format_version.txt"
+     },
+     {
+      "tbl": "system.filesystem_cache_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/28b/28b4014e-d3de-4bb9-9490-8a541e4ba1a3/format_version.txt"
+     },
+     {
+      "tbl": "system.s3queue_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/899/899a1f06-5bea-4fc4-883b-db7c87715c05/format_version.txt"
+     },
+     {
+      "tbl": "system.delta_lake_metadata_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/49d/49d6a9de-8bd7-43cf-a02a-eb569cdc4017/format_version.txt"
+     },
+     {
+      "tbl": "system.query_metric_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/88b/88b2188d-e5d7-41bf-8bba-e5b6c658bca5/format_version.txt"
+     },
+     {
+      "tbl": "system.query_thread_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/654/6542816e-ae55-432f-ab92-01d8d61f5520/format_version.txt"
+     },
+     {
+      "tbl": "system.zookeeper_connection_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/5b2/5b2c7733-0295-4a48-a12a-a3065c991a43/format_version.txt"
+     },
+     {
+      "tbl": "system.background_schedule_pool_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/ee5/ee5e6b4b-0664-4937-8279-56bab825316f/format_version.txt"
+     },
+     {
+      "tbl": "system.aggregated_zookeeper_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/c4d/c4d28888-cc98-49b2-a8e1-ac8dfc17d508/format_version.txt"
+     },
+     {
+      "tbl": "system.blob_storage_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/292/2922d07c-b80d-4d3c-899e-350aee273f7f/format_version.txt"
+     },
+     {
+      "tbl": "system.query_views_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/ae3/ae37f4ed-0b64-4219-9819-b5c736032036/format_version.txt"
+     },
+     {
+      "tbl": "system.clickpipes_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/67e/67e187a6-23ee-48c8-8f27-1e669769d770/format_version.txt"
+     },
+     {
+      "tbl": "system.crash_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/4ee/4ee5a7fd-70eb-4b2c-ba52-6bac70e10574/format_version.txt"
+     },
+     {
+      "tbl": "system.iceberg_metadata_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/74a/74af9c96-f9cc-4fdf-baa6-7812b8bf8404/format_version.txt"
+     },
+     {
+      "tbl": "system.asynchronous_insert_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/e92/e9295fe8-0b39-47fb-98b7-c27053182fa4/format_version.txt"
+     },
+     {
+      "tbl": "system.filesystem_read_prefetches_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/98e/98ecb49f-ed09-41f4-8200-82fbe5599126/format_version.txt"
+     },
+     {
+      "tbl": "system.error_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/c1c/c1c50fc4-3246-4489-8c0a-466fbd4555bb/format_version.txt"
+     },
+     {
+      "tbl": "system.part_log",
+      "file_kind": "part metadata",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": "store/1e5/1e501e5e-efa5-4355-a087-0aae421e6d0a/format_version.txt"
+     }
+    ],
+    "fs_cache_by_owner": [
+     {
+      "owner": "the server's own log tables (system.*)",
+      "segments": 730,
+      "bytes": 147488305
+     },
+     {
+      "owner": "other tables: statistics.packed",
+      "segments": 23,
+      "bytes": 20600551
+     },
+     {
+      "owner": "other tables: other files",
+      "segments": 187,
+      "bytes": 13186958
+     },
+     {
+      "owner": "benchmark tables: statistics.packed",
+      "segments": 2,
+      "bytes": 1160132
+     },
+     {
+      "owner": "benchmark tables: any other file",
+      "segments": 16,
+      "bytes": 51549
+     },
+     {
+      "owner": "not mapped",
+      "segments": 1,
+      "bytes": 1
+     }
+    ],
+    "condition_cache_total": [
+     {
+      "entries": 5,
+      "bytes": 400
+     }
+    ],
+    "condition_cache_sample": [
+     {
+      "key_hash": 22961709974186558412846924219604324951,
+      "entry_size": 104,
+      "matching_marks": "0000000000000000000000000111110000000000001000000000001111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000011010000000110000000000000000000000000"
+     },
+     {
+      "key_hash": 141553940788751392198093275269385151597,
+      "entry_size": 104,
+      "matching_marks": "0000000000000000000000000111110000000000001000000000001111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000011010000000110000000000000000000000000"
+     },
+     {
+      "key_hash": 216781517036509136581249998125834173185,
+      "entry_size": 64,
+      "matching_marks": "00"
+     },
+     {
+      "key_hash": 160120320299407892339330397084145541685,
+      "entry_size": 64,
+      "matching_marks": "0010"
+     },
+     {
+      "key_hash": 166867097248536977933881043039630963484,
+      "entry_size": 64,
+      "matching_marks": "0010"
+     }
+    ],
+    "tables_and_parts": [
+     {
+      "database": "bench_exp",
+      "active_parts": 20,
+      "tables": 20,
+      "bytes_on_disk": 75413458090
+     },
+     {
+      "database": "bench",
+      "active_parts": 4,
+      "tables": 4,
+      "bytes_on_disk": 17054106434
+     },
+     {
+      "database": "system",
+      "active_parts": 369,
+      "tables": 76,
+      "bytes_on_disk": 474296760
+     },
+     {
+      "database": "bench_dev",
+      "active_parts": 3,
+      "tables": 3,
+      "bytes_on_disk": 43249022
+     }
+    ],
+    "recent_queries_on_this_replica": [
+     {
+      "user": "monitoring-internal",
+      "query_kind": "Select",
+      "statements": 85
+     },
+     {
+      "user": "observability-internal",
+      "query_kind": "Select",
+      "statements": 68
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Drop",
+      "statements": 61
+     },
+     {
+      "user": "management-internal",
+      "query_kind": "Select",
+      "statements": 58
+     },
+     {
+      "user": "operator-internal",
+      "query_kind": "Select",
+      "statements": 53
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Create",
+      "statements": 18
+     },
+     {
+      "user": "operator-internal",
+      "query_kind": "System",
+      "statements": 11
+     },
+     {
+      "user": "operator-internal",
+      "query_kind": "Insert",
+      "statements": 10
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Insert",
+      "statements": 6
+     },
+     {
+      "user": "default",
+      "query_kind": "Select",
+      "statements": 4
+     },
+     {
+      "user": "management-internal",
+      "query_kind": "System",
+      "statements": 2
+     },
+     {
+      "user": "prometheus-certauth-internal",
+      "query_kind": "Select",
+      "statements": 2
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "System",
+      "statements": 1
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Select",
+      "statements": 1
+     }
+    ]
+   },
+   "clear_statements": [
+    {
+     "statement": "SYSTEM DROP FILESYSTEM CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP MARK CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP INDEX MARK CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP PRIMARY INDEX CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP UNCOMPRESSED CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP INDEX UNCOMPRESSED CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP TEXT INDEX CACHES",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP QUERY CONDITION CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP QUERY CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP PAGE CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP MMAP CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP COMPILED EXPRESSION CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM UNLOAD PRIMARY KEY",
+     "ok": true
+    }
+   ],
+   "after_clear": {
+    "uptime": [
+     {
+      "uptime_s": 69,
+      "version": "26.4.1.2509"
+     }
+    ],
+    "fs_cache_total": [
+     {
+      "segments": 19,
+      "bytes": 16985459,
+      "objects": 19,
+      "rows_in_system_table": 57
+     }
+    ],
+    "fs_cache_columns": [
+     {
+      "name": "cache_name",
+      "type": "String"
+     },
+     {
+      "name": "cache_base_path",
+      "type": "String"
+     },
+     {
+      "name": "cache_path",
+      "type": "String"
+     },
+     {
+      "name": "key",
+      "type": "String"
+     },
+     {
+      "name": "file_segment_range_begin",
+      "type": "UInt64"
+     },
+     {
+      "name": "file_segment_range_end",
+      "type": "UInt64"
+     },
+     {
+      "name": "size",
+      "type": "UInt64"
+     },
+     {
+      "name": "state",
+      "type": "String"
+     },
+     {
+      "name": "finished_download_time",
+      "type": "DateTime"
+     },
+     {
+      "name": "cache_hits",
+      "type": "UInt64"
+     },
+     {
+      "name": "references",
+      "type": "UInt64"
+     },
+     {
+      "name": "downloaded_size",
+      "type": "UInt64"
+     },
+     {
+      "name": "kind",
+      "type": "String"
+     },
+     {
+      "name": "unbound",
+      "type": "UInt8"
+     },
+     {
+      "name": "user_id",
+      "type": "String"
+     },
+     {
+      "name": "segment_type",
+      "type": "String"
+     },
+     {
+      "name": "file_size",
+      "type": "Nullable(UInt64)"
+     }
+    ],
+    "fs_cache_by_cache_name": [
+     {
+      "cache_name": "diskPlainRewritableForSystemTablesWithCache",
+      "rows": 23,
+      "bytes": 19513104
+     },
+     {
+      "cache_name": "s3WithKeeperDiskWithCache",
+      "rows": 23,
+      "bytes": 19513104
+     },
+     {
+      "cache_name": "s3diskWithCache",
+      "rows": 23,
+      "bytes": 19513104
+     }
+    ],
+    "fs_cache_by_table_and_file": [
+     {
+      "tbl": "system.part_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 7264510,
+      "example": "store/1e5/1e501e5e-efa5-4355-a087-0aae421e6d0a/202612_1280_2064_133/data.packed"
+     },
+     {
+      "tbl": "system.blob_storage_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 3,
+      "objects": 3,
+      "bytes": 6378258,
+      "example": "store/292/2922d07c-b80d-4d3c-899e-350aee273f7f/202612_2223_2335_23/data.packed"
+     },
+     {
+      "tbl": "system.metric_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 6,
+      "objects": 6,
+      "bytes": 6351048,
+      "example": "store/514/514c1590-4093-4453-bde4-a83531b292e9/202612_2333_2333_0/data.packed"
+     },
+     {
+      "tbl": "system.aggregated_zookeeper_log",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 6,
+      "objects": 6,
+      "bytes": 154180,
+      "example": "store/c4d/c4d28888-cc98-49b2-a8e1-ac8dfc17d508/202612_10_10_0/data.packed"
+     },
+     {
+      "tbl": "system.billing_metric_log_<cell>",
+      "file_kind": "data.packed (a whole small part in one file)",
+      "segments": 4,
+      "objects": 4,
+      "bytes": 19221,
+      "example": "data/5ebe0bab-0a1d-35b5-afab-e265fd34ee1c/202612_8498_8498_1/data.packed"
+     },
+     {
+      "tbl": "system.metric_log",
+      "file_kind": "primary index",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 201,
+      "example": "store/514/514c1590-4093-4453-bde4-a83531b292e9/202612_1_2088_38/primary.cidx"
+     },
+     {
+      "tbl": "not mapped",
+      "file_kind": "-",
+      "segments": 1,
+      "objects": 1,
+      "bytes": 1,
+      "example": ""
+     }
+    ],
+    "fs_cache_by_owner": [
+     {
+      "owner": "the server's own log tables (system.*)",
+      "segments": 24,
+      "bytes": 20344797
+     },
+     {
+      "owner": "not mapped",
+      "segments": 1,
+      "bytes": 1
+     }
+    ],
+    "condition_cache_total": [
+     {
+      "entries": 9,
+      "bytes": 576
+     }
+    ],
+    "condition_cache_sample": [
+     {
+      "key_hash": 316583606368706196412587360219417066560,
+      "entry_size": 64,
+      "matching_marks": "0000000000"
+     },
+     {
+      "key_hash": 89455773093169310030811625383265000451,
+      "entry_size": 64,
+      "matching_marks": "00000000000000000000000000"
+     },
+     {
+      "key_hash": 159886624398884304863714857243469807279,
+      "entry_size": 64,
+      "matching_marks": "010"
+     },
+     {
+      "key_hash": 14607734728586403970485098624248786109,
+      "entry_size": 64,
+      "matching_marks": "000000"
+     },
+     {
+      "key_hash": 180021040131722784768416469579027149376,
+      "entry_size": 64,
+      "matching_marks": "000000000"
+     }
+    ],
+    "tables_and_parts": [
+     {
+      "database": "bench_exp",
+      "active_parts": 20,
+      "tables": 20,
+      "bytes_on_disk": 75413458090
+     },
+     {
+      "database": "bench",
+      "active_parts": 4,
+      "tables": 4,
+      "bytes_on_disk": 17054106434
+     },
+     {
+      "database": "system",
+      "active_parts": 359,
+      "tables": 76,
+      "bytes_on_disk": 474278697
+     },
+     {
+      "database": "bench_dev",
+      "active_parts": 3,
+      "tables": 3,
+      "bytes_on_disk": 43249022
+     }
+    ],
+    "recent_queries_on_this_replica": [
+     {
+      "user": "monitoring-internal",
+      "query_kind": "Select",
+      "statements": 82
+     },
+     {
+      "user": "observability-internal",
+      "query_kind": "Select",
+      "statements": 68
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Drop",
+      "statements": 61
+     },
+     {
+      "user": "operator-internal",
+      "query_kind": "Select",
+      "statements": 53
+     },
+     {
+      "user": "management-internal",
+      "query_kind": "Select",
+      "statements": 50
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Create",
+      "statements": 18
+     },
+     {
+      "user": "operator-internal",
+      "query_kind": "System",
+      "statements": 11
+     },
+     {
+      "user": "operator-internal",
+      "query_kind": "Insert",
+      "statements": 10
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Insert",
+      "statements": 6
+     },
+     {
+      "user": "default",
+      "query_kind": "Select",
+      "statements": 4
+     },
+     {
+      "user": "management-internal",
+      "query_kind": "System",
+      "statements": 2
+     },
+     {
+      "user": "prometheus-certauth-internal",
+      "query_kind": "Select",
+      "statements": 2
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "System",
+      "statements": 1
+     },
+     {
+      "user": "(internal, no user)",
+      "query_kind": "Select",
+      "statements": 1
+     }
+    ]
+   }
+  }
+ }
+}

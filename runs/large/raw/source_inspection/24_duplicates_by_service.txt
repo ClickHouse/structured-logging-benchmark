@@ -1,0 +1,16 @@
+-- 24_duplicates_by_service | BENCH | replica any | query_id sqlfile-00_source_inspection-24_duplicates_by_service-c59ee50a | run at 2026-12-04T14:15:26Z | ok in 12.83s
+-- SELECT ServiceName, SeverityText, sum(c - 1) AS duplicate_rows, max(c) AS most_copies,
+--        replaceRegexpAll(substring(any(b), 1, 80), '[\n\t]', ' ') AS example_body
+-- FROM (SELECT ServiceName, SeverityText, Timestamp, TraceId, Body AS b, count() AS c
+--       FROM otel.otel_logs WHERE Timestamp >= '2025-09-23 00:13:00' AND Timestamp < '2025-09-23 00:14:00'
+--       GROUP BY ServiceName, SeverityText, Timestamp, TraceId, b HAVING c > 1)
+-- GROUP BY ServiceName, SeverityText ORDER BY duplicate_rows DESC
+-- FORMAT TSVWithNames
+
+ServiceName	SeverityText	duplicate_rows	most_copies	example_body
+cart	info	258	2	info: cart.cartstore.ValkeyCartStore[0]
+frontend	info	81	2	}
+frontend	error	11	2	  details: \'failed to charge card: could not charge the card: rpc error: code = 
+email	info	4	2	 /usr/local/bundle/gems/sinatra-3.1.0/lib/sinatra/base.rb:1180:in `dispatch!\'
+shipping	info	4	2	00:13:13 [INFO] Received quote: "0"
+quote	info	3	2	[2025-09-28 00:13:07+00:00] "POST /getquote HTTP/1.1" 200 1

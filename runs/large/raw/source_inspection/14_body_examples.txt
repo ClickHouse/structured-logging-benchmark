@@ -1,0 +1,526 @@
+-- 14_body_examples | BENCH | replica any | query_id sqlfile-00_source_inspection-14_body_examples-b6be40b1 | run at 2026-12-04T14:39:49Z | ok in 6.68s
+-- SELECT ServiceName, SeverityText, ScopeName, count() AS rows,
+--        -- Examples are stored without values that look personal: card fields, card-like digit runs, postal address
+--        -- fields, e-mail names and IPv4 addresses are replaced.
+--        replaceRegexpAll(replaceRegexpAll(replaceRegexpAll(replaceRegexpAll(replaceRegexpAll(replaceRegexpAll(
+--            substring(any(Body), 1, 400), '[\n\t]', ' '),
+--            '(?i)((?:creditCard[A-Za-z]*|lastFourDigits)"?\\s*[:=]\\s*"?)[0-9][0-9 -]*', '\\1<digits>'),
+--            '\\b(?:\\d{4}[- ]){3}\\d{1,7}\\b|\\b\\d{13,19}\\b', '<digits>'),
+--            '(?i)((?:street_?address|zip_?code|city|state)"?\\s*[:=]\\s*"?)[^",}]*', '\\1<not stored>'),
+--            '[A-Za-z0-9._%+-]+@', '<name>@'), '\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b', '<ip>') AS example_body
+-- FROM otel.otel_logs
+-- WHERE Timestamp >= '2025-09-23 00:13:00' AND Timestamp < '2025-09-23 00:14:00'
+-- GROUP BY ServiceName, SeverityText, ScopeName ORDER BY ServiceName, rows DESC
+-- FORMAT Vertical
+
+Row 1:
+──────
+ServiceName:  
+SeverityText: info
+ScopeName:    
+rows:         21251
+example_body: {"t":{"$date":"2025-09-23T00:13:00.008+00:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"<ip>:38268","uuid":"df2396f9-9302-4051-9290-981455db38f1","connectionId":114115,"connectionCount":22}}
+
+Row 2:
+──────
+ServiceName:  
+SeverityText: fatal
+ScopeName:    
+rows:         321
+example_body: [ALERT-TASK] {"level":"info","message":"Task [check-alerts] started at Tue Sep 23 2025 00:13:00 GMT+0000 (Coordinated Universal Time)"}
+
+Row 3:
+──────
+ServiceName:  
+SeverityText: error
+ScopeName:    
+rows:         190
+example_body:   name: 'TimeoutError'
+
+Row 4:
+──────
+ServiceName:  
+SeverityText: warn
+ScopeName:    
+rows:         28
+example_body: W0923 00:13:01.746182       1 warnings.go:70] v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+
+Row 5:
+──────
+ServiceName:  accounting
+SeverityText: info
+ScopeName:    
+rows:         21325
+example_body: info: Accounting.Consumer[174880625]
+
+Row 6:
+──────
+ServiceName:  accounting
+SeverityText: information
+ScopeName:    Accounting.Consumer
+rows:         10621
+example_body: Order details: {@OrderResult}.
+
+Row 7:
+──────
+ServiceName:  accounting
+SeverityText: error
+ScopeName:    
+rows:         170
+example_body:       Order details: { "orderId": "13879b6d-9812-11f0-b199-52902a05e7a6", "shippingTrackingId": "6dd1bb68-ece7-4e63-a262-eb0540537ea9", "shippingCost": { "currencyCode": "USD" }, "shippingAddress": { "streetAddress": "<not stored>", "city": "<not stored>", "state": "<not stored>", "country": "United States", "zipCode": "<not stored>" } }.
+
+Row 8:
+──────
+ServiceName:  accounting
+SeverityText: trace
+ScopeName:    
+rows:         25
+example_body:       Order details: { "orderId": "22284f10-9812-11f0-b199-52902a05e7a6", "shippingTrackingId": "0fe25b45-f6fa-4aed-820b-923323f6e8ef", "shippingCost": { "currencyCode": "USD", "units": "828" }, "shippingAddress": { "streetAddress": "<not stored>", "city": "<not stored>", "state": "<not stored>", "country": "United States", "zipCode": "<not stored>" }, "items": [ { "item": { "productId": "0PUK6V
+
+Row 9:
+───────
+ServiceName:  ad
+SeverityText: trace
+ScopeName:    
+rows:         9278
+example_body: 2025-09-23 00:13:00 - oteldemo.AdService - no baggage found in context trace_id=258780414cad5527e4ea8e889c7e65f0 span_id=5eb0bc9cd6cd8746 trace_flags=01
+
+Row 10:
+───────
+ServiceName:  ad
+SeverityText: info
+ScopeName:    oteldemo.AdService
+rows:         9098
+example_body: no baggage found in context
+
+Row 11:
+───────
+ServiceName:  ad
+SeverityText: warn
+ScopeName:    
+rows:         92
+example_body: [otel.javaagent 2025-09-23 00:13:00:759 +0000] [OkHttp http://my-hyperdx-hdx-oss-v2-otel-collector:4318/...] WARN io.opentelemetry.exporter.internal.http.HttpExporter - Failed to export metrics. Server responded with HTTP status code 503. Error message: data refused due to high memory usage
+
+Row 12:
+───────
+ServiceName:  cart
+SeverityText: info
+ScopeName:    
+rows:         9636949 -- 9.64 million
+example_body:       AddItemAsync called with userId=1045b7f6-9812-11f0-8582-da198e6e6242, productId=2ZYFJ3GM2N, quantity=5
+
+Row 13:
+───────
+ServiceName:  cart
+SeverityText: information
+ScopeName:    cart.cartstore.ValkeyCartStore
+rows:         4623448 -- 4.62 million
+example_body: GetCartAsync called with userId={userId}
+
+Row 14:
+───────
+ServiceName:  cart
+SeverityText: trace
+ScopeName:    
+rows:         78
+example_body:          --- End of inner exception stack trace ---
+
+Row 15:
+───────
+ServiceName:  cart
+SeverityText: information
+ScopeName:    Grpc.AspNetCore.Server.ServerCallHandler
+rows:         56
+example_body: Error reading message.
+
+Row 16:
+───────
+ServiceName:  cart
+SeverityText: error
+ScopeName:    
+rows:         39
+example_body:       Error reading message.
+
+Row 17:
+───────
+ServiceName:  checkout
+SeverityText: info
+ScopeName:    
+rows:         855853
+example_body: {"message":"[PlaceOrder] user_id=\"651f4bbe-99a4-11f0-b7de-8eeb13e0a085\" user_currency=\"USD\"","severity":"info","timestamp":"2025-09-25T00:13:00.001143928Z"}
+
+Row 18:
+───────
+ServiceName:  checkout
+SeverityText: warn
+ScopeName:    
+rows:         40155
+example_body: {"message":"failed to send order confirmation to \"<name>@example.net\": failed POST to email service: expected 200, got 500","severity":"warning","timestamp":"2025-09-25T00:13:00.005836661Z"}
+
+Row 19:
+───────
+ServiceName:  checkout
+SeverityText: error
+ScopeName:    
+rows:         709
+example_body: {"message":"order confirmation email sent to \"<name>@example.net\"","severity":"info","timestamp":"2025-09-25T00:13:00.802433453Z"}
+
+Row 20:
+───────
+ServiceName:  checkout
+SeverityText: trace
+ScopeName:    
+rows:         55
+example_body: 2025/09/20 00:13:39 traces export: context deadline exceeded: rpc error: code = Unavailable desc = data refused due to high memory usage
+
+Row 21:
+───────
+ServiceName:  currency
+SeverityText: info
+ScopeName:    currency
+rows:         540645
+example_body: Convert conversion successful
+
+Row 22:
+───────
+ServiceName:  currency
+SeverityText: error
+ScopeName:    
+rows:         10544
+example_body: [Error] File: /opentelemetry-cpp/exporters/otlp/src/otlp_grpc_log_record_exporter.cc:173 [OTLP LOG GRPC Exporter] Export() failed: data refused due to high memory usage
+
+Row 23:
+───────
+ServiceName:  email
+SeverityText: info
+ScopeName:    
+rows:         2324854 -- 2.32 million
+example_body:  /usr/local/bundle/gems/rack-2.2.8/lib/rack/common_logger.rb:38:in `call'
+
+Row 24:
+───────
+ServiceName:  email
+SeverityText: trace
+ScopeName:    
+rows:         446282
+example_body:  /usr/local/bundle/gems/opentelemetry-instrumentation-sinatra-0.23.5/lib/opentelemetry/instrumentation/sinatra/extensions/tracer_extension.rb:27:in `block in render'
+
+Row 25:
+───────
+ServiceName:  email
+SeverityText: error
+ScopeName:    
+rows:         81430
+example_body:  /usr/local/bundle/gems/rack-2.2.8/lib/rack/method_override.rb:24:in `call'
+
+Row 26:
+───────
+ServiceName:  fraud-detection
+SeverityText: trace
+ScopeName:    
+rows:         25024
+example_body: 2025-09-21 00:12:59 - fraud-detection - Consumed record with orderId: baac55e4-967f-11f0-9e0b-f2e1ee0b9b02, and updated total count to: 2539868 trace_id=a903571f7385870400243e6b1bcb34b7 span_id=42820a9e175d83aa trace_flags=01
+
+Row 27:
+───────
+ServiceName:  fraud-detection
+SeverityText: info
+ScopeName:    fraud-detection
+rows:         24960
+example_body: Consumed record with orderId: ba93d4e1-967f-11f0-9e0b-f2e1ee0b9b02, and updated total count to: 2539870
+
+Row 28:
+───────
+ServiceName:  fraud-detection
+SeverityText: warn
+ScopeName:    
+rows:         27
+example_body: [otel.javaagent 2025-09-20 00:13:13:043 +0000] [OkHttp http://my-hyperdx-hdx-oss-v2-otel-collector:4318/...] WARN io.opentelemetry.exporter.internal.http.HttpExporter - Failed to export logs. Server responded with HTTP status code 503. Error message: data refused due to high memory usage
+
+Row 29:
+───────
+ServiceName:  frontend
+SeverityText: info
+ScopeName:    
+rows:         5871350 -- 5.87 million
+example_body:     at <unknown> (.next/server/pages/api/checkout.js:1:2916)
+
+Row 30:
+───────
+ServiceName:  frontend
+SeverityText: error
+ScopeName:    
+rows:         2441745 -- 2.44 million
+example_body: {"error":{"code":13,"details":"failed to convert shipping cost to currency: failed to convert currency: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp <ip>:8080: connect: connection refused\"","metadata":{"content-type":["application/grpc"]}},"level":"error","message":"Failed to place order","span_id":"6e341c3bb5d2358c","trace_flag
+
+Row 31:
+───────
+ServiceName:  frontend
+SeverityText: error
+ScopeName:    node-logger
+rows:         1493915 -- 1.49 million
+example_body: Failed to place order
+
+Row 32:
+───────
+ServiceName:  frontend
+SeverityText: trace
+ScopeName:    
+rows:         561092
+example_body: {"currencyCode":"","level":"info","message":"Checkout","span_id":"45163169168cd4ca","trace_flags":"01","trace_id":"b88c6b67f4dc666c317170af41582c21"}
+
+Row 33:
+───────
+ServiceName:  frontend
+SeverityText: info
+ScopeName:    node-logger
+rows:         555004
+example_body: Checkout
+
+Row 34:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    
+rows:         17560
+example_body: [2025-09-20 00:13:00,076] INFO [LocalLog partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Deleting segment files LogSegment(baseOffset=533584, size=2160, lastModifiedTime=<digits>, largestRecordTimestamp=<digits>),LogSegment(baseOffset=533614, size=2160, lastModifiedTime=<digits>, largestRecordTimestamp=<digits>) (kafka.log.LocalLog$)
+
+Row 35:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    org.apache.kafka.storage.internals.log.LogSegment
+rows:         4596
+example_body: Deleted log /tmp/kafka-logs/__cluster_metadata-0/00000000000000533584.log.deleted.
+
+Row 36:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    kafka.log.UnifiedLog
+rows:         2330
+example_body: [UnifiedLog partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Incremented log start offset to 533763 due to snapshot generated
+
+Row 37:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    org.apache.kafka.storage.internals.log.SnapshotFile
+rows:         1532
+example_body: Deleted producer state snapshot /tmp/kafka-logs/__cluster_metadata-0/00000000000000533584.snapshot.deleted
+
+Row 38:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    org.apache.kafka.storage.internals.log.ProducerStateManager
+rows:         1499
+example_body: [ProducerStateManager partition=__cluster_metadata-0] Wrote producer snapshot at offset 879514 with 0 producer ids in 0 ms.
+
+Row 39:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    kafka.log.LocalLog
+rows:         1499
+example_body: [LocalLog partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Rolled new log segment at offset 879514 in 1 ms.
+
+Row 40:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    org.apache.kafka.snapshot.Snapshots
+rows:         1178
+example_body: Deleted snapshot files for snapshot OffsetAndEpoch(offset=533607, epoch=1).
+
+Row 41:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    kafka.log.LocalLog$
+rows:         1178
+example_body: [LocalLog partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Deleting segment files LogSegment(baseOffset=533584, size=2160, lastModifiedTime=<digits>, largestRecordTimestamp=<digits>),LogSegment(baseOffset=533614, size=2160, lastModifiedTime=<digits>, largestRecordTimestamp=<digits>)
+
+Row 42:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    org.apache.kafka.image.publisher.SnapshotEmitter
+rows:         1170
+example_body: [SnapshotEmitter id=1] Successfully wrote snapshot 00000000000000531562-0000000001
+
+Row 43:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    org.apache.kafka.image.publisher.SnapshotGenerator
+rows:         1169
+example_body: [SnapshotGenerator id=1] Creating new KRaft snapshot file snapshot 00000000000000534063-0000000001 because we have replayed at least 2800 bytes.
+
+Row 44:
+───────
+ServiceName:  kafka
+SeverityText: info
+ScopeName:    kafka.raft.KafkaMetadataLog
+rows:         1165
+example_body: [MetadataLog partition=__cluster_metadata-0, nodeId=1] Marking snapshot OffsetAndEpoch(offset=533724, epoch=1) for deletion
+
+Row 45:
+───────
+ServiceName:  kafka
+SeverityText: warn
+ScopeName:    
+rows:         74
+example_body: [otel.javaagent 2025-09-22 00:13:05:317 +0000] [OkHttp http://my-hyperdx-hdx-oss-v2-otel-collector:4318/...] WARN io.opentelemetry.exporter.internal.http.HttpExporter - Failed to export metrics. Server responded with HTTP status code 503. Error message: data refused due to high memory usage
+
+Row 46:
+───────
+ServiceName:  load-generator
+SeverityText: warn
+ScopeName:    opentelemetry.exporter.otlp.proto.grpc.exporter
+rows:         2
+example_body: Transient error StatusCode.UNAVAILABLE encountered while exporting metrics to my-hyperdx-hdx-oss-v2-otel-collector:4317, retrying in 1s.
+
+Row 47:
+───────
+ServiceName:  payment
+SeverityText: info
+ScopeName:    
+rows:         352510
+example_body: {"level":"info","message":"Charge request received.","request":{"amount":{"currencyCode":"USD","nanos":700000000,"units":{"high":0,"low":296,"unsigned":false}},"creditCard":{"creditCardCvv":<digits>,"creditCardExpirationMonth":<digits>,"creditCardExpirationYear":<digits>,"creditCardNumber":"<digits>"}},"span_id":"5d0f1ca4b5377153","trace_flags":"01","trace_id":"6218fbc18764dd7398e8338f2f5a1da6"}
+
+Row 48:
+───────
+ServiceName:  payment
+SeverityText: info
+ScopeName:    node-logger
+rows:         346922
+example_body: Charge request received.
+
+Row 49:
+───────
+ServiceName:  payment
+SeverityText: error
+ScopeName:    
+rows:         260560
+example_body: {"level":"error","span_id":"c660271ba84230a4","trace_flags":"01","trace_id":"cd45f38ae8478809ac9601f067728bbb"}
+
+Row 50:
+───────
+ServiceName:  payment
+SeverityText: error
+ScopeName:    node-logger
+rows:         227991
+example_body: Visa cache full: cannot add new item.
+
+Row 51:
+───────
+ServiceName:  payment
+SeverityText: trace
+ScopeName:    
+rows:         42797
+example_body: {"amount":{"currencyCode":"USD"},"cached":false,"cardType":"mastercard","lastFourDigits":"<digits>","level":"info","loyalty_level":"platinum","message":"Transaction complete.","span_id":"4c4aa698743573eb","trace_flags":"01","trace_id":"eca30081a0be15782bedf3aff2ad65b6","transactionId":"44564dd8-bf4c-4996-9ec5-abd04d0225cd"}
+
+Row 52:
+───────
+ServiceName:  product-catalog
+SeverityText: info
+ScopeName:    
+rows:         6148
+example_body: time="2025-09-20T00:13:00Z" level=info msg="Reloading Product Catalog..."
+
+Row 53:
+───────
+ServiceName:  product-catalog
+SeverityText: trace
+ScopeName:    
+rows:         100
+example_body: 2025/09/20 00:13:12 traces export: context deadline exceeded: rpc error: code = Unavailable desc = data refused due to high memory usage
+
+Row 54:
+───────
+ServiceName:  product-catalog
+SeverityText: error
+ScopeName:    
+rows:         18
+example_body: 2025/09/27 00:13:08 failed to upload metrics: context deadline exceeded: rpc error: code = Unavailable desc = data refused due to high memory usage
+
+Row 55:
+───────
+ServiceName:  quote
+SeverityText: info
+ScopeName:    
+rows:         442850
+example_body: [2025-09-20 00:13:00+00:00] "POST /getquote HTTP/1.1" 200 1
+
+Row 56:
+───────
+ServiceName:  quote
+SeverityText: info
+ScopeName:    slim-app
+rows:         424718
+example_body: Calculated quote
+
+Row 57:
+───────
+ServiceName:  quote
+SeverityText: error
+ScopeName:    
+rows:         820
+example_body: OpenTelemetry: [error] Export failure [exception] Export retry limit exceeded [previous]
+
+Row 58:
+───────
+ServiceName:  quote
+SeverityText: trace
+ScopeName:    
+rows:         572
+example_body: #1 /var/www/vendor/open-telemetry/sdk/Trace/SpanProcessor/BatchSpanProcessor.php(247): OpenTelemetry\Contrib\Otlp\SpanExporter->export(Array)
+
+Row 59:
+───────
+ServiceName:  recommendation
+SeverityText: info
+ScopeName:    main
+rows:         858335
+example_body: Receive ListRecommendations for product ids:['2ZYFJ3GM2N', '9SIQT8TOJO', 'LS4PSXUNUM', '6E92ZMYYFZ', '0PUK6V6EV0']
+
+Row 60:
+───────
+ServiceName:  recommendation
+SeverityText: trace
+ScopeName:    
+rows:         849763
+example_body: 2025-09-23 00:12:59,999 INFO [main] [recommendation_server.py:47] [trace_id=e87c3d4bda74cce740e996e594cba5f7 span_id=b06c0910404c244f resource.service.name=recommendation trace_sampled=True] - Receive ListRecommendations for product ids:['1YMWWN1N4O', 'OLJCESPC7Z', '66VCHSJNUP', 'HQTGWGPNH4', '6E92ZMYYFZ']
+
+Row 61:
+───────
+ServiceName:  recommendation
+SeverityText: warn
+ScopeName:    
+rows:         613
+example_body: 2025-09-23 00:13:00,785 WARNING [opentelemetry.exporter.otlp.proto.grpc.exporter] [exporter.py:328] [trace_id=0 span_id=0 resource.service.name=recommendation trace_sampled=False] - Transient error StatusCode.UNAVAILABLE encountered while exporting traces to my-hyperdx-hdx-oss-v2-otel-collector:4317, retrying in 1s.
+
+Row 62:
+───────
+ServiceName:  shipping
+SeverityText: info
+ScopeName:    
+rows:         936716
+example_body: 00:13:00 [INFO] Received quote: "0"
+
+Row 63:
+───────
+ServiceName:  shipping
+SeverityText: trace
+ScopeName:    
+rows:         151
+example_body: OpenTelemetry trace error occurred. Exporter otlp encountered the following error(s): the grpc server returns error (The service is currently unavailable): , detailed error message: data refused due to high memory usage
+
+Row 64:
+───────
+ServiceName:  valkey-cart
+SeverityText: info
+ScopeName:    
+rows:         767
+example_body: 1:M 24 Sep 2025 00:13:00.141 * 10000 changes in 60 seconds. Saving...

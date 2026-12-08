@@ -1,0 +1,12 @@
+-- 09_text_index_is_used_unstructured | BENCH | replica 4fh94bn | query_id sqlfile-00_scratch_acceptance-09_text_index_is_used_unstructured-209c6557 | run at 2026-12-04T14:23:48Z | ok in 0.18s
+-- EXPLAIN indexes = 1
+-- SELECT count() FROM scratch_stage1.logs_unstructured WHERE hasToken(Line, '00480495dbe6561dc1e5474c155811a6')
+-- SETTINGS use_skip_indexes_on_data_read = 0
+
+Output: count()
+
+Aggregating
+│  Keys:
+│  Aggregates: count()
+│  Skip merging: 0
+└──ReadFromTextIndexCount (Trivial count from text index (idx_line, token = \'00480495dbe6561dc1e5474c155811a6\'))

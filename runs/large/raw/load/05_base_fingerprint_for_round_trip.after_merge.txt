@@ -1,0 +1,14 @@
+-- 05_base_fingerprint_for_round_trip | BENCH | replica mxke3jv | query_id sqlfile-02_unstructured-05_base_fingerprint_for_round_trip-after_merge-4493a386 | run at 2026-12-04T17:02:28Z | ok in 61.90s
+-- SELECT
+--     count() AS rows,
+--     sum(cityHash64(Timestamp, ServiceName, SeverityText, TraceId, Body)) AS row_fingerprint_sum,
+--     sum(cityHash64(K8sNamespace, K8sNodeName, K8sPodName, CardType, GrpcStatusCode, AmountCents, Quantity,
+--                    ProductId, LoyaltyLevel)) AS other_fields_fingerprint_sum
+-- FROM bench.logs_base
+-- FORMAT Vertical
+
+Row 1:
+──────
+rows:                         999979001 -- 999.98 million
+row_fingerprint_sum:          1501959136985030123
+other_fields_fingerprint_sum: 3017837530971038992

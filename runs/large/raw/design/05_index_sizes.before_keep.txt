@@ -1,0 +1,39 @@
+-- 05_index_sizes | BENCH | replica 4fh94bn | query_id sqlfile-04_design_tests-05_index_sizes-before_keep-a7b0dc41 | run at 2026-12-04T17:10:51Z | ok in 0.01s
+-- SELECT name, type_full, expr, granularity, data_compressed_bytes, data_uncompressed_bytes, marks_bytes,
+--        formatReadableSize(data_compressed_bytes + marks_bytes) AS on_disk
+-- FROM system.data_skipping_indices WHERE database = 'bench' AND table = 'logs_structured'
+-- ORDER BY name
+-- FORMAT Vertical
+
+Row 1:
+──────
+name:                    idx_amount
+type_full:               minmax
+expr:                    AmountCents
+granularity:             1
+data_compressed_bytes:   9708
+data_uncompressed_bytes: 976544
+marks_bytes:             97593
+on_disk:                 104.79 KiB
+
+Row 2:
+──────
+name:                    idx_body
+type_full:               text(tokenizer = splitByNonAlpha, preprocessor = lower(Body))
+expr:                    Body
+granularity:             100000000 -- 100.00 million
+data_compressed_bytes:   8896556318 -- 8.90 billion
+data_uncompressed_bytes: 9033218469 -- 9.03 billion
+marks_bytes:             150
+on_disk:                 8.29 GiB
+
+Row 3:
+──────
+name:                    idx_status
+type_full:               minmax
+expr:                    GrpcStatusCode
+granularity:             1
+data_compressed_bytes:   4560
+data_uncompressed_bytes: 488272
+marks_bytes:             105505
+on_disk:                 107.49 KiB

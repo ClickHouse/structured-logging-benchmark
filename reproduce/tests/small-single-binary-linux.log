@@ -1,0 +1,92 @@
+== system: Ubuntu 24.04.5 LTS, aarch64, 18 cores, 31.3 GiB, Python 3.12.3
+== ping: Ok.
+== full run
+note: CLICKHOUSE_PASSWORD is not set; connecting without a password
+[01:10:35] dataset small; database bench_repro; server 26.12.1.1998; results in reproduce/results/small-linux-binary; times are UTC
+[01:10:36] create: create_logs_unstructured
+[01:10:36] create: create_logs_structured
+[01:10:54] load: logs_structured file 1/17 (703,437 rows) done, 18s elapsed
+[01:11:43] load: logs_structured file 2/17 (4,350,577 rows) done, 68s elapsed
+[01:12:14] load: logs_structured file 3/17 (4,376,717 rows) done, 98s elapsed
+[01:12:43] load: logs_structured file 4/17 (4,432,594 rows) done, 127s elapsed
+[01:13:12] load: logs_structured file 5/17 (4,434,553 rows) done, 157s elapsed
+[01:13:47] load: logs_structured file 6/17 (4,417,910 rows) done, 191s elapsed
+[01:14:26] load: logs_structured file 7/17 (4,277,411 rows) done, 230s elapsed
+[01:14:59] load: logs_structured file 8/17 (4,261,900 rows) done, 264s elapsed
+[01:15:20] load: logs_structured file 9/17 (3,831,100 rows) done, 285s elapsed
+[01:15:44] load: logs_structured file 10/17 (4,160,981 rows) done, 308s elapsed
+[01:16:09] load: logs_structured file 11/17 (4,227,510 rows) done, 333s elapsed
+[01:16:34] load: logs_structured file 12/17 (4,267,593 rows) done, 358s elapsed
+[01:16:56] load: logs_structured file 13/17 (4,220,132 rows) done, 380s elapsed
+[01:17:25] load: logs_structured file 14/17 (4,245,623 rows) done, 409s elapsed
+[01:17:54] load: logs_structured file 15/17 (4,199,963 rows) done, 439s elapsed
+[01:18:16] load: logs_structured file 16/17 (4,140,328 rows) done, 460s elapsed
+[01:18:36] load: logs_structured file 17/17 (3,501,275 rows) done, 480s elapsed
+[01:19:36] load: logs_structured: 11 parts, 0 merges running, merging for 60s
+[01:20:26] load: logs_structured holds 68,049,604 rows in one part (merged after a further 110s)
+[01:20:30] load: logs_unstructured file 1/17 (703,437 rows) done, 5s elapsed
+[01:20:47] load: logs_unstructured file 2/17 (4,350,577 rows) done, 22s elapsed
+[01:21:05] load: logs_unstructured file 3/17 (4,376,717 rows) done, 39s elapsed
+[01:21:30] load: logs_unstructured file 4/17 (4,432,594 rows) done, 64s elapsed
+[01:21:52] load: logs_unstructured file 5/17 (4,434,553 rows) done, 86s elapsed
+[01:22:14] load: logs_unstructured file 6/17 (4,417,910 rows) done, 109s elapsed
+[01:22:30] load: logs_unstructured file 7/17 (4,277,411 rows) done, 124s elapsed
+[01:22:45] load: logs_unstructured file 8/17 (4,261,900 rows) done, 139s elapsed
+[01:23:02] load: logs_unstructured file 9/17 (3,831,100 rows) done, 157s elapsed
+[01:23:25] load: logs_unstructured file 10/17 (4,160,981 rows) done, 180s elapsed
+[01:23:48] load: logs_unstructured file 11/17 (4,227,510 rows) done, 202s elapsed
+[01:24:03] load: logs_unstructured file 12/17 (4,267,593 rows) done, 217s elapsed
+[01:24:18] load: logs_unstructured file 13/17 (4,220,132 rows) done, 232s elapsed
+[01:24:33] load: logs_unstructured file 14/17 (4,245,623 rows) done, 247s elapsed
+[01:24:49] load: logs_unstructured file 15/17 (4,199,963 rows) done, 264s elapsed
+[01:25:06] load: logs_unstructured file 16/17 (4,140,328 rows) done, 280s elapsed
+[01:25:21] load: logs_unstructured file 17/17 (3,501,275 rows) done, 295s elapsed
+[01:25:21] load: logs_unstructured: 16 parts, 1 merges running (furthest at 45%), merging for 0s
+[01:26:51] load: logs_unstructured holds 68,049,604 rows in one part (merged after a further 90s)
+[01:27:08] verify: structured_fingerprint: OK {"rows": 68049604, "row_fingerprint_sum": 2253142784097013366, "other_fields_fingerprint_sum": 5274597358233123081}
+[01:27:08] verify: unstructured_round_trip: OK {"rows": 68049604, "unparsed_lines": 0, "row_fingerprint_sum": 2253142784097013366, "other_fields_fingerprint_sum": 5274597358233123081}
+[01:27:09] validate: q01 EQUIVALENT rows=3572, equal to the published result
+[01:27:10] validate: q02 EQUIVALENT rows=1369, equal to the published result
+[01:27:10] validate: q03 EQUIVALENT rows=19, equal to the published result
+[01:27:10] validate: q04 EQUIVALENT rows=9, equal to the published result
+[01:27:11] validate: q05 EQUIVALENT rows=48, equal to the published result
+[01:27:11] validate: q06 EQUIVALENT rows=100, equal to the published result
+[01:27:12] validate: q07 EQUIVALENT rows=864, equal to the published result
+[01:27:12] validate: q08 EQUIVALENT rows=120, equal to the published result
+[01:27:13] validate: q09 EQUIVALENT rows=15, equal to the published result
+[01:27:13] validate: q10 EQUIVALENT rows=14, equal to the published result
+[01:27:13] validate: all 10 results are equal to the published ones
+[01:27:13] bench: row counts verified (68,049,604 in both tables, each in one part)
+[01:27:15] bench: q01 structured    first 90 ms, fastest later 85 ms (cache statements accepted: 13/13)
+[01:27:21] bench: q01 unstructured  first 964 ms, fastest later 957 ms (cache statements accepted: 13/13)
+[01:27:24] bench: q02 unstructured  first 480 ms, fastest later 456 ms (cache statements accepted: 13/13)
+[01:27:25] bench: q02 structured    first 47 ms, fastest later 39 ms (cache statements accepted: 13/13)
+[01:27:27] bench: q03 structured    first 53 ms, fastest later 39 ms (cache statements accepted: 13/13)
+[01:27:30] bench: q03 unstructured  first 533 ms, fastest later 490 ms (cache statements accepted: 13/13)
+[01:27:32] bench: q04 unstructured  first 108 ms, fastest later 94 ms (cache statements accepted: 13/13)
+[01:27:33] bench: q04 structured    first 19 ms, fastest later 6 ms (cache statements accepted: 13/13)
+[01:27:34] bench: q05 structured    first 87 ms, fastest later 8 ms (cache statements accepted: 13/13)
+[01:27:36] bench: q05 unstructured  first 853 ms, fastest later 77 ms (cache statements accepted: 13/13)
+[01:27:37] bench: q06 unstructured  first 21 ms, fastest later 4 ms (cache statements accepted: 13/13)
+[01:27:38] bench: q06 structured    first 13 ms, fastest later 2 ms (cache statements accepted: 13/13)
+[01:27:40] bench: q07 structured    first 26 ms, fastest later 16 ms (cache statements accepted: 13/13)
+[01:27:43] bench: q07 unstructured  first 522 ms, fastest later 490 ms (cache statements accepted: 13/13)
+[01:27:44] bench: q08 unstructured  first 60 ms, fastest later 39 ms (cache statements accepted: 13/13)
+[01:27:45] bench: q08 structured    first 18 ms, fastest later 5 ms (cache statements accepted: 13/13)
+[01:27:47] bench: q09 structured    first 68 ms, fastest later 42 ms (cache statements accepted: 13/13)
+[01:27:53] bench: q09 unstructured  first 1121 ms, fastest later 1087 ms (cache statements accepted: 13/13)
+[01:27:55] bench: q10 unstructured  first 10 ms, fastest later 3 ms (cache statements accepted: 13/13)
+[01:27:56] bench: q10 structured    first 87 ms, fastest later 7 ms (cache statements accepted: 13/13)
+[01:27:56] storage: logs_structured: columns 2,168 MiB, on disk 3,490 MiB
+[01:27:56] storage: logs_unstructured: columns 2,781 MiB, on disk 5,479 MiB
+[01:27:57] result: hot (fastest of runs 2 to 5): the structured table is 8.17x faster, geometric mean over 10 queries, range 0.43x to 30.62x. Published run: 7.43x
+[01:27:57] result: cold (first run after the caches were emptied): the structured table is 5.13x faster, geometric mean over 10 queries, range 0.11x to 20.08x. Published run: 3.82x
+[01:27:57] result: the published cold figure is the first run after a restart of the service; yours is not (see reproduce/README.md)
+[01:27:57] report: open /work/structured-logging-benchmark/reproduce/results/small-linux-binary/index.html
+== peak size of the server folder: disk 01:26:16 31746448
+note: CLICKHOUSE_PASSWORD is not set; connecting without a password
+[01:27:57] dataset small; database bench_repro; server 26.12.1.1998; times are UTC
+[01:27:57] drop: table bench_repro.logs_structured dropped
+[01:27:57] drop: table bench_repro.logs_unstructured dropped
+[01:27:57] drop: database bench_repro dropped
+== done

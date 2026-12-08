@@ -1,0 +1,4 @@
+equal   rows: 999979001
+equal   row_fingerprint_sum: 1501959136985030123
+equal   other_fields_fingerprint_sum: 3017837530971038992
+3 shared fields, 0 differ

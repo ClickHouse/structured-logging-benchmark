@@ -1,0 +1,182 @@
+{
+ "intro": "The unstructured table stores a timestamp column and one string per record. The string holds twelve values separated by single spaces, always in the same order, followed by the message. No field names are written: a query finds a field by its position. The structured table stores the same values as one typed column each.",
+ "fields": [
+  {
+   "position": 1,
+   "column": "SeverityText",
+   "type": "LowCardinality(String)",
+   "meaning": "severity",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 2,
+   "column": "ServiceName",
+   "type": "LowCardinality(String)",
+   "meaning": "service name",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 3,
+   "column": "K8sNamespace",
+   "type": "LowCardinality(String)",
+   "meaning": "Kubernetes namespace",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 4,
+   "column": "K8sNodeName",
+   "type": "LowCardinality(String)",
+   "meaning": "Kubernetes node",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 5,
+   "column": "K8sPodName",
+   "type": "LowCardinality(String)",
+   "meaning": "Kubernetes pod",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 6,
+   "column": "TraceId",
+   "type": "String",
+   "meaning": "trace id",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 7,
+   "column": "CardType",
+   "type": "LowCardinality(String)",
+   "meaning": "card type of a payment",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 8,
+   "column": "GrpcStatusCode",
+   "type": "UInt16",
+   "meaning": "gRPC status code of a failed call",
+   "encoding": "number in decimal; <code>-</code> when 0"
+  },
+  {
+   "position": 9,
+   "column": "AmountCents",
+   "type": "UInt32",
+   "meaning": "amount of a payment in cents",
+   "encoding": "number in decimal; <code>-</code> when 0"
+  },
+  {
+   "position": 10,
+   "column": "Quantity",
+   "type": "UInt64",
+   "meaning": "quantity added to a cart",
+   "encoding": "number in decimal; <code>-</code> when 0"
+  },
+  {
+   "position": 11,
+   "column": "ProductId",
+   "type": "LowCardinality(String)",
+   "meaning": "product id",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 12,
+   "column": "LoyaltyLevel",
+   "type": "LowCardinality(String)",
+   "meaning": "loyalty level of the customer",
+   "encoding": "double-quoted, <code>\\\"</code> and <code>\\\\</code> escaped; <code>-</code> when empty"
+  },
+  {
+   "position": 13,
+   "column": "Body",
+   "type": "String",
+   "meaning": "the log message",
+   "encoding": "the rest of the line, verbatim (may contain spaces, quotes and newlines)"
+  }
+ ],
+ "rows": [
+  {
+   "caption": "a payment: card type, amount and loyalty level are present",
+   "timestamp": "2025-09-23 00:13:30.000000000",
+   "line": "info payment otel-demo gke-clickstack-demo-6-default-pool-c6eea67f-j6nm payment-86748d5c74-llx8w c65b9cf77f1ada05418fb1d5c9cdda0d mastercard - 45541 - - \"bronze\" Transaction complete.",
+   "structured": {
+    "Timestamp": "2025-09-23 00:13:30.000000000",
+    "ServiceName": "payment",
+    "SeverityText": "info",
+    "TraceId": "c65b9cf77f1ada05418fb1d5c9cdda0d",
+    "K8sNamespace": "otel-demo",
+    "K8sNodeName": "gke-clickstack-demo-6-default-pool-c6eea67f-j6nm",
+    "K8sPodName": "payment-86748d5c74-llx8w",
+    "ProductId": "",
+    "LoyaltyLevel": "bronze",
+    "CardType": "mastercard",
+    "GrpcStatusCode": "0",
+    "AmountCents": "45541",
+    "Quantity": "0",
+    "Body": "Transaction complete."
+   }
+  },
+  {
+   "caption": "an item added to a cart: product and quantity are present",
+   "timestamp": "2025-09-23 00:13:30.000086000",
+   "line": "information cart otel-demo gke-clickstack-demo-6-default-pool-c6eea67f-j6nm cart-55c98466b-2cj7d 163479f6bce94977ba7fb78cda3cdbac - - - 1 OLJCESPC7Z - AddItemAsync called with userId={userId}, productId={productId}, quantity={quantity}",
+   "structured": {
+    "Timestamp": "2025-09-23 00:13:30.000086000",
+    "ServiceName": "cart",
+    "SeverityText": "information",
+    "TraceId": "163479f6bce94977ba7fb78cda3cdbac",
+    "K8sNamespace": "otel-demo",
+    "K8sNodeName": "gke-clickstack-demo-6-default-pool-c6eea67f-j6nm",
+    "K8sPodName": "cart-55c98466b-2cj7d",
+    "ProductId": "OLJCESPC7Z",
+    "LoyaltyLevel": "",
+    "CardType": "",
+    "GrpcStatusCode": "0",
+    "AmountCents": "0",
+    "Quantity": "1",
+    "Body": "AddItemAsync called with userId={userId}, productId={productId}, quantity={quantity}"
+   }
+  },
+  {
+   "caption": "a failed call of the frontend with its gRPC status code",
+   "timestamp": "2025-09-23 00:13:30.000000000",
+   "line": "error frontend - - - 5e66312f4a930d07de98992f21af4603 - 13 - - - -  \u2a2f {\"code\":13,\"details\":\"failed to charge card: could not charge the card: rpc error: code = Unknown desc = Visa cache full: cannot add new item.\",\"metadata\":{\"content-type\":[\"application/grpc\"]}}",
+   "structured": {
+    "Timestamp": "2025-09-23 00:13:30.000000000",
+    "ServiceName": "frontend",
+    "SeverityText": "error",
+    "TraceId": "5e66312f4a930d07de98992f21af4603",
+    "K8sNamespace": "",
+    "K8sNodeName": "",
+    "K8sPodName": "",
+    "ProductId": "",
+    "LoyaltyLevel": "",
+    "CardType": "",
+    "GrpcStatusCode": "13",
+    "AmountCents": "0",
+    "Quantity": "0",
+    "Body": " \u2a2f {\"code\":13,\"details\":\"failed to charge card: could not charge the card: rpc error: code = Unknown desc = Visa cache full: cannot add new item.\",\"metadata\":{\"content-type\":[\"application/grpc\"]}}"
+   }
+  },
+  {
+   "caption": "a record without a trace id: absent values are written as -",
+   "timestamp": "2025-09-23 00:13:30.000000219",
+   "line": "info cart otel-demo gke-clickstack-demo-4-default-pool-1c6e82cc-z2d2 cart-5d76489c75-pdx96 - - - - - - - info: cart.cartstore.ValkeyCartStore[0]",
+   "structured": {
+    "Timestamp": "2025-09-23 00:13:30.000000219",
+    "ServiceName": "cart",
+    "SeverityText": "info",
+    "TraceId": "",
+    "K8sNamespace": "otel-demo",
+    "K8sNodeName": "gke-clickstack-demo-4-default-pool-1c6e82cc-z2d2",
+    "K8sPodName": "cart-5d76489c75-pdx96",
+    "ProductId": "",
+    "LoyaltyLevel": "",
+    "CardType": "",
+    "GrpcStatusCode": "0",
+    "AmountCents": "0",
+    "Quantity": "0",
+    "Body": "info: cart.cartstore.ValkeyCartStore[0]"
+   }
+  }
+ ]
+}

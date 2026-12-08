@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/structured_benchmark/scripts/ingest_test.py", line 815, in <module>
+    main()
+  File "/home/ubuntu/structured_benchmark/scripts/ingest_test.py", line 811, in main
+    {"run": cmd_run, "summary": cmd_summary, "definitions": cmd_definitions}[args.cmd](args)
+  File "/home/ubuntu/structured_benchmark/scripts/ingest_test.py", line 658, in cmd_run
+    run_case(client, replica, case, rep, args.input)
+  File "/home/ubuntu/structured_benchmark/scripts/ingest_test.py", line 412, in run_case
+    check_pipeline(target, "the read-alone statement", pipes["read_only"])
+  File "/home/ubuntu/structured_benchmark/scripts/ingest_test.py", line 350, in check_pipeline
+    raise RuntimeError(f"{target}, {what}: the server builds another pipeline than the measurement states: " + "; ".join(problems))
+RuntimeError: bench_ingest.unstructured_r1, the read-alone statement: the server builds another pipeline than the measurement states: 8 streams read the files, expected 4
+INGEST-EXIT 1_main_r1 1

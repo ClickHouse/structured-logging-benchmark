@@ -1,0 +1,22 @@
+[17:34:35] row counts verified before query testing: {'structured': 999979001, 'unstructured': 999979001} (expected 999979001)
+[17:34:35] replicas: 4fh94bn=26.8.1.969, mxke3jv=26.8.1.969, uj212n6=26.8.1.969; measured: ['4fh94bn', 'mxke3jv']
+[17:34:36] read path: distributed_cache; run 1 of a group is sent with {'force_read_through_distributed_cache': 0}
+[17:34:36] q05 structured @ 32 GiB
+[17:38:52]     restarted: stop 158.4s, start 77.3s, ready +20.9s; 4fh94bn=26.8.1.969 up 37s, mxke3jv=26.8.1.969 up 37s, uj212n6=26.8.1.969 up 37s
+[17:38:53]     caches cleared on 4fh94bn, mxke3jv: page cache held 120 MiB before
+[17:39:06]     run 1 on 4fh94bn: ok client=10.4608s
+[17:39:11]     run 2 on 4fh94bn: ok client=4.9567s
+[17:39:14]     run 3 on 4fh94bn: ok client=2.8913s
+[17:39:17]     run 4 on 4fh94bn: ok client=2.898s
+[17:39:20]     run 5 on 4fh94bn: ok client=2.8747s
+[17:39:27]     run 6 on mxke3jv (first on that replica): ok client=6.9373s
+[17:39:28] q05 unstructured @ 32 GiB
+[17:43:08]     restarted: stop 158.2s, start 41.0s, ready +20.8s; 4fh94bn=26.8.1.969 up 35s, mxke3jv=26.8.1.969 up 35s, uj212n6=26.8.1.969 up 35s
+[17:43:08]     caches cleared on 4fh94bn, mxke3jv: page cache held 163 MiB before
+[17:45:29]     run 1 on 4fh94bn: ok client=137.7115s
+[17:47:17]     run 2 on 4fh94bn: ok client=108.1722s
+[17:48:12]     run 3 on 4fh94bn: ok client=55.1045s
+[17:49:08]     run 4 on 4fh94bn: ok client=55.375s
+[17:50:03]     run 5 on 4fh94bn: ok client=55.0775s
+[17:51:51]     run 6 on mxke3jv (first on that replica): ok client=108.4212s
+[17:51:53] done

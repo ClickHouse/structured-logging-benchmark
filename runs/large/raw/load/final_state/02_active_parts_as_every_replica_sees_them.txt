@@ -1,0 +1,142 @@
+-- 02_active_parts_as_every_replica_sees_them | BENCH | replica 4fh94bn | query_id sqlfile-05_final_state-02_active_parts_as_every_replica_sees_them-872a90d5 | run at 2026-12-04T17:18:37Z | ok in 0.07s
+-- -- Storage is shared: every replica has to list the same parts. A replica is named by its short pod id.
+-- SELECT splitByChar('-', hostName())[-2] AS replica, database, table, count() AS active_parts, sum(rows) AS rows,
+--        sum(bytes_on_disk) AS bytes_on_disk, max(level) AS highest_merge_level,
+--        if(count() = 1, any(name), '') AS the_one_part
+-- FROM clusterAllReplicas('default', system.parts)
+-- WHERE active AND database NOT IN ('system', 'INFORMATION_SCHEMA', 'information_schema')
+-- GROUP BY replica, database, table
+-- ORDER BY database, table, replica
+-- FORMAT Vertical
+
+Row 1:
+──────
+replica:             4fh94bn
+database:            bench
+table:               logs_base
+active_parts:        1
+rows:                999979001 -- 999.98 million
+bytes_on_disk:       25658741487 -- 25.66 billion
+highest_merge_level: 4
+the_one_part:        all_0_955_4
+
+Row 2:
+──────
+replica:             mxke3jv
+database:            bench
+table:               logs_base
+active_parts:        1
+rows:                999979001 -- 999.98 million
+bytes_on_disk:       25658741487 -- 25.66 billion
+highest_merge_level: 4
+the_one_part:        all_0_955_4
+
+Row 3:
+──────
+replica:             uj212n6
+database:            bench
+table:               logs_base
+active_parts:        1
+rows:                999979001 -- 999.98 million
+bytes_on_disk:       25658741487 -- 25.66 billion
+highest_merge_level: 4
+the_one_part:        all_0_955_4
+
+Row 4:
+──────
+replica:             4fh94bn
+database:            bench
+table:               logs_structured
+active_parts:        1
+rows:                999979001 -- 999.98 million
+bytes_on_disk:       27138192463 -- 27.14 billion
+highest_merge_level: 4
+the_one_part:        all_0_956_4_960
+
+Row 5:
+──────
+replica:             mxke3jv
+database:            bench
+table:               logs_structured
+active_parts:        1
+rows:                999979001 -- 999.98 million
+bytes_on_disk:       27138192463 -- 27.14 billion
+highest_merge_level: 4
+the_one_part:        all_0_956_4_960
+
+Row 6:
+──────
+replica:             uj212n6
+database:            bench
+table:               logs_structured
+active_parts:        1
+rows:                999979001 -- 999.98 million
+bytes_on_disk:       27138192463 -- 27.14 billion
+highest_merge_level: 4
+the_one_part:        all_0_956_4_960
+
+Row 7:
+──────
+replica:             4fh94bn
+database:            bench
+table:               logs_unstructured
+active_parts:        1
+rows:                999979001 -- 999.98 million
+bytes_on_disk:       63498539872 -- 63.50 billion
+highest_merge_level: 4
+the_one_part:        all_0_956_4
+
+Row 8:
+──────
+replica:             mxke3jv
+database:            bench
+table:               logs_unstructured
+active_parts:        1
+rows:                999979001 -- 999.98 million
+bytes_on_disk:       63498539872 -- 63.50 billion
+highest_merge_level: 4
+the_one_part:        all_0_956_4
+
+Row 9:
+───────
+replica:             uj212n6
+database:            bench
+table:               logs_unstructured
+active_parts:        1
+rows:                999979001 -- 999.98 million
+bytes_on_disk:       63498539872 -- 63.50 billion
+highest_merge_level: 4
+the_one_part:        all_0_956_4
+
+Row 10:
+───────
+replica:             4fh94bn
+database:            otel
+table:               otel_logs
+active_parts:        1
+rows:                1020462846 -- 1.02 billion
+bytes_on_disk:       42310798905 -- 42.31 billion
+highest_merge_level: 5
+the_one_part:        all_0_2629_5
+
+Row 11:
+───────
+replica:             mxke3jv
+database:            otel
+table:               otel_logs
+active_parts:        1
+rows:                1020462846 -- 1.02 billion
+bytes_on_disk:       42310798905 -- 42.31 billion
+highest_merge_level: 5
+the_one_part:        all_0_2629_5
+
+Row 12:
+───────
+replica:             uj212n6
+database:            otel
+table:               otel_logs
+active_parts:        1
+rows:                1020462846 -- 1.02 billion
+bytes_on_disk:       42310798905 -- 42.31 billion
+highest_merge_level: 5
+the_one_part:        all_0_2629_5

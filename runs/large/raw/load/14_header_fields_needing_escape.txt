@@ -1,0 +1,29 @@
+-- 14_header_fields_needing_escape | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-14_header_fields_needing_escape-d0ca513a | run at 2026-12-04T15:25:10Z | ok in 42.20s
+-- -- The positional log line stores these fields as bare space-delimited tokens. Count the rows where a token would
+-- -- need escaping (whitespace, backslash, or a literal '-'), and the bodies that contain a line break. Expected:
+-- -- all zeros.
+-- SELECT countIf(match(ServiceName, '[\\s\\\\]') OR ServiceName = '-')   AS service,
+--        countIf(match(SeverityText, '[\\s\\\\]') OR SeverityText = '-') AS severity,
+--        countIf(match(TraceId, '[\\s\\\\]') OR TraceId = '-')           AS trace_id,
+--        countIf(match(K8sNamespace, '[\\s\\\\]') OR K8sNamespace = '-') AS namespace,
+--        countIf(match(K8sNodeName, '[\\s\\\\]') OR K8sNodeName = '-')   AS node,
+--        countIf(match(K8sPodName, '[\\s\\\\]') OR K8sPodName = '-')     AS pod,
+--        countIf(match(CardType, '[\\s\\\\]') OR CardType = '-')         AS card_type,
+--        countIf(match(ProductId, '[\\s\\\\]') OR ProductId = '-')       AS product_id,
+--        countIf(match(LoyaltyLevel, '["\\\\\\n\\r\\t]'))                AS loyalty_level_needing_quote_escape,
+--        countIf(position(Body, '\n') > 0)                               AS bodies_with_a_line_break
+-- FROM bench.logs_base
+-- FORMAT Vertical
+
+Row 1:
+──────
+service:                            0
+severity:                           0
+trace_id:                           0
+namespace:                          0
+node:                               0
+pod:                                0
+card_type:                          0
+product_id:                         0
+loyalty_level_needing_quote_escape: 0
+bodies_with_a_line_break:           0

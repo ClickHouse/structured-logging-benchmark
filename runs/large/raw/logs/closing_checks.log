@@ -1,0 +1,57 @@
+closing checks, started 2026-12-05T00:53:47Z
+== counts of both tables
+{
+  "method": "count",
+  "expected": 999979001,
+  "found": {
+    "structured": 999979001,
+    "unstructured": 999979001
+  }
+}
+== final configuration snapshot (raw/config/final_32g.json), summary
+{
+  "replicas": 3,
+  "per_replica": [
+    {
+      "replica": "mxke3jv",
+      "memory_gib": 32.0,
+      "vcpu": 8.0,
+      "max_threads": 8,
+      "clickhouse_version": "26.8.1.969",
+      "uptime_s": 876
+    },
+    {
+      "replica": "ypz2jiv",
+      "memory_gib": 32.0,
+      "vcpu": 8.0,
+      "max_threads": 8,
+      "clickhouse_version": "26.8.1.969",
+      "uptime_s": 877
+    },
+    {
+      "replica": "zwl21lh",
+      "memory_gib": 32.0,
+      "vcpu": 8.0,
+      "max_threads": 8,
+      "clickhouse_version": "26.8.1.969",
+      "uptime_s": 877
+    }
+  ],
+  "memory_gib_whole_service": 96.0,
+  "vcpu_whole_service": 24.0,
+  "versions": [
+    "26.8.1.969"
+  ]
+}
+== default compression codec of the measured parts (raw/config/final_parts_default_codec.txt)
+-- 2026-12-05T00:53:48Z; written by runs/large/harness_test.py
+
+-- replica mxke3jv, server 26.8.1.969, uptime 877 s
+SELECT database, table, name, default_compression_codec, rows FROM system.parts WHERE database = 'bench' AND active ORDER BY table
+
+database	table	name	default_compression_codec	rows
+bench	logs_base	all_0_955_4	ZSTD(1)	999979001
+bench	logs_structured	all_0_956_4_960	ZSTD(1)	999979001
+bench	logs_unstructured	all_0_956_4	ZSTD(1)	999979001
+
+ended 2026-12-05T00:53:48Z

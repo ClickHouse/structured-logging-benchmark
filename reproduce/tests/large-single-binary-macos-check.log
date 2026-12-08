@@ -1,0 +1,27 @@
+note: CLICKHOUSE_PASSWORD is not set; connecting with an empty password
+[23:34:23] dataset large; server 26.6.1.141; results in reproduce/results/large-oss-macos-check
+[23:34:23] --files 2: part of the dataset. This checks the setup; it is not the benchmark.
+[23:34:23] create: create_logs_unstructured
+[23:34:23] create: create_logs_structured
+[23:35:37] load: logs_structured file 1/2 (34,393,916 rows) done, 74s elapsed
+[23:36:39] load: logs_structured file 2/2 (35,806,680 rows) done, 136s elapsed
+[23:36:39] load: logs_structured: 16 parts, 2 merges running (furthest at 10%)
+[23:37:52] load: logs_structured holds 70,200,596 rows in one part (merged after a further 73s)
+[23:38:55] load: logs_unstructured file 1/2 (34,393,916 rows) done, 63s elapsed
+[23:39:59] load: logs_unstructured file 2/2 (35,806,680 rows) done, 127s elapsed
+[23:39:59] load: logs_unstructured: 16 parts, 1 merges running (furthest at 39%)
+[23:41:25] load: logs_unstructured holds 70,200,596 rows in one part (merged after a further 86s)
+[23:41:40] verify: structured_fingerprint: OK 70,200,596 rows
+[23:41:40] verify: unstructured_round_trip: OK 70,200,596 rows
+[23:41:40] verify: both tables hold the same records: OK {"rows": 70200596, "row_fingerprint_sum": 1216474831345038015, "other_fields_fingerprint_sum": 17264292524708415578}
+[23:41:42] validate: q01 EQUIVALENT rows=229
+[23:41:43] validate: q02 EQUIVALENT rows=207
+[23:41:45] validate: q03 EQUIVALENT rows=17
+[23:41:46] validate: q04 EQUIVALENT rows=20
+[23:41:48] validate: q05 EQUIVALENT rows=40
+[23:41:48] validate: q06 EQUIVALENT rows=100
+[23:41:49] validate: q07 EQUIVALENT rows=81
+[23:41:50] validate: q08 EQUIVALENT rows=106
+[23:41:51] validate: q09 EQUIVALENT rows=10
+[23:41:51] validate: q10 EQUIVALENT rows=0
+[23:41:51] the setup works with this server. Drop the database before the full run: the tables hold part of the dataset.

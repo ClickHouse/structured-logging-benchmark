@@ -1,0 +1,123 @@
+CPU seconds of the same work on different replicas (runs.jsonl; OSCPUVirtualTimeMicroseconds of the run).
+Run 2 and run 6 of a group are the same statement on two replicas, on the default read path. Compared are the
+groups whose two runs read the same rows (within 0.1 percent) and used at least one CPU second each. Run 6
+also loads the mark files and the primary index, which run 2 has in memory.
+
+tag	size	query	table	run 2 on	CPU s	run 6 on	CPU s	rows read (run 2)	run 2 / run 6
+trial	32	q05	unstructured	4fh94bn	316.1	mxke3jv	334.5	957,923,328	0.945
+baseline	32	q01	structured	4fh94bn	39.2	mxke3jv	45.0	958,330,873	0.871
+baseline	32	q01	unstructured	4fh94bn	255.5	mxke3jv	281.9	957,923,328	0.907
+baseline	32	q02	unstructured	mxke3jv	125.3	4fh94bn	115.5	497,950,720	1.085
+baseline	32	q02	structured	mxke3jv	23.4	4fh94bn	20.2	498,423,801	1.159
+baseline	32	q03	structured	4fh94bn	12.8	mxke3jv	15.3	498,423,801	0.839
+baseline	32	q03	unstructured	4fh94bn	133.3	mxke3jv	145.8	497,950,720	0.914
+baseline	32	q04	unstructured	mxke3jv	36.3	4fh94bn	34.9	104,841,216	1.041
+baseline	32	q05	unstructured	4fh94bn	315.1	mxke3jv	341.3	957,923,328	0.923
+baseline	32	q07	structured	4fh94bn	2.2	mxke3jv	2.7	53,428,224	0.811
+baseline	32	q07	unstructured	4fh94bn	167.4	mxke3jv	173.2	497,950,720	0.966
+baseline	32	q09	unstructured	4fh94bn	385.0	mxke3jv	401.5	957,923,328	0.959
+sweep	24	q01	structured	4fh94bn	39.0	mxke3jv	45.0	958,330,873	0.867
+sweep	24	q02	structured	mxke3jv	23.4	4fh94bn	20.2	498,423,801	1.154
+sweep	24	q03	structured	4fh94bn	12.9	mxke3jv	15.1	498,423,801	0.855
+sweep	24	q07	structured	4fh94bn	2.2	mxke3jv	2.7	53,428,224	0.816
+sweep	16	q01	structured	4fh94bn	39.6	mxke3jv	44.9	958,322,681	0.882
+sweep	16	q02	structured	mxke3jv	23.1	4fh94bn	20.0	498,423,801	1.154
+sweep	16	q03	structured	4fh94bn	12.6	mxke3jv	15.1	498,423,801	0.836
+sweep	16	q07	structured	4fh94bn	2.2	mxke3jv	2.6	53,428,224	0.834
+sweep	12	q01	structured	mxke3jv	44.8	qba61e6	38.8	958,330,873	1.154
+sweep	12	q02	structured	qba61e6	20.1	mxke3jv	23.3	498,423,801	0.862
+sweep	12	q03	structured	mxke3jv	14.9	qba61e6	13.0	498,423,801	1.146
+sweep	12	q07	structured	mxke3jv	2.5	qba61e6	2.3	53,428,224	1.091
+sweep	8	q01	structured	mxke3jv	44.4	qba61e6	39.3	958,330,873	1.131
+sweep	8	q02	structured	qba61e6	20.1	mxke3jv	23.3	498,423,801	0.862
+sweep	8	q03	structured	mxke3jv	15.1	qba61e6	13.1	498,423,801	1.155
+sweep	8	q04	structured	qba61e6	1.4	mxke3jv	1.8	14,376,960	0.776
+sweep	8	q07	structured	mxke3jv	2.5	qba61e6	2.2	53,420,032	1.152
+thread_control	32	q01	structured	mxke3jv	45.6	qba61e6	39.3	958,330,873	1.161
+thread_control	32	q01	unstructured	mxke3jv	278.2	qba61e6	250.7	957,923,328	1.110
+thread_control	32	q05	unstructured	mxke3jv	333.0	qba61e6	325.3	957,923,328	1.023
+thread_control	32	q09	unstructured	mxke3jv	398.7	ypz2jiv	384.8	957,923,328	1.036
+
+groups compared: 33; left out because run 2 read other rows than run 6 or a run used less than one CPU second: 35
+
+replica A	replica B	groups	CPU seconds A / B: smallest	median	largest	groups in which A used more	B used more	smallest to largest with A as run 2	with A as run 6
+4fh94bn	mxke3jv	20	0.811	0.869	0.966	0	20	0.811 to 0.966 (15)	0.863 to 0.961 (5)
+mxke3jv	qba61e6	12	1.023	1.153	1.288	12	0	1.023 to 1.161 (9)	1.160 to 1.288 (3)
+mxke3jv	ypz2jiv	1	1.036	1.036	1.036	1	0	1.036 to 1.036 (1)	none
+
+replica	groups in which it used more CPU seconds than the other replica	fewer
+4fh94bn	0	20
+mxke3jv	33	0
+qba61e6	0	12
+ypz2jiv	0	1
+
+The hot run of every group (fastest valid run of 2 to 5), in the order the groups ran:
+tag	size	query	table	replica	hot run	ms	threads (CPU slots + 1)	vCPU	cores used	CPU s
+trial	32	q05	structured	4fh94bn	5	2,872	8	8	7.76	22.29
+trial	32	q05	unstructured	4fh94bn	5	55,081	5	8	5.08	279.61
+baseline	32	q01	structured	4fh94bn	3	4,559	8	8	7.89	35.95
+baseline	32	q01	unstructured	4fh94bn	2	42,827	8	8	5.97	255.54
+baseline	32	q02	unstructured	mxke3jv	5	13,745	8	8	7.85	107.88
+baseline	32	q02	structured	mxke3jv	5	2,753	8	8	7.84	21.58
+baseline	32	q03	structured	4fh94bn	5	1,352	8	8	7.71	10.43
+baseline	32	q03	unstructured	4fh94bn	4	14,653	8	8	7.78	113.99
+baseline	32	q04	unstructured	mxke3jv	4	4,090	8	8	7.78	31.84
+baseline	32	q04	structured	mxke3jv	3	204	8	8	7.10	1.45
+baseline	32	q05	structured	4fh94bn	4	2,929	8	8	7.66	22.44
+baseline	32	q05	unstructured	4fh94bn	4	55,177	5	8	5.06	279.30
+baseline	32	q06	unstructured	mxke3jv	4	122	8	8	7.18	0.88
+baseline	32	q06	structured	mxke3jv	4	8	1	8	1.11	0.01
+baseline	32	q07	structured	4fh94bn	4	262	8	8	7.53	1.97
+baseline	32	q07	unstructured	4fh94bn	3	18,574	8	8	7.84	145.68
+baseline	32	q08	unstructured	mxke3jv	5	450	8	8	7.71	3.47
+baseline	32	q08	structured	mxke3jv	4	11	8	8	3.50	0.04
+baseline	32	q09	structured	4fh94bn	3	708	8	8	7.69	5.44
+baseline	32	q09	unstructured	4fh94bn	4	68,862	5	8	5.00	344.48
+baseline	32	q10	unstructured	mxke3jv	4	22	1	8	1.08	0.02
+baseline	32	q10	structured	mxke3jv	4	11	1	8	1.10	0.01
+sweep	24	q01	structured	4fh94bn	5	6,055	6	6	5.91	35.77
+sweep	24	q02	structured	mxke3jv	5	3,627	6	6	5.89	21.36
+sweep	24	q03	structured	4fh94bn	5	1,769	6	6	5.87	10.38
+sweep	24	q04	structured	mxke3jv	5	254	6	6	5.38	1.37
+sweep	24	q05	structured	4fh94bn	4	3,851	6	6	5.71	22.00
+sweep	24	q06	structured	mxke3jv	3	8	1	6	1.10	0.01
+sweep	24	q07	structured	4fh94bn	5	349	6	6	5.64	1.97
+sweep	24	q08	structured	mxke3jv	4	17	6	6	2.07	0.04
+sweep	24	q09	structured	4fh94bn	5	1,021	6	6	5.59	5.70
+sweep	24	q10	structured	mxke3jv	3	11	1	6	1.10	0.01
+sweep	16	q01	structured	4fh94bn	5	9,331	4	4	3.84	35.79
+sweep	16	q02	structured	mxke3jv	5	5,428	4	4	3.92	21.26
+sweep	16	q03	structured	4fh94bn	5	2,654	4	4	3.92	10.40
+sweep	16	q04	structured	mxke3jv	5	366	4	4	3.77	1.38
+sweep	16	q05	structured	4fh94bn	4	5,618	4	4	3.87	21.76
+sweep	16	q06	structured	mxke3jv	3	7	1	4	1.14	0.01
+sweep	16	q07	structured	4fh94bn	3	524	4	4	3.77	1.97
+sweep	16	q08	structured	mxke3jv	4	13	4	4	2.43	0.03
+sweep	16	q09	structured	mxke3jv	5	1,617	4	4	3.87	6.26
+sweep	16	q10	structured	qba61e6	3	10	1	4	1.06	0.01
+sweep	12	q01	structured	mxke3jv	5	14,895	3	3	2.79	41.49
+sweep	12	q02	structured	qba61e6	4	6,339	3	3	2.89	18.32
+sweep	12	q03	structured	mxke3jv	5	4,415	3	3	2.86	12.62
+sweep	12	q04	structured	qba61e6	5	424	3	3	2.74	1.16
+sweep	12	q05	structured	mxke3jv	5	8,121	3	3	2.90	23.59
+sweep	12	q06	structured	qba61e6	5	7	1	3	1.08	0.01
+sweep	12	q07	structured	mxke3jv	5	825	3	3	2.81	2.32
+sweep	12	q08	structured	qba61e6	5	13	3	3	2.10	0.03
+sweep	12	q09	structured	mxke3jv	5	2,167	3	3	2.91	6.31
+sweep	12	q10	structured	qba61e6	4	10	1	3	1.08	0.01
+sweep	8	q01	structured	mxke3jv	5	22,148	2	2	1.85	40.97
+sweep	8	q02	structured	qba61e6	3	9,468	2	2	1.92	18.17
+sweep	8	q03	structured	mxke3jv	5	6,470	2	2	1.94	12.53
+sweep	8	q04	structured	qba61e6	5	571	2	2	1.95	1.11
+sweep	8	q05	structured	mxke3jv	5	12,522	2	2	1.89	23.67
+sweep	8	q06	structured	qba61e6	4	7	1	2	1.05	0.01
+sweep	8	q07	structured	mxke3jv	5	1,234	2	2	1.89	2.34
+sweep	8	q08	structured	qba61e6	4	16	2	2	1.60	0.03
+sweep	8	q09	structured	mxke3jv	3	3,295	2	2	1.91	6.28
+sweep	8	q10	structured	qba61e6	3	11	1	2	1.04	0.01
+thread_control	32	q01	structured	mxke3jv	4	5,295	8	8	7.90	41.84
+thread_control	32	q01	unstructured	mxke3jv	5	31,472	8	8	7.78	245.00
+thread_control	32	q05	structured	mxke3jv	4	3,194	8	8	7.67	24.49
+thread_control	32	q05	unstructured	mxke3jv	5	40,000	8	8	7.74	309.67
+thread_control	32	q09	structured	mxke3jv	3	820	8	8	7.64	6.27
+thread_control	32	q09	unstructured	mxke3jv	4	46,005	8	8	7.75	356.47

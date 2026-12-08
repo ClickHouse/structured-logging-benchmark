@@ -1,0 +1,5 @@
+[02:57:48] native_first4 unstructured_noindex: 130,274,702 rows, 1 part, on disk 3,316,059,464 bytes (25.454 per row), declared columns 3,305,547,945, block columns 10,251,341 (_block_number, _block_offset), indexes 0; insert 23s, one part after 131s
+[03:01:34] native_first4 structured_noindex: 130,274,702 rows, 1 part, on disk 1,769,985,983 bytes (13.587 per row), declared columns 1,758,986,814, block columns 10,498,732 (_block_number, _block_offset), indexes 0; insert 34s, one part after 186s
+[03:06:47] native_first4 structured: 130,274,702 rows, 1 part, on disk 2,974,032,606 bytes (22.829 per row), declared columns 1,758,986,418, block columns 10,500,990 (_block_number, _block_offset), indexes 1,204,045,079; insert 52s, one part after 256s
+[03:12:33] native_first4 unstructured: 130,274,702 rows, 1 part, on disk 7,400,385,712 bytes (56.806 per row), declared columns 3,305,547,945, block columns 10,251,283 (_block_number, _block_offset), indexes 4,084,326,572; insert 68s, one part after 271s
+[03:12:34] tables left in bench_ingest: []

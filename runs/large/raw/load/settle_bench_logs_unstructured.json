@@ -1,0 +1,22 @@
+{
+ "table": "bench.logs_unstructured",
+ "rows": 999979001,
+ "active_parts": 1,
+ "optimize_statements": 1,
+ "waited_s": 2162.9,
+ "final_part_written_by": [
+  {
+   "part_name": "all_0_956_4",
+   "event_type": "MergeParts",
+   "event_time": "2026-12-04 16:14:49",
+   "duration_ms": 1847741,
+   "peak_memory_usage": 2495276493,
+   "rows": 999979001,
+   "size_in_bytes": 63498539872,
+   "replica": "mxke3jv",
+   "server_version": "26.8.1.969"
+  }
+ ],
+ "settled_at": "2026-12-04T16:14:52Z",
+ "optimize_issued_on": "mxke3jv"
+}

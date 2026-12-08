@@ -1,0 +1,3 @@
+[14:14:29] tables unstructured r1: input alone 2.0s, insert 71.8s, cpu 315s, peak mem 4.36 GiB, merges to one part 313s
+[14:23:50] tables structured r1: input alone 2.3s, insert 74.9s, cpu 323s, peak mem 4.40 GiB, merges to one part 449s
+INGEST-EXIT 2_control_tables 0

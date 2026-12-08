@@ -1,0 +1,91 @@
+size	query	table	run	replica	sent with	ms	compressed MiB read	page cache MiB before	page cache hits	misses	through page cache MiB	from cache servers MiB	they had MiB	they fetched MiB	replica from object storage MiB	GET	mark misses	condition cache hits	merges running before	cpu slots acquired	vCPU	cores used	verdict
+12	q01	structured	1	mxke3jv	force_read_through_distributed_cache = 0	36216	1,920.9	16.2	13	1	0.1	0.0	0.0	0.0	1,962.8	1934	3	0	0	2	3	1.29	ok: cold (13002 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+12	q01	structured	2	mxke3jv	defaults	18188	1,920.0	95.5	140	1958	1,967.1	1,957.3	1,355.3	608.0	0.0	0	0	2	0	2	3	2.46	ok: default, first on the default path
+12	q01	structured	3	mxke3jv	defaults	15233	1,920.0	2,057.8	1994	0	1,949.4	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.72	ok: default
+12	q01	structured	4	mxke3jv	defaults	15183	1,920.0	2,098.7	1988	0	1,949.4	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.75	ok: default
+12	q01	structured	5	mxke3jv	defaults	14895	1,920.0	2,109.9	1988	0	1,949.4	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.79	ok: default
+12	q01	structured	6	qba61e6	defaults	13396	1,920.9	14.8	63	1963	1,950.3	1,958.1	1,958.1	0.0	0.0	0	3	0	0	2	3	2.90	ok: default, first on the default path
+12	q02	structured	1	qba61e6	force_read_through_distributed_cache = 0	19504	997.2	0.3	13	1	0.1	0.0	0.0	0.0	1,064.5	1027	3	0	0	2	3	1.09	ok: cold (13002 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+12	q02	structured	2	qba61e6	defaults	6971	996.3	44.9	18	1061	1,042.7	1,064.3	1,064.3	0.0	0.0	0	0	2	0	2	3	2.88	ok: default, first on the default path
+12	q02	structured	3	qba61e6	defaults	6466	996.3	1,125.1	1077	0	1,042.7	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.83	ok: default
+12	q02	structured	4	qba61e6	defaults	6339	996.3	1,130.4	1081	0	1,042.7	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.89	ok: default
+12	q02	structured	5	qba61e6	defaults	6670	996.3	1,130.4	1081	0	1,042.7	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.75	ok: default
+12	q02	structured	6	mxke3jv	defaults	8096	997.2	17.2	25	1066	1,043.7	1,063.1	1,063.1	0.0	0.0	0	3	0	0	2	3	2.88	ok: default, first on the default path
+12	q03	structured	1	mxke3jv	force_read_through_distributed_cache = 0	17905	998.5	1.7	13	1	0.1	0.0	0.0	0.0	1,067.1	1531	5	0	0	2	3	0.89	ok: cold (13002 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+12	q03	structured	2	mxke3jv	defaults	5198	997.5	41.4	49	1065	1,045.1	1,065.6	1,065.6	0.0	0.0	0	0	2	0	2	3	2.87	ok: default, first on the default path
+12	q03	structured	3	mxke3jv	defaults	4552	997.5	1,110.0	1084	0	1,045.1	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.91	ok: default
+12	q03	structured	4	mxke3jv	defaults	4435	997.5	1,121.2	1103	0	1,054.7	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.86	ok: default
+12	q03	structured	5	mxke3jv	defaults	4415	997.5	1,133.2	1081	0	1,045.1	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.86	ok: default
+12	q03	structured	6	qba61e6	defaults	4553	998.5	70.5	50	1072	1,046.1	1,066.6	1,066.6	0.0	0.0	0	5	0	0	2	3	2.86	ok: default, first on the default path
+12	q04	structured	1	qba61e6	force_read_through_distributed_cache = 0	2919	47.1	1.5	13	1	0.1	0.0	0.0	0.0	113.2	144	11	0	0	2	3	0.53	ok: cold (13002 bytes in 2 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+12	q04	structured	2	qba61e6	defaults	512	45.5	1.5	30	125	101.8	120.3	120.3	0.0	0.0	0	0	2	0	2	3	2.72	ok: default, first on the default path
+12	q04	structured	3	qba61e6	defaults	436	45.5	119.8	147	0	97.2	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.71	ok: default
+12	q04	structured	4	qba61e6	defaults	446	45.5	119.8	147	0	97.2	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.65	ok: default
+12	q04	structured	5	qba61e6	defaults	424	45.5	119.8	147	0	97.2	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.74	ok: default
+12	q04	structured	6	mxke3jv	defaults	1326	47.1	17.9	63	140	111.6	123.5	62.6	96.0	0.0	0	11	0	0	2	3	1.30	ok: default, first on the default path
+12	q05	structured	1	mxke3jv	force_read_through_distributed_cache = 0	26245	1,549.1	5.9	13	1	0.1	0.0	0.0	0.0	1,614.7	2195	10	0	0	2	3	1.11	ok: cold (13002 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+12	q05	structured	2	mxke3jv	defaults	9420	1,539.9	47.1	86	1598	1,602.5	1,600.0	1,597.0	7.0	0.0	0	0	2	0	2	3	2.79	ok: default, first on the default path
+12	q05	structured	3	mxke3jv	defaults	8750	1,540.0	1,669.4	1711	0	1,629.9	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.70	ok: default
+12	q05	structured	4	mxke3jv	defaults	8159	1,539.9	1,673.5	1677	0	1,606.1	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.89	ok: default
+12	q05	structured	5	mxke3jv	defaults	8121	1,540.0	1,680.5	1703	0	1,617.1	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.90	ok: default
+12	q05	structured	6	qba61e6	defaults	10462	1,549.1	15.2	1920	1623	1,617.0	1,614.7	1,592.8	36.9	0.0	0	10	0	0	2	3	2.56	ok: default, first on the default path
+12	q06	structured	1	qba61e6	force_read_through_distributed_cache = 0	679	2.5	0.0	13	1	0.1	0.0	0.0	0.0	2.5	29	11	0	0	0	3	0.21	ok: cold (13002 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+12	q06	structured	2	qba61e6	defaults	15	0.4	0.0	0	11	0.2	8.0	8.0	0.0	0.0	0	0	1	0	0	3	1.69	ok: default, first on the default path
+12	q06	structured	3	qba61e6	defaults	8	0.4	8.0	11	0	0.2	0.0	0.0	0.0	0.0	0	0	1	0	0	3	1.02	ok: default
+12	q06	structured	4	qba61e6	defaults	8	0.4	8.0	11	0	0.2	0.0	0.0	0.0	0.0	0	0	1	0	0	3	1.02	ok: default
+12	q06	structured	5	qba61e6	defaults	7	0.4	8.0	11	0	0.2	0.0	0.0	0.0	0.0	0	0	1	0	0	3	1.08	ok: default
+12	q06	structured	6	mxke3jv	defaults	159	2.5	8.3	13	24	2.4	10.1	10.1	0.0	0.0	0	11	0	0	0	3	1.16	ok: default, first on the default path
+12	q07	structured	1	mxke3jv	force_read_through_distributed_cache = 0	3207	90.6	0.0	13	1	0.1	0.0	0.0	0.0	94.4	233	6	0	0	2	3	0.88	ok: cold (13002 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+12	q07	structured	2	mxke3jv	defaults	907	89.4	0.0	14	100	93.2	97.3	97.3	0.0	0.0	0	0	2	0	2	3	2.79	ok: default, first on the default path
+12	q07	structured	3	mxke3jv	defaults	829	89.4	97.4	118	0	96.4	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.80	ok: default
+12	q07	structured	4	mxke3jv	defaults	866	89.4	97.4	110	0	93.2	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.74	ok: default
+12	q07	structured	5	mxke3jv	defaults	825	89.4	97.4	110	0	93.2	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.81	ok: default
+12	q07	structured	6	qba61e6	defaults	1140	90.6	1.8	56	107	94.5	98.4	100.2	0.2	0.0	0	6	0	0	2	3	2.03	ok: default, first on the default path
+12	q08	structured	1	qba61e6	force_read_through_distributed_cache = 0	1261	3.3	2.0	13	1	0.1	0.0	0.0	0.0	19.2	64	10	0	0	2	3	0.17	ok: cold (13002 bytes in 3 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run)) [verdict of the check as restated on 2026-12-04T23:43:55Z; before: run 1 was not read from object storage alone: 13002 bytes in 3 packets were received from the cache servers and the page cache was used (13 hits, 1 misses): more than the statistics of 1 part(s)]
+12	q08	structured	2	qba61e6	defaults	44	1.9	2.8	18	22	6.6	16.4	16.4	0.0	0.0	0	0	2	0	2	3	1.46	ok: default, first on the default path
+12	q08	structured	3	qba61e6	defaults	14	1.9	19.2	40	0	6.6	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.01	ok: default
+12	q08	structured	4	qba61e6	defaults	14	1.9	19.2	40	0	6.6	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.01	ok: default
+12	q08	structured	5	qba61e6	defaults	13	1.9	19.2	40	0	6.6	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.10	ok: default
+12	q08	structured	6	mxke3jv	defaults	568	3.3	0.2	36	37	9.8	21.1	13.4	16.6	0.0	0	10	0	0	2	3	0.43	ok: default, first on the default path
+12	q09	structured	1	mxke3jv	force_read_through_distributed_cache = 0	10997	333.4	0.0	13	1	0.1	0.0	0.0	0.0	343.1	973	7	0	0	2	3	0.82	ok: cold (13002 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+12	q09	structured	2	mxke3jv	defaults	2389	326.4	2.1	24	335	328.7	332.7	332.7	0.0	0.0	0	0	2	0	2	3	2.91	ok: default, first on the default path
+12	q09	structured	3	mxke3jv	defaults	2199	326.3	334.9	349	0	328.6	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.89	ok: default
+12	q09	structured	4	mxke3jv	defaults	2248	326.4	334.9	359	0	328.7	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.85	ok: default
+12	q09	structured	5	mxke3jv	defaults	2167	326.3	334.9	357	0	335.1	0.0	0.0	0.0	0.0	0	0	2	0	2	3	2.91	ok: default
+12	q09	structured	6	qba61e6	defaults	2455	334.1	61.8	669	348	339.4	337.3	337.3	0.0	0.0	0	7	0	0	2	3	2.79	ok: default, first on the default path
+12	q10	structured	1	qba61e6	force_read_through_distributed_cache = 0	8704	140.1	17.3	13	1	0.1	0.0	0.0	0.0	474.8	186	10	0	0	2	3	0.17	ok: cold (13002 bytes in 1 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run))
+12	q10	structured	2	qba61e6	defaults	126	1.4	49.9	0	52	22.7	48.7	48.7	0.0	0.0	0	0	2	0	0	3	1.03	ok: default, first on the default path
+12	q10	structured	3	qba61e6	defaults	12	1.4	98.6	52	0	22.7	0.0	0.0	0.0	0.0	0	0	2	0	0	3	1.00	ok: default
+12	q10	structured	4	qba61e6	defaults	10	1.4	98.6	52	0	22.7	0.0	0.0	0.0	0.0	0	0	2	0	0	3	1.08	ok: default
+12	q10	structured	5	qba61e6	defaults	10	1.4	98.6	52	0	22.7	0.0	0.0	0.0	0.0	0	0	2	0	0	3	1.03	ok: default
+12	q10	structured	6	mxke3jv	defaults	7426	140.1	18.6	28	536	395.5	529.1	175.6	604.5	0.0	0	10	0	0	2	3	0.22	ok: default, first on the default path
+
+size	query	table	restart	stop s	start s	ready s	primary	second	uptime s after restart	page cache MiB after restart	page cache MiB before run 1	primary keys in memory before run 1	second replica: uptime s	page cache MiB before run 6	statements not accepted	run 1 proven cold
+12	q01	structured	True	147.9	61.3	15.7	mxke3jv	qba61e6	34	182.5	16.2	0	138	14.8	none	True
+12	q02	structured	True	148.6	46.2	15.7	qba61e6	mxke3jv	35	162.2	0.3	0	84	17.2	none	True
+12	q03	structured	True	158.3	77.0	15.7	mxke3jv	qba61e6	32	184.8	1.7	0	72	70.5	none	True
+12	q04	structured	True	163.1	46.1	15.8	qba61e6	mxke3jv	35	138.0	1.5	0	44	17.9	none	True
+12	q05	structured	True	153.2	81.7	15.6	mxke3jv	qba61e6	35	177.1	5.9	0	99	15.2	none	True
+12	q06	structured	True	147.9	56.2	20.8	qba61e6	mxke3jv	41	157.4	0.0	0	45	8.3	none	True
+12	q07	structured	True	168.4	56.5	15.7	mxke3jv	qba61e6	34	178.5	0.0	0	44	1.8	none	True
+12	q08	structured	True	163.0	51.2	15.6	qba61e6	mxke3jv	30	163.2	2.0	0	37	0.2	none	True (before the check was restated: False)
+12	q09	structured	True	158.3	61.5	15.7	mxke3jv	qba61e6	34	182.3	0.0	0	57	61.8	none	True
+12	q10	structured	True	153.3	46.1	15.7	qba61e6	mxke3jv	32	183.2	17.3	0	44	18.6	none	True
+
+runs that acquired fewer CPU slots than the vCPU of the replica minus one: 10 of 60
+size	query	table	run	replica	cpu slots acquired	vCPU - 1	ms	cores used
+12	q06	structured	1	qba61e6	0	2	679	0.21
+12	q06	structured	2	qba61e6	0	2	15	1.69
+12	q06	structured	3	qba61e6	0	2	8	1.02
+12	q06	structured	4	qba61e6	0	2	8	1.02
+12	q06	structured	5	qba61e6	0	2	7	1.08
+12	q06	structured	6	mxke3jv	0	2	159	1.16
+12	q10	structured	2	qba61e6	0	2	126	1.03
+12	q10	structured	3	qba61e6	0	2	12	1.00
+12	q10	structured	4	qba61e6	0	2	10	1.08
+12	q10	structured	5	qba61e6	0	2	10	1.03
+
+records whose verdict changed when the check was restated (bench.py recheck): 2
+size	query	table	record	restated at	before	reason
+12	q08	structured	run 1	2026-12-04T23:43:55Z	run 1 was not read from object storage alone: 13002 bytes in 3 packets were received from the cache servers and the page cache was used (13 hits, 1 misses): more than the statistics of 1 part(s)	the packet count is no longer a criterion of the allowance for the part statistics on the default path; per part read at most one page cache miss and at most 1 MiB from the cache servers (decision of the engineer running the benchmark, 2026-12-04)
+12	q08	structured	group	2026-12-04T23:43:55Z	run 1 proven cold: False	the packet count is no longer a criterion of the allowance for the part statistics on the default path; per part read at most one page cache miss and at most 1 MiB from the cache servers (decision of the engineer running the benchmark, 2026-12-04)

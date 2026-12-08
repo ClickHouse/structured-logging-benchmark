@@ -1,0 +1,23 @@
+-- 08_source_column_sizes | BENCH | replica any | query_id sqlfile-00_source_inspection-08_source_column_sizes-f68d23ff | run at 2026-12-04T13:53:01Z | ok in 0.30s
+-- SELECT name, type, data_compressed_bytes, data_uncompressed_bytes,
+--        round(data_uncompressed_bytes / data_compressed_bytes, 2) AS ratio
+-- FROM system.columns WHERE database = 'otel' AND table = 'otel_logs' ORDER BY data_compressed_bytes DESC
+-- FORMAT TSVWithNames
+
+name	type	data_compressed_bytes	data_uncompressed_bytes	ratio
+ResourceAttributes	Map(LowCardinality(String), String)	16483239494	393891403397	23.9
+LogAttributes	Map(LowCardinality(String), String)	9839792942	150295160595	15.27
+Body	String	6864295299	92919958198	13.54
+TraceId	String	3484236111	16975200672	4.87
+Timestamp	DateTime64(9)	2640123226	8156074560	3.09
+SpanId	String	2187433947	12565637616	5.74
+ScopeName	String	188181462	13672525558	72.66
+SeverityText	LowCardinality(String)	175781416	1023224469	5.82
+TraceFlags	UInt8	131203125	1019509320	7.77
+SeverityNumber	UInt8	94056829	1019509320	10.84
+TimestampTime	DateTime	6505980	4078037280	626.81
+ScopeAttributes	Map(LowCardinality(String), String)	5600979	8156074648	1456.19
+ServiceName	LowCardinality(String)	3396346	1023225480	301.27
+ResourceSchemaUrl	LowCardinality(String)	1623501	1023224475	630.26
+ScopeVersion	LowCardinality(String)	1505793	1023224098	679.53
+ScopeSchemaUrl	LowCardinality(String)	1199420	1023224035	853.1

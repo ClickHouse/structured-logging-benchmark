@@ -1,0 +1,8 @@
+-- 02_load_logs_structured | BENCH | replica zq4czmt | query_id sqlfile-03_structured-02_load_logs_structured-07e90419 | run at 2026-12-03T14:30:35Z | ok in 54.73s
+-- -- parallel_distributed_insert_select = 0: see sql/02_unstructured.sql.
+-- INSERT INTO bench.logs_structured
+-- SELECT Timestamp, ServiceName, SeverityText, TraceId, K8sNamespace, K8sNodeName, K8sPodName, UrlPath, UserAgent,
+--        HttpMethod, HttpStatusCode, DurationMs, BytesSent, Body
+-- FROM bench.logs_base
+-- SETTINGS parallel_distributed_insert_select = 0, max_insert_threads = 8
+

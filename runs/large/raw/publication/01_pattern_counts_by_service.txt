@@ -1,0 +1,43 @@
+-- 01_pattern_counts_by_service | BENCH | replica any | query_id sqlfile-00_publication_concerns-01_pattern_counts_by_service-d9cea381 | run at 2026-12-04T14:17:46Z | ok in 747.76s
+-- SELECT ServiceName, count() AS rows,
+--        countIf(match(Body, '-----BEGIN [A-Z ]*PRIVATE KEY-----')) AS private_key_block,
+--        countIf(match(Body, '\\b(AKIA|ASIA)[0-9A-Z]{16}\\b')) AS aws_access_key_id,
+--        countIf(match(Body, '\\bgh[pousr]_[A-Za-z0-9]{30,}\\b')) AS github_token,
+--        countIf(match(Body, '\\bxox[abprs]-[A-Za-z0-9-]{10,}')) AS slack_token,
+--        countIf(match(Body, '\\bAIza[0-9A-Za-z_-]{35}\\b')) AS google_api_key,
+--        countIf(match(Body, '\\beyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}')) AS json_web_token,
+--        countIf(match(Body, '(?i)\\b(bearer|basic)\\s+[A-Za-z0-9+/=._-]{16,}')) AS bearer_or_basic_auth,
+--        countIf(match(Body, '(?i)(password|passwd|pwd|secret|api[_-]?key|access[_-]?key|auth[_-]?token|client[_-]?secret)["\']?\\s*[:=]\\s*["\']?[^\\s"\',;&]{4,}')) AS password_assignment,
+--        countIf(match(Body, '[a-z][a-z0-9+.-]*://[^/\\s:@]+:[^/\\s:@]+@')) AS url_with_credentials,
+--        countIf(match(Body, '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}')) AS email_address,
+--        countIf(match(Body, '\\b(?:\\d{4}[- ]){3}\\d{1,7}\\b|\\b\\d{15,16}\\b')) AS card_number_like,
+--        countIf(match(Body, '(?i)cvv')) AS mentions_cvv,
+--        countIf(match(Body, '\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b')) AS ipv4_address,
+--        countIf(arrayExists(x -> NOT (startsWith(x, '10.') OR startsWith(x, '192.168.') OR startsWith(x, '127.') OR startsWith(x, '169.254.')
+--                OR startsWith(x, '0.') OR match(x, '^172\\.(1[6-9]|2[0-9]|3[01])\\.')), extractAll(Body, '\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b'))) AS public_ipv4_address,
+--        countIf(match(Body, '(?i)\\b[a-z0-9.-]+\\.(internal|local|svc|amazonaws\\.com|googleapis\\.com|azure\\.com|clickhouse\\.cloud|clickhouse-staging\\.com|clickhouse\\.com)\\b')) AS internal_hostname,
+--        countIf(match(Body, '\\+\\d{1,3}[ -]?\\(?\\d{2,4}\\)?[ -]?\\d{3,4}[ -]?\\d{3,4}\\b')) AS phone_like
+-- FROM otel.otel_logs WHERE Timestamp < '2025-09-23 00:29:24'
+-- GROUP BY ServiceName WITH TOTALS ORDER BY rows DESC
+-- FORMAT TSVWithNames
+
+ServiceName	rows	private_key_block	aws_access_key_id	github_token	slack_token	google_api_key	json_web_token	bearer_or_basic_auth	password_assignment	url_with_credentials	email_address	card_number_like	mentions_cvv	ipv4_address	public_ipv4_address	internal_hostname	phone_like
+cart	428628314	0	0	0	0	0	0	0	0	0	0	0	0	0	0	9182	0
+frontend	292296872	0	0	0	0	0	0	0	0	0	0	16968	0	19329495	19329495	0	0
+email	88713231	0	0	0	0	0	0	0	0	0	804010	0	0	2066399	0	0	0
+recommendation	50513367	0	0	0	0	0	0	0	0	0	0	13462	0	0	0	0	0
+payment	37232227	0	0	0	0	0	0	0	0	0	0	9833637	9828246	0	0	0	0
+shipping	28033651	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+checkout	27085915	0	0	0	0	0	0	0	0	0	2066670	0	0	20	18	0	0
+quote	25942926	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+currency	16532139	0	0	0	0	0	0	0	0	0	0	0	0	3905	3773	0	0
+fraud-detection	1622549	0	0	0	0	0	0	0	0	0	0	402	0	4	4	455	0
+kafka	1035085	0	0	0	0	0	0	0	0	0	0	0	0	30	30	1847	0
+accounting	962853	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+	651765	0	0	0	0	0	0	0	2	0	0	0	0	74777	20	75	0
+ad	520502	0	0	0	0	0	0	0	0	0	0	138	0	38	38	2175	0
+product-catalog	184477	0	0	0	0	0	0	0	0	0	0	0	0	24	24	0	0
+valkey-cart	22867	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+load-generator	261	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+
+	999979001	0	0	0	0	0	0	0	2	0	2870680	9864607	9828246	21474692	19333402	13734	0

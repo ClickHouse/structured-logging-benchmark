@@ -1,0 +1,24 @@
+{
+ "label": "68 million rows",
+ "note": "The default benchmark",
+ "environment": "ClickHouse Cloud (staging environment)",
+ "region": "AWS us-east-1",
+ "pricing_region": "aws_us_east_1",
+ "replicas_per_service": 3,
+ "min_replica_gib": 8,
+ "default_codec": "ZSTD(1)",
+ "top_note_html": null,
+ "source_html": "OpenTelemetry demo application logs, table <code>otel.otel_logs</code> on a read-only source cluster; one snapshot copied once and never changed.",
+ "left_out": {},
+ "texts": {
+  "sweep_sizes_title": "CPU is what the smaller sizes give up.",
+  "sweep_scaling_reason": ": these queries read millions of rows and their time follows the number of cores.",
+  "sweep_flat_reason": "read little and ",
+  "sweep_memory_title": "Memory was not a limit at any size.",
+  "sweep_memory_conclusion": ", so the memory reduction is a consequence of needing less CPU, not a separate finding.",
+  "sweep_cold_noise": ", and a single cold time can move by tens of percent with object-storage latency (see the two baseline sessions).",
+  "ingest_service": "the otherwise idle service",
+  "ingest_files_from": "a public bucket",
+  "ingest_network": "The files are in a Google Cloud Storage bucket and the service runs in AWS, so every byte crosses between the two clouds. "
+ }
+}

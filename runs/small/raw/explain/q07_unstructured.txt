@@ -1,0 +1,22 @@
+Expression (Project names)
+  Sorting (Sorting for ORDER BY)
+    Expression ((Before ORDER BY + Projection))
+      Aggregating
+        Expression (Before GROUP BY)
+          Expression
+            ReadFromMergeTree (bench.logs_unstructured)
+            Indexes:
+              PrimaryKey
+                Keys:
+                  Timestamp
+                Condition: and((Timestamp in (-Inf, \'1796342400\')), (Timestamp in [\'1796256000\', +Inf)))
+                Parts: 1/1
+                Granules: 4065/8307
+                Search Algorithm: binary search
+              Skip
+                Name: idx_line
+                Description: text GRANULARITY 100000000
+                Condition: (mode: All; tokens: ["frontend", "proxy"])
+                Parts: 1/1
+                Granules: 4065/4065
+              Ranges: 1

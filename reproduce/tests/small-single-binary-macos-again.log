@@ -1,0 +1,45 @@
+note: CLICKHOUSE_PASSWORD is not set; connecting with an empty password
+[23:53:28] dataset small; server 26.6.1.141; results in reproduce/results/small-oss-macos-rerun
+[23:53:28] create: create_logs_unstructured
+[23:53:28] create: create_logs_structured
+[23:53:28] load: logs_structured holds 68,049,604 rows in one part
+[23:53:28] load: logs_unstructured holds 68,049,604 rows in one part
+[23:53:54] verify: structured_fingerprint: OK {"rows": 68049604, "row_fingerprint_sum": 2253142784097013366, "other_fields_fingerprint_sum": 5274597358233123081}
+[23:53:54] verify: unstructured_round_trip: OK {"rows": 68049604, "unparsed_lines": 0, "row_fingerprint_sum": 2253142784097013366, "other_fields_fingerprint_sum": 5274597358233123081}
+[23:53:56] validate: q01 EQUIVALENT rows=3572
+[23:53:57] validate: q02 EQUIVALENT rows=1369
+[23:53:59] validate: q03 EQUIVALENT rows=19
+[23:53:59] validate: q04 EQUIVALENT rows=9
+[23:54:01] validate: q05 EQUIVALENT rows=48
+[23:54:01] validate: q06 EQUIVALENT rows=100
+[23:54:02] validate: q07 EQUIVALENT rows=864
+[23:54:02] validate: q08 EQUIVALENT rows=120
+[23:54:04] validate: q09 EQUIVALENT rows=15
+[23:54:05] validate: q10 EQUIVALENT rows=14
+[23:54:05] bench: row counts verified (68,049,604 in both tables)
+[23:54:06] bench: q01 structured    first 389 ms, fastest later 400 ms (cache statements accepted: 13/13)
+[23:54:12] bench: q01 unstructured  first 2101 ms, fastest later 2335 ms (cache statements accepted: 13/13)
+[23:54:15] bench: q02 unstructured  first 917 ms, fastest later 1030 ms (cache statements accepted: 13/13)
+[23:54:16] bench: q02 structured    first 208 ms, fastest later 192 ms (cache statements accepted: 13/13)
+[23:54:18] bench: q03 structured    first 166 ms, fastest later 141 ms (cache statements accepted: 13/13)
+[23:54:21] bench: q03 unstructured  first 1012 ms, fastest later 1053 ms (cache statements accepted: 13/13)
+[23:54:22] bench: q04 unstructured  first 186 ms, fastest later 196 ms (cache statements accepted: 13/13)
+[23:54:23] bench: q04 structured    first 25 ms, fastest later 11 ms (cache statements accepted: 13/13)
+[23:54:24] bench: q05 structured    first 148 ms, fastest later 20 ms (cache statements accepted: 13/13)
+[23:54:27] bench: q05 unstructured  first 1456 ms, fastest later 196 ms (cache statements accepted: 13/13)
+[23:54:28] bench: q06 unstructured  first 14 ms, fastest later 12 ms (cache statements accepted: 13/13)
+[23:54:29] bench: q06 structured    first 13 ms, fastest later 5 ms (cache statements accepted: 13/13)
+[23:54:30] bench: q07 structured    first 82 ms, fastest later 77 ms (cache statements accepted: 13/13)
+[23:54:33] bench: q07 unstructured  first 897 ms, fastest later 951 ms (cache statements accepted: 13/13)
+[23:54:34] bench: q08 unstructured  first 81 ms, fastest later 73 ms (cache statements accepted: 13/13)
+[23:54:35] bench: q08 structured    first 22 ms, fastest later 10 ms (cache statements accepted: 13/13)
+[23:54:37] bench: q09 structured    first 162 ms, fastest later 137 ms (cache statements accepted: 13/13)
+[23:54:42] bench: q09 unstructured  first 1947 ms, fastest later 2573 ms (cache statements accepted: 13/13)
+[23:54:43] bench: q10 unstructured  first 11 ms, fastest later 9 ms (cache statements accepted: 13/13)
+[23:54:44] bench: q10 structured    first 141 ms, fastest later 10 ms (cache statements accepted: 13/13)
+[23:54:46] storage: logs_structured: columns 2,168 MiB, on disk 3,892 MiB
+[23:54:46] storage: logs_unstructured: columns 2,781 MiB, on disk 6,672 MiB
+[23:54:46] result: hot (fastest of runs 2 to 5): the structured table is 6.57x faster, geometric mean over 10 queries, range 0.90x to 18.78x. Published run: 7.43x
+[23:54:46] result: cold (first run after the caches were emptied): the structured table is 3.66x faster, geometric mean over 10 queries, range 0.08x to 12.02x. Published run: 3.82x
+[23:54:46] result: the published cold figure is the first run after a restart of the service; yours is not (see reproduce/README.md)
+[23:54:46] report: open reproduce/results/small-oss-macos-rerun/index.html

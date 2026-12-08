@@ -1,0 +1,14 @@
+2026-12-04T17:12:55Z replicas: 4fh94bn mxke3jv uj212n6; steps: validate
+2026-12-04T17:12:55Z the ten query pairs
+q01: EQUIVALENT rows=3068 identical_bytes=True s=10.888s u=61.487s
+q02: EQUIVALENT rows=1468 identical_bytes=True s=3.755s u=17.096s
+q03: EQUIVALENT rows=17 identical_bytes=True s=2.639s u=29.179s
+q04: EQUIVALENT rows=20 identical_bytes=True s=0.259s u=5.311s
+q05: EQUIVALENT rows=564 identical_bytes=True s=4.501s u=71.544s
+q06: EQUIVALENT rows=100 identical_bytes=True s=0.013s u=0.222s
+q07: EQUIVALENT rows=599 identical_bytes=True s=0.542s u=36.381s
+q08: EQUIVALENT rows=106 identical_bytes=True s=0.038s u=0.836s
+q09: EQUIVALENT rows=10 identical_bytes=True s=1.387s u=69.648s
+q10: EQUIVALENT rows=13 identical_bytes=True s=0.133s u=0.027s
+2026-12-04T17:18:11Z the answers on the source are not on this machine: run python3 runs/large/compare_with_source.py --label full where runs/large/raw/proposal_checks/ is
+2026-12-04T17:18:11Z finished with exit code 0

@@ -1,0 +1,23 @@
+-- 02_load_logs_unstructured | BENCH | replica zq4czmt | query_id sqlfile-02_unstructured-02_load_logs_unstructured-6392f711 | run at 2026-12-03T12:55:37Z | ok in 82.87s
+-- -- parallel_distributed_insert_select = 0: with the Cloud default (2) and three replicas, an INSERT ... SELECT
+-- -- between local tables is executed once per replica and writes every row three times.
+-- INSERT INTO bench.logs_unstructured
+-- SELECT
+--     Timestamp,
+--     concat(
+--         if(SeverityText = '', '-', if(SeverityText = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(SeverityText, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--         if(ServiceName = '', '-', if(ServiceName = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(ServiceName, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--         if(K8sNamespace = '', '-', if(K8sNamespace = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(K8sNamespace, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--         if(K8sNodeName = '', '-', if(K8sNodeName = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(K8sNodeName, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--         if(K8sPodName = '', '-', if(K8sPodName = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(K8sPodName, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--         if(TraceId = '', '-', if(TraceId = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(TraceId, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--         if(HttpMethod = '', '-', if(HttpMethod = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(HttpMethod, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--         if(HttpStatusCode = 0, '-', toString(HttpStatusCode)), ' ',
+--         if(DurationMs = 0, '-', toString(DurationMs)), ' ',
+--         if(BytesSent = 0, '-', toString(BytesSent)), ' ',
+--         if(UrlPath = '', '-', if(UrlPath = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(UrlPath, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ',
+--         if(UserAgent = '', '-', concat('"', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(UserAgent, '\\', '\\\\'), '"', '\\"'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'), '"')), ' ',
+--         Body) AS Line
+-- FROM bench.logs_base
+-- SETTINGS parallel_distributed_insert_select = 0, max_insert_threads = 8
+

@@ -1,0 +1,42 @@
+{
+ "fetched_on": "2026-12-04",
+ "sources": [
+  "https://clickhouse.com/pricing",
+  "https://clickhouse.com/docs/cloud/manage/billing/overview"
+ ],
+ "compute_unit": {
+  "ram_gib": 8,
+  "vcpu": 2,
+  "quote": "1 compute unit = 8 GiB RAM and 2 vCPU."
+ },
+ "billing_quote": "Compute is billed per compute-unit-hour at a region-specific rate.",
+ "table_header_quote": "Compute is USD per compute-unit-hour; storage is USD per TB per month. Public regions with published rates are listed below.",
+ "aws_us_east_2_usd_per_compute_unit_hour": {
+  "basic": 0.21811,
+  "scale": 0.29846,
+  "enterprise": 0.3903
+ },
+ "aws_us_east_1_usd_per_compute_unit_hour": {
+  "basic": 0.21811,
+  "scale": 0.29846,
+  "enterprise": 0.3903
+ },
+ "table_rows_quoted": [
+  "| us-east-2 | basic | $0.21811 | $25.30 |",
+  "| us-east-2 | scale | $0.29846 | $25.30 |",
+  "| us-east-2 | enterprise | $0.39030 | $25.30 |",
+  "| us-east-1 | basic | $0.21811 | $25.30 |",
+  "| us-east-1 | scale | $0.29846 | $25.30 |",
+  "| us-east-1 | enterprise | $0.39030 | $25.30 |"
+ ],
+ "storage_aws_us_east_2_usd_per_tb_month": 25.3,
+ "storage_note": "Listed per region, not per tier.",
+ "formula_quote": "compute / month = (RAM_GB / 8) x hours_active_per_month x computeUnitPrice[plan,provider,region] x replicas",
+ "formula_hours_quote": "where hours_active_per_month = hours_per_day x 30.5 (a full 24x7 month = 732 hours)",
+ "caveats": [
+  "Published list prices for standard compute on production ClickHouse Cloud. The large run was executed on the staging environment, which is not billed at these rates; the prices are used only to convert a measured resource reduction into list-price terms.",
+  "The rates of AWS us-east-2, the region of the large run, are stated in the page's per-region table and are equal to those of AWS us-east-1, the region of the default benchmark. Nothing was inferred from another region.",
+  "Read from the page text by an automated fetch; the page's calculator widget was not used. The page recommends the calculator for an exact, quotable figure.",
+  "The page counts a full month as 732 hours (30.5 days). The reports of this benchmark state their own assumption of 730 hours a month next to every monetary figure."
+ ]
+}

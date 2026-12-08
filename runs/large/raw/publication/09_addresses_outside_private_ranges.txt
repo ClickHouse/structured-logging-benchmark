@@ -1,0 +1,19 @@
+-- 09_addresses_outside_private_ranges | BENCH | replica any | query_id sqlfile-00_publication_concerns-09_addresses_outside_private_ranges-84e4befb | run at 2026-12-04T14:37:32Z | ok in 8.58s
+-- -- IPv4 addresses in bodies that are not in a private range, by their first two numbers. 34.118.224.0/20 is the
+-- -- range Google Kubernetes Engine uses by default for the services of a cluster (addresses inside a cluster).
+-- -- Sample minute.
+-- SELECT concat(splitByChar('.', address)[1], '.', splitByChar('.', address)[2], '.x.x') AS first_two_numbers,
+--        count() AS occurrences, uniqExact(address) AS distinct_addresses,
+--        countIf(isIPAddressInRange(address, '34.118.224.0/20')) AS in_the_default_service_range_of_the_platform,
+--        arraySort(groupUniqArray(ServiceName)) AS services
+-- FROM (SELECT ServiceName, arrayJoin(extractAll(Body, '\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b')) AS address
+--       FROM otel.otel_logs
+--       WHERE Timestamp >= '2025-09-23 00:13:00' AND Timestamp < '2025-09-23 00:14:00' AND match(Body, '\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b'))
+-- WHERE NOT (startsWith(address, '10.') OR startsWith(address, '192.168.') OR startsWith(address, '127.') OR startsWith(address, '169.254.')
+--            OR startsWith(address, '0.') OR match(address, '^172\\.(1[6-9]|2[0-9]|3[01])\\.'))
+--   AND isIPv4String(address)
+-- GROUP BY first_two_numbers ORDER BY occurrences DESC LIMIT 15
+-- FORMAT TSVWithNames
+
+first_two_numbers	occurrences	distinct_addresses	in_the_default_service_range_of_the_platform	services
+34.118.x.x	865132	5	865132	['frontend']

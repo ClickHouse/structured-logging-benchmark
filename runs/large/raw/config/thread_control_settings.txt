@@ -1,0 +1,112 @@
+-- 2026-12-04T23:47:33Z; written by runs/large/harness_test.py
+
+-- replica cemdkhl, server 26.8.1.969, uptime 51 s
+SELECT name, value, default, changed FROM system.settings WHERE name LIKE '%min_free_memory_per_thread%'
+
+name	value	default	changed
+max_threads_min_free_memory_per_thread	1073741824	1073741824	0
+max_insert_threads_min_free_memory_per_thread	4294967296	4294967296	0
+
+SELECT name, value FROM system.server_settings WHERE name IN ('max_server_memory_usage', 'max_server_memory_usage_to_ram_ratio', 'page_cache_max_size', 'page_cache_min_size')
+
+name	value
+max_server_memory_usage	30923764531
+max_server_memory_usage_to_ram_ratio	0.9
+page_cache_min_size	104857600
+page_cache_max_size	28991029248
+
+-- sent with max_threads_min_free_memory_per_thread = 0
+SELECT getSetting('max_threads_min_free_memory_per_thread') AS value_seen_by_a_query_sent_with_the_setting_0
+
+value_seen_by_a_query_sent_with_the_setting_0
+0
+
+SELECT name, value, changed FROM system.settings WHERE name IN ('max_threads', 'use_concurrency_control', 'merge_tree_min_rows_for_concurrent_read', 'merge_tree_min_bytes_for_concurrent_read', 'merge_tree_min_rows_for_concurrent_read_for_remote_filesystem', 'merge_tree_min_bytes_for_concurrent_read_for_remote_filesystem') ORDER BY name
+
+name	value	changed
+max_threads	8	1
+merge_tree_min_bytes_for_concurrent_read	251658240	0
+merge_tree_min_bytes_for_concurrent_read_for_remote_filesystem	0	0
+merge_tree_min_rows_for_concurrent_read	163840	0
+merge_tree_min_rows_for_concurrent_read_for_remote_filesystem	0	0
+use_concurrency_control	1	1
+
+SELECT metric, value FROM system.metrics WHERE metric = 'MemoryTracking'
+
+metric	value
+MemoryTracking	547377925
+
+
+-- replica mxke3jv, server 26.8.1.969, uptime 52 s
+SELECT name, value, default, changed FROM system.settings WHERE name LIKE '%min_free_memory_per_thread%'
+
+name	value	default	changed
+max_threads_min_free_memory_per_thread	1073741824	1073741824	0
+max_insert_threads_min_free_memory_per_thread	4294967296	4294967296	0
+
+SELECT name, value FROM system.server_settings WHERE name IN ('max_server_memory_usage', 'max_server_memory_usage_to_ram_ratio', 'page_cache_max_size', 'page_cache_min_size')
+
+name	value
+max_server_memory_usage	30923764531
+max_server_memory_usage_to_ram_ratio	0.9
+page_cache_min_size	104857600
+page_cache_max_size	28991029248
+
+-- sent with max_threads_min_free_memory_per_thread = 0
+SELECT getSetting('max_threads_min_free_memory_per_thread') AS value_seen_by_a_query_sent_with_the_setting_0
+
+value_seen_by_a_query_sent_with_the_setting_0
+0
+
+SELECT name, value, changed FROM system.settings WHERE name IN ('max_threads', 'use_concurrency_control', 'merge_tree_min_rows_for_concurrent_read', 'merge_tree_min_bytes_for_concurrent_read', 'merge_tree_min_rows_for_concurrent_read_for_remote_filesystem', 'merge_tree_min_bytes_for_concurrent_read_for_remote_filesystem') ORDER BY name
+
+name	value	changed
+max_threads	8	1
+merge_tree_min_bytes_for_concurrent_read	251658240	0
+merge_tree_min_bytes_for_concurrent_read_for_remote_filesystem	0	0
+merge_tree_min_rows_for_concurrent_read	163840	0
+merge_tree_min_rows_for_concurrent_read_for_remote_filesystem	0	0
+use_concurrency_control	1	1
+
+SELECT metric, value FROM system.metrics WHERE metric = 'MemoryTracking'
+
+metric	value
+MemoryTracking	852097157
+
+
+-- replica qba61e6, server 26.8.1.969, uptime 52 s
+SELECT name, value, default, changed FROM system.settings WHERE name LIKE '%min_free_memory_per_thread%'
+
+name	value	default	changed
+max_threads_min_free_memory_per_thread	1073741824	1073741824	0
+max_insert_threads_min_free_memory_per_thread	4294967296	4294967296	0
+
+SELECT name, value FROM system.server_settings WHERE name IN ('max_server_memory_usage', 'max_server_memory_usage_to_ram_ratio', 'page_cache_max_size', 'page_cache_min_size')
+
+name	value
+max_server_memory_usage	30923764531
+max_server_memory_usage_to_ram_ratio	0.9
+page_cache_min_size	104857600
+page_cache_max_size	28991029248
+
+-- sent with max_threads_min_free_memory_per_thread = 0
+SELECT getSetting('max_threads_min_free_memory_per_thread') AS value_seen_by_a_query_sent_with_the_setting_0
+
+value_seen_by_a_query_sent_with_the_setting_0
+0
+
+SELECT name, value, changed FROM system.settings WHERE name IN ('max_threads', 'use_concurrency_control', 'merge_tree_min_rows_for_concurrent_read', 'merge_tree_min_bytes_for_concurrent_read', 'merge_tree_min_rows_for_concurrent_read_for_remote_filesystem', 'merge_tree_min_bytes_for_concurrent_read_for_remote_filesystem') ORDER BY name
+
+name	value	changed
+max_threads	8	1
+merge_tree_min_bytes_for_concurrent_read	251658240	0
+merge_tree_min_bytes_for_concurrent_read_for_remote_filesystem	0	0
+merge_tree_min_rows_for_concurrent_read	163840	0
+merge_tree_min_rows_for_concurrent_read_for_remote_filesystem	0	0
+use_concurrency_control	1	1
+
+SELECT metric, value FROM system.metrics WHERE metric = 'MemoryTracking'
+
+metric	value
+MemoryTracking	759445043
+

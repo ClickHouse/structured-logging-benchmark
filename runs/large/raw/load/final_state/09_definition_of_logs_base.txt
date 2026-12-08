@@ -1,0 +1,4 @@
+-- 09_definition_of_logs_base | BENCH | replica 4fh94bn | query_id sqlfile-05_final_state-09_definition_of_logs_base-ab087a97 | run at 2026-12-04T17:18:37Z | ok in 0.00s
+-- SELECT create_table_query FROM system.tables WHERE database = 'bench' AND name = 'logs_base' FORMAT TSVRaw
+
+CREATE TABLE bench.logs_base (`Timestamp` DateTime64(9, 'UTC'), `ServiceName` LowCardinality(String), `SeverityText` LowCardinality(String), `TraceId` String, `K8sNamespace` LowCardinality(String), `K8sNodeName` LowCardinality(String), `K8sPodName` LowCardinality(String), `ProductId` LowCardinality(String), `LoyaltyLevel` LowCardinality(String), `CardType` LowCardinality(String), `GrpcStatusCode` UInt16, `AmountCents` UInt32, `Quantity` UInt64, `Body` String) ENGINE = SharedMergeTree('/clickhouse/tables/{uuid}/{shard}', '{replica}') ORDER BY Timestamp SETTINGS index_granularity = 8192

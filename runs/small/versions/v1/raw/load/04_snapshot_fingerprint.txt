@@ -1,0 +1,18 @@
+-- 04_snapshot_fingerprint | BENCH | replica zq4czmt | query_id sqlfile-01_base_snapshot-04_snapshot_fingerprint-75fab5ff | run at 2026-12-03T14:49:07Z | ok in 2.78s
+-- SELECT count() AS rows, min(Timestamp) AS min_ts, max(Timestamp) AS max_ts,
+--        sum(cityHash64(Timestamp, ServiceName, SeverityText, TraceId, Body)) AS row_fingerprint_sum,
+--        sum(length(Body)) AS body_bytes, countIf(HttpMethod != '') AS rows_with_http_fields,
+--        countIf(K8sPodName != '') AS rows_with_pod, countIf(TraceId != '') AS rows_with_trace_id
+-- FROM bench.logs_base
+-- FORMAT Vertical
+
+Row 1:
+──────
+rows:                  68049604 -- 68.05 million
+min_ts:                2026-12-02 02:30:32.000000000
+max_ts:                2026-12-04 02:30:32.972675328
+row_fingerprint_sum:   2253142784097013366
+body_bytes:            19307518603 -- 19.31 billion
+rows_with_http_fields: 14146078 -- 14.15 million
+rows_with_pod:         53800741 -- 53.80 million
+rows_with_trace_id:    33093517 -- 33.09 million

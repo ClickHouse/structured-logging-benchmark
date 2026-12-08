@@ -1,0 +1,22 @@
+-- heaviest_statements_by_bytes_from_cache_servers | BENCH | replica any | query_id sqlfile-00_read_path_record-heaviest_statements_by_bytes_from_cache_servers-d445db6d | run at 2026-12-04T14:45:50Z | ok in 0.40s
+-- SELECT substring(query_id, 9, 70) AS statement, event_time, round(query_duration_ms / 1000, 1) AS seconds, read_rows,
+--        ProfileEvents['PageCacheHits'] AS page_cache_hits, ProfileEvents['PageCacheMisses'] AS page_cache_misses,
+--        ProfileEvents['PageCacheReadBytes'] AS read_through_page_cache_bytes,
+--        ProfileEvents['DistrCacheReceivedDataPacketsBytes'] AS received_from_cache_servers_bytes,
+--        ProfileEvents['DistrCacheServerCachedReadBufferCacheReadBytes'] AS of_which_out_of_their_cache_bytes,
+--        ProfileEvents['DistrCacheServerCachedReadBufferObjectStorageReadBytes'] AS of_which_fetched_from_object_storage_bytes,
+--        ProfileEvents['S3GetObject'] AS object_storage_requests_by_the_replica
+-- FROM clusterAllReplicas('default', system.query_log)
+-- WHERE event_date >= '2026-12-04' AND type = 'QueryFinish' AND query_id LIKE 'sqlfile-%' AND query_kind = 'Select'
+-- ORDER BY received_from_cache_servers_bytes DESC LIMIT 8
+-- FORMAT TSVWithNames
+
+statement	event_time	seconds	read_rows	page_cache_hits	page_cache_misses	read_through_page_cache_bytes	received_from_cache_servers_bytes	of_which_out_of_their_cache_bytes	of_which_fetched_from_object_storage_bytes	object_storage_requests_by_the_replica
+00_source_inspection-21_positional_field_characters-8634095d	2026-12-04 14:14:23	129.5	1020077822	5453	16579	22814889065	17365724064	3121390466	14299908126	0
+00_proposal_checks-q06-c3f03068	2026-12-04 14:16:35	102.5	1020462846	12619	16204	25529580725	17194335809	5214879733	12770082380	0
+00_source_inspection-15_resource_dimensions_by_service-862fc156	2026-12-04 13:58:29	119.1	1019266814	2931	15827	19148135170	16502585610	5270309629	11339230733	0
+00_source_inspection-16_namespaces_and_nodes-283e16a7	2026-12-04 14:00:24	115.1	1019258622	7722	10929	19321932812	11428875754	11428875754	0	0
+00_source_inspection-23_exact_duplicates-370f2763	2026-12-04 14:15:26	21.1	1020462846	3769	9388	9316438117	9944158833	8019617203	2123771070	0
+00_source_inspection-18_candidate_fields_by_service-95d21998	2026-12-04 14:10:45	87.1	1019258622	3759	8391	12505659401	8776709695	5796494408	2994895351	0
+00_proposal_checks-q05-f3b98d35	2026-12-04 14:14:52	76.4	1020462846	6930	8140	10971332383	8531900477	7276652406	1457623239	0
+00_proposal_checks-q09-0ded3e15	2026-12-04 14:19:00	65.7	1020462846	10025	7696	9321268919	8062964939	1483736700	6907432527	0

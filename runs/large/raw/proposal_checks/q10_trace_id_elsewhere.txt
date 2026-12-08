@@ -1,0 +1,15 @@
+-- q10_trace_id_elsewhere | BENCH | replica any | query_id sqlfile-00_proposal_checks-q10_trace_id_elsewhere-37247ce2 | run at 2026-12-04T14:16:40Z | ok in 11.67s
+-- -- The same identifier as a token anywhere in a record (the text index of the unstructured table answers this), next
+-- -- to the records that carry it in the TraceId column (the answer of the query).
+-- SELECT count() AS rows_mentioning_the_id, countIf(TraceId = '00480495dbe6561dc1e5474c155811a6') AS rows_with_it_as_trace_id,
+--        countIf(position(Body, '00480495dbe6561dc1e5474c155811a6') > 0) AS rows_with_it_in_the_body
+-- FROM otel.otel_logs
+-- WHERE Timestamp < '2025-09-23 00:29:24'
+--   AND (TraceId = '00480495dbe6561dc1e5474c155811a6' OR position(Body, '00480495dbe6561dc1e5474c155811a6') > 0)
+-- FORMAT Vertical
+
+Row 1:
+──────
+rows_mentioning_the_id:   17
+rows_with_it_as_trace_id: 13
+rows_with_it_in_the_body: 4

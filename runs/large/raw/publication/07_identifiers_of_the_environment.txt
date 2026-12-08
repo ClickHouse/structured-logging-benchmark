@@ -1,0 +1,14 @@
+-- 07_identifiers_of_the_environment | BENCH | replica any | query_id sqlfile-00_publication_concerns-07_identifiers_of_the_environment-90b76e2c | run at 2026-12-04T14:30:59Z | ok in 5.45s
+-- -- Values of the positional fields that name the environment the logs came from.
+-- SELECT uniqExact(ResourceAttributes['k8s.node.name']) AS nodes, uniqExact(ResourceAttributes['k8s.pod.name']) AS pods,
+--        uniqExact(ResourceAttributes['k8s.namespace.name']) AS namespaces,
+--        arraySort(groupUniqArray(replaceRegexpAll(ResourceAttributes['k8s.node.name'], '-[a-z0-9]{8}-[a-z0-9]{4}$', '-<id>'))) AS node_name_shapes
+-- FROM otel.otel_logs WHERE Timestamp >= '2025-09-23 00:13:00' AND Timestamp < '2025-09-23 00:14:00'
+-- FORMAT Vertical
+
+Row 1:
+──────
+nodes:            28
+pods:             938
+namespaces:       5
+node_name_shapes: ['','gke-clickstack-demo-2-default-pool-<id>','gke-clickstack-demo-3-default-pool-<id>','gke-clickstack-demo-4-default-pool-<id>','gke-clickstack-demo-5-default-pool-<id>','gke-clickstack-demo-6-default-pool-<id>','gke-clickstack-demo-demo-pool-<id>']

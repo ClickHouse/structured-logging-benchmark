@@ -1,0 +1,5 @@
+structured: the first 4 files of the set native: 130,274,702 rows == 130,274,702 in its manifest
+unstructured: the first 4 files of the set native: 130,274,702 rows == 130,274,702 in its manifest
+runs/large/ingest/manifest_native_first4.json written: {'structured': (4, 2120328347), 'unstructured': (4, 2844590467)} rows 130274702
+the files hold exactly the rows the manifest of the whole set gives them
+INGEST-EXIT 0_files 0

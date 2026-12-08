@@ -1,0 +1,64 @@
+-- 03_card_data_templates | BENCH | replica any | query_id sqlfile-00_publication_concerns-03_card_data_templates-e0ac8863 | run at 2026-12-04T14:30:18Z | ok in 10.36s
+-- SELECT ServiceName, SeverityText, count() AS rows,
+--        topK(3)(substring(replaceRegexpAll(replaceRegexpAll(Body, '[0-9a-fA-F]{12,}|[A-Za-z0-9+/_=-]{24,}', '<BLOB>'), '[0-9]+', 'N'), 1, 300)) AS templates
+-- FROM otel.otel_logs
+-- WHERE Timestamp >= '2025-09-23 00:13:00' AND Timestamp < '2025-09-23 00:14:00'
+--   AND (match(Body, '\\b(?:\\d{4}[- ]){3}\\d{1,7}\\b|\\b\\d{15,16}\\b') OR match(Body, '(?i)cvv'))
+-- GROUP BY ServiceName, SeverityText ORDER BY rows DESC
+-- FORMAT Vertical
+
+Row 1:
+──────
+ServiceName:  payment
+SeverityText: info
+rows:         327304
+templates:    ['{"level":"info","message":"Charge request received.","request":{"amount":{"currencyCode":"USD"},"creditCard":{"creditCardCvv":N,"<BLOB>":N,"<BLOB>":N,"creditCardNumber":"N-N-N-N"}},"span_id":"<BLOB>","trace_flags":"N","trace_id":"<BLOB>"}','{"level":"info","message":"Charge request received.","request":{"amount":{"currencyCode":"USD","nanos":N,"units":{"high":N,"low":N,"unsigned":false}},"creditCard":{"creditCardCvv":N,"<BLOB>":N,"<BLOB>":N,"creditCardNumber":"N-N-N-N"}},"span_id":"<BLOB>","trace_flags":"N","trace_id":"<BLOB>"}','{"level":"info","message":"Charge request received.","request":{"amount":{"currencyCode":"USD","units":{"high":N,"low":N,"unsigned":false}},"creditCard":{"creditCardCvv":N,"<BLOB>":N,"<BLOB>":N,"creditCardNumber":"N-N-N-N"}},"span_id":"<BLOB>","trace_flags":"N","trace_id":"<BLOB>"}']
+
+Row 2:
+──────
+ServiceName:  recommendation
+SeverityText: trace
+rows:         414
+templates:    ['N-N-N N:N:N,N INFO [main] [recommendation_server.py:N] [<BLOB> <BLOB> resource.service.name=recommendation trace_sampled=True] - Receive ListRecommendations for product ids:[\'LSNPSXUNUM\', \'NENZMYYFZ\', \'NSIQTNTOJO\', \'HQTGWGPNHN\', \'NVCHSJNUP\']','N-N-N N:N:N,N INFO [main] [recommendation_server.py:N] [<BLOB> <BLOB> resource.service.name=recommendation trace_sampled=True] - Receive ListRecommendations for product ids:[\'NPUKNVNEVN\', \'NENZMYYFZ\', \'LSNPSXUNUM\', \'HQTGWGPNHN\', \'NZYFJNGMNN\']','N-N-N N:N:N,N INFO [main] [recommendation_server.py:N] [<BLOB> <BLOB> resource.service.name=recommendation trace_sampled=True] - Receive ListRecommendations for product ids:[\'NSIQTNTOJO\', \'NVCHSJNUP\', \'NZYFJNGMNN\', \'HQTGWGPNHN\', \'NENZMYYFZ\']']
+
+Row 3:
+──────
+ServiceName:  frontend
+SeverityText: trace
+rows:         318
+templates:    ['{"currencyCode":"","level":"info","message":"Checkout","span_id":"<BLOB>","trace_flags":"N","trace_id":"<BLOB>"}']
+
+Row 4:
+──────
+ServiceName:  frontend
+SeverityText: error
+rows:         316
+templates:    ['{"error":{"code":N,"details":"failed to charge card: could not charge the card: rpc error: code = Unknown desc = Visa cache full: cannot add new item.","metadata":{"content-type":["application/grpc"]}},"level":"error","message":"Failed to place order","span_id":"<BLOB>","trace_flags":"N","trace_id":','{"error":{"code":N,"details":"failed to convert shipping cost to currency: failed to convert currency: rpc error: code = Unavailable desc = error reading from server: read tcp N.N.N.N:N->N.N.N.N:N: read: connection reset by peer","metadata":{"content-type":["application/grpc"]}},"level":"error","mes','{"error":{"code":N,"details":"failed to prepare order: failed to convert price of \\"LSNPSXUNUM\\" to USD","metadata":{"content-type":["application/grpc"]}},"level":"error","message":"Failed to place order","span_id":"<BLOB>","trace_flags":"N","trace_id":"<BLOB>"}']
+
+Row 5:
+──────
+ServiceName:  payment
+SeverityText: error
+rows:         136
+templates:    ['{"level":"error","span_id":"<BLOB>","trace_flags":"N","trace_id":"<BLOB>"}']
+
+Row 6:
+──────
+ServiceName:  payment
+SeverityText: trace
+rows:         20
+templates:    ['{"amount":{"currencyCode":"USD"},"cached":false,"cardType":"mastercard","lastFourDigits":"N","level":"info","loyalty_level":"silver","message":"Transaction complete.","span_id":"<BLOB>","trace_flags":"N","trace_id":"<BLOB>","transactionId":"<BLOB>"}','{"amount":{"currencyCode":"USD"},"cached":false,"cardType":"mastercard","lastFourDigits":"N","level":"info","loyalty_level":"gold","message":"Transaction complete.","span_id":"<BLOB>","trace_flags":"N","trace_id":"<BLOB>","transactionId":"<BLOB>"}','{"amount":{"currencyCode":"USD"},"cached":false,"cardType":"mastercard","lastFourDigits":"N","level":"info","loyalty_level":"platinum","message":"Transaction complete.","span_id":"<BLOB>","trace_flags":"N","trace_id":"<BLOB>","transactionId":"<BLOB>"}']
+
+Row 7:
+──────
+ServiceName:  fraud-detection
+SeverityText: trace
+rows:         17
+templates:    ['N-N-N N:N:N - fraud-detection - Consumed record with orderId: <BLOB>, and updated total count to: N <BLOB> <BLOB> trace_flags=N']
+
+Row 8:
+──────
+ServiceName:  ad
+SeverityText: trace
+rows:         8
+templates:    ['N-N-N N:N:N - oteldemo.AdService - no baggage found in context <BLOB> <BLOB> trace_flags=N','N-N-N N:N:N - oteldemo.AdService - Targeted ad request received for [accessories, telescopes, assembly] <BLOB> <BLOB> trace_flags=N','N-N-N N:N:N - oteldemo.AdService - Targeted ad request received for [telescopes] <BLOB> <BLOB> trace_flags=N']

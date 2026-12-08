@@ -1,0 +1,25 @@
+{
+ "taken_at": "2026-12-04T17:15:01Z",
+ "taken_from": "the benchmark tables on the dataset's service",
+ "server_version_of_the_source": "26.8.1.969",
+ "tables": {
+  "bench.logs_unstructured": {
+   "columns_and_indexes": "(\n    `Timestamp` DateTime64(9, 'UTC'),\n    `Line` String,\n    INDEX idx_line Line TYPE text(tokenizer = splitByNonAlpha, preprocessor = lower(Line)) GRANULARITY 100000000\n)",
+   "sorting_key": "Timestamp",
+   "mutations_not_finished_on_the_source": 0,
+   "rows_in_the_source_table": 999979001,
+   "identical_on_the_ingestion_service": true,
+   "statement_in_the_sql_files": "sql/02_unstructured.sql, 01_create_logs_unstructured",
+   "statement_in_the_sql_files_gives_the_same_definition": true
+  },
+  "bench.logs_structured": {
+   "columns_and_indexes": "(\n    `Timestamp` DateTime64(9, 'UTC') CODEC(Delta(8), ZSTD(1)),\n    `ServiceName` LowCardinality(String) CODEC(ZSTD(1)),\n    `SeverityText` LowCardinality(String) CODEC(ZSTD(1)),\n    `TraceId` String CODEC(ZSTD(1)),\n    `K8sNamespace` LowCardinality(String) CODEC(ZSTD(1)),\n    `K8sNodeName` LowCardinality(String) CODEC(ZSTD(1)),\n    `K8sPodName` LowCardinality(String) CODEC(ZSTD(1)),\n    `ProductId` LowCardinality(String) CODEC(ZSTD(1)),\n    `LoyaltyLevel` LowCardinality(String) CODEC(ZSTD(1)),\n    `CardType` LowCardinality(String) CODEC(ZSTD(1)),\n    `GrpcStatusCode` UInt16 CODEC(ZSTD(1)),\n    `AmountCents` UInt32 CODEC(T64, ZSTD(1)),\n    `Quantity` UInt64 CODEC(T64, ZSTD(1)),\n    `Body` String CODEC(ZSTD(6)),\n    INDEX idx_body Body TYPE text(tokenizer = splitByNonAlpha, preprocessor = lower(Body)) GRANULARITY 100000000,\n    INDEX idx_amount AmountCents TYPE minmax GRANULARITY 1,\n    INDEX idx_status GrpcStatusCode TYPE minmax GRANULARITY 1,\n    INDEX idx_trace_id TraceId TYPE bloom_filter(0.01) GRANULARITY 1\n)",
+   "sorting_key": "ServiceName, SeverityText, Timestamp",
+   "mutations_not_finished_on_the_source": 0,
+   "rows_in_the_source_table": 999979001,
+   "identical_on_the_ingestion_service": true,
+   "statement_in_the_sql_files": "sql/03_structured.sql, 01_create_logs_structured",
+   "statement_in_the_sql_files_gives_the_same_definition": true
+  }
+ }
+}

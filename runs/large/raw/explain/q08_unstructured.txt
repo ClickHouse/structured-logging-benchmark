@@ -1,0 +1,29 @@
+Output: toStartOfInterval(Timestamp, 600), if(extractGroups(Line, \'^\\\\S+ payment (?:\\\\S+ ){4}(\\\\S+) \\\\S+ (\\\\d+) \\\\S+ \\\\S+ "gold" \')[1] = \'-\', \'\', extractGroups(Line, \'^\\\\S+ payment (?:\\\\S+ ){4}(\\\\S+) \\\\S+ (\\\\d+) \\\\S+ \\\\S+ "gold" \')[1]), count(), quantilesExact(0.5, 0.95, 0.99)(toUInt32OrZero(extractGroups(Line, \'^\\\\S+ payment (?:\\\\S+ ){4}(\\\\S+) \\\\S+ (\\\\d+) \\\\S+ \\\\S+ "gold" \')[2]))
+
+Sorting (Sorting for ORDER BY)
+│  Sort description: toStartOfInterval(Timestamp, 600) ASC, if(extractGroups(Line, \'^\\\\S+ payment (?:\\\\S+ ){4}(\\\\S+) \\\\S+ (\\\\d+) \\\\S+ \\\\S+ "gold" \')[1] = \'-\', \'\', extractGroups(Line, \'^\\\\S+ payment (?:\\\\S+ ){4}(\\\\S+) \\\\S+ (\\\\d+) \\\\S+ \\\\S+ "gold" \')[1]) ASC
+└──Aggregating
+   │  Keys: toStartOfInterval(Timestamp, 600), if(extractGroups(Line, \'^\\\\S+ payment (?:\\\\S+ ){4}(\\\\S+) \\\\S+ (\\\\d+) \\\\S+ \\\\S+ "gold" \')[1] = \'-\', \'\', extractGroups(Line, \'^\\\\S+ payment (?:\\\\S+ ){4}(\\\\S+) \\\\S+ (\\\\d+) \\\\S+ \\\\S+ "gold" \')[1])
+   │  Aggregates: count(), quantilesExact(0.5, 0.95, 0.99)(toUInt32OrZero(extractGroups(Line, \'^\\\\S+ payment (?:\\\\S+ ){4}(\\\\S+) \\\\S+ (\\\\d+) \\\\S+ \\\\S+ "gold" \')[2]))
+   │  Skip merging: 0
+   └──ReadFromMergeTree (bench.logs_unstructured)
+         Read type: Default
+         Parts: 1 | Granules: 2512
+         Output: Timestamp, Line
+         Prewhere filter
+         Prewhere filter column:  Timestamp < \'2025-09-23 00:14:06\' AND Timestamp >= \'2025-09-23 00:13:30\' AND match(Line, \'^\\\\S+ payment (?:\\\\S+ ){6}\\\\d+ \\\\S+ \\\\S+ "gold" \')
+         Indexes:
+           PrimaryKey
+             Keys:
+               Timestamp
+             Condition: and((Timestamp in (-Inf, \'1758586446\')), (Timestamp in [\'1758586410\', +Inf)))
+             Parts: 1/1
+             Granules: 2512/122068
+             Search Algorithm: binary search
+           Skip
+             Name: idx_line
+             Description: text GRANULARITY 100000000
+             Condition: (mode: All; tokens: ["payment"])
+             Parts: 1/1
+             Granules: 2512/2512
+           Ranges: 1

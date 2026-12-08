@@ -1,0 +1,17 @@
+structured: 32,834,419 rows in 502 blocks of 883 to 65,590 rows; largest 18 MiB uncompressed
+Traceback (most recent call last):
+  File "/home/ubuntu/structured_benchmark/scripts/export_native.py", line 708, in <module>
+    {"export": cmd_export, "verify": cmd_verify, "manifest": cmd_manifest, "layout": cmd_layout,
+  File "/home/ubuntu/structured_benchmark/scripts/export_native.py", line 657, in cmd_layout
+    return layout_private(env, spec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/structured_benchmark/scripts/export_native.py", line 529, in layout_private
+    row = {k: int(x) for k, x in client.rows(sql, settings={"max_threads": 1, "max_execution_time": 3600, **PROGRESS})[0].items()}
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/structured_benchmark/scripts/chsql.py", line 154, in rows
+    out = self.query(sql.rstrip().rstrip(";") + " FORMAT JSONEachRow", **kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/structured_benchmark/scripts/chsql.py", line 125, in query
+    raise QueryError(body.decode(errors="replace").strip()[:2000], status, elapsed)
+chsql.QueryError: Code: 47. DB::Exception: Unknown expression or function identifier `SeverityText` in scope SELECT blockNumber() AS n, count() AS r, sum(byteSize(Timestamp, concat(if(SeverityText = '', '-', if(SeverityText = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(SeverityText, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ', if(ServiceName = '', '-', if(ServiceName = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(ServiceName, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ', if(K8sNamespace = '', '-', if(K8sNamespace = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(K8sNamespace, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ', if(K8sNodeName = '', '-', if(K8sNodeName = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(K8sNodeName, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ', if(K8sPodName = '', '-', if(K8sPodName = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(K8sPodName, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ', if(TraceId = '', '-', if(TraceId = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(TraceId, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ', if(CardType = '', '-', if(CardType = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(CardType, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ', if(GrpcStatusCode = 0, '-', toString(GrpcStatusCode)), ' ', if(AmountCents = 0, '-', toString(AmountCents)), ' ', if(Quantity = 0, '-', toString(Quantity)), ' ', if(ProductId = '', '-', if(ProductId = '-', '\\-', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(ProductId, '\\', '\\\\'), ' ', '\\s'), '\t', '\\t'), '\n', '\\n'), '\r', '\\r'))), ' ', if(LoyaltyLevel = '', '-', concat('"', replaceAll(replaceAll(replaceAll(replaceAll(replaceAll(Loyal
+INGEST-EXIT 0_layout 1

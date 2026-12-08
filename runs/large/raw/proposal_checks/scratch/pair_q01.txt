@@ -1,0 +1,35 @@
+-- pair_q01 | BENCH | replica 4fh94bn | query_id sqlfile-00_scratch_acceptance-pair_q01-55a1d53e | run at 2026-12-04T14:23:48Z | ok in 0.43s
+-- SELECT 'q01' AS query, s.1 AS structured_rows, u.1 AS unstructured_rows, s = u AS identical
+-- FROM
+-- (
+--     SELECT (count(), sum(cityHash64(*))) AS s FROM
+--     (
+--         SELECT
+--             toStartOfInterval(Timestamp, INTERVAL 9 SECOND) AS bucket,
+--             ServiceName AS service,
+--             count() AS logs
+--         FROM scratch_stage1.logs_structured
+--         WHERE Timestamp >= '2025-09-23 00:00:36' AND Timestamp < '2025-09-23 00:28:48'
+--         GROUP BY bucket, service
+--         ORDER BY bucket, service
+--     )
+-- ) AS a,
+-- (
+--     SELECT (count(), sum(cityHash64(*))) AS u FROM
+--     (
+--         WITH splitByChar(' ', Line, 3)[2] AS f_service
+--         SELECT
+--             toStartOfInterval(Timestamp, INTERVAL 9 SECOND) AS bucket,
+--             if(f_service = '-', '', f_service) AS service,
+--             count() AS logs
+--         FROM scratch_stage1.logs_unstructured
+--         WHERE Timestamp >= '2025-09-23 00:00:36' AND Timestamp < '2025-09-23 00:28:48'
+--         GROUP BY bucket, service
+--         ORDER BY bucket, service
+--     )
+-- ) AS b
+-- SETTINGS use_skip_indexes_on_data_read = 0, use_query_cache = 0
+-- FORMAT TSVWithNames
+
+query	structured_rows	unstructured_rows	identical
+q01	32	32	1

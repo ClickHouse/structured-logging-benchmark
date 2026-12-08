@@ -1,0 +1,13 @@
+-- 03_time_range | SRC | run at 2026-12-03T11:29:06Z | ok in 0.83s
+-- SELECT now() AS server_now, min(Timestamp) AS min_ts, max(Timestamp) AS max_ts, count() AS rows,
+--        countIf(toUnixTimestamp64Nano(Timestamp) % 1000000 != 0) AS rows_with_sub_millisecond_precision
+-- FROM otel.otel_logs
+-- FORMAT Vertical
+
+Row 1:
+──────
+server_now:                          2026-12-03 11:29:06
+min_ts:                              2026-12-02 02:30:32.000000000
+max_ts:                              2026-12-04 02:30:32.972675328
+rows:                                68049604 -- 68.05 million
+rows_with_sub_millisecond_precision: 68048684 -- 68.05 million

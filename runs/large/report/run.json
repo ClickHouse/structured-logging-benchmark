@@ -1,0 +1,34 @@
+{
+ "label": "1 billion rows",
+ "note": "Test run on a larger dataset",
+ "environment": "ClickHouse Cloud (staging environment)",
+ "region": "AWS us-east-2",
+ "pricing_region": "aws_us_east_2",
+ "replicas_per_service": 3,
+ "min_replica_gib": 8,
+ "default_codec": "ZSTD(1)",
+ "top_note_html": "<strong>A test run on a second dataset.</strong> The same benchmark, repeated on one billion rows of another, much denser log dataset. Its absolute times cannot be compared with those of the 68-million-row benchmark: this service is in another region (AWS us-east-2), runs a newer server version (26.8.1 on every replica, against 26.4.1 on the replicas measured there), reads table data through another path (the page cache in a replica's memory and cache servers shared in the region, where the other service keeps a cache on each replica's disk), and three of the ten queries (Q7 to Q9) use other fields, because this data has no HTTP access log. Each run compares its own two tables, and that comparison is what the two reports have in common.",
+ "source_html": "Log records in the OpenTelemetry data model from a second, much denser deployment; by every sign the OpenTelemetry demo application under synthetic load, which is an inference from the data. The source is three ClickHouse Native files from a private bucket, loaded once into the table <code>otel.otel_logs</code>. The dataset is every record of the source before 2025-09-23 00:29:24 UTC, unsampled, copied once into a base snapshot. In the snapshot the card numbers and verification codes that 0.98% of the bodies held, which the demo's load generator makes up, were replaced digit for digit (decision LD3 in the methodology record); both tables were built from it. The records of the snapshot are public as files since 2026-12-07; the source files are not.",
+ "left_out": {
+  "decomp": "Not measured for this dataset. The intermediate tables that separate typed columns, sort order, codecs and indexes belong to the design experiments of the 68-million-row benchmark. This run carried the resulting design over (decision LD7 in the methodology record) and did not repeat the experiments.",
+  "size_control": "Where the difference comes from was not separated for this dataset: the control for that, a copy of the structured table sorted by time, was not built at this size."
+ },
+ "texts": {
+  "ingest_service": "a second service of the same configuration, otherwise idle",
+  "ingest_files_from": "a private bucket in another cloud",
+  "threads_reason": "Server version 26.8 gives a query at most one thread per GiB of memory that is free when its plan is built (setting <code>max_threads_min_free_memory_per_thread</code>, default 1 GiB), and on this service the page cache counts as used memory. These queries read 22.7 GiB of the line column, which fills the page cache of a 32 GiB replica and left 4.4 to 5.9 GiB free. The values are reported as measured, under the defaults of the service.",
+  "threads_summary": "The server lowers the number of threads of a query when little memory is free, and the data these queries read fills the page cache of the replica.",
+  "control_intro": "The baseline stays as measured, under the defaults of the service; the control shows what the limit costs these queries. It ran five to six hours after the baseline and on another replica, because the service had replaced the one that measured these three queries in the baseline. The structured queries, which the limit does not touch, took 9 to 16% longer hot on it. A control time set against a baseline time therefore also contains the difference between two replicas; the multipliers of the control compare the two tables on one replica.",
+  "sweep_sizes_title": "CPU is what the smaller sizes give up.",
+  "sweep_scaling_reason": ": these queries read 14 million to 958 million rows and need about the same CPU time at every size (99 to 106 CPU-seconds for the ten repeated runs together), so their time follows the number of cores.",
+  "sweep_flat_reason": "read fewer than half a million rows and ",
+  "sweep_memory_title": "Memory was not a limit for the structured table at any size.",
+  "sweep_memory_conclusion": ", so the memory reduction is a consequence of needing less CPU, not a separate finding. The table that met a limit of memory is the unstructured one, at 32 GiB: the data its three largest queries read fills the page cache of the replica (see \"Threads\" under the method).",
+  "sweep_cold_noise": ". A second cold sample of Q1, Q5 and Q9 on both tables, taken five to six hours later on another replica (the control session), differed from the first by -0.4% to +12%.",
+  "ingest_threads": "Server version 26.8 lowers the threads of a statement when little memory is free, and on this service the page cache counts as used memory (see \"Threads\" under the method). So that every case wrote with the same threads, the two limits were switched off for every statement (<code>max_threads_min_free_memory_per_thread = 0</code> and <code>max_insert_threads_min_free_memory_per_thread = 0</code>), and the page cache of the replicas was emptied before each statement. A first attempt under the defaults is not reported: the unstructured insert, which ran first, had four insert threads and the two cases after it had one, so its figures compared the order of the cases, not the tables. Its record is in the methodology.",
+  "ingest_consequence": "the structured table answers the queries on less compute, and on this dataset it was not dearer to write: its insert needed less CPU, less time and less memory than the unstructured one, its merges needed more CPU, and insert and merges together about the same (figures above). The reason is the text index, which covers the whole line in the unstructured table and only the message in the structured one. Without indexes the structured table was the dearer one to write, at the insert and in the merges. The ingestion measurement ran at 32 GiB per replica only. How small a service can be that is sized by its ingestion load was not measured for either table.",
+  "ingest_replica_memory": " On this service the tracked memory of a replica includes its page cache, which fills with the files that are read and the parts that are merged. What the insert itself needs is the peak memory of the statement.",
+  "ingest_network": "The files are in a bucket of another cloud provider (Google Cloud Storage, region US-EAST5); the service is in AWS us-east-2. "
+ },
+ "open": []
+}

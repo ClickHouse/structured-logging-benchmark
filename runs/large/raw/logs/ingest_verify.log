@@ -1,0 +1,4 @@
+structured: 30 files in time order, files {'rows': 999979001, 'row_fingerprint_sum': 1501959136985030123, 'other_fields_fingerprint_sum': 3017837530971038992} == table {'rows': 999979001, 'row_fingerprint_sum': 1501959136985030123, 'other_fields_fingerprint_sum': 3017837530971038992}
+unstructured: 30 files in time order, files {'rows': 999979001, 'line_fingerprint_sum': 6184578356803196046} == table {'rows': 999979001, 'line_fingerprint_sum': 6184578356803196046}
+unstructured: lines parsed back {'rows': 999979001, 'unparsed_lines': 0, 'row_fingerprint_sum': 1501959136985030123, 'other_fields_fingerprint_sum': 3017837530971038992} == typed files {'rows': 999979001, 'row_fingerprint_sum': 1501959136985030123, 'other_fields_fingerprint_sum': 3017837530971038992} and the fingerprints recorded for the tables
+the files hold exactly the rows of the tables

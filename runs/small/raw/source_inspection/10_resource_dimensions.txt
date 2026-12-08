@@ -1,0 +1,36 @@
+-- 10_resource_dimensions | SRC | run at 2026-12-03T11:29:42Z | ok in 13.71s
+-- SELECT ServiceName, ResourceAttributes['k8s.namespace.name'] AS k8s_namespace,
+--        ResourceAttributes['k8s.node.name'] AS k8s_node, ResourceAttributes['k8s.pod.name'] AS k8s_pod,
+--        ResourceAttributes['service.version'] AS service_version,
+--        ResourceAttributes['telemetry.sdk.language'] AS sdk_language, count() AS rows,
+--        countIf(SeverityText = 'error') AS errors
+-- FROM otel.otel_logs GROUP BY 1, 2, 3, 4, 5, 6 ORDER BY ServiceName, rows DESC
+-- FORMAT TSVWithNames
+
+ServiceName	k8s_namespace	k8s_node	k8s_pod	service_version	sdk_language	rows	errors
+	odigos-system					5757	0
+	otel-demo					54	0
+	default					22	0
+accounting	otel-demo	gke-clickstack-demo-demo-pool-0280ddea-bl4r	accounting-86b7f6bf64-9nxz7	2.0.2	dotnet	702462	0
+ad	otel-demo	gke-clickstack-demo-demo-pool-50a4aa65-k16m	ad-68658dc6f8-nnn9s	2.0.2	java	2334952	0
+artillery-loadgen	otel-demo	gke-clickstack-demo-demo-pool-0280ddea-bl4r	artillery-loadgen-db9dd598d-sh5pc	latest-artillery		203479	1187
+cart	otel-demo	gke-clickstack-demo-demo-pool-50a4aa65-k16m	cart-56bb888885-tqp9j	2.0.2	dotnet	7125466	0
+checkout	otel-demo	gke-clickstack-demo-demo-pool-0280ddea-bl4r	checkout-5b58967985-g2srf	latest-checkout		4263562	527
+currency	otel-demo	gke-clickstack-demo-demo-pool-0280ddea-bl4r	currency-7bc48fc676-llmd7	2.0.2	cpp	2181564	0
+email	otel-demo	gke-clickstack-demo-demo-pool-0280ddea-bl4r	email-657d5d784d-wfskf	latest-email		1411303	0
+fraud-detection	otel-demo	gke-clickstack-demo-demo-pool-0280ddea-bl4r	fraud-detection-747db5c969-rnhn6	2.0.2	java	702462	0
+frontend	otel-demo	gke-clickstack-demo-demo-pool-50a4aa65-k16m	frontend-78cd5f598c-sz64n	2.0.2	nodejs	799423	48476
+frontend					nodejs	96952	96952
+frontend-proxy						14146078	0
+kafka	otel-demo	gke-clickstack-demo-demo-pool-2d2b1f3a-htqq	kafka-658c78c55-xrfwm	2.0.2	java	131115	0
+load-generator	otel-demo	gke-clickstack-demo-demo-pool-2d2b1f3a-htqq	load-generator-66b6f4f978-gbrkt	2.0.2	python	3175553	0
+load-generator	otel-demo	gke-clickstack-demo-demo-pool-0280ddea-bl4r	load-generator-66b6f4f978-pqk5s	2.0.2	python	2924561	1
+load-generator	otel-demo	gke-clickstack-demo-demo-pool-50a4aa65-k16m	load-generator-66b6f4f978-wxtff	2.0.2	python	2659779	0
+load-generator	otel-demo	gke-clickstack-demo-demo-pool-50a4aa65-k16m	load-generator-66b6f4f978-xqpbv	2.0.2	python	2659354	1
+payment	otel-demo	gke-clickstack-demo-demo-pool-0280ddea-bl4r	payment-6b86776f95-85lkx	2.0.2	nodejs	892952	48308
+payment	otel-demo	gke-clickstack-demo-demo-pool-0280ddea-bl4r	payment-6b86776f95-mfvrx	2.0.2	nodejs	708729	79
+product-catalog	otel-demo	gke-clickstack-demo-demo-pool-0280ddea-bl4r	product-catalog-5f68b97655-fftxz	latest-product-catalog		14703429	0
+quote	otel-demo	gke-clickstack-demo-demo-pool-50a4aa65-k16m	quote-79c84f95b-p2nh4	2.0.2	php	787477	0
+recommendation	otel-demo	gke-clickstack-demo-demo-pool-0280ddea-bl4r	recommendation-6d7cf5d797-dcb5n	2.0.2	python	2365214	0
+shipping	otel-demo	gke-clickstack-demo-demo-pool-50a4aa65-k16m	shipping-668d7df7cc-bcgtv	latest-shipping		3064900	0
+valkey-cart	otel-demo	gke-clickstack-demo-demo-pool-2d2b1f3a-htqq	valkey-cart-5bc7dcd85b-4z8k8	7.2-alpine		3005	0

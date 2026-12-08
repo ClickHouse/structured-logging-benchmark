@@ -1,0 +1,22 @@
+-- 04_load_structured | BENCH | replica 4fh94bn | query_id sqlfile-00_scratch_acceptance-04_load_structured-1dbf0bc7 | run at 2026-12-04T14:23:16Z | ok in 17.23s
+-- INSERT INTO scratch_stage1.logs_structured
+-- SELECT
+--     Timestamp,
+--     ServiceName,
+--     SeverityText,
+--     TraceId,
+--     ResourceAttributes['k8s.namespace.name'] AS K8sNamespace,
+--     ResourceAttributes['k8s.node.name'] AS K8sNodeName,
+--     ResourceAttributes['k8s.pod.name'] AS K8sPodName,
+--     LogAttributes['productId'] AS ProductId,
+--     LogAttributes['loyalty_level'] AS LoyaltyLevel,
+--     LogAttributes['cardType'] AS CardType,
+--     toUInt16OrZero(if(LogAttributes['code'] != '', LogAttributes['code'], LogAttributes['error.code'])) AS GrpcStatusCode,
+--     toUInt32(100 * toUInt64OrZero(LogAttributes['amount.units.low']) + intDiv(toUInt64OrZero(LogAttributes['amount.nanos']) + 5000000, 10000000)) AS AmountCents,
+--     toUInt64OrZero(LogAttributes['quantity']) AS Quantity,
+--     Body
+-- FROM otel.otel_logs
+-- WHERE (Timestamp >= '2025-09-23 00:13:30' AND Timestamp < '2025-09-23 00:13:39')
+--    OR (Timestamp >= '2025-09-23 00:20:07' AND Timestamp < '2025-09-23 00:20:10')
+-- SETTINGS parallel_distributed_insert_select = 0, max_insert_threads = 8
+

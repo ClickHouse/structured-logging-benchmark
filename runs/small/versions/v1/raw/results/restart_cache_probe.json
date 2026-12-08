@@ -1,0 +1,1176 @@
+{
+ "probed_at": "2026-12-03T18:03:26Z",
+ "label": "right after a restart, nothing run",
+ "replicas": {
+  "b41xhbg": {
+   "uptime": [
+    {
+     "host": "b41xhbg",
+     "uptime_s": 491,
+     "version": "26.4.1.2509"
+    }
+   ],
+   "fs_cache_total": [
+    {
+     "segments": 3153,
+     "bytes": 293239116,
+     "objects": 1050
+    }
+   ],
+   "fs_cache_columns": [
+    {
+     "name": "cache_name",
+     "type": "String"
+    },
+    {
+     "name": "cache_base_path",
+     "type": "String"
+    },
+    {
+     "name": "cache_path",
+     "type": "String"
+    },
+    {
+     "name": "key",
+     "type": "String"
+    },
+    {
+     "name": "file_segment_range_begin",
+     "type": "UInt64"
+    },
+    {
+     "name": "file_segment_range_end",
+     "type": "UInt64"
+    },
+    {
+     "name": "size",
+     "type": "UInt64"
+    },
+    {
+     "name": "state",
+     "type": "String"
+    },
+    {
+     "name": "finished_download_time",
+     "type": "DateTime"
+    },
+    {
+     "name": "cache_hits",
+     "type": "UInt64"
+    },
+    {
+     "name": "references",
+     "type": "UInt64"
+    },
+    {
+     "name": "downloaded_size",
+     "type": "UInt64"
+    },
+    {
+     "name": "kind",
+     "type": "String"
+    },
+    {
+     "name": "unbound",
+     "type": "UInt8"
+    },
+    {
+     "name": "user_id",
+     "type": "String"
+    },
+    {
+     "name": "segment_type",
+     "type": "String"
+    },
+    {
+     "name": "file_size",
+     "type": "Nullable(UInt64)"
+    }
+   ],
+   "fs_cache_by_kind": [
+    {
+     "kind": "Regular",
+     "state": "DOWNLOADED",
+     "segments": 3150,
+     "bytes": 293239113,
+     "objects": 1049
+    },
+    {
+     "kind": "Ephemeral",
+     "state": "EMPTY",
+     "segments": 3,
+     "bytes": 3,
+     "objects": 1
+    }
+   ],
+   "fs_cache_by_object_size": [
+    {
+     "cached_bytes_of_object": "1 - 16 MiB",
+     "objects": 97,
+     "bytes": 234337974
+    },
+    {
+     "cached_bytes_of_object": "64 KiB - 1 MiB",
+     "objects": 188,
+     "bytes": 44880732
+    },
+    {
+     "cached_bytes_of_object": "< 64 KiB",
+     "objects": 765,
+     "bytes": 14020410
+    }
+   ],
+   "fs_cache_by_table_and_file": [
+    {
+     "part_dir_prefix": "store/f8b/f8bc55f2-d3fd-4629-9926-4f44f4c67645",
+     "file_kind": "other",
+     "segments": 288,
+     "bytes": 191713992
+    },
+    {
+     "part_dir_prefix": "store/25e/25e831f3-1d27-44b4-8f6a-5aa247bf11ed",
+     "file_kind": "other",
+     "segments": 288,
+     "bytes": 34315452
+    },
+    {
+     "part_dir_prefix": "store/3b8/3b80569f-ab01-4fe6-9d73-b71cf8e0f213",
+     "file_kind": "other",
+     "segments": 276,
+     "bytes": 29908122
+    },
+    {
+     "part_dir_prefix": "data/2aa72a09-0cd6-40f0-a99e-d15c5c4a7dfd",
+     "file_kind": "other",
+     "segments": 12,
+     "bytes": 26082006
+    },
+    {
+     "part_dir_prefix": "store/5ae/5ae782c8-9d05-4efc-8abd-df005edf15d8",
+     "file_kind": "other",
+     "segments": 276,
+     "bytes": 25460154
+    },
+    {
+     "part_dir_prefix": "data/36dca21a-2aea-4125-a7ad-ebf59c953740",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 25165824
+    },
+    {
+     "part_dir_prefix": "data/a9e3884b-3876-496f-810c-f6e97a3d6e2e",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 25165824
+    },
+    {
+     "part_dir_prefix": "data/5ede30dc-4211-4a8b-ae50-eacd0d4e63a9",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 25165824
+    },
+    {
+     "part_dir_prefix": "store/021/02153593-7ffb-45de-9fa8-b88377ee107b",
+     "file_kind": "other",
+     "segments": 282,
+     "bytes": 17804658
+    },
+    {
+     "part_dir_prefix": "store/81d/81d41242-b287-4159-8654-67232e9f8146",
+     "file_kind": "other",
+     "segments": 552,
+     "bytes": 17325546
+    },
+    {
+     "part_dir_prefix": "store/4ce/4cebf63e-5f8d-4803-8512-ed978e94e73d",
+     "file_kind": "other",
+     "segments": 36,
+     "bytes": 17091342
+    },
+    {
+     "part_dir_prefix": "store/83a/83ac4a8b-9961-4654-be04-86f5ba100a27",
+     "file_kind": "other",
+     "segments": 288,
+     "bytes": 13443402
+    },
+    {
+     "part_dir_prefix": "store/445/44531871-3e17-4f5a-806d-09f526e5164a",
+     "file_kind": "other",
+     "segments": 252,
+     "bytes": 8530296
+    },
+    {
+     "part_dir_prefix": "data/8061666a-fddb-4bde-9606-0cac2c09b0d0",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 6640908
+    },
+    {
+     "part_dir_prefix": "store/ab3/ab38d7e3-5a3c-4e0a-98db-5a4117cda775",
+     "file_kind": "other",
+     "segments": 282,
+     "bytes": 6532842
+    },
+    {
+     "part_dir_prefix": "data/7e8dfe1f-362e-3eca-88f0-8bba09bd4a0a",
+     "file_kind": "other",
+     "segments": 72,
+     "bytes": 4669044
+    },
+    {
+     "part_dir_prefix": "data/d7654ba0-0a84-45de-8837-48ceb61f6bc2",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662210
+    },
+    {
+     "part_dir_prefix": "data/81c17345-970f-47f4-ba0b-79bed272c776",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662210
+    },
+    {
+     "part_dir_prefix": "data/74b9b352-db74-4d0d-a9f2-05ef0084cd41",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/be9dd5df-322e-415a-8625-1a4a27187359",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/41fb8382-bb81-4545-b68f-59af9035b7ac",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/97d64341-667b-4787-8aaf-03f85c0fc104",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/4520dfd9-6a6f-4f84-b514-1fb6a419b62f",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/8ba40090-54b8-464e-a4a1-aa41dc069e5f",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/5c7a58cd-6352-41ef-b950-84cb8260ab2f",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/c1f6c2f6-fadc-4030-aee9-fad3caff24f2",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/10c6cea4-cb72-47d7-8488-18b556c46541",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/0ce8b104-da11-4a04-9da5-6903a6d510b6",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/ed2121ea-2540-4215-8769-c28d01939eee",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662198
+    },
+    {
+     "part_dir_prefix": "data/23238b05-81a5-4a5c-af55-32832e385369",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662192
+    },
+    {
+     "part_dir_prefix": "data/3c299350-314a-431a-802b-f5a3b344ef9b",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662192
+    },
+    {
+     "part_dir_prefix": "data/82912cd7-b61b-4157-abf1-da39737eea69",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662192
+    },
+    {
+     "part_dir_prefix": "data/292d8048-54df-468f-a4b9-1f1d6093ca13",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662192
+    },
+    {
+     "part_dir_prefix": "data/38825169-cd9b-489f-8f73-696a92970452",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662192
+    },
+    {
+     "part_dir_prefix": "data/6ad7b30c-dd4a-4b4e-811e-c3d3778be10b",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662192
+    },
+    {
+     "part_dir_prefix": "data/3c1a7189-5b70-4ee9-a3f5-93e5989c839a",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662192
+    },
+    {
+     "part_dir_prefix": "store/a47/a4702d4e-3b0b-4f60-907c-7cee56e20bab",
+     "file_kind": "other",
+     "segments": 282,
+     "bytes": 3506778
+    },
+    {
+     "part_dir_prefix": "store/a74/a742f405-b6a5-40b9-98ac-4c7f0eb9de2a",
+     "file_kind": "other",
+     "segments": 240,
+     "bytes": 3442788
+    },
+    {
+     "part_dir_prefix": "data/0be64510-5c24-4e63-85d3-bd5c525f6407",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 2298594
+    },
+    {
+     "part_dir_prefix": "data/5f908e6b-77df-414e-9f0b-6f356c28af16",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 2298588
+    },
+    {
+     "part_dir_prefix": "store/94b/94b73e65-24b4-499e-8133-d9acfcde0b5f",
+     "file_kind": "other",
+     "segments": 246,
+     "bytes": 1507092
+    },
+    {
+     "part_dir_prefix": "store/f2c/f2ca38ff-013d-4cb9-964c-909f589e83d7",
+     "file_kind": "other",
+     "segments": 210,
+     "bytes": 961956
+    },
+    {
+     "part_dir_prefix": "data/5ebe0bab-0a1d-35b5-afab-e265fd34ee1c",
+     "file_kind": "other",
+     "segments": 174,
+     "bytes": 519000
+    },
+    {
+     "part_dir_prefix": "data/3c299350-314a-431a-802b-f5a3b344ef9b",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 146748
+    },
+    {
+     "part_dir_prefix": "data/292d8048-54df-468f-a4b9-1f1d6093ca13",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 144252
+    },
+    {
+     "part_dir_prefix": "data/d7654ba0-0a84-45de-8837-48ceb61f6bc2",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 143376
+    },
+    {
+     "part_dir_prefix": "data/be9dd5df-322e-415a-8625-1a4a27187359",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 137040
+    },
+    {
+     "part_dir_prefix": "data/81c17345-970f-47f4-ba0b-79bed272c776",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 136098
+    },
+    {
+     "part_dir_prefix": "data/74b9b352-db74-4d0d-a9f2-05ef0084cd41",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 134814
+    },
+    {
+     "part_dir_prefix": "data/6ad7b30c-dd4a-4b4e-811e-c3d3778be10b",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 134808
+    },
+    {
+     "part_dir_prefix": "data/10c6cea4-cb72-47d7-8488-18b556c46541",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 134742
+    },
+    {
+     "part_dir_prefix": "data/8ba40090-54b8-464e-a4a1-aa41dc069e5f",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 134706
+    },
+    {
+     "part_dir_prefix": "data/38825169-cd9b-489f-8f73-696a92970452",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 134688
+    },
+    {
+     "part_dir_prefix": "data/5c7a58cd-6352-41ef-b950-84cb8260ab2f",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 134634
+    },
+    {
+     "part_dir_prefix": "data/0be64510-5c24-4e63-85d3-bd5c525f6407",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 133026
+    },
+    {
+     "part_dir_prefix": "data/41fb8382-bb81-4545-b68f-59af9035b7ac",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 133026
+    },
+    {
+     "part_dir_prefix": "data/5f908e6b-77df-414e-9f0b-6f356c28af16",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 133026
+    },
+    {
+     "part_dir_prefix": "data/3c1a7189-5b70-4ee9-a3f5-93e5989c839a",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 133026
+    },
+    {
+     "part_dir_prefix": "data/82912cd7-b61b-4157-abf1-da39737eea69",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 132924
+    },
+    {
+     "part_dir_prefix": "data/0ce8b104-da11-4a04-9da5-6903a6d510b6",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 132924
+    }
+   ],
+   "condition_cache_total": [
+    {
+     "entries": 316,
+     "bytes": 20224
+    }
+   ],
+   "condition_cache_sample": [
+    {
+     "key_hash": 72568999665249905564975170923519267288,
+     "entry_size": 64,
+     "matching_marks": "00"
+    },
+    {
+     "key_hash": 152602850367467989196945605926811517274,
+     "entry_size": 64,
+     "matching_marks": "00"
+    },
+    {
+     "key_hash": 149826437094577359676858844710768610895,
+     "entry_size": 64,
+     "matching_marks": "00"
+    },
+    {
+     "key_hash": 319703266427387996561132312984517681772,
+     "entry_size": 64,
+     "matching_marks": "00"
+    },
+    {
+     "key_hash": 204968673761625733069957915207528392542,
+     "entry_size": 64,
+     "matching_marks": "000000"
+    }
+   ],
+   "tables_and_parts": [
+    {
+     "database": "bench_exp",
+     "active_parts": 20,
+     "tables": 20,
+     "bytes_on_disk": 75413458090
+    },
+    {
+     "database": "bench",
+     "active_parts": 4,
+     "tables": 4,
+     "bytes_on_disk": 17054106434
+    },
+    {
+     "database": "bench_dev",
+     "active_parts": 3,
+     "tables": 3,
+     "bytes_on_disk": 43249022
+    },
+    {
+     "database": "system",
+     "active_parts": 42,
+     "tables": 17,
+     "bytes_on_disk": 4522994
+    }
+   ],
+   "recent_queries_on_this_replica": [
+    {
+     "user": "operator-internal",
+     "query_kind": "Select",
+     "statements": 233
+    },
+    {
+     "user": "observability-internal",
+     "query_kind": "Select",
+     "statements": 130
+    },
+    {
+     "user": "monitoring-internal",
+     "query_kind": "Select",
+     "statements": 88
+    },
+    {
+     "user": "operator-internal",
+     "query_kind": "System",
+     "statements": 48
+    },
+    {
+     "user": "(internal, no user)",
+     "query_kind": "Insert",
+     "statements": 13
+    },
+    {
+     "user": "prometheus-certauth-internal",
+     "query_kind": "Select",
+     "statements": 10
+    },
+    {
+     "user": "operator-internal",
+     "query_kind": "Insert",
+     "statements": 7
+    },
+    {
+     "user": "default",
+     "query_kind": "Select",
+     "statements": 3
+    }
+   ]
+  },
+  "zq4czmt": {
+   "uptime": [
+    {
+     "host": "zq4czmt",
+     "uptime_s": 497,
+     "version": "26.4.1.2509"
+    }
+   ],
+   "fs_cache_total": [
+    {
+     "segments": 3717,
+     "bytes": 911652639,
+     "objects": 1222
+    }
+   ],
+   "fs_cache_columns": [
+    {
+     "name": "cache_name",
+     "type": "String"
+    },
+    {
+     "name": "cache_base_path",
+     "type": "String"
+    },
+    {
+     "name": "cache_path",
+     "type": "String"
+    },
+    {
+     "name": "key",
+     "type": "String"
+    },
+    {
+     "name": "file_segment_range_begin",
+     "type": "UInt64"
+    },
+    {
+     "name": "file_segment_range_end",
+     "type": "UInt64"
+    },
+    {
+     "name": "size",
+     "type": "UInt64"
+    },
+    {
+     "name": "state",
+     "type": "String"
+    },
+    {
+     "name": "finished_download_time",
+     "type": "DateTime"
+    },
+    {
+     "name": "cache_hits",
+     "type": "UInt64"
+    },
+    {
+     "name": "references",
+     "type": "UInt64"
+    },
+    {
+     "name": "downloaded_size",
+     "type": "UInt64"
+    },
+    {
+     "name": "kind",
+     "type": "String"
+    },
+    {
+     "name": "unbound",
+     "type": "UInt8"
+    },
+    {
+     "name": "user_id",
+     "type": "String"
+    },
+    {
+     "name": "segment_type",
+     "type": "String"
+    },
+    {
+     "name": "file_size",
+     "type": "Nullable(UInt64)"
+    }
+   ],
+   "fs_cache_by_kind": [
+    {
+     "kind": "Regular",
+     "state": "DOWNLOADED",
+     "segments": 3678,
+     "bytes": 911540772,
+     "objects": 1209
+    },
+    {
+     "kind": "Ephemeral",
+     "state": "EMPTY",
+     "segments": 3,
+     "bytes": 3,
+     "objects": 1
+    }
+   ],
+   "fs_cache_by_object_size": [
+    {
+     "cached_bytes_of_object": "1 - 16 MiB",
+     "objects": 169,
+     "bytes": 541517424
+    },
+    {
+     "cached_bytes_of_object": ">= 16 MiB",
+     "objects": 10,
+     "bytes": 283816041
+    },
+    {
+     "cached_bytes_of_object": "64 KiB - 1 MiB",
+     "objects": 237,
+     "bytes": 71537115
+    },
+    {
+     "cached_bytes_of_object": "< 64 KiB",
+     "objects": 795,
+     "bytes": 14696055
+    }
+   ],
+   "fs_cache_by_table_and_file": [
+    {
+     "part_dir_prefix": "store/514/514c1590-4093-4453-bde4-a83531b292e9",
+     "file_kind": "other",
+     "segments": 336,
+     "bytes": 327793794
+    },
+    {
+     "part_dir_prefix": "store/2cb/2cbea74a-e1a4-496c-88c5-c2c41b3e519b",
+     "file_kind": "other",
+     "segments": 324,
+     "bytes": 142940010
+    },
+    {
+     "part_dir_prefix": "store/1e5/1e501e5e-efa5-4355-a087-0aae421e6d0a",
+     "file_kind": "other",
+     "segments": 390,
+     "bytes": 140946084
+    },
+    {
+     "part_dir_prefix": "store/94f/94f0ffa8-ed7f-4e56-9b02-1b6de5f56981",
+     "file_kind": "other",
+     "segments": 306,
+     "bytes": 134562186
+    },
+    {
+     "part_dir_prefix": "store/960/960dfd0c-36a7-4605-8dd1-74bf5f72c19b",
+     "file_kind": "other",
+     "segments": 312,
+     "bytes": 119774154
+    },
+    {
+     "part_dir_prefix": "store/aa7/aa76208a-1a7e-4a03-8af4-ab3f54ef900a",
+     "file_kind": "other",
+     "segments": 336,
+     "bytes": 114279540
+    },
+    {
+     "part_dir_prefix": "store/334/3349a8c1-a04c-4818-b2f7-4dfd0797c676",
+     "file_kind": "column data",
+     "segments": 30,
+     "bytes": 105251130
+    },
+    {
+     "part_dir_prefix": "store/75b/75b832a4-4806-4e0d-9d6e-a76a5ee91171",
+     "file_kind": "column data",
+     "segments": 24,
+     "bytes": 92662854
+    },
+    {
+     "part_dir_prefix": "store/75b/75b832a4-4806-4e0d-9d6e-a76a5ee91171",
+     "file_kind": "other",
+     "segments": 300,
+     "bytes": 83379360
+    },
+    {
+     "part_dir_prefix": "store/88b/88b2188d-e5d7-41bf-8bba-e5b6c658bca5",
+     "file_kind": "other",
+     "segments": 168,
+     "bytes": 80062434
+    },
+    {
+     "part_dir_prefix": "store/ee5/ee5e6b4b-0664-4937-8279-56bab825316f",
+     "file_kind": "other",
+     "segments": 510,
+     "bytes": 76615416
+    },
+    {
+     "part_dir_prefix": "store/292/2922d07c-b80d-4d3c-899e-350aee273f7f",
+     "file_kind": "other",
+     "segments": 336,
+     "bytes": 51433086
+    },
+    {
+     "part_dir_prefix": "store/334/3349a8c1-a04c-4818-b2f7-4dfd0797c676",
+     "file_kind": "other",
+     "segments": 324,
+     "bytes": 46252992
+    },
+    {
+     "part_dir_prefix": "data/2aa72a09-0cd6-40f0-a99e-d15c5c4a7dfd",
+     "file_kind": "other",
+     "segments": 12,
+     "bytes": 26082006
+    },
+    {
+     "part_dir_prefix": "data/a9e3884b-3876-496f-810c-f6e97a3d6e2e",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 25165824
+    },
+    {
+     "part_dir_prefix": "store/960/960dfd0c-36a7-4605-8dd1-74bf5f72c19b",
+     "file_kind": "column data",
+     "segments": 6,
+     "bytes": 25165824
+    },
+    {
+     "part_dir_prefix": "data/36dca21a-2aea-4125-a7ad-ebf59c953740",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 25165824
+    },
+    {
+     "part_dir_prefix": "data/5ede30dc-4211-4a8b-ae50-eacd0d4e63a9",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 25165824
+    },
+    {
+     "part_dir_prefix": "store/2cb/2cbea74a-e1a4-496c-88c5-c2c41b3e519b",
+     "file_kind": "column data",
+     "segments": 6,
+     "bytes": 25165824
+    },
+    {
+     "part_dir_prefix": "store/d8d/d8da6da8-3651-4770-939c-78f9aed27807",
+     "file_kind": "other",
+     "segments": 306,
+     "bytes": 20752272
+    },
+    {
+     "part_dir_prefix": "store/c4d/c4d28888-cc98-49b2-a8e1-ac8dfc17d508",
+     "file_kind": "other",
+     "segments": 558,
+     "bytes": 16293600
+    },
+    {
+     "part_dir_prefix": "data/8061666a-fddb-4bde-9606-0cac2c09b0d0",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 6640908
+    },
+    {
+     "part_dir_prefix": "store/c1c/c1c50fc4-3246-4489-8c0a-466fbd4555bb",
+     "file_kind": "other",
+     "segments": 228,
+     "bytes": 4815408
+    },
+    {
+     "part_dir_prefix": "data/7e8dfe1f-362e-3eca-88f0-8bba09bd4a0a",
+     "file_kind": "other",
+     "segments": 72,
+     "bytes": 4669044
+    },
+    {
+     "part_dir_prefix": "data/81c17345-970f-47f4-ba0b-79bed272c776",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662210
+    },
+    {
+     "part_dir_prefix": "data/d7654ba0-0a84-45de-8837-48ceb61f6bc2",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662210
+    },
+    {
+     "part_dir_prefix": "data/c1f6c2f6-fadc-4030-aee9-fad3caff24f2",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/be9dd5df-322e-415a-8625-1a4a27187359",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/41fb8382-bb81-4545-b68f-59af9035b7ac",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/5c7a58cd-6352-41ef-b950-84cb8260ab2f",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/10c6cea4-cb72-47d7-8488-18b556c46541",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/97d64341-667b-4787-8aaf-03f85c0fc104",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/74b9b352-db74-4d0d-a9f2-05ef0084cd41",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/8ba40090-54b8-464e-a4a1-aa41dc069e5f",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/4520dfd9-6a6f-4f84-b514-1fb6a419b62f",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/0ce8b104-da11-4a04-9da5-6903a6d510b6",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662204
+    },
+    {
+     "part_dir_prefix": "data/ed2121ea-2540-4215-8769-c28d01939eee",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662198
+    },
+    {
+     "part_dir_prefix": "data/292d8048-54df-468f-a4b9-1f1d6093ca13",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662192
+    },
+    {
+     "part_dir_prefix": "data/3c299350-314a-431a-802b-f5a3b344ef9b",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662192
+    },
+    {
+     "part_dir_prefix": "data/3c1a7189-5b70-4ee9-a3f5-93e5989c839a",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662192
+    },
+    {
+     "part_dir_prefix": "data/23238b05-81a5-4a5c-af55-32832e385369",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662192
+    },
+    {
+     "part_dir_prefix": "data/6ad7b30c-dd4a-4b4e-811e-c3d3778be10b",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662192
+    },
+    {
+     "part_dir_prefix": "data/82912cd7-b61b-4157-abf1-da39737eea69",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662192
+    },
+    {
+     "part_dir_prefix": "data/38825169-cd9b-489f-8f73-696a92970452",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 4662192
+    },
+    {
+     "part_dir_prefix": "data/0be64510-5c24-4e63-85d3-bd5c525f6407",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 2298594
+    },
+    {
+     "part_dir_prefix": "data/5f908e6b-77df-414e-9f0b-6f356c28af16",
+     "file_kind": "other",
+     "segments": 6,
+     "bytes": 2298588
+    },
+    {
+     "part_dir_prefix": "data/5ebe0bab-0a1d-35b5-afab-e265fd34ee1c",
+     "file_kind": "other",
+     "segments": 126,
+     "bytes": 381576
+    },
+    {
+     "part_dir_prefix": "store/334/3349a8c1-a04c-4818-b2f7-4dfd0797c676",
+     "file_kind": "marks",
+     "segments": 12,
+     "bytes": 281418
+    },
+    {
+     "part_dir_prefix": "data/3c299350-314a-431a-802b-f5a3b344ef9b",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 146748
+    },
+    {
+     "part_dir_prefix": "data/292d8048-54df-468f-a4b9-1f1d6093ca13",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 144252
+    },
+    {
+     "part_dir_prefix": "data/d7654ba0-0a84-45de-8837-48ceb61f6bc2",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 143376
+    },
+    {
+     "part_dir_prefix": "data/be9dd5df-322e-415a-8625-1a4a27187359",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 137040
+    },
+    {
+     "part_dir_prefix": "store/960/960dfd0c-36a7-4605-8dd1-74bf5f72c19b",
+     "file_kind": "marks",
+     "segments": 12,
+     "bytes": 136452
+    },
+    {
+     "part_dir_prefix": "data/81c17345-970f-47f4-ba0b-79bed272c776",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 136098
+    },
+    {
+     "part_dir_prefix": "data/74b9b352-db74-4d0d-a9f2-05ef0084cd41",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 134814
+    },
+    {
+     "part_dir_prefix": "data/6ad7b30c-dd4a-4b4e-811e-c3d3778be10b",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 134808
+    },
+    {
+     "part_dir_prefix": "data/10c6cea4-cb72-47d7-8488-18b556c46541",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 134742
+    },
+    {
+     "part_dir_prefix": "data/8ba40090-54b8-464e-a4a1-aa41dc069e5f",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 134706
+    },
+    {
+     "part_dir_prefix": "data/38825169-cd9b-489f-8f73-696a92970452",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 134688
+    },
+    {
+     "part_dir_prefix": "data/5c7a58cd-6352-41ef-b950-84cb8260ab2f",
+     "file_kind": "marks",
+     "segments": 6,
+     "bytes": 134634
+    }
+   ],
+   "condition_cache_total": [
+    {
+     "entries": 506,
+     "bytes": 36352
+    }
+   ],
+   "condition_cache_sample": [
+    {
+     "key_hash": 66570415419357875227259844205172228656,
+     "entry_size": 64,
+     "matching_marks": "00"
+    },
+    {
+     "key_hash": 105401625801400770202926462448513297381,
+     "entry_size": 64,
+     "matching_marks": "00"
+    },
+    {
+     "key_hash": 195600716224278939437979858459119860707,
+     "entry_size": 64,
+     "matching_marks": "0000000000000000000000"
+    },
+    {
+     "key_hash": 310905202396092068964487453450390726328,
+     "entry_size": 64,
+     "matching_marks": "0000000"
+    },
+    {
+     "key_hash": 319519662938756339892771155551912124668,
+     "entry_size": 64,
+     "matching_marks": "00"
+    }
+   ],
+   "tables_and_parts": [
+    {
+     "database": "bench_exp",
+     "active_parts": 20,
+     "tables": 20,
+     "bytes_on_disk": 75413458090
+    },
+    {
+     "database": "bench",
+     "active_parts": 4,
+     "tables": 4,
+     "bytes_on_disk": 17054106434
+    },
+    {
+     "database": "system",
+     "active_parts": 193,
+     "tables": 41,
+     "bytes_on_disk": 194841571
+    },
+    {
+     "database": "bench_dev",
+     "active_parts": 3,
+     "tables": 3,
+     "bytes_on_disk": 43249022
+    }
+   ],
+   "recent_queries_on_this_replica": [
+    {
+     "user": "operator-internal",
+     "query_kind": "Select",
+     "statements": 239
+    },
+    {
+     "user": "observability-internal",
+     "query_kind": "Select",
+     "statements": 122
+    },
+    {
+     "user": "monitoring-internal",
+     "query_kind": "Select",
+     "statements": 107
+    },
+    {
+     "user": "operator-internal",
+     "query_kind": "System",
+     "statements": 50
+    },
+    {
+     "user": "(internal, no user)",
+     "query_kind": "Insert",
+     "statements": 12
+    },
+    {
+     "user": "prometheus-certauth-internal",
+     "query_kind": "Select",
+     "statements": 12
+    },
+    {
+     "user": "default",
+     "query_kind": "Select",
+     "statements": 12
+    },
+    {
+     "user": "operator-internal",
+     "query_kind": "Insert",
+     "statements": 5
+    }
+   ]
+  }
+ },
+ "note": "Recorded with the first version of the probe: fs_cache_total and fs_cache_by_kind count every segment three times (once per disk definition sharing the cache), and fs_cache_by_table_and_file is superseded by restart_cache_probe_tables.json. Statement texts of the service's internal users and object-storage paths were removed from this file."
+}

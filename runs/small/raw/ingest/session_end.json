@@ -1,0 +1,159 @@
+{
+ "runs_checked": {
+  "records": 12,
+  "report_check": "6496 checks, 0 problems",
+  "checked_at": "2026-12-04T15:20:03Z"
+ },
+ "scratch": {
+  "database": "bench_ingest",
+  "tables_before_drop": [],
+  "existed": true,
+  "dropped_at": "2026-12-04T15:20:04Z",
+  "replicas_still_listing": 0
+ },
+ "counts": {
+  "counted_at": "2026-12-04T15:20:08Z",
+  "expected": 68049604,
+  "tables": {
+   "bench.logs_structured": 68049604,
+   "bench.logs_unstructured": 68049604,
+   "bench.logs_base": 68049604,
+   "bench.lines_base": 68049604
+  }
+ },
+ "bench_parts": [
+  {
+   "table": "lines_base",
+   "parts": 1,
+   "rows": 68049604,
+   "bytes": 2921440126
+  },
+  {
+   "table": "logs_base",
+   "parts": 1,
+   "rows": 68049604,
+   "bytes": 3044758116
+  },
+  {
+   "table": "logs_structured",
+   "parts": 1,
+   "rows": 68049604,
+   "bytes": 4086421453
+  },
+  {
+   "table": "logs_unstructured",
+   "parts": 1,
+   "rows": 68049604,
+   "bytes": 7001486739
+  }
+ ],
+ "kept": {
+  "databases": [
+   "bench",
+   "bench_dev",
+   "bench_exp",
+   "default"
+  ],
+  "named_collections": [
+   "default_replicated_database",
+   "src_otel"
+  ]
+ },
+ "parquet_writer_settings": {
+  "max_block_size": "65409",
+  "output_format_native_write_json_as_string": "0",
+  "output_format_parquet_row_group_size": "1000000",
+  "output_format_parquet_row_group_size_bytes": "536870912",
+  "output_format_parquet_use_custom_encoder": "1",
+  "output_format_parquet_write_page_index": "1",
+  "output_format_parquet_write_bloom_filter": "1"
+ },
+ "service": {
+  "state_before": "running",
+  "stop_requested_at": "2026-12-04T15:20:10Z",
+  "state": "stopped",
+  "stopped_at": "2026-12-04T15:22:38Z",
+  "seconds_to_stopped": 147.0,
+  "transitions": [
+   [
+    0.4,
+    "stopping"
+   ],
+   [
+    147.0,
+    "stopped"
+   ]
+  ],
+  "state_rechecked": "stopped",
+  "rechecked_at": "2026-12-04T15:22:59Z"
+ },
+ "parquet_control": {
+  "read_at": "2026-12-04T15:23:18Z",
+  "footers": {
+   "structured": {
+    "files": 17,
+    "rows": 68049604,
+    "row_groups": 77,
+    "footer_bytes": 133183,
+    "column_bytes": 2764130668,
+    "column_bytes_uncompressed": 21749437344
+   },
+   "unstructured": {
+    "files": 17,
+    "rows": 68049604,
+    "row_groups": 77,
+    "footer_bytes": 56721,
+    "column_bytes": 2846986832,
+    "column_bytes_uncompressed": 28659036109
+   }
+  },
+  "objects": 34,
+  "bytes": 6151895514,
+  "by_variant": {
+   "structured": {
+    "objects": 17,
+    "bytes": 3022022943
+   },
+   "unstructured": {
+    "objects": 17,
+    "bytes": 3129872571
+   }
+  },
+  "removed_at": "2026-12-04T15:23:21Z",
+  "rm_exit": 0,
+  "left_under_tmp": 0,
+  "public_url_status_after": 404,
+  "footers_read_with": "clickhouse local 26.6.1.141",
+  "footers_statement": "SELECT count() AS files, sum(num_rows) AS rows, sum(num_row_groups) AS row_groups, sum(metadata_size) AS footer_bytes, sum(total_compressed_size) AS column_bytes, sum(total_uncompressed_size) AS column_bytes_uncompressed FROM url('<base_url>/tmp/parquet_arrival_order/<variant>/logs_<variant>_{00..16}.parquet', 'ParquetMetadata')"
+ },
+ "bucket_after": {
+  "listed_at": "2026-12-04T15:23:22Z",
+  "objects": 68,
+  "bytes": 11463703532,
+  "groups": {
+   "native/structured": {
+    "objects": 17,
+    "bytes": 2734510255
+   },
+   "native/unstructured": {
+    "objects": 17,
+    "bytes": 2760759446
+   },
+   "structured": {
+    "objects": 17,
+    "bytes": 2838561260
+   },
+   "unstructured": {
+    "objects": 17,
+    "bytes": 3129872571
+   }
+  }
+ },
+ "write_key": {
+  "checked_at": "2026-12-04T15:23:25Z",
+  "service_account_exists": false,
+  "bound_to_bucket": false,
+  "hmac_keys_of_account": 0,
+  "env_entries_present": []
+ }
+}

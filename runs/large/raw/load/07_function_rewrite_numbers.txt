@@ -1,0 +1,10 @@
+-- 07_function_rewrite_numbers | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-07_function_rewrite_numbers-6c3d16f9 | run at 2026-12-04T15:18:44Z | ok in 0.01s
+-- -- The body with every number replaced that the publication scan's pattern for card numbers finds in it (four
+-- -- groups of digits separated by hyphens or spaces, or 15 to 16 digits in a row) and that passes the check digit
+-- -- test. The surrogate has the same number of digits and the same separators and fails the check digit test.
+-- CREATE OR REPLACE FUNCTION bench_rewrite_numbers AS (body, ts, trace) ->
+--     arrayFold((acc, c, k) -> if(bench_check_digit_ok(replaceRegexpAll(c, '[^0-9]', '')), replaceOne(acc, c, bench_surrogate_number(c, ts, trace, k)), acc),
+--               extractAll(body, '\\b(?:\\d{4}[- ]){3}\\d{1,7}\\b|\\b\\d{15,16}\\b'),
+--               arrayEnumerate(extractAll(body, '\\b(?:\\d{4}[- ]){3}\\d{1,7}\\b|\\b\\d{15,16}\\b')),
+--               body)
+

@@ -1,0 +1,21 @@
+-- 09_create_logs_base | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-09_create_logs_base-14af4487 | run at 2026-12-04T15:18:44Z | ok in 0.15s
+-- CREATE TABLE IF NOT EXISTS bench.logs_base
+-- (
+--     `Timestamp`      DateTime64(9, 'UTC'),
+--     `ServiceName`    LowCardinality(String),
+--     `SeverityText`   LowCardinality(String),
+--     `TraceId`        String,
+--     `K8sNamespace`   LowCardinality(String),
+--     `K8sNodeName`    LowCardinality(String),
+--     `K8sPodName`     LowCardinality(String),
+--     `ProductId`      LowCardinality(String),
+--     `LoyaltyLevel`   LowCardinality(String),
+--     `CardType`       LowCardinality(String),
+--     `GrpcStatusCode` UInt16,
+--     `AmountCents`    UInt32,
+--     `Quantity`       UInt64,
+--     `Body`           String
+-- )
+-- ENGINE = MergeTree
+-- ORDER BY Timestamp
+

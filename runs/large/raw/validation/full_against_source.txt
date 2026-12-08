@@ -1,0 +1,12 @@
+answers on the benchmark tables (validation label full) against the answers on the source:
+q01: equal: columns equal, rows 3068 and 3068, cells compared 9204, cells that differ 0
+q02: equal: columns equal, rows 1468 and 1468, cells compared 4404, cells that differ 0
+q03: equal: columns equal, rows 17 and 17, cells compared 85, cells that differ 0
+q04: equal: columns equal, rows 20 and 20, cells compared 100, cells that differ 0
+q05: equal: columns equal, rows 564 and 564, cells compared 2256, cells that differ 0
+q06: equal: columns equal, rows 100 and 100, cells compared 300, cells that differ 0
+q07: equal: columns equal, rows 599 and 599, cells compared 1797, cells that differ 0
+q08: equal: columns equal, rows 106 and 106, cells compared 424, cells that differ 0
+q09: equal: columns equal, rows 10 and 10, cells compared 60, cells that differ 0
+q10: equal: columns equal, rows 13 and 13, cells compared 52, cells that differ 0
+RESULT: all ten answers are equal

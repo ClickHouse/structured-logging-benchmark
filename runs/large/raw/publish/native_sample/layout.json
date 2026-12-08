@@ -1,0 +1,26 @@
+{
+ "read_at": "2026-12-04T16:16:39Z",
+ "read_with": "the service, one thread, through the named collection",
+ "set": "native_sample",
+ "format": "Native",
+ "unit": "block",
+ "scope": "the first file of each form",
+ "variants": {
+  "structured": {
+   "total_rows": 11882457,
+   "units": 184,
+   "min_rows_per_unit": 12,
+   "max_rows_per_unit": 65433,
+   "max_unit_uncompressed_bytes": 18624694,
+   "statement": "SELECT sum(r) AS total_rows, count() AS units, min(r) AS min_rows_per_unit, max(r) AS max_rows_per_unit, max(b) AS max_unit_uncompressed_bytes FROM (SELECT blockNumber() AS n, count() AS r, sum(byteSize(Timestamp, ServiceName, SeverityText, TraceId, K8sNamespace, K8sNodeName, K8sPodName, ProductId, LoyaltyLevel, CardType, GrpcStatusCode, AmountCents, Quantity, Body)) AS b FROM gcs(bench_gcs, filename = 'native_sample/structured/logs_structured_00.native.zst', format = 'Native') GROUP BY n)"
+  },
+  "unstructured": {
+   "total_rows": 11882457,
+   "units": 184,
+   "min_rows_per_unit": 12,
+   "max_rows_per_unit": 65433,
+   "max_unit_uncompressed_bytes": 14234523,
+   "statement": "SELECT sum(r) AS total_rows, count() AS units, min(r) AS min_rows_per_unit, max(r) AS max_rows_per_unit, max(b) AS max_unit_uncompressed_bytes FROM (SELECT blockNumber() AS n, count() AS r, sum(byteSize(Timestamp, Line)) AS b FROM gcs(bench_gcs, filename = 'native_sample/unstructured/logs_unstructured_00.native.zst', format = 'Native') GROUP BY n)"
+  }
+ }
+}

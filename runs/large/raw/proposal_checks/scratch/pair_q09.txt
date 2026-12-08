@@ -1,0 +1,47 @@
+-- pair_q09 | BENCH | replica 4fh94bn | query_id sqlfile-00_scratch_acceptance-pair_q09-d0efa65a | run at 2026-12-04T14:23:53Z | ok in 0.53s
+-- SELECT 'q09' AS query, s.1 AS structured_rows, u.1 AS unstructured_rows, s = u AS identical
+-- FROM
+-- (
+--     SELECT (count(), sum(cityHash64(*))) AS s FROM
+--     (
+--         SELECT
+--             ProductId AS product,
+--             count() AS additions,
+--             countIf(Quantity >= 5) AS quantity_5_or_more,
+--             countIf(Quantity >= 10) AS quantity_10_or_more,
+--             round(avg(Quantity), 2) AS avg_quantity,
+--             sum(Quantity) AS items
+--         FROM scratch_stage1.logs_structured
+--         WHERE Timestamp >= '2025-09-23 00:00:36' AND Timestamp < '2025-09-23 00:28:48'
+--           AND ServiceName = 'cart'
+--           AND ProductId != ''
+--         GROUP BY product
+--         ORDER BY quantity_5_or_more DESC, additions DESC, product
+--         LIMIT 15
+--     )
+-- ) AS a,
+-- (
+--     SELECT (count(), sum(cityHash64(*))) AS u FROM
+--     (
+--         WITH extractGroups(Line, '^\\S+ cart (?:\\S+ ){7}(\\S+) (\\S+) ') AS f
+--         SELECT
+--             f[2] AS product,
+--             count() AS additions,
+--             countIf(toUInt64OrZero(f[1]) >= 5) AS quantity_5_or_more,
+--             countIf(toUInt64OrZero(f[1]) >= 10) AS quantity_10_or_more,
+--             round(avg(toUInt64OrZero(f[1])), 2) AS avg_quantity,
+--             sum(toUInt64OrZero(f[1])) AS items
+--         FROM scratch_stage1.logs_unstructured
+--         WHERE Timestamp >= '2025-09-23 00:00:36' AND Timestamp < '2025-09-23 00:28:48'
+--           AND hasAllTokens(Line, 'cart')
+--           AND match(Line, '^\\S+ cart (?:\\S+ ){8}(?:[^-\\s]|-\\S)')
+--         GROUP BY product
+--         ORDER BY quantity_5_or_more DESC, additions DESC, product
+--         LIMIT 15
+--     )
+-- ) AS b
+-- SETTINGS use_skip_indexes_on_data_read = 0, use_query_cache = 0
+-- FORMAT TSVWithNames
+
+query	structured_rows	unstructured_rows	identical
+q09	10	10	1

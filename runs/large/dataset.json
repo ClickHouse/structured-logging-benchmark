@@ -1,0 +1,400 @@
+{
+ "name": "large",
+ "title": "1 billion rows",
+ "note": "Constants of the large run. The source and dataset blocks are measured facts (runs/large/raw/source_inspection, runs/large/raw/load). Windows, buckets, fields and literals are those of the query catalog of the run (runs/large/queries/catalog.json), final since stage 2 (decisions LD1 to LD7 in runs/large/methodology.md).",
+ "source": {
+  "table": "otel.otel_logs",
+  "files": [
+   "1758585600.native.zst",
+   "1758586200.native.zst",
+   "1758586800.native.zst"
+  ],
+  "rows": 1020462846,
+  "time_from": "2025-09-23 00:00:00.000000000",
+  "time_to": "2025-09-23 00:29:59.999999721",
+  "timezone": "UTC"
+ },
+ "dataset": {
+  "database": "bench",
+  "tables": {
+   "base": "logs_base",
+   "structured": "logs_structured",
+   "unstructured": "logs_unstructured"
+  },
+  "filter": "Timestamp < '2025-09-23 00:29:24'",
+  "cut": "2025-09-23 00:29:24",
+  "rows": 999979001,
+  "time_from": "2025-09-23 00:00:00.000000000",
+  "time_to": "2025-09-23 00:29:23.999998226",
+  "seconds": 1764,
+  "rows_per_second_mean": 566882,
+  "timezone": "UTC",
+  "card_data_rewrite": {
+   "decision": "LD3",
+   "sql": "runs/large/sql/01_base_snapshot.sql",
+   "rewritten_bodies": 9831695,
+   "of_which_payment_requests_with_a_card_number_field": 9828246,
+   "of_which_bodies_with_a_span_id_that_passed_the_check_digit_test_by_chance": 3449,
+   "numbers_replaced": 9832212,
+   "verification_codes_replaced": 9828246,
+   "numbers_passing_the_check_digit_test_after": 0,
+   "bytes_of_rewritten_bodies_before": 3478856130,
+   "bytes_of_rewritten_bodies_after": 3478856130,
+   "rows_whose_body_cannot_have_changed": 990114394
+  }
+ },
+ "scale": {
+  "rule": "every duration of the small run divided by 100",
+  "small_run_seconds": 172800,
+  "ratio_of_spans": 97.96
+ },
+ "windows": {
+  "W1692s": {
+   "from": "2025-09-23 00:00:36",
+   "to": "2025-09-23 00:28:48",
+   "seconds": 1692,
+   "label": "1,692 seconds",
+   "small_run_window": "W47",
+   "rows": 957918756
+  },
+  "W864s": {
+   "from": "2025-09-23 00:12:54",
+   "to": "2025-09-23 00:27:18",
+   "seconds": 864,
+   "label": "864 seconds",
+   "small_run_window": "W24",
+   "rows": 497946811
+  },
+  "W180s": {
+   "from": "2025-09-23 00:12:18",
+   "to": "2025-09-23 00:15:18",
+   "seconds": 180,
+   "label": "180 seconds",
+   "small_run_window": "W5",
+   "rows": 104832868
+  },
+  "W36s": {
+   "from": "2025-09-23 00:13:30",
+   "to": "2025-09-23 00:14:06",
+   "seconds": 36,
+   "label": "36 seconds",
+   "small_run_window": "W1",
+   "rows": 20576099
+  },
+  "W9s": {
+   "from": "2025-09-23 00:13:30",
+   "to": "2025-09-23 00:13:39",
+   "seconds": 9,
+   "label": "9 seconds",
+   "small_run_window": "W15m",
+   "rows": 4999935
+  }
+ },
+ "buckets": {
+  "q01": {
+   "interval": "9 SECOND",
+   "buckets": 188,
+   "small_run": "15 minutes"
+  },
+  "q02": {
+   "interval": "3 SECOND",
+   "buckets": 288,
+   "small_run": "5 minutes"
+  },
+  "q05": {
+   "interval": "6 SECOND",
+   "buckets": 282,
+   "small_run": "10 minutes"
+  },
+  "q07": {
+   "interval": "3 SECOND",
+   "buckets": 288,
+   "small_run": "5 minutes"
+  },
+  "q08": {
+   "interval": "600 MILLISECOND",
+   "buckets": 60,
+   "small_run": "1 minute"
+  }
+ },
+ "literals": {
+  "q04_namespace": "otel-demo",
+  "q05_phrase": "cache full",
+  "q06_service": "payment",
+  "q06_severity": "error",
+  "q06_pod": "payment-86748d5c74-llx8w",
+  "q07_service": "frontend",
+  "q08_service": "payment",
+  "q08_loyalty_level": "gold",
+  "q09_service": "cart",
+  "q10_trace_id": "00480495dbe6561dc1e5474c155811a6"
+ },
+ "structured_columns": [
+  {
+   "name": "Timestamp",
+   "type": "DateTime64(9, 'UTC')",
+   "source": "Timestamp"
+  },
+  {
+   "name": "ServiceName",
+   "type": "LowCardinality(String)",
+   "source": "ServiceName"
+  },
+  {
+   "name": "SeverityText",
+   "type": "LowCardinality(String)",
+   "source": "SeverityText"
+  },
+  {
+   "name": "TraceId",
+   "type": "String",
+   "source": "TraceId"
+  },
+  {
+   "name": "K8sNamespace",
+   "type": "LowCardinality(String)",
+   "source": "ResourceAttributes['k8s.namespace.name']"
+  },
+  {
+   "name": "K8sNodeName",
+   "type": "LowCardinality(String)",
+   "source": "ResourceAttributes['k8s.node.name']"
+  },
+  {
+   "name": "K8sPodName",
+   "type": "LowCardinality(String)",
+   "source": "ResourceAttributes['k8s.pod.name']"
+  },
+  {
+   "name": "ProductId",
+   "type": "LowCardinality(String)",
+   "source": "LogAttributes['productId']",
+   "replaces": "UrlPath"
+  },
+  {
+   "name": "LoyaltyLevel",
+   "type": "LowCardinality(String)",
+   "source": "LogAttributes['loyalty_level']",
+   "replaces": "UserAgent"
+  },
+  {
+   "name": "CardType",
+   "type": "LowCardinality(String)",
+   "source": "LogAttributes['cardType']",
+   "replaces": "HttpMethod"
+  },
+  {
+   "name": "GrpcStatusCode",
+   "type": "UInt16",
+   "source": "toUInt16OrZero(if(LogAttributes['code'] != '', LogAttributes['code'], LogAttributes['error.code']))",
+   "replaces": "HttpStatusCode"
+  },
+  {
+   "name": "AmountCents",
+   "type": "UInt32",
+   "source": "toUInt32(100 * toUInt64OrZero(LogAttributes['amount.units.low']) + intDiv(toUInt64OrZero(LogAttributes['amount.nanos']) + 5000000, 10000000))",
+   "replaces": "DurationMs"
+  },
+  {
+   "name": "Quantity",
+   "type": "UInt64",
+   "source": "toUInt64OrZero(LogAttributes['quantity'])",
+   "replaces": "BytesSent"
+  },
+  {
+   "name": "Body",
+   "type": "String",
+   "source": "Body"
+  }
+ ],
+ "line_fields": [
+  "SeverityText",
+  "ServiceName",
+  "K8sNamespace",
+  "K8sNodeName",
+  "K8sPodName",
+  "TraceId",
+  "CardType",
+  "GrpcStatusCode",
+  "AmountCents",
+  "Quantity",
+  "ProductId",
+  "LoyaltyLevel"
+ ],
+ "line_numeric_fields": [
+  "GrpcStatusCode",
+  "AmountCents",
+  "Quantity"
+ ],
+ "line_quoted_fields": [
+  "LoyaltyLevel"
+ ],
+ "server": {
+  "version": "26.8.1.969",
+  "measure_version_prefix": "26.8.",
+  "replicas": 3,
+  "replica_memory_gib": 32,
+  "replica_vcpu": 8,
+  "provider": "aws",
+  "region": "us-east-2"
+ },
+ "ingest": {
+  "note": "Read by the ingestion measurement (scripts/ingest_test.py, scripts/export_native.py, scripts/gcs_write_key.py). The measurement reads the files of this dataset from a private bucket: a service writes and reads them through a named collection that holds the bucket and a temporary key, so no statement carries the key. Since 2026-12-07 copies of the same files are public (block published of this file; they are listed in reproduce/manifest.json); the scripts of the measurement do not read those. The value private of access describes the bucket that the measurement reads, not the dataset. The measurement runs on a second service of the same configuration (runs/large/ingest/.env) while the query benchmark runs on the first. See runs/large/methodology.md, ingestion measurement.",
+  "access": "private",
+  "named_collection": "bench_gcs",
+  "gcs_account": "structured-logs-bench-large",
+  "separate_service": true,
+  "manifest": "ingest/manifest.json",
+  "lines_source": "base_snapshot",
+  "insert_settings": {"async_insert": 0},
+  "thread_settings": {"max_threads_min_free_memory_per_thread": 0, "max_insert_threads_min_free_memory_per_thread": 0},
+  "thread_settings_note": "Sent with every read-alone statement and every insert. By default this server lowers max_threads and max_insert_threads of a statement when less than 1 GiB and 4 GiB per thread are free of its memory limit, and the userspace page cache counts as used memory: in the first attempt the case that ran first got four insert threads and every later one got one. 0 switches the limit off.",
+  "drop_page_cache": true,
+  "thread_check": {"mean_parts_at_a_time_at_least": 3.0, "parts_check_not_for": ["structured_parse"],
+                   "note": "A case fails if the server would build its statements with other than max_threads streams over the files and max_insert_threads sinks, if a statement got fewer threads, or if the insert wrote fewer parts at a time than stated here. The last check is not made where the lines are parsed during the insert: there the sinks wait for the parser."},
+  "long_statements": true,
+  "merge_timeout_s": 21600,
+  "input_note": "Native files compressed with zstd in a private bucket, downloaded by the inserting replica",
+   "labels": {
+    "structured": {"note": "14 typed columns into the structured table: sort by (service, severity, time), codecs, text index on Body, minmax indexes on AmountCents and GrpcStatusCode, bloom filter on TraceId"},
+    "structured_noindex": {"note": "as Structured, on a table created without any of its four indexes (the text index, the two minmax indexes, the bloom filter)"}
+   },
+  "sets": {
+   "native": {"prefix": "native", "first": "2025-09-23 00:00:00", "last": "2025-09-23 00:29:24", "slice_seconds": 60, "workers": 3},
+   "native_sample": {"prefix": "native_sample", "first": "2025-09-23 00:13:00", "last": "2025-09-23 00:14:00", "slice_seconds": 20, "workers": 3, "rehearsal": true},
+    "native_check": {"prefix": "native_check", "first": "2025-09-23 00:20:00", "last": "2025-09-23 00:20:21", "slice_seconds": 7, "workers": 3, "rehearsal": true},
+    "native_first4": {"prefix": "native", "first": "2025-09-23 00:00:00", "last": "2025-09-23 00:04:00", "slice_seconds": 60, "workers": 3, "rehearsal": true, "subset_of": "native"}
+  }
+ },
+ "published": {
+  "note": "The files of the whole dataset (ingest/manifest.json, set native) as public copies, by the requester's decision of 2026-12-07: only these files are public, in a folder of the bucket that holds the published default dataset. The bucket the measurement reads stays private and keeps its files. How the copies were made and checked: raw/publish/public_copy.json.",
+  "since": "2026-12-07",
+  "base_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b/",
+  "structured": "native/structured/logs_structured_{00..29}.native.zst",
+  "unstructured": "native/unstructured/logs_unstructured_{00..29}.native.zst",
+  "files": 60,
+  "bytes": 37966440678,
+  "rows_per_form": 999979001
+ },
+ "protocol": {
+  "note": "Read by the measurement harness (scripts/bench.py, scripts/snapshot_config.py). This service reads table data through the server's page cache and the region's cache servers, not through a cache on the replica's disk. Run 1 of a group is sent with cold_run_settings and reads from object storage itself; runs 2 to 6 use the service's default path. See runs/large/methodology.md, \"The measurement harness on this service\".",
+  "read_path": "distributed_cache",
+  "cold_run_settings": {
+   "force_read_through_distributed_cache": 0
+  },
+  "clear_caches_extra": [
+   "DISK METADATA CACHE s3WithKeeperDiskWithCache"
+  ],
+  "readiness_requires_one_version": true,
+  "baseline_size_gib": 32,
+  "sweep_sizes_gib": [
+   24,
+   16,
+   12,
+   8
+  ]
+ },
+ "line_template": "severity service namespace node pod trace_id card_type grpc_status amount_cents quantity product_id \"loyalty level\" <body...>",
+ "line_quoted_label": "loyalty level",
+ "load_slices": [
+  [
+   "2025-09-23 00:00:00",
+   "2025-09-23 00:10:00"
+  ],
+  [
+   "2025-09-23 00:10:00",
+   "2025-09-23 00:20:00"
+  ],
+  [
+   "2025-09-23 00:20:00",
+   "2025-09-23 00:29:24"
+  ]
+ ],
+ "example_rows": {
+  "note": "Records for the report's section on how a record becomes a log line. Every pick excludes bodies with an e-mail address, card data or a network address.",
+  "window": "Timestamp >= '2025-09-23 00:13:30' AND Timestamp < '2025-09-23 00:14:06'",
+  "picks": [
+   {
+    "caption": "a payment: card type, amount and loyalty level are present",
+    "where": "ServiceName = 'payment' AND AmountCents != 0 AND LoyaltyLevel != '' AND CardType != '' AND TraceId != '' AND length(Body) < 300 AND NOT match(Body, '@|(?i)creditCard|cvv|lastFourDigits|\\\\b(?:\\\\d{1,3}\\\\.){3}\\\\d{1,3}\\\\b')"
+   },
+   {
+    "caption": "an item added to a cart: product and quantity are present",
+    "where": "ServiceName = 'cart' AND ProductId != '' AND Quantity != 0 AND TraceId != '' AND length(Body) < 300 AND NOT match(Body, '@|(?i)creditCard|cvv|lastFourDigits|\\\\b(?:\\\\d{1,3}\\\\.){3}\\\\d{1,3}\\\\b')"
+   },
+   {
+    "caption": "a failed call of the frontend with its gRPC status code",
+    "where": "ServiceName = 'frontend' AND GrpcStatusCode != 0 AND TraceId != '' AND length(Body) < 400 AND NOT match(Body, '@|(?i)creditCard|cvv|lastFourDigits|\\\\b(?:\\\\d{1,3}\\\\.){3}\\\\d{1,3}\\\\b')"
+   },
+   {
+    "caption": "a record without a trace id: absent values are written as -",
+    "where": "TraceId = '' AND GrpcStatusCode = 0 AND ProductId = '' AND AmountCents = 0 AND length(Body) < 200 AND NOT match(Body, '@|(?i)creditCard|cvv|lastFourDigits|\\\\b(?:\\\\d{1,3}\\\\.){3}\\\\d{1,3}\\\\b')"
+   }
+  ],
+  "meanings": {
+   "CardType": "card type of a payment",
+   "GrpcStatusCode": "gRPC status code of a failed call",
+   "AmountCents": "amount of a payment in cents",
+   "Quantity": "quantity added to a cart",
+   "ProductId": "product id",
+   "LoyaltyLevel": "loyalty level of the customer"
+  }
+ },
+ "fingerprints": {
+  "note": "Sums of cityHash64 over all rows. row: (Timestamp, ServiceName, SeverityText, TraceId, Body). other_fields: the nine other values in the order of the log line. The base snapshot, the structured table and the lines of the unstructured table parsed back must give the same sums.",
+  "rows": 999979001,
+  "row_fingerprint_sum": "1501959136985030123",
+  "other_fields_fingerprint_sum": "3017837530971038992",
+  "body_bytes": 83199109180,
+  "row_fingerprint_sum_of_the_source_before_the_rewrite": "10785703688397089665",
+  "tables": {
+   "note": "Taken over every table on 2026-12-04 after the last change to it (runs/large/raw/load/tables_against_snapshot.final.txt, base_after_merge_against_structured.txt). The unstructured table is fingerprinted by parsing every line back into its 13 values.",
+   "bench.logs_base": {"rows": 999979001, "row_fingerprint_sum": "1501959136985030123", "other_fields_fingerprint_sum": "3017837530971038992"},
+   "bench.logs_structured": {"rows": 999979001, "row_fingerprint_sum": "1501959136985030123", "other_fields_fingerprint_sum": "3017837530971038992"},
+   "bench.logs_unstructured": {"rows": 999979001, "row_fingerprint_sum": "1501959136985030123", "other_fields_fingerprint_sum": "3017837530971038992", "unparsed_lines": 0}
+  }
+ },
+ "tables_as_measured": {
+  "note": "State in which stage 2 left the tables on 2026-12-04, 17:18 UTC (runs/large/raw/load/final_state, runs/large/raw/compression/compression.json). Sizes are an observation: storage is not a question of the benchmark.",
+  "structured": {
+   "table": "bench.logs_structured",
+   "sql": "runs/large/sql/03_structured.sql",
+   "sort_key": ["ServiceName", "SeverityText", "Timestamp"],
+   "indexes": [
+    {"name": "idx_body", "expr": "Body", "type": "text(tokenizer = splitByNonAlpha, preprocessor = lower(Body))"},
+    {"name": "idx_amount", "expr": "AmountCents", "type": "minmax GRANULARITY 1"},
+    {"name": "idx_status", "expr": "GrpcStatusCode", "type": "minmax GRANULARITY 1"},
+    {"name": "idx_trace_id", "expr": "TraceId", "type": "bloom_filter(0.01) GRANULARITY 1"}
+   ],
+   "active_parts": 1,
+   "part": "all_0_956_4_960",
+   "granules": 122068,
+   "bytes_on_disk": 27138192463,
+   "columns_compressed_bytes": 13400291117,
+   "skip_index_bytes": 9142787677
+  },
+  "unstructured": {
+   "table": "bench.logs_unstructured",
+   "sql": "runs/large/sql/02_unstructured.sql",
+   "sort_key": ["Timestamp"],
+   "indexes": [
+    {"name": "idx_line", "expr": "Line", "type": "text(tokenizer = splitByNonAlpha, preprocessor = lower(Line))"}
+   ],
+   "active_parts": 1,
+   "part": "all_0_956_4",
+   "granules": 122068,
+   "bytes_on_disk": 63498539872,
+   "columns_compressed_bytes": 25442647720,
+   "skip_index_bytes": 31938277154
+  },
+  "base": {"table": "bench.logs_base", "sql": "runs/large/sql/01_base_snapshot.sql", "active_parts": 1, "part": "all_0_955_4", "bytes_on_disk": 25658741487},
+  "source": {"table": "otel.otel_logs", "rows": 1020462846, "active_parts": 1, "part": "all_0_2629_5", "bytes_on_disk": 42310798905},
+  "design_tests": {
+   "decision": "LD7",
+   "results": "runs/large/raw/design/",
+   "design": "carried over from the small run, plus the index idx_trace_id on TraceId",
+   "index_on_trace_id": "kept: idx_trace_id, bloom_filter(0.01) GRANULARITY 1, by the revised decision on LD7 (a). Three candidates were built on the merged part, timed and dropped again (bloom_filter(0.01), bloom_filter(0.001), text(tokenizer = array)): none made Q10 faster in the hot runs, all made its first run faster. The bloom filter with 0.01 was then added again as idx_trace_id and built for the merged part on 2026-12-04, 17:10 to 17:11:36 UTC (statements 09 and 10 of runs/large/sql/04_design_tests.sql): 245795294 bytes, 317 of the 60843 granules of Q10 left",
+   "minmax_indexes": "both kept: each reduces the granules its query reads in the first run (idx_status 18005 to 6522 for Q7, idx_amount 98 to 60 for Q8); neither changes a time"
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "ddl": "CREATE TABLE bench_exp.codec_lab\n(\n    `ServiceName` LowCardinality(String),\n    `SeverityText` LowCardinality(String),\n    `Timestamp` DateTime64(9, 'UTC'),\n    `Ts_zstd3` DateTime64(9, 'UTC') CODEC(ZSTD(3)),\n    `Ts_delta_zstd1` DateTime64(9, 'UTC') CODEC(Delta(8), ZSTD(1)),\n    `Ts_delta_zstd3` DateTime64(9, 'UTC') CODEC(Delta(8), ZSTD(3)),\n    `Ts_delta_lz4` DateTime64(9, 'UTC') CODEC(Delta(8), LZ4),\n    `Ts_doubledelta_zstd1` DateTime64(9, 'UTC') CODEC(DoubleDelta, ZSTD(1)),\n    `Ts_t64_zstd1` DateTime64(9, 'UTC') CODEC(T64, ZSTD(1)),\n    `Body_zstd1` String CODEC(ZSTD(1)),\n    `Body_zstd3` String CODEC(ZSTD(3)),\n    `Body_zstd6` String CODEC(ZSTD(6)),\n    `Body_zstd9` String CODEC(ZSTD(9)),\n    `Body_zstd12` String CODEC(ZSTD(12)),\n    `Body_lz4` String CODEC(LZ4),\n    `Trace_zstd1` String CODEC(ZSTD(1)),\n    `Trace_zstd3` String CODEC(ZSTD(3)),\n    `Trace_zstd6` String CODEC(ZSTD(6)),\n    `Trace_zstd9` String CODEC(ZSTD(9)),\n    `Trace_fixed32_zstd1` FixedString(32) CODEC(ZSTD(1)),\n    `Trace_bin16_zstd1` FixedString(16) CODEC(ZSTD(1)),\n    `Path_zstd1` String CODEC(ZSTD(1)),\n    `Path_zstd3` String CODEC(ZSTD(3)),\n    `Path_zstd6` String CODEC(ZSTD(6)),\n    `Path_lowcard` LowCardinality(String) CODEC(ZSTD(1)),\n    `Dur_zstd1` UInt32 CODEC(ZSTD(1)),\n    `Dur_zstd3` UInt32 CODEC(ZSTD(3)),\n    `Dur_t64_zstd1` UInt32 CODEC(T64, ZSTD(1)),\n    `Dur_t64_lz4` UInt32 CODEC(T64, LZ4),\n    `Bytes_zstd1` UInt64 CODEC(ZSTD(1)),\n    `Bytes_zstd3` UInt64 CODEC(ZSTD(3)),\n    `Bytes_t64_zstd1` UInt64 CODEC(T64, ZSTD(1)),\n    `Status_zstd1` UInt16 CODEC(ZSTD(1)),\n    `Status_t64_zstd1` UInt16 CODEC(T64, ZSTD(1)),\n    `Pod_zstd1` LowCardinality(String) CODEC(ZSTD(1)),\n    `Pod_zstd3` LowCardinality(String) CODEC(ZSTD(3))\n)\nENGINE = MergeTree\nORDER BY (ServiceName, SeverityText, Timestamp)",
+ "order_by": "(ServiceName, SeverityText, Timestamp)",
+ "settle": {
+  "table": "bench_exp.codec_lab",
+  "rows": 68049604,
+  "active_parts": 1,
+  "optimize_statements": 1,
+  "waited_s": 1452.7,
+  "final_part_written_by": [
+   {
+    "part_name": "all_0_494_4",
+    "event_type": "MergeParts",
+    "event_time": "2026-12-03 13:42:31",
+    "duration_ms": 973642,
+    "peak_memory_usage": 406842720,
+    "rows": 68049604,
+    "size_in_bytes": 15883600334,
+    "replica": "vb0c1tk",
+    "server_version": "26.4.1.2509"
+   }
+  ],
+  "settled_at": "2026-12-03T13:42:35Z"
+ }
+}

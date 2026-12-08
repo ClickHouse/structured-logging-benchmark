@@ -1,0 +1,286 @@
+-- 13_log_attribute_keys_by_service | BENCH | replica any | query_id sqlfile-00_source_inspection-13_log_attribute_keys_by_service-a71e6ca6 | run at 2026-12-04T14:39:42Z | ok in 7.21s
+-- SELECT ServiceName, k AS key, count() AS rows_with_key, uniqExact(v) AS distinct_values,
+--        round(avg(length(v))) AS avg_value_bytes,
+--        -- Examples are stored without values that look personal: nothing for keys that name cards, e-mail, addresses,
+--        -- users, clients or hosts; elsewhere card-like digit runs, e-mail names and IPv4 addresses are replaced.
+--        if(match(k, '(?i)creditcard|lastfourdigits|email|address|userid|remote|client|host|orderresult'), '<not stored>',
+--           replaceRegexpAll(replaceRegexpAll(replaceRegexpAll(replaceRegexpAll(substring(anyHeavy(v), 1, 60), '[\n\t]', ' '),
+--               '\\b(?:\\d{4}[- ]){3}\\d{1,7}\\b|\\b\\d{13,19}\\b', '<digits>'),
+--               '[A-Za-z0-9._%+-]+@', '<name>@'), '\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b', '<ip>')) AS example
+-- FROM otel.otel_logs ARRAY JOIN mapKeys(LogAttributes) AS k, mapValues(LogAttributes) AS v
+-- WHERE Timestamp >= '2025-09-23 00:13:00' AND Timestamp < '2025-09-23 00:14:00'
+-- GROUP BY ServiceName, k ORDER BY ServiceName, rows_with_key DESC
+-- FORMAT TSVWithNames
+
+ServiceName	key	rows_with_key	distinct_values	avg_value_bytes	example
+	logtag	21787	1	1	F
+	log.iostream	21787	2	6	stdout
+	log.file.path	21787	155	119	/var/log/pods/otel-demo_artillery-loadgen-5b995f54f7-fk6t2_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+	msg	2257	11	18	Connection ended
+	id	2044	8	5	22944
+	t.$date	2044	1442	29	2025-09-19T00:13:59.467+00:00
+	s	2044	1	1	I
+	ctx	2044	838	9	conn39390
+	c	2044	4	7	NETWORK
+	attr.remote	1976	832	16	<not stored>
+	attr.connectionId	1671	835	5	171049
+	attr.uuid	1670	835	36	<UUID, masked on 2026-12-08 before the repository was published>
+	attr.connectionCount	1670	16	2	22
+	level	1045	2	4	info
+	message	832	79	27	HTTP GET /health
+	meta.req.headers.connection	512	1	5	close
+	meta.req.method	512	1	3	GET
+	meta.req.headers.user-agent	512	1	15	kube-probe/1.33
+	meta.res.statusCode	512	1	3	200
+	meta.req.headers.host	512	9	15	<not stored>
+	meta.req.headers.accept	512	1	3	*/*
+	meta.req.originalUrl	512	1	7	/health
+	meta.req.url	512	1	7	/health
+	meta.responseTime	512	21	1	0
+	meta.req.httpVersion	512	1	3	1.1
+	attr.client	300	300	9	<not stored>
+	attr.doc.os.architecture	300	1	3	x64
+	attr.doc.os.name	300	1	5	linux
+	attr.doc.driver.name	300	1	15	nodejs|Mongoose
+	attr.doc.driver.version	300	1	13	4.17.2|6.13.8
+	attr.doc.os.version	300	1	7	6.6.97+
+	attr.doc.platform	300	1	20	Node.js v22.16.0, LE
+	attr.doc.os.type	300	1	5	Linux
+	caller	213	3	26	supervisor/supervisor.go:637
+	ts	213	213	18	1758845639.197136
+	logger	172	1	10	supervisor
+	error	119	36	343	rpc error: code = Unavailable desc = error exporting items, 
+	interval	84	84	12	2.917684301s
+	attr.message	64	64	249	[1758932026:667424][1:0x7de672ec9700], WT_SESSION.checkpoint
+	stacktrace	33	1	133	google3/cloud/kubernetes/metrics/common/gcm/gcm.(*exporter).
+	seriesPurged	8	4	1	0
+	component	8	1	12	gcm_exporter
+	took	8	8	9	209.09µs
+	attr.protocol	5	2	7	op_query
+	attr.reslen	5	3	3	329
+	attr.command.$db	5	2	6	admin
+	attr.numYields	5	1	1	0
+	attr.type	5	1	7	command
+	attr.ns	5	2	11	admin.$cmd
+	attr.durationMillis	5	5	3	133
+	attr.command.helloOk	3	1	4	true
+	type	3	1	8	MODIFIED
+	attr.command.client.driver.name	3	1	15	<not stored>
+	attr.command.client.os.version	3	1	7	<not stored>
+	k8s.resource.name	3	1	6	events
+	attr.command.client.os.name	3	1	5	<not stored>
+	event.name	3	3	49	gke-clickstack-demo-6-default-pool-c6eea67f-j6nm.1868f6fc81d
+	attr.command.ismaster	3	1	4	true
+	object	3	3	1228	{"apiVersion":"events.k8s.io/v1","deprecatedCount":17,"depre
+	attr.command.client.driver.version	3	1	13	<not stored>
+	attr.command.client.platform	3	1	20	<not stored>
+	attr.command.client.os.type	3	1	5	<not stored>
+	event.domain	3	1	3	k8s
+	attr.command.compression.0	3	1	4	none
+	attr.command.client.os.architecture	3	1	3	<not stored>
+	attr.errCode	2	1	2	48
+	attr.timeStats.after locks	2	2	2	18
+	attr.timeStats.after tcmalloc	2	2	2	18
+	name	2	1	3	uas
+	attr.timeStats.after electionMetrics	2	2	2	18
+	attr.timeStats.after opLatencies	2	2	2	18
+	attr.locks.Collection.acquireCount.w	2	1	1	1
+	attr.flowControl.acquireCount	2	1	1	1
+	attr.timeStats.after indexBulkBuilder	2	2	2	18
+	attr.locks.Global.acquireCount.w	2	1	1	1
+	attr.timeStats.after trafficRecording	2	2	2	18
+	attr.timeStats.after tenantMigrations	2	2	2	18
+	attr.timeStats.after globalLock	2	2	2	18
+	attr.command.lsid.id.$uuid	2	2	36	<UUID, masked on 2026-12-08 before the repository was published>
+	attr.timeStats.after mirroredReads	2	2	2	18
+	attr.timeStats.at end	2	2	4	1200
+	attr.timeStats.after transactions	2	2	2	18
+	attr.timeStats.after logicalSessionRecordCache	2	2	2	18
+	attr.locks.Database.acquireCount.w	2	1	1	1
+	attr.locks.FeatureCompatibilityVersion.acquireCount.w	2	1	1	1
+	attr.opId	2	2	8	10129459
+	attr.errMsg	2	2	44	Collection already exists. NS: <name of a collection, masked on 2026-12-08 before the repository was published>
+	attr.timeStats.after opcountersRepl	2	2	2	18
+	attr.timeStats.after wiredTiger	2	2	4	1043
+	attr.timeStats.after storageEngine	2	2	2	18
+	kind	2	1	8	exporter
+	attr.timeStats.after indexStats	2	2	2	18
+	attr.timeStats.after scramCache	2	2	2	18
+	attr.timeStats.after security	2	2	2	18
+	attr.timeStats.after network	2	2	2	18
+	attr.timeStats.after oplogTruncation	2	2	2	18
+	attr.timeStats.after twoPhaseCommitCoordinator	2	2	2	18
+	attr.locks.Mutex.acquireCount.r	2	1	1	1
+	attr.timeStats.after oplog	2	2	2	18
+	attr.timeStats.after bucketCatalog	2	2	2	18
+	attr.ok	2	1	1	0
+	attr.command.create	2	2	6	teams
+	attr.timeStats.after opcounters	2	2	2	18
+	attr.timeStats.after connections	2	2	2	18
+	attr.timeStats.after repl	2	2	2	18
+	attr.timeStats.after extra_info	2	2	2	18
+	attr.errName	2	1	15	NamespaceExists
+	attr.timeStats.after catalogStats	2	2	2	18
+	attr.timeStats.after readConcernCounters	2	2	2	18
+	attr.locks.ParallelBatchWriterMode.acquireCount.r	2	1	1	1
+	attr.timeStats.after basic	2	2	2	18
+	attr.locks.ReplicationStateTransition.acquireCount.w	2	1	1	1
+	attr.flowControl.timeAcquiringMicros	2	1	1	2
+	attr.timeStats.after asserts	2	2	2	18
+	attr.timeStats.after freeMonitoring	2	2	2	18
+	attr.timeStats.after transportSecurity	2	2	2	18
+	attr.timeStats.after flowControl	2	2	2	18
+	attr.error.codeName	1	1	15	HostUnreachable
+	attr.error.code	1	1	1	6
+	attr.error.errmsg	1	1	24	Connection reset by peer
+accounting	log.file.path	21520	8	105	/var/log/pods/otel-demo_accounting-6685ddf7f4-fsffh_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+accounting	log.iostream	21520	1	6	stdout
+accounting	logtag	21520	1	1	F
+accounting	shippingAddress.state	10760	73	2	<not stored>
+accounting	shippingCost.currencyCode	10760	1	3	USD
+accounting	orderId	10760	10760	36	8a60c13b-94ed-11f0-8dc5-5624147e99da
+accounting	shippingAddress.zipCode	10760	1007	5	<not stored>
+accounting	shippingAddress.streetAddress	10760	1014	22	<not stored>
+accounting	shippingAddress.country	10760	1	13	<not stored>
+accounting	shippingAddress.city	10760	975	12	<not stored>
+accounting	shippingTrackingId	10760	10760	36	1e668296-87d6-468b-8a25-3e8bc3bf4df0
+accounting	@OrderResult	10621	10621	424	<not stored>
+accounting	shippingCost.units	4772	1392	3	87
+accounting	items.0.item.quantity	4772	20	1	1
+accounting	items.0.item.productId	4772	10	10	L9ECAV7KIM
+accounting	items.0.cost.currencyCode	4772	1	3	USD
+accounting	items.0.cost.units	4276	9	3	21
+accounting	items.0.cost.nanos	3828	5	9	949999999
+accounting	shippingCost.nanos	3342	32	9	789999999
+accounting	items.1.item.quantity	2062	17	1	1
+accounting	items.1.cost.currencyCode	2062	1	3	USD
+accounting	items.1.item.productId	2062	10	10	9SIQT8TOJO
+accounting	items.1.cost.units	1854	9	3	3599
+accounting	items.1.cost.nanos	1629	5	9	949999999
+accounting	items.2.cost.currencyCode	1001	1	3	USD
+accounting	items.2.item.quantity	1001	17	1	4
+accounting	items.2.item.productId	1001	10	10	2ZYFJ3GM2N
+accounting	items.2.cost.units	903	9	3	175
+accounting	items.2.cost.nanos	816	5	9	949999999
+accounting	items.3.cost.currencyCode	283	1	3	USD
+accounting	items.3.item.quantity	283	8	1	4
+accounting	items.3.item.productId	283	10	10	2ZYFJ3GM2N
+accounting	items.3.cost.units	255	9	3	209
+accounting	items.3.cost.nanos	226	5	9	949999999
+accounting	items.4.cost.currencyCode	2	1	3	USD
+accounting	items.4.cost.nanos	2	1	9	949999999
+accounting	items.4.item.productId	2	2	10	66VCHSJNUP
+accounting	items.4.cost.units	2	2	2	349
+accounting	items.4.item.quantity	2	1	1	7
+ad	logtag	9370	1	1	F
+ad	log.iostream	9370	2	6	stdout
+ad	log.file.path	9370	37	89	/var/log/pods/otel-demo_ad-584456b4b8-gpdw5_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+cart	log.iostream	9637066	1	6	stdout
+cart	logtag	9637066	1	1	F
+cart	log.file.path	9637066	56	93	/var/log/pods/otel-demo_cart-657d8788c8-6kg6h_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+cart	userId	4623448	1088668	30	<not stored>
+cart	productId	1607373	10	10	L9ECAV7KIM
+cart	quantity	1607373	10	1	10
+cart	exception.message	56	1	31	The request stream was aborted.
+cart	exception.type	56	1	11	IOException
+cart	exception.stacktrace	56	2	1166	System.IO.IOException: The request stream was aborted.  --->
+cart	ServiceMethod	28	2	7	GetCart
+checkout	logtag	896772	1	1	F
+checkout	log.iostream	896772	2	6	stdout
+checkout	log.file.path	896772	61	101	/var/log/pods/otel-demo_checkout-67b55f9f68-mdwvv_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+checkout	message	896704	750277	134	[PlaceOrder] user_id="5e84451c-98db-11f0-a2ca-56735f3596fd" 
+checkout	severity	896704	2	4	info
+checkout	timestamp	896704	896683	30	2025-09-24T00:13:59.994261549Z
+currency	logtag	10544	1	1	F
+currency	log.iostream	10544	1	6	stderr
+currency	log.file.path	10544	119	103	/var/log/pods/otel-demo_currency-56659c8df7-dvprj_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+email	log.iostream	2852566	2	6	stderr
+email	log.file.path	2852566	60	95	/var/log/pods/otel-demo_email-647f4766d5-ktvdn_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+email	logtag	2852566	1	1	F
+fraud-detection	log.file.path	25051	21	115	/var/log/pods/otel-demo_fraud-detection-7bfc98cd6d-89j9c_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+fraud-detection	logtag	25051	1	1	F
+fraud-detection	log.iostream	25051	2	6	stdout
+frontend	log.file.path	8874187	145	101	/var/log/pods/otel-demo_frontend-65bb8ff64d-wqvkv_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+frontend	log.iostream	8874187	2	6	stderr
+frontend	logtag	8874187	1	1	F
+frontend	span_id	3163118	833970	16	50ebe91d90dc62b8
+frontend	trace_id	3163118	833970	32	a6d60eddcaf21e94de9788d022beb91c
+frontend	trace_flags	2179942	1	2	01
+frontend	userId	1491735	515376	36	<not stored>
+frontend	email	1491735	1291	22	<not stored>
+frontend	currencyCode	1116096	2	0	
+frontend	message	1114199	2	14	Checkout
+frontend	level	1114199	2	4	info
+frontend	error.details	1063846	42	130	failed to charge card: could not charge the card: rpc error:
+frontend	error.code	1063846	1	2	13
+frontend	details	983176	99	129	failed to charge card: could not charge the card: rpc error:
+frontend	code	983176	3	2	13
+frontend	metadata.content-type.0	981006	1	16	application/grpc
+frontend	error.metadata.content-type.0	553107	1	16	application/grpc
+kafka	logtag	17634	1	1	F
+kafka	log.file.path	17634	56	94	/var/log/pods/otel-demo_kafka-846875b6d5-bdqxf_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+kafka	log.iostream	17634	2	6	stdout
+load-generator	code.filepath	2	1	90	/usr/local/lib/python3.12/site-packages/opentelemetry/export
+load-generator	code.function	2	1	7	_export
+load-generator	code.lineno	2	1	3	328
+payment	trace_flags	1230780	1	2	01
+payment	trace_id	1230780	327520	32	62b8627ca41ba7550edf1e0c361df462
+payment	span_id	1230780	327520	16	f539606f61ecf6b8
+payment	logtag	655867	1	1	F
+payment	log.file.path	655867	44	99	/var/log/pods/otel-demo_payment-599bb59877-v5hxc_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+payment	level	655867	2	4	info
+payment	log.iostream	655867	1	6	stdout
+payment	request.creditCard.creditCardNumber	614032	327448	19	<not stored>
+payment	request.creditCard.creditCardExpirationYear	614032	16	4	<not stored>
+payment	request.creditCard.creditCardCvv	614032	666	3	<not stored>
+payment	request.amount.currencyCode	614032	1	3	USD
+payment	request.creditCard.creditCardExpirationMonth	614032	12	1	<not stored>
+payment	app.payment.amount	574913	62666	4	NaN
+payment	message	395307	3	23	Charge request received.
+payment	request.amount.units.high	231451	1	1	0
+payment	request.amount.units.low	231451	16772	4	2703
+payment	request.amount.units.unsigned	231451	1	5	false
+payment	request.amount.nanos	222339	2431	9	249999991
+payment	loyalty_level	125488	4	6	silver
+payment	amount.currencyCode	125488	1	3	USD
+payment	cached	125488	1	5	false
+payment	lastFourDigits	125488	9988	4	<not stored>
+payment	transactionId	125488	66891	36	e00f6e88-22b0-4a07-8a88-a88b520c0895
+payment	cardType	125488	2	10	mastercard
+payment	amount.nanos	83985	1824	5	
+payment	app.payment.card_valid	58771	1	4	true
+payment	app.loyalty.level	58771	4	6	bronze
+payment	app.payment.card_type	58771	2	10	mastercard
+payment	app.payment.currency	58760	1	3	USD
+payment	app.payment.charged	58760	1	4	true
+payment	app.payment.transactions	58760	1	1	1
+payment	app.payment.timestamp	58760	55837	13	<digits>
+payment	amount.units.low	48847	7880	4	2540
+payment	amount.units.high	48847	1	1	0
+payment	amount.units.unsigned	48847	1	5	false
+payment	amount.units	36144	1	0	
+payment	size	2709	1419	5	2179
+payment	cache.size	1415	1415	5	17591
+product-catalog	log.file.path	6266	73	115	/var/log/pods/otel-demo_product-catalog-5c7478bfbd-d2cmj_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+product-catalog	logtag	6266	1	1	F
+product-catalog	log.iostream	6266	1	6	stderr
+quote	logtag	444242	1	1	F
+quote	log.file.path	444242	38	95	/var/log/pods/otel-demo_quote-5d77446df-8ln8h_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+quote	log.iostream	444242	2	6	stdout
+quote	context.total	424718	10117	2	0
+recommendation	code.lineno	858335	1	2	47
+recommendation	otelSpanID	858335	858335	16	adb78d5367aded68
+recommendation	otelTraceSampled	858335	1	4	true
+recommendation	code.function	858335	1	19	ListRecommendations
+recommendation	code.filepath	858335	1	37	/usr/src/app/recommendation_server.py
+recommendation	otelTraceID	858335	858335	32	f14e28f039e56f0c76e1e193e75259db
+recommendation	otelServiceName	858335	1	14	recommendation
+recommendation	log.iostream	850376	1	6	stderr
+recommendation	log.file.path	850376	67	113	/var/log/pods/otel-demo_recommendation-75b9c5777b-rd45k_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+recommendation	logtag	850376	1	1	F
+shipping	log.iostream	936867	2	6	stdout
+shipping	log.file.path	936867	36	100	/var/log/pods/otel-demo_shipping-7d5dc5bd8-9qq4d_<UUID of the pod, masked on 2026-12-08 before the repository was published>
+shipping	logtag	936867	1	1	F
+valkey-cart	logtag	767	1	1	F
+valkey-cart	log.iostream	767	1	6	stdout
+valkey-cart	log.file.path	767	25	107	/var/log/pods/otel-demo_valkey-cart-85558774f-rssjr_<UUID of the pod, masked on 2026-12-08 before the repository was published>

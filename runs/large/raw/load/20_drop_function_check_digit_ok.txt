@@ -1,0 +1,3 @@
+-- 20_drop_function_check_digit_ok | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-20_drop_function_check_digit_ok-b033d12e | run at 2026-12-04T17:01:53Z | ok in 0.01s
+-- DROP FUNCTION IF EXISTS bench_check_digit_ok
+

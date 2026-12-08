@@ -1,0 +1,4 @@
+-- 03_materialize_trace_text_index | BENCH | replica 4fh94bn | query_id sqlfile-04_design_tests-03_materialize_trace_text_index-dd674029 | run at 2026-12-04T16:10:50Z | ok in 0.04s
+-- -- A mutation of its own, so that a failure of this build would leave the bloom filters in place.
+-- ALTER TABLE bench.logs_structured MATERIALIZE INDEX idx_trace_text
+

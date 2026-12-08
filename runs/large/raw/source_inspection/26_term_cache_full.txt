@@ -1,0 +1,11 @@
+-- 26_term_cache_full | BENCH | replica any | query_id sqlfile-00_source_inspection-26_term_cache_full-97dd0b24 | run at 2026-12-04T14:15:39Z | ok in 24.89s
+-- SELECT ServiceName, SeverityText, count() AS rows, uniqExact(TraceId) AS traces, countIf(TraceId = '') AS rows_without_trace_id
+-- FROM otel.otel_logs WHERE Timestamp < '2025-09-23 00:29:24' AND positionCaseInsensitive(Body, 'cache full') > 0
+-- GROUP BY ServiceName, SeverityText WITH TOTALS ORDER BY rows DESC
+-- FORMAT TSVWithNames
+
+ServiceName	SeverityText	rows	traces	rows_without_trace_id
+frontend	error	54409334	7771181	38866985
+payment	error	6858111	6858111	0
+
+		61267445	7773196	38866985

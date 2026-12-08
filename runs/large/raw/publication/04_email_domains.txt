@@ -1,0 +1,15 @@
+-- 04_email_domains | BENCH | replica any | query_id sqlfile-00_publication_concerns-04_email_domains-6425a17c | run at 2026-12-04T14:30:28Z | ok in 9.03s
+-- SELECT lower(domain) AS domain, count() AS occurrences, uniqExact(address) AS distinct_addresses, arraySort(groupUniqArray(ServiceName)) AS services
+-- FROM (SELECT ServiceName, arrayJoin(extractAll(Body, '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}')) AS address,
+--              substring(address, position(address, '@') + 1) AS domain
+--       FROM otel.otel_logs WHERE Timestamp < '2025-09-23 00:29:24' AND position(Body, '@') > 0)
+-- GROUP BY domain ORDER BY occurrences DESC LIMIT 40
+-- FORMAT TSVWithNames
+
+domain	occurrences	distinct_addresses	services
+example.com	974443	339	['checkout','email']
+example.org	950962	332	['checkout','email']
+example.net	940683	326	['checkout','email']
+hotmail.com	1617	914	['checkout','email']
+gmail.com	1538	878	['checkout','email']
+yahoo.com	1437	823	['checkout','email']

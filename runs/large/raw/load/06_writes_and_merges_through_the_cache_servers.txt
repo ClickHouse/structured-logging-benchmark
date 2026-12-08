@@ -1,0 +1,24 @@
+-- 06_writes_and_merges_through_the_cache_servers | BENCH | replica any | query_id sqlfile-00_source_load_record-06_writes_and_merges_through_the_cache_servers-10e223eb | run at 2026-12-04T14:41:58Z | ok in 0.40s
+-- -- Which path inserts and merges of the source table took, from the part log of every replica: bytes written to object
+-- -- storage through the cache servers, and, for what merges read through the cache servers, how much those servers had
+-- -- in their cache and how much they had to fetch from object storage.
+-- SELECT arrayElement(splitByChar('-', splitByChar('.', hostName())[1]), -2) AS replica, toString(event_type) AS event,
+--        count() AS events, sum(rows) AS rows, formatReadableSize(sum(size_in_bytes)) AS size,
+--        sum(ProfileEvents['DistrCacheObjectStorageWriteBytes']) AS written_through_cache_servers_bytes,
+--        sum(ProfileEvents['DistrCacheReceivedDataPacketsBytes']) AS read_through_cache_servers_bytes,
+--        sum(ProfileEvents['DistrCacheServerCachedReadBufferCacheReadBytes']) AS of_which_from_their_cache_bytes,
+--        sum(ProfileEvents['DistrCacheServerCachedReadBufferObjectStorageReadBytes']) AS of_which_fetched_from_object_storage_bytes,
+--        sum(ProfileEvents['ReadBufferFromS3Bytes']) AS read_from_object_storage_directly_bytes,
+--        sum(ProfileEvents['PageCacheReadBytes']) AS read_through_page_cache_bytes
+-- FROM clusterAllReplicas('default', system.part_log)
+-- WHERE event_date >= '2026-12-04' AND database = 'otel' AND table = 'otel_logs' AND event_type IN ('NewPart', 'MergeParts')
+-- GROUP BY replica, event ORDER BY event DESC, replica
+-- FORMAT TSVWithNames
+
+replica	event	events	rows	size	written_through_cache_servers_bytes	read_through_cache_servers_bytes	of_which_from_their_cache_bytes	of_which_fetched_from_object_storage_bytes	read_from_object_storage_directly_bytes	read_through_page_cache_bytes
+4fh94bn	NewPart	844	329081043	12.13 GiB	13023534206	0	0	0	0	0
+mxke3jv	NewPart	878	342227893	12.56 GiB	13484695487	0	0	0	0	0
+uj212n6	NewPart	898	349153910	12.79 GiB	13737039735	0	0	0	0	0
+4fh94bn	MergeParts	172	1819199545	68.99 GiB	74078979669	14625858041	5091843406	9534014635	0	20486582784
+mxke3jv	MergeParts	131	935213818	35.44 GiB	38055727902	10774606863	3786072410	6988534453	0	15196679318
+uj212n6	MergeParts	175	1062934532	41.64 GiB	44707753270	14766614317	5419615983	9346998334	0	20774961340

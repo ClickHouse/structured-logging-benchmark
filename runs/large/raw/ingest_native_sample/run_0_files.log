@@ -1,0 +1,4 @@
+structured: 3 files in time order, files {'rows': 34393916, 'row_fingerprint_sum': 6559636628248984173, 'other_fields_fingerprint_sum': 7949464345098503541} == table {'rows': 34393916, 'row_fingerprint_sum': 6559636628248984173, 'other_fields_fingerprint_sum': 7949464345098503541}
+unstructured: 3 files in time order, files {'rows': 34393916, 'line_fingerprint_sum': 6145852043097426542} == table {'rows': 34393916, 'line_fingerprint_sum': 6145852043097426542}
+the files hold exactly the rows of the tables
+INGEST-EXIT 0_files 0

@@ -1,0 +1,9 @@
+-- 06_rows_and_parts | BENCH | replica 4fh94bn | query_id sqlfile-00_scratch_acceptance-06_rows_and_parts-3f00c701 | run at 2026-12-04T14:23:47Z | ok in 0.12s
+-- SELECT table, sum(rows) AS rows, count() AS parts, sum(data_compressed_bytes) AS compressed_bytes,
+--        sum(secondary_indices_compressed_bytes) AS index_bytes, groupUniqArray(part_type) AS part_types
+-- FROM system.parts WHERE database = 'scratch_stage1' AND active GROUP BY table ORDER BY table
+-- FORMAT TSVWithNames
+
+table	rows	parts	compressed_bytes	index_bytes	part_types
+logs_structured	6659746	7	90113525	59605064	['Compact']
+logs_unstructured	6659746	7	144971414	165659310	['Compact']

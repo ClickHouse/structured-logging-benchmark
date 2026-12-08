@@ -1,0 +1,9 @@
+-- 07_mutation_times | BENCH | replica 4fh94bn | query_id sqlfile-04_design_tests-07_mutation_times-before-1ab6982d | run at 2026-12-04T16:09:39Z | ok in 0.02s
+-- -- How long each rewrite of the part took and what it read and wrote, from the part log of every replica.
+-- SELECT splitByChar('-', hostName())[-2] AS replica, event_time, part_name, merged_from, duration_ms, rows, size_in_bytes,
+--        peak_memory_usage, read_rows, read_bytes
+-- FROM clusterAllReplicas('default', system.part_log)
+-- WHERE database = 'bench' AND table = 'logs_structured' AND event_type = 'MutatePart' AND event_date >= today() - 1
+-- ORDER BY event_time
+-- FORMAT Vertical
+

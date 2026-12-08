@@ -1,0 +1,41 @@
+-- pair_q08 | BENCH | replica 4fh94bn | query_id sqlfile-00_scratch_acceptance-pair_q08-7e1a0760 | run at 2026-12-04T14:23:53Z | ok in 0.26s
+-- SELECT 'q08' AS query, s.1 AS structured_rows, u.1 AS unstructured_rows, s = u AS identical
+-- FROM
+-- (
+--     SELECT (count(), sum(cityHash64(*))) AS s FROM
+--     (
+--         SELECT
+--             toStartOfInterval(Timestamp, INTERVAL 600 MILLISECOND) AS bucket,
+--             CardType AS card_type,
+--             count() AS payments,
+--             quantilesExact(0.5, 0.95, 0.99)(AmountCents) AS p50_p95_p99_cents
+--         FROM scratch_stage1.logs_structured
+--         WHERE Timestamp >= '2025-09-23 00:13:30' AND Timestamp < '2025-09-23 00:14:06'
+--           AND ServiceName = 'payment'
+--           AND LoyaltyLevel = 'gold'
+--           AND AmountCents > 0
+--         GROUP BY bucket, card_type
+--         ORDER BY bucket, card_type
+--     )
+-- ) AS a,
+-- (
+--     SELECT (count(), sum(cityHash64(*))) AS u FROM
+--     (
+--         WITH extractGroups(Line, '^\\S+ payment (?:\\S+ ){4}(\\S+) \\S+ (\\d+) \\S+ \\S+ "gold" ') AS f
+--         SELECT
+--             toStartOfInterval(Timestamp, INTERVAL 600 MILLISECOND) AS bucket,
+--             if(f[1] = '-', '', f[1]) AS card_type,
+--             count() AS payments,
+--             quantilesExact(0.5, 0.95, 0.99)(toUInt32OrZero(f[2])) AS p50_p95_p99_cents
+--         FROM scratch_stage1.logs_unstructured
+--         WHERE Timestamp >= '2025-09-23 00:13:30' AND Timestamp < '2025-09-23 00:14:06'
+--           AND match(Line, '^\\S+ payment (?:\\S+ ){6}\\d+ \\S+ \\S+ "gold" ')
+--         GROUP BY bucket, card_type
+--         ORDER BY bucket, card_type
+--     )
+-- ) AS b
+-- SETTINGS use_skip_indexes_on_data_read = 0, use_query_cache = 0
+-- FORMAT TSVWithNames
+
+query	structured_rows	unstructured_rows	identical
+q08	30	30	1

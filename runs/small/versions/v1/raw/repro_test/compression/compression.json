@@ -1,0 +1,261 @@
+{
+ "measured_at": "2026-12-03T18:31:56Z",
+ "tables": {
+  "bench.logs_structured": {
+   "table": "bench_repro.logs_structured",
+   "engine": "MergeTree",
+   "sorting_key": "ServiceName, SeverityText, Timestamp",
+   "primary_key": "ServiceName, SeverityText, Timestamp",
+   "partition_key": "",
+   "create_table": "CREATE TABLE bench_repro.logs_structured\n(\n    `Timestamp` DateTime64(9, 'UTC') CODEC(Delta(8), ZSTD(1)),\n    `ServiceName` LowCardinality(String) CODEC(ZSTD(1)),\n    `SeverityText` LowCardinality(String) CODEC(ZSTD(1)),\n    `TraceId` String CODEC(ZSTD(1)),\n    `K8sNamespace` LowCardinality(String) CODEC(ZSTD(1)),\n    `K8sNodeName` LowCardinality(String) CODEC(ZSTD(1)),\n    `K8sPodName` LowCardinality(String) CODEC(ZSTD(1)),\n    `UrlPath` LowCardinality(String) CODEC(ZSTD(1)),\n    `UserAgent` LowCardinality(String) CODEC(ZSTD(1)),\n    `HttpMethod` LowCardinality(String) CODEC(ZSTD(1)),\n    `HttpStatusCode` UInt16 CODEC(ZSTD(1)),\n    `DurationMs` UInt32 CODEC(T64, ZSTD(1)),\n    `BytesSent` UInt64 CODEC(T64, ZSTD(1)),\n    `Body` String CODEC(ZSTD(6)),\n    INDEX idx_body Body TYPE text(tokenizer = splitByNonAlpha, preprocessor = lower(Body)) GRANULARITY 100000000,\n    INDEX idx_duration DurationMs TYPE minmax GRANULARITY 1,\n    INDEX idx_status HttpStatusCode TYPE minmax GRANULARITY 1\n)\nENGINE = MergeTree\nORDER BY (ServiceName, SeverityText, Timestamp)\nSETTINGS index_granularity = 8192",
+   "part": {
+    "active_parts": 1,
+    "rows": 68049604,
+    "bytes_on_disk": 4081074883,
+    "data_compressed_bytes": 2273035628,
+    "data_uncompressed_bytes": 23558032457,
+    "marks_bytes": 280348,
+    "skip_index_compressed_bytes": 1806811554,
+    "skip_index_uncompressed_bytes": 1829336751,
+    "skip_index_marks_bytes": 14222
+   },
+   "columns": [
+    {
+     "column": "Body",
+     "type": "String",
+     "codec": "CODEC(ZSTD(6))",
+     "compressed_bytes": 1589162774,
+     "uncompressed_bytes": 19851915435,
+     "marks_bytes": 55757,
+     "system_column": false
+    },
+    {
+     "column": "TraceId",
+     "type": "String",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 421106824,
+     "uncompressed_bytes": 1603389376,
+     "marks_bytes": 37563,
+     "system_column": false
+    },
+    {
+     "column": "Timestamp",
+     "type": "DateTime64(9, 'UTC')",
+     "codec": "CODEC(Delta(8), ZSTD(1))",
+     "compressed_bytes": 208030994,
+     "uncompressed_bytes": 544396832,
+     "marks_bytes": 26306,
+     "system_column": false
+    },
+    {
+     "column": "DurationMs",
+     "type": "UInt32",
+     "codec": "CODEC(T64, ZSTD(1))",
+     "compressed_bytes": 17986305,
+     "uncompressed_bytes": 272198416,
+     "marks_bytes": 19450,
+     "system_column": false
+    },
+    {
+     "column": "BytesSent",
+     "type": "UInt64",
+     "codec": "CODEC(T64, ZSTD(1))",
+     "compressed_bytes": 17939914,
+     "uncompressed_bytes": 544396832,
+     "marks_bytes": 19772,
+     "system_column": false
+    },
+    {
+     "column": "UrlPath",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 11890948,
+     "uncompressed_bytes": 127685179,
+     "marks_bytes": 14790,
+     "system_column": false
+    },
+    {
+     "column": "HttpStatusCode",
+     "type": "UInt16",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 2078770,
+     "uncompressed_bytes": 136099208,
+     "marks_bytes": 14916,
+     "system_column": false
+    },
+    {
+     "column": "HttpMethod",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 1631369,
+     "uncompressed_bytes": 68316766,
+     "marks_bytes": 13327,
+     "system_column": false
+    },
+    {
+     "column": "K8sPodName",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 1352203,
+     "uncompressed_bytes": 68317337,
+     "marks_bytes": 13419,
+     "system_column": false
+    },
+    {
+     "column": "K8sNodeName",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 1172275,
+     "uncompressed_bytes": 68316889,
+     "marks_bytes": 13283,
+     "system_column": false
+    },
+    {
+     "column": "UserAgent",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 382276,
+     "uncompressed_bytes": 68316894,
+     "marks_bytes": 13151,
+     "system_column": false
+    },
+    {
+     "column": "K8sNamespace",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 172042,
+     "uncompressed_bytes": 68316789,
+     "marks_bytes": 13174,
+     "system_column": false
+    },
+    {
+     "column": "ServiceName",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 64548,
+     "uncompressed_bytes": 68183329,
+     "marks_bytes": 12686,
+     "system_column": false
+    },
+    {
+     "column": "SeverityText",
+     "type": "LowCardinality(String)",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 64386,
+     "uncompressed_bytes": 68183175,
+     "marks_bytes": 12754,
+     "system_column": false
+    }
+   ],
+   "indexes": [
+    {
+     "name": "idx_body",
+     "type": "text(tokenizer = splitByNonAlpha, preprocessor = lower(Body))",
+     "expr": "Body",
+     "granularity": 100000000,
+     "compressed_bytes": 1806802767,
+     "uncompressed_bytes": 1829236611,
+     "marks_bytes": 150
+    },
+    {
+     "name": "idx_duration",
+     "type": "minmax",
+     "expr": "DurationMs",
+     "granularity": 1,
+     "compressed_bytes": 7981,
+     "uncompressed_bytes": 66760,
+     "marks_bytes": 6759
+    },
+    {
+     "name": "idx_status",
+     "type": "minmax",
+     "expr": "HttpStatusCode",
+     "granularity": 1,
+     "compressed_bytes": 806,
+     "uncompressed_bytes": 33380,
+     "marks_bytes": 7313
+    }
+   ],
+   "derived": {
+    "user_columns_compressed_bytes": 2273035628,
+    "user_columns_uncompressed_bytes": 23558032457,
+    "system_columns_compressed_bytes": 0,
+    "skip_index_bytes_on_disk": 1806825776,
+    "user_columns_ratio": 10.364128114317442,
+    "user_columns_compressed_bytes_per_row": 33.40262829450117,
+    "bytes_on_disk_per_row": 59.97205924960269,
+    "raw_log_bytes_over_user_columns_compressed": 12.511345399377964,
+    "raw_log_bytes_over_bytes_on_disk": 6.968442055661246
+   },
+   "per_replica": []
+  },
+  "bench.logs_unstructured": {
+   "table": "bench_repro.logs_unstructured",
+   "engine": "MergeTree",
+   "sorting_key": "Timestamp",
+   "primary_key": "Timestamp",
+   "partition_key": "",
+   "create_table": "CREATE TABLE bench_repro.logs_unstructured\n(\n    `Timestamp` DateTime64(9, 'UTC') CODEC(ZSTD(1)),\n    `Line` String CODEC(ZSTD(1)),\n    INDEX idx_line Line TYPE text(tokenizer = splitByNonAlpha, preprocessor = lower(Line)) GRANULARITY 100000000\n)\nENGINE = MergeTree\nORDER BY Timestamp\nSETTINGS index_granularity = 8192",
+   "part": {
+    "active_parts": 1,
+    "rows": 68049604,
+    "bytes_on_disk": 6996286995,
+    "data_compressed_bytes": 2915640259,
+    "data_uncompressed_bytes": 28915081075,
+    "marks_bytes": 71244,
+    "skip_index_compressed_bytes": 4080048682,
+    "skip_index_uncompressed_bytes": 4091241674,
+    "skip_index_marks_bytes": 150
+   },
+   "columns": [
+    {
+     "column": "Line",
+     "type": "String",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 2707215370,
+     "uncompressed_bytes": 28370684243,
+     "marks_bytes": 49073,
+     "system_column": false
+    },
+    {
+     "column": "Timestamp",
+     "type": "DateTime64(9, 'UTC')",
+     "codec": "CODEC(ZSTD(1))",
+     "compressed_bytes": 208424889,
+     "uncompressed_bytes": 544396832,
+     "marks_bytes": 22171,
+     "system_column": false
+    }
+   ],
+   "indexes": [
+    {
+     "name": "idx_line",
+     "type": "text(tokenizer = splitByNonAlpha, preprocessor = lower(Line))",
+     "expr": "Line",
+     "granularity": 100000000,
+     "compressed_bytes": 4080048682,
+     "uncompressed_bytes": 4091241674,
+     "marks_bytes": 150
+    }
+   ],
+   "derived": {
+    "user_columns_compressed_bytes": 2915640259,
+    "user_columns_uncompressed_bytes": 28915081075,
+    "system_columns_compressed_bytes": 0,
+    "skip_index_bytes_on_disk": 4080048832,
+    "user_columns_ratio": 9.917232067894835,
+    "user_columns_compressed_bytes_per_row": 42.84580787567845,
+    "bytes_on_disk_per_row": 102.81157543547204,
+    "raw_log_bytes_over_user_columns_compressed": 9.753855524259311,
+    "raw_log_bytes_over_bytes_on_disk": 4.064832369987704
+   },
+   "per_replica": []
+  }
+ },
+ "raw_log": {
+  "rows": 68049604,
+  "line_bytes": 27826287411,
+  "raw_bytes": 28438733847,
+  "definition": "bytes of every log line, plus one newline and an 8-byte timestamp per row"
+ }
+}

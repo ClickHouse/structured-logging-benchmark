@@ -1,0 +1,9 @@
+[23:47:15] resized to 32 GiB per replica in 235.9s: cemdkhl=32GiB/8cpu 26.8.1.969, mxke3jv=32GiB/8cpu 26.8.1.969, qba61e6=32GiB/8cpu 26.8.1.969
+{
+  "method": "count",
+  "expected": 999979001,
+  "found": {
+    "structured": 999979001,
+    "unstructured": 999979001
+  }
+}

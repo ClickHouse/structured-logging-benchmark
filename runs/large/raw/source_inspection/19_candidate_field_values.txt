@@ -1,0 +1,47 @@
+-- 19_candidate_field_values | BENCH | replica any | query_id sqlfile-00_source_inspection-19_candidate_field_values-bf98cb82 | run at 2026-12-04T14:10:45Z | ok in 73.18s
+-- -- Every value of the six attributes with its row count; `special` marks a value holding whitespace, a double quote
+-- -- or a backslash (it would need escaping as a positional token).
+-- SELECT kv.1 AS attribute, ServiceName, kv.2 AS value, count() AS rows, match(value, '[\\s"\\\\]') OR value = '-' AS special
+-- FROM otel.otel_logs
+-- ARRAY JOIN arrayFilter(x -> x.2 != '', [('code', LogAttributes['code']), ('error.code', LogAttributes['error.code']),
+--     ('cardType', LogAttributes['cardType']), ('loyalty_level', LogAttributes['loyalty_level']),
+--     ('productId', LogAttributes['productId']), ('quantity', LogAttributes['quantity'])]) AS kv
+-- WHERE Timestamp < '2025-09-23 00:29:24'
+--   AND (LogAttributes['code'] != '' OR LogAttributes['error.code'] != '' OR LogAttributes['cardType'] != ''
+--        OR LogAttributes['loyalty_level'] != '' OR LogAttributes['productId'] != '' OR LogAttributes['quantity'] != '')
+-- GROUP BY attribute, ServiceName, value ORDER BY attribute, ServiceName, rows DESC
+-- FORMAT TSVWithNames
+
+attribute	ServiceName	value	rows	special
+cardType	payment	mastercard	3707084	0
+cardType	payment	visa	185382	0
+code	frontend	13	26937482	0
+code	frontend	14	73578	0
+code	frontend	8	38222	0
+code	frontend	1	4138	0
+code	frontend	2	86	0
+error.code	frontend	13	27864866	0
+loyalty_level	payment	bronze	974664	0
+loyalty_level	payment	platinum	973614	0
+loyalty_level	payment	silver	972844	0
+loyalty_level	payment	gold	971344	0
+productId	cart	HQTGWGPNH4	4884607	0
+productId	cart	1YMWWN1N4O	4882754	0
+productId	cart	2ZYFJ3GM2N	4882720	0
+productId	cart	L9ECAV7KIM	4880543	0
+productId	cart	OLJCESPC7Z	4880408	0
+productId	cart	9SIQT8TOJO	4880204	0
+productId	cart	6E92ZMYYFZ	4880037	0
+productId	cart	66VCHSJNUP	4878231	0
+productId	cart	LS4PSXUNUM	4877898	0
+productId	cart	0PUK6V6EV0	4876642	0
+quantity	cart	4	8133917	0
+quantity	cart	2	8131611	0
+quantity	cart	10	8130404	0
+quantity	cart	5	8130280	0
+quantity	cart	1	8130022	0
+quantity	cart	3	8129469	0
+quantity	cart	8	4645	0
+quantity	cart	9	4607	0
+quantity	cart	7	4597	0
+quantity	cart	6	4492	0

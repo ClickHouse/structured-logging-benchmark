@@ -1,0 +1,3 @@
+-- 18_drop_function_surrogate_digits | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-18_drop_function_surrogate_digits-ed9144c6 | run at 2026-12-04T17:01:53Z | ok in 0.01s
+-- DROP FUNCTION IF EXISTS bench_surrogate_digits
+

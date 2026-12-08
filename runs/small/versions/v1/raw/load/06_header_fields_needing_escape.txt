@@ -1,0 +1,26 @@
+-- 06_header_fields_needing_escape | BENCH | replica zq4czmt | query_id sqlfile-01_base_snapshot-06_header_fields_needing_escape-f96e2f35 | run at 2026-12-03T12:44:06Z | ok in 2.50s
+-- -- The positional log line stores these fields as bare space-delimited tokens. Count the rows where a
+-- -- token would need escaping (whitespace, backslash, or a literal '-'). Expected: all zeros.
+-- SELECT countIf(match(ServiceName, '[\\s\\\\]') OR ServiceName = '-')   AS service,
+--        countIf(match(SeverityText, '[\\s\\\\]') OR SeverityText = '-') AS severity,
+--        countIf(match(TraceId, '[\\s\\\\]') OR TraceId = '-')           AS trace_id,
+--        countIf(match(K8sNamespace, '[\\s\\\\]') OR K8sNamespace = '-') AS namespace,
+--        countIf(match(K8sNodeName, '[\\s\\\\]') OR K8sNodeName = '-')   AS node,
+--        countIf(match(K8sPodName, '[\\s\\\\]') OR K8sPodName = '-')     AS pod,
+--        countIf(match(HttpMethod, '[\\s\\\\]') OR HttpMethod = '-')     AS method,
+--        countIf(match(UrlPath, '[\\s\\\\]') OR UrlPath = '-')           AS url_path,
+--        countIf(match(UserAgent, '["\\\\\\n\\r\\t]'))                   AS user_agent_needing_quote_escape
+-- FROM bench.logs_base
+-- FORMAT Vertical
+
+Row 1:
+──────
+service:                         0
+severity:                        0
+trace_id:                        0
+namespace:                       0
+node:                            0
+pod:                             0
+method:                          0
+url_path:                        0
+user_agent_needing_quote_escape: 0

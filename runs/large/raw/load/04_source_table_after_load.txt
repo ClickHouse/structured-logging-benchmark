@@ -1,0 +1,12 @@
+-- 04_source_table_after_load | BENCH | replica any | query_id sqlfile-00_source_load_record-04_source_table_after_load-3f1c8c13 | run at 2026-12-04T14:09:15Z | ok in 4.09s
+-- SELECT count() AS rows, countIf(Timestamp < '2025-09-23 00:29:24') AS rows_below_T,
+--        min(Timestamp) AS first_timestamp, max(Timestamp) AS last_timestamp
+-- FROM otel.otel_logs
+-- FORMAT Vertical
+
+Row 1:
+──────
+rows:            1020462846 -- 1.02 billion
+rows_below_T:    999979001 -- 999.98 million
+first_timestamp: 2025-09-23 00:00:00.000000000
+last_timestamp:  2025-09-23 00:29:59.999999721

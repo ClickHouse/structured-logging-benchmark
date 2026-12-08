@@ -1,0 +1,161 @@
+{
+ "intro": "The unstructured table stores a timestamp column and one string per record. The string holds twelve values separated by single spaces, always in the same order, followed by the message. No field names are written: a query finds a field by its position. The structured table stores the same values as one typed column each.",
+ "fields": [
+  {
+   "position": 1,
+   "column": "SeverityText",
+   "type": "LowCardinality(String)",
+   "meaning": "severity",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 2,
+   "column": "ServiceName",
+   "type": "LowCardinality(String)",
+   "meaning": "service name",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 3,
+   "column": "K8sNamespace",
+   "type": "LowCardinality(String)",
+   "meaning": "Kubernetes namespace",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 4,
+   "column": "K8sNodeName",
+   "type": "LowCardinality(String)",
+   "meaning": "Kubernetes node",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 5,
+   "column": "K8sPodName",
+   "type": "LowCardinality(String)",
+   "meaning": "Kubernetes pod",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 6,
+   "column": "TraceId",
+   "type": "String",
+   "meaning": "trace id",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 7,
+   "column": "HttpMethod",
+   "type": "LowCardinality(String)",
+   "meaning": "HTTP method",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 8,
+   "column": "HttpStatusCode",
+   "type": "UInt16",
+   "meaning": "HTTP status code",
+   "encoding": "number in decimal; <code>-</code> when 0"
+  },
+  {
+   "position": 9,
+   "column": "DurationMs",
+   "type": "UInt32",
+   "meaning": "request duration in milliseconds",
+   "encoding": "number in decimal; <code>-</code> when 0"
+  },
+  {
+   "position": 10,
+   "column": "BytesSent",
+   "type": "UInt64",
+   "meaning": "response size in bytes",
+   "encoding": "number in decimal; <code>-</code> when 0"
+  },
+  {
+   "position": 11,
+   "column": "UrlPath",
+   "type": "LowCardinality(String)",
+   "meaning": "URL path with query string",
+   "encoding": "bare token; <code>-</code> when empty; whitespace and backslash escaped"
+  },
+  {
+   "position": 12,
+   "column": "UserAgent",
+   "type": "LowCardinality(String)",
+   "meaning": "user agent",
+   "encoding": "double-quoted, <code>\\\"</code> and <code>\\\\</code> escaped; <code>-</code> when empty"
+  },
+  {
+   "position": 13,
+   "column": "Body",
+   "type": "String",
+   "meaning": "the log message",
+   "encoding": "the rest of the line, verbatim (may contain spaces, quotes and newlines)"
+  }
+ ],
+ "rows": [
+  {
+   "caption": "an HTTP access log: every field is present",
+   "timestamp": "2026-12-03 01:00:00.019832968",
+   "line": "info frontend-proxy - - - 6ed500b0a3363cd43959799e89d39e3c GET 200 6 421 /api/products/0PUK6V6EV0 \"python-requests/2.32.3\" [2026-04-16T18:59:28.027Z] \"GET /api/products/0PUK6V6EV0 HTTP/1.1\" 200 - via_upstream - \"-\" 0 421 6 6 \"-\" \"python-requests/2.32.3\" \"abe82428-8f0f-9ffe-a7ad-a2ced65f3dab\" \"frontend-proxy:8080\" \"34.118.230.191:8080\" frontend 10.116.11.86:51712 10.116.11.86:8080 10.116.11.94:37460 - -\n",
+   "structured": {
+    "Timestamp": "2026-12-03 01:00:00.019832968",
+    "ServiceName": "frontend-proxy",
+    "SeverityText": "info",
+    "TraceId": "6ed500b0a3363cd43959799e89d39e3c",
+    "K8sNamespace": "",
+    "K8sNodeName": "",
+    "K8sPodName": "",
+    "UrlPath": "/api/products/0PUK6V6EV0",
+    "UserAgent": "python-requests/2.32.3",
+    "HttpMethod": "GET",
+    "HttpStatusCode": "200",
+    "DurationMs": "6",
+    "BytesSent": "421",
+    "Body": "[2026-04-16T18:59:28.027Z] \"GET /api/products/0PUK6V6EV0 HTTP/1.1\" 200 - via_upstream - \"-\" 0 421 6 6 \"-\" \"python-requests/2.32.3\" \"abe82428-8f0f-9ffe-a7ad-a2ced65f3dab\" \"frontend-proxy:8080\" \"34.118.230.191:8080\" frontend 10.116.11.86:51712 10.116.11.86:8080 10.116.11.94:37460 - -\n"
+   }
+  },
+  {
+   "caption": "an application error with a trace id and no HTTP fields",
+   "timestamp": "2026-12-03 01:00:00.064595968",
+   "line": "error payment otel-demo gke-clickstack-demo-demo-pool-0280ddea-bl4r payment-6b86776f95-85lkx 0166f9b785be0578eef3271920f324ef - - - - - - Visa cache full: cannot add new item.",
+   "structured": {
+    "Timestamp": "2026-12-03 01:00:00.064595968",
+    "ServiceName": "payment",
+    "SeverityText": "error",
+    "TraceId": "0166f9b785be0578eef3271920f324ef",
+    "K8sNamespace": "otel-demo",
+    "K8sNodeName": "gke-clickstack-demo-demo-pool-0280ddea-bl4r",
+    "K8sPodName": "payment-6b86776f95-85lkx",
+    "UrlPath": "",
+    "UserAgent": "",
+    "HttpMethod": "",
+    "HttpStatusCode": "0",
+    "DurationMs": "0",
+    "BytesSent": "0",
+    "Body": "Visa cache full: cannot add new item."
+   }
+  },
+  {
+   "caption": "a record without a trace id: absent values are written as -",
+   "timestamp": "2026-12-03 01:00:00.017348096",
+   "line": "info load-generator otel-demo gke-clickstack-demo-demo-pool-0280ddea-bl4r load-generator-66b6f4f978-pqk5s - - - - - - - Browsing product",
+   "structured": {
+    "Timestamp": "2026-12-03 01:00:00.017348096",
+    "ServiceName": "load-generator",
+    "SeverityText": "info",
+    "TraceId": "",
+    "K8sNamespace": "otel-demo",
+    "K8sNodeName": "gke-clickstack-demo-demo-pool-0280ddea-bl4r",
+    "K8sPodName": "load-generator-66b6f4f978-pqk5s",
+    "UrlPath": "",
+    "UserAgent": "",
+    "HttpMethod": "",
+    "HttpStatusCode": "0",
+    "DurationMs": "0",
+    "BytesSent": "0",
+    "Body": "Browsing product"
+   }
+  }
+ ]
+}

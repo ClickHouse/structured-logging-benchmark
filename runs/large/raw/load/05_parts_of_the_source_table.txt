@@ -1,0 +1,11 @@
+-- 05_parts_of_the_source_table | BENCH | replica any | query_id sqlfile-00_source_load_record-05_parts_of_the_source_table-78cd993e | run at 2026-12-04T14:41:57Z | ok in 0.39s
+-- SELECT name, rows, formatReadableSize(bytes_on_disk) AS size, part_type, level, modification_time
+-- FROM system.parts WHERE active AND database = 'otel' AND table = 'otel_logs' ORDER BY modification_time
+-- FORMAT TSVWithNames
+
+name	rows	size	part_type	level	modification_time
+all_2627_2627_0	297213	22.16 MiB	Compact	0	2026-12-04 13:43:14
+all_2628_2628_0	352518	18.87 MiB	Compact	0	2026-12-04 13:43:14
+all_2629_2629_0	303795	22.83 MiB	Compact	0	2026-12-04 13:43:14
+all_2117_2626_3	189538386	8.32 GiB	Wide	3	2026-12-04 13:50:06
+all_0_2116_4	829970934	31.01 GiB	Wide	4	2026-12-04 14:11:39

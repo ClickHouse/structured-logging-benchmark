@@ -1,0 +1,6 @@
+-- 09_add_trace_index | BENCH | replica 4fh94bn | query_id sqlfile-04_design_tests-09_add_trace_index-30586836 | run at 2026-12-04T17:10:51Z | ok in 0.11s
+-- -- The revised decision LD7 (a): the first of the three candidates is kept. It is added again under the name the
+-- -- table keeps, idx_trace_id.
+-- ALTER TABLE bench.logs_structured
+--     ADD INDEX idx_trace_id TraceId TYPE bloom_filter(0.01) GRANULARITY 1
+

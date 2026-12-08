@@ -1,0 +1,7 @@
+-- 08_drop_trace_indexes | BENCH | replica 4fh94bn | query_id sqlfile-04_design_tests-08_drop_trace_indexes-b2c67694 | run at 2026-12-04T16:30:24Z | ok in 0.06s
+-- -- Outcome of (a): no candidate is kept (runs/large/methodology.md, "The two design points of LD7"). Removes the
+-- -- three indexes from the definition of the table and their files from the part; the part is rewritten in the
+-- -- background once more, and the columns are not touched.
+-- ALTER TABLE bench.logs_structured
+--     DROP INDEX idx_trace_bloom, DROP INDEX idx_trace_bloom3, DROP INDEX idx_trace_text
+

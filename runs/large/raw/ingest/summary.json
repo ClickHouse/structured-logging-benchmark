@@ -1,0 +1,537 @@
+{
+ "input": "native",
+ "input_label": "Native files, zstd",
+ "input_note": "Native files compressed with zstd in a private bucket, downloaded by the inserting replica",
+ "cases": [
+  {
+   "case": "unstructured",
+   "input": "native",
+   "label": "Unstructured",
+   "short": "Unstructured",
+   "series": 2,
+   "runs": 2,
+   "reps": [
+    {
+     "rep": 1,
+     "rows": 999979001,
+     "duration_ms": 527739,
+     "cpu_ms": 2342629.013,
+     "read_only_cpu_ms": 206404.887,
+     "read_only_duration_ms": 44902,
+     "peak_memory_bytes": 4114576895,
+     "sort_ms": 38957.687,
+     "index_ms": 1091775.292,
+     "avg_cores": 6.808807805660377,
+     "peak_replica_memory_bytes": 26630148994,
+     "merge_cpu_ms": 4797350.477,
+     "merge_peak_memory_bytes": 2343186935,
+     "merge_events": 184,
+     "parts_written": 934,
+     "downloaded_bytes": 21753462551,
+     "parts_written_by": [
+      "elo1s62"
+     ],
+     "final_bytes_on_disk": 56946178076,
+     "replica": "elo1s62",
+     "insert_started_utc": "2026-12-04 21:22:58",
+     "threads_read_only": 8,
+     "threads_insert": 8,
+     "source_streams": 8,
+     "insert_sinks": 4,
+     "parts_at_a_time": 3.86,
+     "memory_tracked_before_the_insert_bytes": {
+      "elo1s62": 972784768,
+      "fbc4lho": 1135352505,
+      "oc7ybzs": 768744273
+     },
+     "page_cache_before_the_insert_bytes": {
+      "elo1s62": 0,
+      "fbc4lho": 0,
+      "oc7ybzs": 0
+     }
+    },
+    {
+     "rep": 2,
+     "rows": 999979001,
+     "duration_ms": 535555,
+     "cpu_ms": 2395636.28,
+     "read_only_cpu_ms": 216219.29,
+     "read_only_duration_ms": 39613,
+     "peak_memory_bytes": 4082108524,
+     "sort_ms": 40147.245,
+     "index_ms": 1108406.724,
+     "avg_cores": 6.77234995724907,
+     "peak_replica_memory_bytes": 26544482349,
+     "merge_cpu_ms": 4853338.831,
+     "merge_peak_memory_bytes": 2324052335,
+     "merge_events": 184,
+     "parts_written": 934,
+     "downloaded_bytes": 21753462551,
+     "parts_written_by": [
+      "elo1s62"
+     ],
+     "final_bytes_on_disk": 56946177623,
+     "replica": "elo1s62",
+     "insert_started_utc": "2026-12-04 23:46:07",
+     "threads_read_only": 8,
+     "threads_insert": 8,
+     "source_streams": 8,
+     "insert_sinks": 4,
+     "parts_at_a_time": 3.86,
+     "memory_tracked_before_the_insert_bytes": {
+      "elo1s62": 985356320,
+      "fbc4lho": 1196121569,
+      "oc7ybzs": 803786393
+     },
+     "page_cache_before_the_insert_bytes": {
+      "elo1s62": 0,
+      "fbc4lho": 0,
+      "oc7ybzs": 0
+     }
+    }
+   ],
+   "note": "Timestamp and Line into the unstructured table, text index on Line. Mean of 2 runs (elapsed 527.7 s and 535.6 s)",
+   "rows": 999979001.0,
+   "duration_ms": 531647.0,
+   "cpu_ms": 2369132.6465,
+   "read_only_cpu_ms": 211312.0885,
+   "read_only_duration_ms": 42257.5,
+   "peak_memory_bytes": 4114576895,
+   "sort_ms": 39552.466,
+   "index_ms": 1100091.008,
+   "avg_cores": 6.790578881454724,
+   "peak_replica_memory_bytes": 26587315671.5,
+   "merge_cpu_ms": 4825344.654,
+   "merge_peak_memory_bytes": 2333619635.0,
+   "parts_written": 934.0,
+   "final_bytes_on_disk": 56946177849.5,
+   "downloaded_bytes": 21753462551.0
+  },
+  {
+   "case": "structured",
+   "input": "native",
+   "label": "Structured",
+   "short": "Structured",
+   "series": 1,
+   "runs": 2,
+   "reps": [
+    {
+     "rep": 1,
+     "rows": 999979001,
+     "duration_ms": 418171,
+     "cpu_ms": 1743869.707,
+     "read_only_cpu_ms": 136398.046,
+     "read_only_duration_ms": 34751,
+     "peak_memory_bytes": 2765280431,
+     "sort_ms": 122504.156,
+     "index_ms": 390057.462,
+     "avg_cores": 6.926850368171022,
+     "peak_replica_memory_bytes": 22106363189,
+     "merge_cpu_ms": 5282398.612,
+     "merge_peak_memory_bytes": 2401719181,
+     "merge_events": 184,
+     "parts_written": 934,
+     "downloaded_bytes": 16212978127,
+     "parts_written_by": [
+      "elo1s62"
+     ],
+     "final_bytes_on_disk": 22609182108,
+     "replica": "elo1s62",
+     "insert_started_utc": "2026-12-04 22:11:19",
+     "threads_read_only": 8,
+     "threads_insert": 8,
+     "source_streams": 8,
+     "insert_sinks": 4,
+     "parts_at_a_time": 3.84,
+     "memory_tracked_before_the_insert_bytes": {
+      "elo1s62": 963151368,
+      "fbc4lho": 1161293152,
+      "oc7ybzs": 776153833
+     },
+     "page_cache_before_the_insert_bytes": {
+      "elo1s62": 0,
+      "fbc4lho": 44824,
+      "oc7ybzs": 0
+     }
+    },
+    {
+     "rep": 2,
+     "rows": 999979001,
+     "duration_ms": 421878,
+     "cpu_ms": 1729974.911,
+     "read_only_cpu_ms": 134623.918,
+     "read_only_duration_ms": 31827,
+     "peak_memory_bytes": 2774461955,
+     "sort_ms": 123806.658,
+     "index_ms": 390507.294,
+     "avg_cores": 7.0625525805687195,
+     "peak_replica_memory_bytes": 24320444425,
+     "merge_cpu_ms": 5295199.784,
+     "merge_peak_memory_bytes": 2401324255,
+     "merge_events": 186,
+     "parts_written": 933,
+     "downloaded_bytes": 16212978127,
+     "parts_written_by": [
+      "elo1s62"
+     ],
+     "final_bytes_on_disk": 22609139065,
+     "replica": "elo1s62",
+     "insert_started_utc": "2026-12-05 00:33:53",
+     "threads_read_only": 8,
+     "threads_insert": 8,
+     "source_streams": 8,
+     "insert_sinks": 4,
+     "parts_at_a_time": 3.83,
+     "memory_tracked_before_the_insert_bytes": {
+      "elo1s62": 977274985,
+      "fbc4lho": 1233133385,
+      "oc7ybzs": 816566704
+     },
+     "page_cache_before_the_insert_bytes": {
+      "elo1s62": 11663,
+      "fbc4lho": 13434341,
+      "oc7ybzs": 306476
+     }
+    }
+   ],
+   "note": "14 typed columns into the structured table: sort by (service, severity, time), codecs, text index on Body, minmax indexes on AmountCents and GrpcStatusCode, bloom filter on TraceId. Mean of 2 runs (elapsed 418.2 s and 421.9 s)",
+   "rows": 999979001.0,
+   "duration_ms": 420024.5,
+   "cpu_ms": 1736922.309,
+   "read_only_cpu_ms": 135510.98200000002,
+   "read_only_duration_ms": 33289.0,
+   "peak_memory_bytes": 2774461955,
+   "sort_ms": 123155.407,
+   "index_ms": 390282.378,
+   "avg_cores": 6.9947014743698706,
+   "peak_replica_memory_bytes": 23213403807.0,
+   "merge_cpu_ms": 5288799.198,
+   "merge_peak_memory_bytes": 2401521718.0,
+   "parts_written": 933.5,
+   "final_bytes_on_disk": 22609160586.5,
+   "downloaded_bytes": 16212978127.0
+  },
+  {
+   "case": "structured_parse",
+   "input": "native",
+   "label": "Structured, parsed from lines in ClickHouse",
+   "short": "Parsed at insert",
+   "series": 1,
+   "runs": 2,
+   "reps": [
+    {
+     "rep": 1,
+     "rows": 999979001,
+     "duration_ms": 921582,
+     "cpu_ms": 5901701.1,
+     "read_only_cpu_ms": 4178622.153,
+     "read_only_duration_ms": 595675,
+     "peak_memory_bytes": 2567149225,
+     "sort_ms": 136376.499,
+     "index_ms": 474809.606,
+     "avg_cores": 7.709592388528138,
+     "peak_replica_memory_bytes": 21123350727,
+     "merge_cpu_ms": 5330038.236,
+     "merge_peak_memory_bytes": 2398440371,
+     "merge_events": 186,
+     "parts_written": 934,
+     "downloaded_bytes": 21753462551,
+     "parts_written_by": [
+      "elo1s62"
+     ],
+     "final_bytes_on_disk": 22587808413,
+     "replica": "elo1s62",
+     "insert_started_utc": "2026-12-04 22:59:31",
+     "threads_read_only": 8,
+     "threads_insert": 8,
+     "source_streams": 8,
+     "insert_sinks": 4,
+     "parts_at_a_time": 2.35,
+     "memory_tracked_before_the_insert_bytes": {
+      "elo1s62": 1023477969,
+      "fbc4lho": 1227104857,
+      "oc7ybzs": 841910017
+     },
+     "page_cache_before_the_insert_bytes": {
+      "elo1s62": 3292484,
+      "fbc4lho": 14194925,
+      "oc7ybzs": 3563588
+     }
+    },
+    {
+     "rep": 2,
+     "rows": 999979001,
+     "duration_ms": 883413,
+     "cpu_ms": 5844397.754,
+     "read_only_cpu_ms": 4150576.581,
+     "read_only_duration_ms": 591234,
+     "peak_memory_bytes": 2673088040,
+     "sort_ms": 130168.264,
+     "index_ms": 444071.108,
+     "avg_cores": 7.717547284424379,
+     "peak_replica_memory_bytes": 18104050031,
+     "merge_cpu_ms": 5303139.974,
+     "merge_peak_memory_bytes": 2396278620,
+     "merge_events": 186,
+     "parts_written": 935,
+     "downloaded_bytes": 21753462551,
+     "parts_written_by": [
+      "elo1s62"
+     ],
+     "final_bytes_on_disk": 22587852433,
+     "replica": "elo1s62",
+     "insert_started_utc": "2026-12-05 01:21:36",
+     "threads_read_only": 8,
+     "threads_insert": 8,
+     "source_streams": 8,
+     "insert_sinks": 4,
+     "parts_at_a_time": 2.31,
+     "memory_tracked_before_the_insert_bytes": {
+      "elo1s62": 997325945,
+      "fbc4lho": 1225373825,
+      "oc7ybzs": 832029441
+     },
+     "page_cache_before_the_insert_bytes": {
+      "elo1s62": 742547,
+      "fbc4lho": 0,
+      "oc7ybzs": 0
+     }
+    }
+   ],
+   "note": "reads (Timestamp, Line) and extracts every field with one regular expression during the insert. Mean of 2 runs (elapsed 921.6 s and 883.4 s)",
+   "rows": 999979001.0,
+   "duration_ms": 902497.5,
+   "cpu_ms": 5873049.426999999,
+   "read_only_cpu_ms": 4164599.3669999996,
+   "read_only_duration_ms": 593454.5,
+   "peak_memory_bytes": 2673088040,
+   "sort_ms": 133272.38150000002,
+   "index_ms": 459440.357,
+   "avg_cores": 7.713569836476259,
+   "peak_replica_memory_bytes": 19613700379.0,
+   "merge_cpu_ms": 5316589.105,
+   "merge_peak_memory_bytes": 2397359495.5,
+   "parts_written": 934.5,
+   "final_bytes_on_disk": 22587830423.0,
+   "downloaded_bytes": 21753462551.0
+  },
+  {
+   "case": "unstructured_noindex",
+   "input": "native",
+   "label": "Unstructured, no text index",
+   "short": "Unstr., no index",
+   "series": 2,
+   "runs": 1,
+   "reps": [
+    {
+     "rep": 1,
+     "rows": 999979001,
+     "duration_ms": 191701,
+     "cpu_ms": 870282.554,
+     "read_only_cpu_ms": 204196.039,
+     "read_only_duration_ms": 45708,
+     "peak_memory_bytes": 3662510788,
+     "sort_ms": 42253.363,
+     "index_ms": 0.0,
+     "avg_cores": 7.281742590673575,
+     "peak_replica_memory_bytes": 24051929014,
+     "merge_cpu_ms": 2262642.46,
+     "merge_peak_memory_bytes": 341487471,
+     "merge_events": 184,
+     "parts_written": 934,
+     "downloaded_bytes": 21753462551,
+     "parts_written_by": [
+      "elo1s62"
+     ],
+     "final_bytes_on_disk": 25359021353,
+     "replica": "elo1s62",
+     "insert_started_utc": "2026-12-05 02:06:55",
+     "threads_read_only": 8,
+     "threads_insert": 8,
+     "source_streams": 8,
+     "insert_sinks": 4,
+     "parts_at_a_time": 3.65,
+     "memory_tracked_before_the_insert_bytes": {
+      "elo1s62": 1010519977,
+      "fbc4lho": 1230857401,
+      "oc7ybzs": 798417921
+     },
+     "page_cache_before_the_insert_bytes": {
+      "elo1s62": 173777,
+      "fbc4lho": 17111,
+      "oc7ybzs": 17111
+     }
+    }
+   ],
+   "note": "as Unstructured, on a table created without the text index. One run",
+   "rows": 999979001.0,
+   "duration_ms": 191701.0,
+   "cpu_ms": 870282.554,
+   "read_only_cpu_ms": 204196.039,
+   "read_only_duration_ms": 45708.0,
+   "peak_memory_bytes": 3662510788,
+   "sort_ms": 42253.363,
+   "index_ms": 0.0,
+   "avg_cores": 7.281742590673575,
+   "peak_replica_memory_bytes": 24051929014.0,
+   "merge_cpu_ms": 2262642.46,
+   "merge_peak_memory_bytes": 341487471.0,
+   "parts_written": 934.0,
+   "final_bytes_on_disk": 25359021353.0,
+   "downloaded_bytes": 21753462551.0
+  },
+  {
+   "case": "structured_noindex",
+   "input": "native",
+   "label": "Structured, no indexes",
+   "short": "Struct., no index",
+   "series": 1,
+   "runs": 1,
+   "reps": [
+    {
+     "rep": 1,
+     "rows": 999979001,
+     "duration_ms": 276416,
+     "cpu_ms": 1143902.566,
+     "read_only_cpu_ms": 134010.513,
+     "read_only_duration_ms": 32176,
+     "peak_memory_bytes": 2508102964,
+     "sort_ms": 130875.077,
+     "index_ms": 0.0,
+     "avg_cores": 7.177091679856115,
+     "peak_replica_memory_bytes": 15939239759,
+     "merge_cpu_ms": 4087830.186,
+     "merge_peak_memory_bytes": 537578405,
+     "merge_events": 184,
+     "parts_written": 933,
+     "downloaded_bytes": 16212978127,
+     "parts_written_by": [
+      "elo1s62"
+     ],
+     "final_bytes_on_disk": 13466272510,
+     "replica": "elo1s62",
+     "insert_started_utc": "2026-12-05 02:27:38",
+     "threads_read_only": 8,
+     "threads_insert": 8,
+     "source_streams": 8,
+     "insert_sinks": 4,
+     "parts_at_a_time": 3.75,
+     "memory_tracked_before_the_insert_bytes": {
+      "elo1s62": 1010737217,
+      "fbc4lho": 1259730857,
+      "oc7ybzs": 798887881
+     },
+     "page_cache_before_the_insert_bytes": {
+      "elo1s62": 1897119,
+      "fbc4lho": 0,
+      "oc7ybzs": 0
+     }
+    }
+   ],
+   "note": "as Structured, on a table created without any of its four indexes (the text index, the two minmax indexes, the bloom filter). One run",
+   "rows": 999979001.0,
+   "duration_ms": 276416.0,
+   "cpu_ms": 1143902.566,
+   "read_only_cpu_ms": 134010.513,
+   "read_only_duration_ms": 32176.0,
+   "peak_memory_bytes": 2508102964,
+   "sort_ms": 130875.077,
+   "index_ms": 0.0,
+   "avg_cores": 7.177091679856115,
+   "peak_replica_memory_bytes": 15939239759.0,
+   "merge_cpu_ms": 4087830.186,
+   "merge_peak_memory_bytes": 537578405.0,
+   "parts_written": 933.0,
+   "final_bytes_on_disk": 13466272510.0,
+   "downloaded_bytes": 16212978127.0
+  }
+ ],
+ "chart_cases": [
+  "unstructured",
+  "structured",
+  "structured_parse"
+ ],
+ "controls": [],
+ "files": {
+  "native": {
+   "structured": {
+    "files": 30,
+    "bytes": 16212978127
+   },
+   "unstructured": {
+    "files": 30,
+    "bytes": 21753462551
+   }
+  }
+ },
+ "insert_settings": {
+  "parallel_distributed_insert_select": 0,
+  "max_insert_threads": 4,
+  "max_threads": 8,
+  "min_insert_block_size_rows": 1048576,
+  "min_insert_block_size_bytes": 268435456,
+  "async_insert": 0,
+  "max_threads_min_free_memory_per_thread": 0,
+  "max_insert_threads_min_free_memory_per_thread": 0
+ },
+ "insert_replica": "elo1s62",
+ "replicas": [
+  {
+   "replica": "elo1s62",
+   "version": "26.8.1.969"
+  },
+  {
+   "replica": "fbc4lho",
+   "version": "26.8.1.969"
+  },
+  {
+   "replica": "oc7ybzs",
+   "version": "26.8.1.969"
+  }
+ ],
+ "sessions": [
+  {
+   "started": "2026-12-04T21:21:50Z",
+   "input": "native",
+   "cases": "unstructured,structured,structured_parse"
+  },
+  {
+   "started": "2026-12-04T23:45:01Z",
+   "input": "native",
+   "cases": "unstructured,structured,structured_parse"
+  },
+  {
+   "started": "2026-12-05T02:05:43Z",
+   "input": "native",
+   "cases": "unstructured_noindex,structured_noindex"
+  }
+ ],
+ "replica_mem_gib": 32,
+ "replica_cpu": 8,
+ "rows": 999979001,
+ "file_set": "native",
+ "files_access": "private",
+ "separate_service": true,
+ "protocol": {
+  "thread_settings": {
+   "max_threads_min_free_memory_per_thread": 0,
+   "max_insert_threads_min_free_memory_per_thread": 0
+  },
+  "read_settings": {
+   "use_query_cache": 0,
+   "enable_parallel_replicas": 0,
+   "max_parallel_replicas": 1,
+   "max_threads": 8,
+   "max_threads_min_free_memory_per_thread": 0,
+   "max_insert_threads_min_free_memory_per_thread": 0
+  },
+  "page_cache_emptied_before_each_statement": true,
+  "thread_check": {
+   "mean_parts_at_a_time_at_least": 3.0,
+   "parts_check_not_for": [
+    "structured_parse"
+   ],
+   "note": "A case fails if the server would build its statements with other than max_threads streams over the files and max_insert_threads sinks, if a statement got fewer threads, or if the insert wrote fewer parts at a time than stated here. The last check is not made where the lines are parsed during the insert: there the sinks wait for the parser."
+  }
+ }
+}

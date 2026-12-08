@@ -1,0 +1,68 @@
+-- 12_resource_attribute_keys | BENCH | replica any | query_id sqlfile-00_source_inspection-12_resource_attribute_keys-bd5ff09a | run at 2026-12-04T13:55:24Z | ok in 29.50s
+-- SELECT k AS key, count() AS rows_with_key, uniqExact(v) AS distinct_values, round(avg(length(v)), 1) AS avg_value_bytes,
+--        replaceRegexpAll(substring(anyHeavy(v), 1, 80), '[\n\t]', ' ') AS common_value
+-- FROM otel.otel_logs ARRAY JOIN mapKeys(ResourceAttributes) AS k, mapValues(ResourceAttributes) AS v
+-- WHERE Timestamp >= '2025-09-23 00:13:00' AND Timestamp < '2025-09-23 00:14:00'
+-- GROUP BY k ORDER BY rows_with_key DESC
+-- FORMAT TSVWithNames
+
+key	rows_with_key	distinct_values	avg_value_bytes	common_value
+service.name	34372126	16	6.3	frontend
+k8s.namespace.name	33410740	4	9	otel-demo
+k8s.node.name	33410737	27	47.1	gke-clickstack-demo-5-default-pool-b8124ab2-x1qx
+k8s.pod.uid	33410737	937	36	<UUID of a pod, masked on 2026-12-08 before the repository was published>
+k8s.pod.name	33410737	937	23.1	frontend-54885756d6-qrqz5
+k8s.deployment.name	33359148	24	4.8	frontend
+k8s.container.name	25260882	27	6.3	frontend
+k8s.pod.start_time	25260882	431	20	2025-09-16T22:19:26Z
+k8s.container.restart_count	25260882	99	1	0
+pod-template-hash	25260667	118	9.8	6b48cc6c59
+app.kubernetes.io/name	25260276	19	6.3	frontend
+app.kubernetes.io/instance	25260268	3	18	opentelemetry-demo
+kubectl.kubernetes.io/restartedAt	25257202	8	25	<time of a restart with its UTC offset, masked on 2026-12-08 before the repository was published>
+opentelemetry.io/name	25257136	16	6.3	frontend
+app.kubernetes.io/component	25257136	16	6.3	frontend
+app	25242151	5	3	app
+telemetry.sdk.version	9133031	6	6	1.11.2
+telemetry.sdk.language	9133031	6	5.7	dotnet
+telemetry.sdk.name	9133031	1	13	opentelemetry
+service.version	8149855	1	5	2.0.2
+service.namespace	8149855	1	18	opentelemetry-demo
+host.name	6750873	383	21.8	accounting-6685ddf7f4-fsffh
+container.id	5076159	158	64	<64 hexadecimal digits, masked on 2026-12-08 before the repository was published>
+cloud.google.com/cluster_autoscaler_unhelpable_since	2724732	39	24	2025-09-16T22:01:31+0000
+cloud.google.com/cluster_autoscaler_unhelpable_until	2724732	1	3	Inf
+hyperdx.distro.version	2623832	1	5	0.8.1
+os.type	2127369	1	5	linux
+process.runtime.version	2127369	6	7.1	22.19.0
+process.pid	2127369	4	1.8	17
+process.runtime.name	2127369	4	5.9	nodejs
+host.arch	2116748	2	5.2	amd64
+process.executable.path	2116748	4	19.2	/usr/local/bin/node
+process.command_args	2090334	4	72.7	["/usr/local/bin/node","--require","./Instrumentation.js","/app/server.js"]
+process.owner	2075995	4	5.8	nextjs
+os.version	2075995	5	12.7	6.6.97+
+process.command	2065374	3	16.4	/app/server.js
+process.runtime.description	1702651	5	8.5	Node.js
+process.executable.name	1640656	2	15	next-server (v15.2.1)
+os.description	486713	3	8.1	6.6.97+
+telemetry.distro.version	486713	3	5.1	1.1.3
+telemetry.distro.name	486713	3	33.2	opentelemetry-php-instrumentation
+os.name	435339	2	5.3	Linux
+service.instance.id	51374	108	36	<UUID, masked on 2026-12-08 before the repository was published>
+process.command_line	26414	2	392	/opt/java/openjdk/bin/java -Xmx400M -Xms400M -XX:SharedArchiveFile=/opt/kafka/ka
+os.build_id	10621	1	7	6.6.97+
+components.gke.io/component-name	614	6	22.8	konnectivitynetworkproxy-combined
+components.gke.io/component-version	614	8	6.8	1.15.6
+k8s-app	606	5	23.1	konnectivity-agent
+cluster-autoscaler.kubernetes.io/safe-to-evict	376	1	4	true
+k8s.daemonset.name	215	3	11.1	pdcsi-node
+controller-revision-hash	215	8	9.1	8dd77fdc6
+pod-template-generation	215	2	1	1
+component	119	2	19.1	standalone-collector
+checksum/config	84	1	64	<64 hexadecimal digits, masked on 2026-12-08 before the repository was published>
+configHash	35	6	44	<hash of a configuration, masked on 2026-12-08 before the repository was published>
+prometheus.io/port	28	1	5	10054
+prometheus.io/scrape	28	1	4	true
+app.kubernetes.io/version	8	1	6	0.15.4
+version	3	1	6	v0.4.0

@@ -1,0 +1,403 @@
+{
+ "scanned_at": "2026-12-03T15:31:09Z",
+ "table": "bench.logs_structured",
+ "rows": 68049604,
+ "body_patterns": {
+  "private_key_block": {
+   "description": "PEM private key header",
+   "pattern": "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+   "rows": 0,
+   "services": 0,
+   "templates": [],
+   "top_services": []
+  },
+  "aws_access_key_id": {
+   "description": "AWS access key id",
+   "pattern": "\\b(AKIA|ASIA)[0-9A-Z]{16}\\b",
+   "rows": 0,
+   "services": 0,
+   "templates": [],
+   "top_services": []
+  },
+  "github_token": {
+   "description": "GitHub token",
+   "pattern": "\\bgh[pousr]_[A-Za-z0-9]{30,}\\b",
+   "rows": 0,
+   "services": 0,
+   "templates": [],
+   "top_services": []
+  },
+  "slack_token": {
+   "description": "Slack token",
+   "pattern": "\\bxox[abprs]-[A-Za-z0-9-]{10,}",
+   "rows": 0,
+   "services": 0,
+   "templates": [],
+   "top_services": []
+  },
+  "google_api_key": {
+   "description": "Google API key",
+   "pattern": "\\bAIza[0-9A-Za-z_-]{35}\\b",
+   "rows": 0,
+   "services": 0,
+   "templates": [],
+   "top_services": []
+  },
+  "jwt": {
+   "description": "JSON web token",
+   "pattern": "\\beyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}",
+   "rows": 0,
+   "services": 0,
+   "templates": [],
+   "top_services": []
+  },
+  "bearer_or_basic_auth": {
+   "description": "Authorization header value",
+   "pattern": "(?i)\\b(bearer|basic)\\s+[A-Za-z0-9+/=._-]{16,}",
+   "rows": 0,
+   "services": 0,
+   "templates": [],
+   "top_services": []
+  },
+  "password_assignment": {
+   "description": "password/secret/token followed by a value",
+   "pattern": "(?i)(password|passwd|pwd|secret|api[_-]?key|access[_-]?key|auth[_-]?token|client[_-]?secret)[\\\"']?\\s*[:=]\\s*[\\\"']?[^\\s\\\"',;&]{4,}",
+   "rows": 0,
+   "services": 0,
+   "templates": [],
+   "top_services": []
+  },
+  "url_with_credentials": {
+   "description": "URL with user:password@",
+   "pattern": "[a-z][a-z0-9+.-]*://[^/\\s:@]+:[^/\\s:@]+@",
+   "rows": 0,
+   "services": 0,
+   "templates": [],
+   "top_services": []
+  },
+  "email_address": {
+   "description": "e-mail address",
+   "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}",
+   "rows": 1404405,
+   "services": 2,
+   "templates": [
+    "Order confirmation email sent to: johnN@example.org",
+    "Order confirmation email sent to: jessicaN@example.org",
+    "Order confirmation email sent to: edwardN@example.net",
+    "Order confirmation email sent to: tonyN@example.net",
+    "Order confirmation email sent to: teresaN@example.org",
+    "Order confirmation email sent to: michaelN@example.org",
+    "Order confirmation email sent to: traceykelley@example.org",
+    "Order confirmation email sent to: traceyN@example.com"
+   ],
+   "top_services": [
+    "checkout",
+    "email"
+   ]
+  },
+  "card_number_like": {
+   "description": "13 to 19 digits in groups, like a payment card",
+   "pattern": "\\b(?:\\d{4}[- ]){3}\\d{1,7}\\b|\\b\\d{15,16}\\b",
+   "rows": 236171,
+   "services": 2,
+   "templates": [
+    "{\"app.checkout.id\":\"<BLOB>\",\"app.order.user_id\":\"<BLOB>\",\"app.payment.Nds_used\":false,\"app.payment.amount_nanos\":N,\"app.payment.amount_units\":N,\"app.payment.cur",
+    "{\"app.checkout.id\":\"<BLOB>\",\"app.order.user_id\":\"<BLOB>\",\"app.payment.Nds_used\":true,\"app.payment.amount_nanos\":N,\"app.payment.amount_units\":N,\"app.payment.curr",
+    "time=\"N-N-NTN:N:NZ\" level=info msg=\"Listing all products\" catalog.cache_age_sec=N catalog.cache_hit=true catalog.compression=zstd catalog.filter_active=false ca",
+    "time=\"N-N-NTN:N:NZ\" level=info msg=\"Listing all products\" catalog.cache_age_sec=N catalog.cache_hit=true catalog.compression=none catalog.filter_active=false ca",
+    "time=\"N-N-NTN:N:NZ\" level=info msg=\"Listing all products\" catalog.cache_age_sec=N catalog.cache_hit=true catalog.compression=gzip catalog.filter_active=false ca",
+    "time=\"N-N-NTN:N:NZ\" level=info msg=\"Listing all products\" catalog.cache_age_sec=N catalog.cache_hit=true catalog.compression=snappy catalog.filter_active=false ",
+    "time=\"N-N-NTN:N:NZ\" level=info msg=\"Listing all products\" catalog.cache_age_sec=N catalog.cache_hit=false catalog.compression=gzip catalog.filter_active=false c",
+    "time=\"N-N-NTN:N:NZ\" level=info msg=\"Listing all products\" catalog.cache_age_sec=N catalog.cache_hit=false catalog.compression=none catalog.filter_active=false c"
+   ],
+   "top_services": [
+    "checkout",
+    "product-catalog"
+   ]
+  },
+  "ipv4_address": {
+   "description": "IPv4 address",
+   "pattern": "\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b",
+   "rows": 31758562,
+   "services": 7,
+   "templates": [
+    "[N-N-NTN:N:N.NZ] \"GET <BLOB> HTTP/N.N\" N - via_upstream - \"-\" N N N N \"-\" \"python-requests/N.N.N\" \"<BLOB>\" \"frontend-proxy:N\" \"N.N.N.N:N\" frontend N.N.N.N:N N.N",
+    "[N-N-NTN:N:N.NZ] \"POST /api/cart HTTP/N.N\" N - via_upstream - \"-\" N N N N \"-\" \"python-requests/N.N.N\" \"<BLOB>\" \"frontend-proxy:N\" \"N.N.N.N:N\" frontend N.N.N.N:N",
+    "[N-N-NTN:N:N.NZ] \"GET /api/cart HTTP/N.N\" N - via_upstream - \"-\" N N N N \"-\" \"python-requests/N.N.N\" \"<BLOB>\" \"frontend-proxy:N\" \"N.N.N.N:N\" frontend N.N.N.N:N ",
+    "N.N.N.N - - [N/Apr/N:N:N:N +N] \"POST <BLOB> HTTP/N.N\" N - N.N",
+    "[N-N-NTN:N:N.NZ] \"POST /api/checkout HTTP/N.N\" N - via_upstream - \"-\" N N N N \"-\" \"python-requests/N.N.N\" \"<BLOB>\" \"frontend-proxy:N\" \"N.N.N.N:N\" frontend N.N.N",
+    "N:N:N [INFO] Tracking ID Created: <BLOB> | {\"shipment.operation\":\"ship_order\",\"shipment.request_id\":\"<BLOB>\",\"shipment.tracking_id\":\"<BLOB>\",\"shipment.carrier\":",
+    "[N-N-NTN:N:N.NZ] \"GET / HTTP/N.N\" N - via_upstream - \"-\" N N N N \"-\" \"python-requests/N.N.N\" \"<BLOB>\" \"frontend-proxy:N\" \"N.N.N.N:N\" frontend N.N.N.N:N N.N.N.N:",
+    "[N-N-NTN:N:N.NZ] \"GET /api/data/?contextKeys=telescopes HTTP/N.N\" N - via_upstream - \"-\" N N N N \"-\" \"python-requests/N.N.N\" \"<BLOB>\" \"frontend-proxy:N\" \"N.N.N."
+   ],
+   "top_services": [
+    "product-catalog",
+    "frontend-proxy",
+    "shipping",
+    "checkout",
+    "email",
+    "frontend",
+    ""
+   ]
+  },
+  "public_ipv4_address": {
+   "description": "IPv4 address outside 10/8, 172.16/12, 192.168/16, 127/8, 169.254/16, 0/8",
+   "pattern": "\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b",
+   "rows": 14146483,
+   "services": 3,
+   "templates": [
+    "[N-N-NTN:N:N.NZ] \"GET <BLOB> HTTP/N.N\" N - via_upstream - \"-\" N N N N \"-\" \"python-requests/N.N.N\" \"<BLOB>\" \"frontend-proxy:N\" \"N.N.N.N:N\" frontend N.N.N.N:N N.N",
+    "[N-N-NTN:N:N.NZ] \"POST /api/cart HTTP/N.N\" N - via_upstream - \"-\" N N N N \"-\" \"python-requests/N.N.N\" \"<BLOB>\" \"frontend-proxy:N\" \"N.N.N.N:N\" frontend N.N.N.N:N",
+    "[N-N-NTN:N:N.NZ] \"GET /api/cart HTTP/N.N\" N - via_upstream - \"-\" N N N N \"-\" \"python-requests/N.N.N\" \"<BLOB>\" \"frontend-proxy:N\" \"N.N.N.N:N\" frontend N.N.N.N:N ",
+    "[N-N-NTN:N:N.NZ] \"POST /api/checkout HTTP/N.N\" N - via_upstream - \"-\" N N N N \"-\" \"python-requests/N.N.N\" \"<BLOB>\" \"frontend-proxy:N\" \"N.N.N.N:N\" frontend N.N.N",
+    "[N-N-NTN:N:N.NZ] \"GET / HTTP/N.N\" N - via_upstream - \"-\" N N N N \"-\" \"python-requests/N.N.N\" \"<BLOB>\" \"frontend-proxy:N\" \"N.N.N.N:N\" frontend N.N.N.N:N N.N.N.N:",
+    "[N-N-NTN:N:N.NZ] \"GET /api/data/?contextKeys=telescopes HTTP/N.N\" N - via_upstream - \"-\" N N N N \"-\" \"python-requests/N.N.N\" \"<BLOB>\" \"frontend-proxy:N\" \"N.N.N.",
+    "[N-N-NTN:N:N.NZ] \"GET /api/data?contextKeys=telescopes HTTP/N.N\" N - via_upstream - \"-\" N N N N \"-\" \"python-requests/N.N.N\" \"<BLOB>\" \"frontend-proxy:N\" \"N.N.N.N",
+    "[N-N-NTN:N:N.NZ] \"GET /api/data/?contextKeys=travel HTTP/N.N\" N - via_upstream - \"-\" N N N N \"-\" \"python-requests/N.N.N\" \"<BLOB>\" \"frontend-proxy:N\" \"N.N.N.N:N\""
+   ],
+   "top_services": [
+    "frontend-proxy",
+    "checkout",
+    "frontend"
+   ]
+  },
+  "internal_hostname": {
+   "description": "host names under .internal, .local, .svc or a cloud provider",
+   "pattern": "(?i)\\b[a-z0-9.-]+\\.(internal|local|svc|amazonaws\\.com|googleapis\\.com|azure\\.com|clickhouse\\.cloud|clickhouse-staging\\.com|clickhouse\\.com)\\b",
+   "rows": 0,
+   "services": 0,
+   "templates": [],
+   "top_services": []
+  },
+  "phone_like": {
+   "description": "phone number like +1 555 ...",
+   "pattern": "\\+\\d{1,3}[ -]?\\(?\\d{2,4}\\)?[ -]?\\d{3,4}[ -]?\\d{3,4}\\b",
+   "rows": 0,
+   "services": 0,
+   "templates": [],
+   "top_services": []
+  }
+ },
+ "columns": {
+  "ServiceName": {
+   "distinct": 19,
+   "values": [
+    {
+     "v": "product-catalog",
+     "c": 14703429
+    },
+    {
+     "v": "frontend-proxy",
+     "c": 14146078
+    },
+    {
+     "v": "load-generator",
+     "c": 11419247
+    },
+    {
+     "v": "cart",
+     "c": 7125466
+    },
+    {
+     "v": "checkout",
+     "c": 4263562
+    },
+    {
+     "v": "shipping",
+     "c": 3064900
+    },
+    {
+     "v": "recommendation",
+     "c": 2365214
+    },
+    {
+     "v": "ad",
+     "c": 2334952
+    },
+    {
+     "v": "currency",
+     "c": 2181564
+    },
+    {
+     "v": "payment",
+     "c": 1601681
+    },
+    {
+     "v": "email",
+     "c": 1411303
+    },
+    {
+     "v": "frontend",
+     "c": 896375
+    },
+    {
+     "v": "quote",
+     "c": 787477
+    },
+    {
+     "v": "accounting",
+     "c": 702462
+    },
+    {
+     "v": "fraud-detection",
+     "c": 702462
+    },
+    {
+     "v": "artillery-loadgen",
+     "c": 203479
+    },
+    {
+     "v": "kafka",
+     "c": 131115
+    },
+    {
+     "v": "",
+     "c": 5833
+    },
+    {
+     "v": "valkey-cart",
+     "c": 3005
+    }
+   ]
+  },
+  "SeverityText": {
+   "distinct": 5,
+   "values": [
+    {
+     "v": "info",
+     "c": 59069986
+    },
+    {
+     "v": "information",
+     "c": 7827928
+    },
+    {
+     "v": "warn",
+     "c": 952249
+    },
+    {
+     "v": "error",
+     "c": 195531
+    },
+    {
+     "v": "trace",
+     "c": 3910
+    }
+   ]
+  },
+  "K8sNamespace": {
+   "distinct": 4,
+   "values": [
+    {
+     "v": "otel-demo",
+     "c": 53800795
+    },
+    {
+     "v": "",
+     "c": 14243030
+    },
+    {
+     "v": "odigos-system",
+     "c": 5757
+    },
+    {
+     "v": "default",
+     "c": 22
+    }
+   ]
+  },
+  "K8sNodeName": {
+   "distinct": 4,
+   "values": [
+    {
+     "v": "gke-clickstack-demo-demo-pool-0280ddea-bl4r",
+     "c": 31059717
+    },
+    {
+     "v": "gke-clickstack-demo-demo-pool-50a4aa65-k16m",
+     "c": 19431351
+    },
+    {
+     "v": "",
+     "c": 14248863
+    },
+    {
+     "v": "gke-clickstack-demo-demo-pool-2d2b1f3a-htqq",
+     "c": 3309673
+    }
+   ]
+  },
+  "HttpMethod": {
+   "distinct": 3,
+   "values": [
+    {
+     "v": "",
+     "c": 53903526
+    },
+    {
+     "v": "GET",
+     "c": 11124159
+    },
+    {
+     "v": "POST",
+     "c": 3021919
+    }
+   ]
+  },
+  "K8sPodName": {
+   "distinct": 22,
+   "top": [
+    "product-catalog-5f68b97655-fftxz",
+    "",
+    "cart-56bb888885-tqp9j",
+    "checkout-5b58967985-g2srf",
+    "load-generator-66b6f4f978-gbrkt",
+    "shipping-668d7df7cc-bcgtv",
+    "load-generator-66b6f4f978-pqk5s",
+    "load-generator-66b6f4f978-wxtff",
+    "load-generator-66b6f4f978-xqpbv",
+    "recommendation-6d7cf5d797-dcb5n",
+    "ad-68658dc6f8-nnn9s",
+    "currency-7bc48fc676-llmd7",
+    "email-657d5d784d-wfskf",
+    "payment-6b86776f95-85lkx",
+    "frontend-78cd5f598c-sz64n"
+   ]
+  },
+  "UrlPath": {
+   "distinct": 55314,
+   "top": [
+    "",
+    "/api/cart",
+    "/api/checkout",
+    "/api/products/1YMWWN1N4O",
+    "/api/products/66VCHSJNUP",
+    "/api/products/0PUK6V6EV0",
+    "/api/products/2ZYFJ3GM2N",
+    "/api/products/HQTGWGPNH4",
+    "/api/products/OLJCESPC7Z",
+    "/api/products/6E92ZMYYFZ",
+    "/api/products/LS4PSXUNUM",
+    "/api/products/L9ECAV7KIM",
+    "/api/products/9SIQT8TOJO",
+    "/",
+    "/api/data?contextKeys=telescopes"
+   ],
+   "sensitive_looking_parameters": {
+    "url_param_rows": 91071,
+    "url_param_templates": [
+     "/api/recommendations?productIds=<v>&sessionId=<v>&currencyCode=<v>",
+     "/api/cart?sessionId=<v>&currencyCode=<v>"
+    ]
+   }
+  },
+  "UserAgent": {
+   "distinct": 3,
+   "top": [
+    "",
+    "python-requests/2.32.3",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36"
+   ]
+  }
+ }
+}

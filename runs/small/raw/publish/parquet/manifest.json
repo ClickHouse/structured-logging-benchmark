@@ -1,0 +1,402 @@
+{
+ "description": "Dataset of the structured vs unstructured log benchmark: the same 68,049,604 log records as typed columns (structured/) and as one log line per record plus its timestamp (unstructured/). Written by ClickHouse as Parquet (zstd), in 3-hour slices of Timestamp (UTC).",
+ "base_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark",
+ "rows": 68049604,
+ "time_range_utc": [
+  "2026-12-02 02:30:32.000000000",
+  "2026-12-04 02:30:32.972675328"
+ ],
+ "fingerprints": {
+  "rows": "68049604",
+  "row_fingerprint_sum": "2253142784097013366",
+  "other_fields_fingerprint_sum": "5274597358233123081"
+ },
+ "line_fingerprint_sum": "897006547912413107",
+ "files": {
+  "structured": [
+   {
+    "path": "structured/logs_structured_00.parquet",
+    "rows": 703437,
+    "from": "2026-12-02 00:00:00",
+    "to": "2026-12-02 03:00:00",
+    "bytes": 29198537,
+    "md5_base64": "qTqT9qEqqZsrIKC231W7/A==",
+    "crc32c_base64": "QKUtfQ=="
+   },
+   {
+    "path": "structured/logs_structured_01.parquet",
+    "rows": 4350577,
+    "from": "2026-12-02 03:00:00",
+    "to": "2026-12-02 06:00:00",
+    "bytes": 181629608,
+    "md5_base64": null,
+    "crc32c_base64": "tbxSsw=="
+   },
+   {
+    "path": "structured/logs_structured_02.parquet",
+    "rows": 4376717,
+    "from": "2026-12-02 06:00:00",
+    "to": "2026-12-02 09:00:00",
+    "bytes": 182879272,
+    "md5_base64": null,
+    "crc32c_base64": "gSv7Nw=="
+   },
+   {
+    "path": "structured/logs_structured_03.parquet",
+    "rows": 4432594,
+    "from": "2026-12-02 09:00:00",
+    "to": "2026-12-02 12:00:00",
+    "bytes": 184992474,
+    "md5_base64": null,
+    "crc32c_base64": "H/1dpA=="
+   },
+   {
+    "path": "structured/logs_structured_04.parquet",
+    "rows": 4434553,
+    "from": "2026-12-02 12:00:00",
+    "to": "2026-12-02 15:00:00",
+    "bytes": 185602885,
+    "md5_base64": null,
+    "crc32c_base64": "0O3m8Q=="
+   },
+   {
+    "path": "structured/logs_structured_05.parquet",
+    "rows": 4417910,
+    "from": "2026-12-02 15:00:00",
+    "to": "2026-12-02 18:00:00",
+    "bytes": 184716850,
+    "md5_base64": null,
+    "crc32c_base64": "KUaKqg=="
+   },
+   {
+    "path": "structured/logs_structured_06.parquet",
+    "rows": 4277411,
+    "from": "2026-12-02 18:00:00",
+    "to": "2026-12-02 21:00:00",
+    "bytes": 177482930,
+    "md5_base64": null,
+    "crc32c_base64": "Hkf+ew=="
+   },
+   {
+    "path": "structured/logs_structured_07.parquet",
+    "rows": 4261900,
+    "from": "2026-12-02 21:00:00",
+    "to": "2026-12-03 00:00:00",
+    "bytes": 175638934,
+    "md5_base64": null,
+    "crc32c_base64": "BgAGGw=="
+   },
+   {
+    "path": "structured/logs_structured_08.parquet",
+    "rows": 3831100,
+    "from": "2026-12-03 00:00:00",
+    "to": "2026-12-03 03:00:00",
+    "bytes": 151260488,
+    "md5_base64": null,
+    "crc32c_base64": "dMoU9Q=="
+   },
+   {
+    "path": "structured/logs_structured_09.parquet",
+    "rows": 4160981,
+    "from": "2026-12-03 03:00:00",
+    "to": "2026-12-03 06:00:00",
+    "bytes": 173057946,
+    "md5_base64": null,
+    "crc32c_base64": "PO0ttA=="
+   },
+   {
+    "path": "structured/logs_structured_10.parquet",
+    "rows": 4227510,
+    "from": "2026-12-03 06:00:00",
+    "to": "2026-12-03 09:00:00",
+    "bytes": 179172760,
+    "md5_base64": null,
+    "crc32c_base64": "jWnxZA=="
+   },
+   {
+    "path": "structured/logs_structured_11.parquet",
+    "rows": 4267593,
+    "from": "2026-12-03 09:00:00",
+    "to": "2026-12-03 12:00:00",
+    "bytes": 180119848,
+    "md5_base64": null,
+    "crc32c_base64": "bvrN/A=="
+   },
+   {
+    "path": "structured/logs_structured_12.parquet",
+    "rows": 4220132,
+    "from": "2026-12-03 12:00:00",
+    "to": "2026-12-03 15:00:00",
+    "bytes": 177085288,
+    "md5_base64": null,
+    "crc32c_base64": "eOezwA=="
+   },
+   {
+    "path": "structured/logs_structured_13.parquet",
+    "rows": 4245623,
+    "from": "2026-12-03 15:00:00",
+    "to": "2026-12-03 18:00:00",
+    "bytes": 177601131,
+    "md5_base64": null,
+    "crc32c_base64": "kI92cw=="
+   },
+   {
+    "path": "structured/logs_structured_14.parquet",
+    "rows": 4199963,
+    "from": "2026-12-03 18:00:00",
+    "to": "2026-12-03 21:00:00",
+    "bytes": 178099220,
+    "md5_base64": null,
+    "crc32c_base64": "yQNgUw=="
+   },
+   {
+    "path": "structured/logs_structured_15.parquet",
+    "rows": 4140328,
+    "from": "2026-12-03 21:00:00",
+    "to": "2026-12-04 00:00:00",
+    "bytes": 173646721,
+    "md5_base64": null,
+    "crc32c_base64": "0l6AQw=="
+   },
+   {
+    "path": "structured/logs_structured_16.parquet",
+    "rows": 3501275,
+    "from": "2026-12-04 00:00:00",
+    "to": "2026-12-04 03:00:00",
+    "bytes": 146376368,
+    "md5_base64": null,
+    "crc32c_base64": "muNxWQ=="
+   }
+  ],
+  "unstructured": [
+   {
+    "path": "unstructured/logs_unstructured_00.parquet",
+    "rows": 703437,
+    "from": "2026-12-02 00:00:00",
+    "to": "2026-12-02 03:00:00",
+    "bytes": 31843610,
+    "md5_base64": "s9Q/jZwJxtgYDiuUeO59iw==",
+    "crc32c_base64": "klwlog=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_01.parquet",
+    "rows": 4350577,
+    "from": "2026-12-02 03:00:00",
+    "to": "2026-12-02 06:00:00",
+    "bytes": 201468746,
+    "md5_base64": null,
+    "crc32c_base64": "umiELQ=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_02.parquet",
+    "rows": 4376717,
+    "from": "2026-12-02 06:00:00",
+    "to": "2026-12-02 09:00:00",
+    "bytes": 202605520,
+    "md5_base64": null,
+    "crc32c_base64": "vTkeog=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_03.parquet",
+    "rows": 4432594,
+    "from": "2026-12-02 09:00:00",
+    "to": "2026-12-02 12:00:00",
+    "bytes": 205118312,
+    "md5_base64": null,
+    "crc32c_base64": "BM7ZkQ=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_04.parquet",
+    "rows": 4434553,
+    "from": "2026-12-02 12:00:00",
+    "to": "2026-12-02 15:00:00",
+    "bytes": 205186198,
+    "md5_base64": null,
+    "crc32c_base64": "arjGMw=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_05.parquet",
+    "rows": 4417910,
+    "from": "2026-12-02 15:00:00",
+    "to": "2026-12-02 18:00:00",
+    "bytes": 203568796,
+    "md5_base64": null,
+    "crc32c_base64": "DapYrA=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_06.parquet",
+    "rows": 4277411,
+    "from": "2026-12-02 18:00:00",
+    "to": "2026-12-02 21:00:00",
+    "bytes": 197207130,
+    "md5_base64": null,
+    "crc32c_base64": "S3yFdA=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_07.parquet",
+    "rows": 4261900,
+    "from": "2026-12-02 21:00:00",
+    "to": "2026-12-03 00:00:00",
+    "bytes": 194594956,
+    "md5_base64": null,
+    "crc32c_base64": "JTzrVg=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_08.parquet",
+    "rows": 3831100,
+    "from": "2026-12-03 00:00:00",
+    "to": "2026-12-03 03:00:00",
+    "bytes": 164538819,
+    "md5_base64": null,
+    "crc32c_base64": "g0biLA=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_09.parquet",
+    "rows": 4160981,
+    "from": "2026-12-03 03:00:00",
+    "to": "2026-12-03 06:00:00",
+    "bytes": 189802738,
+    "md5_base64": null,
+    "crc32c_base64": "COgJNw=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_10.parquet",
+    "rows": 4227510,
+    "from": "2026-12-03 06:00:00",
+    "to": "2026-12-03 09:00:00",
+    "bytes": 195932681,
+    "md5_base64": null,
+    "crc32c_base64": "ERnGaQ=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_11.parquet",
+    "rows": 4267593,
+    "from": "2026-12-03 09:00:00",
+    "to": "2026-12-03 12:00:00",
+    "bytes": 197826773,
+    "md5_base64": null,
+    "crc32c_base64": "QUuFAA=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_12.parquet",
+    "rows": 4220132,
+    "from": "2026-12-03 12:00:00",
+    "to": "2026-12-03 15:00:00",
+    "bytes": 195567793,
+    "md5_base64": null,
+    "crc32c_base64": "Ly7XuA=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_13.parquet",
+    "rows": 4245623,
+    "from": "2026-12-03 15:00:00",
+    "to": "2026-12-03 18:00:00",
+    "bytes": 196719853,
+    "md5_base64": null,
+    "crc32c_base64": "gzYHxw=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_14.parquet",
+    "rows": 4199963,
+    "from": "2026-12-03 18:00:00",
+    "to": "2026-12-03 21:00:00",
+    "bytes": 194692398,
+    "md5_base64": null,
+    "crc32c_base64": "v07Glw=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_15.parquet",
+    "rows": 4140328,
+    "from": "2026-12-03 21:00:00",
+    "to": "2026-12-04 00:00:00",
+    "bytes": 191212520,
+    "md5_base64": null,
+    "crc32c_base64": "UTwJ0w=="
+   },
+   {
+    "path": "unstructured/logs_unstructured_16.parquet",
+    "rows": 3501275,
+    "from": "2026-12-04 00:00:00",
+    "to": "2026-12-04 03:00:00",
+    "bytes": 161985728,
+    "md5_base64": null,
+    "crc32c_base64": "zFEA5g=="
+   }
+  ]
+ },
+ "total_bytes": {
+  "structured": 2838561260,
+  "unstructured": 3129872571
+ },
+ "parquet_schema_as_read_by_clickhouse": {
+  "structured": [
+   {
+    "name": "Timestamp",
+    "type": "DateTime64(9, 'UTC')"
+   },
+   {
+    "name": "ServiceName",
+    "type": "String"
+   },
+   {
+    "name": "SeverityText",
+    "type": "String"
+   },
+   {
+    "name": "TraceId",
+    "type": "String"
+   },
+   {
+    "name": "K8sNamespace",
+    "type": "String"
+   },
+   {
+    "name": "K8sNodeName",
+    "type": "String"
+   },
+   {
+    "name": "K8sPodName",
+    "type": "String"
+   },
+   {
+    "name": "UrlPath",
+    "type": "String"
+   },
+   {
+    "name": "UserAgent",
+    "type": "String"
+   },
+   {
+    "name": "HttpMethod",
+    "type": "String"
+   },
+   {
+    "name": "HttpStatusCode",
+    "type": "UInt16"
+   },
+   {
+    "name": "DurationMs",
+    "type": "UInt32"
+   },
+   {
+    "name": "BytesSent",
+    "type": "UInt64"
+   },
+   {
+    "name": "Body",
+    "type": "String"
+   }
+  ],
+  "unstructured": [
+   {
+    "name": "Timestamp",
+    "type": "DateTime64(9, 'UTC')"
+   },
+   {
+    "name": "Line",
+    "type": "String"
+   }
+  ]
+ },
+ "verified_at": "2026-12-03T18:08:55Z"
+}

@@ -1,0 +1,153 @@
+-- 13_card_number_census_of_the_source | BENCH | replica any | query_id sqlfile-01_base_snapshot-13_card_number_census_of_the_source-0e11f9a6 | run at 2026-12-04T15:34:13Z | ok in 149.49s
+-- -- Which numbers the rewrite replaces, by service: the card number field of the payment requests, and numbers
+-- -- outside such a field that pass the check digit test by chance. The text in front of the latter is stored with
+-- -- digits replaced by N.
+-- WITH extractAll(Body, '\\b(?:\\d{4}[- ]){3}\\d{1,7}\\b|\\b\\d{15,16}\\b') AS found,
+--      arrayFilter(c -> bench_check_digit_ok(replaceRegexpAll(c, '[^0-9]', '')), found) AS passing
+-- SELECT ServiceName,
+--        count() AS rows,
+--        countIf(length(found) > 0) AS bodies_the_pattern_matches,
+--        sum(length(found)) AS numbers_the_pattern_finds,
+--        countIf(length(passing) > 0) AS bodies_with_a_passing_number,
+--        sum(length(passing)) AS passing_numbers,
+--        max(length(passing)) AS most_passing_numbers_in_one_body,
+--        countIf(position(Body, '"creditCardNumber":"') > 0) AS bodies_with_a_card_number_field,
+--        countIf(position(Body, '"creditCardNumber":"') > 0 AND arrayExists(c -> position(Body, concat('"creditCardNumber":"', c, '"')) > 0, passing)) AS of_which_the_field_holds_a_passing_number,
+--        sum(length(arrayFilter(c -> position(Body, concat('"creditCardNumber":"', c, '"')) = 0, passing))) AS passing_numbers_outside_a_card_number_field,
+--        sum(length(arrayFilter(c -> position(Body, concat('"creditCardNumber":"', c, '"')) = 0, found))) AS numbers_the_pattern_finds_outside_a_card_number_field,
+--        sum(length(arrayFilter(c -> position(Body, concat('"creditCardNumber":"', c, '"')) = 0
+--                                    AND NOT match(substring(Body, 1, position(Body, c) - 1), 'span_id(":"|=)$'), found))) AS of_which_not_directly_behind_a_span_id_label,
+--        countIf(extract(Body, '"creditCardCvv":(\\d+)') != '') AS bodies_with_a_verification_code,
+--        countIf(position(Body, 'creditCardCvv') > 0 AND NOT match(Body, '"creditCardCvv":[1-9][0-9]*[,}]')) AS verification_codes_in_another_form,
+--        arraySort(groupUniqArrayIf(length(extract(Body, '"creditCardCvv":(\\d+)')), extract(Body, '"creditCardCvv":(\\d+)') != '')) AS digits_of_the_verification_code,
+--        arraySort(groupUniqArrayArray(arrayMap(c -> replaceRegexpAll(c, '[0-9]', 'N'), passing))) AS forms_of_the_passing_numbers,
+--        topKArray(8)(arrayMap(c -> replaceRegexpAll(substring(Body, greatest(1, toInt64(position(Body, c)) - 12), 12), '[0-9]', 'N'),
+--                              arrayFilter(c -> position(Body, concat('"creditCardNumber":"', c, '"')) = 0, passing))) AS text_in_front_of_passing_numbers_outside_a_card_number_field
+-- FROM otel.otel_logs
+-- WHERE Timestamp >= toDateTime64('2025-09-23 00:00:00', 9, 'UTC')
+--   AND Timestamp <  toDateTime64('2025-09-23 00:29:24', 9, 'UTC')
+-- GROUP BY ServiceName WITH TOTALS
+-- HAVING bodies_the_pattern_matches > 0 OR bodies_with_a_verification_code > 0
+-- ORDER BY bodies_the_pattern_matches DESC
+-- FORMAT Vertical
+
+Row 1:
+──────
+ServiceName:                                                  payment
+rows:                                                         37232227 -- 37.23 million
+bodies_the_pattern_matches:                                   9833637 -- 9.83 million
+numbers_the_pattern_finds:                                    9838980 -- 9.84 million
+bodies_with_a_passing_number:                                 9828768 -- 9.83 million
+passing_numbers:                                              9829285 -- 9.83 million
+most_passing_numbers_in_one_body:                             2
+bodies_with_a_card_number_field:                              9828246 -- 9.83 million
+of_which_the_field_holds_a_passing_number:                    9828246 -- 9.83 million
+passing_numbers_outside_a_card_number_field:                  1039
+numbers_the_pattern_finds_outside_a_card_number_field:        10734
+of_which_not_directly_behind_a_span_id_label:                 0
+bodies_with_a_verification_code:                              9828246 -- 9.83 million
+verification_codes_in_another_form:                           0
+digits_of_the_verification_code:                              [3]
+forms_of_the_passing_numbers:                                 ['NNNN-NNNN-NNNN-NNNN','NNNNNNNNNNNNNNNN']
+text_in_front_of_passing_numbers_outside_a_card_number_field: [',"span_id":"']
+
+Row 2:
+──────
+ServiceName:                                                  frontend
+rows:                                                         292296872 -- 292.30 million
+bodies_the_pattern_matches:                                   16968
+numbers_the_pattern_finds:                                    16968
+bodies_with_a_passing_number:                                 1601
+passing_numbers:                                              1601
+most_passing_numbers_in_one_body:                             1
+bodies_with_a_card_number_field:                              0
+of_which_the_field_holds_a_passing_number:                    0
+passing_numbers_outside_a_card_number_field:                  1601
+numbers_the_pattern_finds_outside_a_card_number_field:        16968
+of_which_not_directly_behind_a_span_id_label:                 0
+bodies_with_a_verification_code:                              0
+verification_codes_in_another_form:                           0
+digits_of_the_verification_code:                              []
+forms_of_the_passing_numbers:                                 ['NNNNNNNNNNNNNNNN']
+text_in_front_of_passing_numbers_outside_a_card_number_field: [',"span_id":"']
+
+Row 3:
+──────
+ServiceName:                                                  recommendation
+rows:                                                         50513367 -- 50.51 million
+bodies_the_pattern_matches:                                   13462
+numbers_the_pattern_finds:                                    13462
+bodies_with_a_passing_number:                                 1281
+passing_numbers:                                              1281
+most_passing_numbers_in_one_body:                             1
+bodies_with_a_card_number_field:                              0
+of_which_the_field_holds_a_passing_number:                    0
+passing_numbers_outside_a_card_number_field:                  1281
+numbers_the_pattern_finds_outside_a_card_number_field:        13462
+of_which_not_directly_behind_a_span_id_label:                 0
+bodies_with_a_verification_code:                              0
+verification_codes_in_another_form:                           0
+digits_of_the_verification_code:                              []
+forms_of_the_passing_numbers:                                 ['NNNNNNNNNNNNNNNN']
+text_in_front_of_passing_numbers_outside_a_card_number_field: ['NNN span_id=','eNN span_id=','NbN span_id=','NaN span_id=','NfN span_id=','NdN span_id=','NeN span_id=','fNN span_id=']
+
+Row 4:
+──────
+ServiceName:                                                  fraud-detection
+rows:                                                         1622549 -- 1.62 million
+bodies_the_pattern_matches:                                   402
+numbers_the_pattern_finds:                                    402
+bodies_with_a_passing_number:                                 29
+passing_numbers:                                              29
+most_passing_numbers_in_one_body:                             1
+bodies_with_a_card_number_field:                              0
+of_which_the_field_holds_a_passing_number:                    0
+passing_numbers_outside_a_card_number_field:                  29
+numbers_the_pattern_finds_outside_a_card_number_field:        402
+of_which_not_directly_behind_a_span_id_label:                 0
+bodies_with_a_verification_code:                              0
+verification_codes_in_another_form:                           0
+digits_of_the_verification_code:                              []
+forms_of_the_passing_numbers:                                 ['NNNNNNNNNNNNNNNN']
+text_in_front_of_passing_numbers_outside_a_card_number_field: ['NNN span_id=','NaN span_id=','NNa span_id=','cNN span_id=','Nfa span_id=','dcN span_id=','NeN span_id=','eNN span_id=']
+
+Row 5:
+──────
+ServiceName:                                                  ad
+rows:                                                         520502
+bodies_the_pattern_matches:                                   138
+numbers_the_pattern_finds:                                    138
+bodies_with_a_passing_number:                                 16
+passing_numbers:                                              16
+most_passing_numbers_in_one_body:                             1
+bodies_with_a_card_number_field:                              0
+of_which_the_field_holds_a_passing_number:                    0
+passing_numbers_outside_a_card_number_field:                  16
+numbers_the_pattern_finds_outside_a_card_number_field:        138
+of_which_not_directly_behind_a_span_id_label:                 0
+bodies_with_a_verification_code:                              0
+verification_codes_in_another_form:                           0
+digits_of_the_verification_code:                              []
+forms_of_the_passing_numbers:                                 ['NNNNNNNNNNNNNNNN']
+text_in_front_of_passing_numbers_outside_a_card_number_field: ['NNN span_id=','dbN span_id=','eNb span_id=','dNN span_id=','bNf span_id=','faN span_id=','cNN span_id=']
+
+
+Totals:
+───────
+ServiceName:                                                  
+rows:                                                         382185517 -- 382.19 million
+bodies_the_pattern_matches:                                   9864607 -- 9.86 million
+numbers_the_pattern_finds:                                    9869950 -- 9.87 million
+bodies_with_a_passing_number:                                 9831695 -- 9.83 million
+passing_numbers:                                              9832212 -- 9.83 million
+most_passing_numbers_in_one_body:                             2
+bodies_with_a_card_number_field:                              9828246 -- 9.83 million
+of_which_the_field_holds_a_passing_number:                    9828246 -- 9.83 million
+passing_numbers_outside_a_card_number_field:                  3966
+numbers_the_pattern_finds_outside_a_card_number_field:        41704
+of_which_not_directly_behind_a_span_id_label:                 0
+bodies_with_a_verification_code:                              9828246 -- 9.83 million
+verification_codes_in_another_form:                           0
+digits_of_the_verification_code:                              [3]
+forms_of_the_passing_numbers:                                 ['NNNN-NNNN-NNNN-NNNN','NNNNNNNNNNNNNNNN']
+text_in_front_of_passing_numbers_outside_a_card_number_field: [',"span_id":"','NNN span_id=','eNN span_id=','NbN span_id=','NaN span_id=','NfN span_id=','fNN span_id=','NeN span_id=']

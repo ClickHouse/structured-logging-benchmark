@@ -1,0 +1,39 @@
+== system: Ubuntu 24.04.5 LTS, aarch64, 18 cores, 31.3 GiB, Python 3.12.3
+== ping: Ok.
+== check of the setup
+note: CLICKHOUSE_PASSWORD is not set; connecting without a password
+[02:34:06] dataset small; database bench_repro_check; server 26.12.1.2006; results in reproduce/results/small-20261208-023406; times are UTC
+[02:34:06] --files 2: part of the dataset. This checks the setup; it is not the benchmark.
+[02:34:06] create: create_logs_unstructured
+[02:34:06] create: create_logs_structured
+[02:34:20] load: logs_structured file 1/2 (3,831,100 rows) done, 14s elapsed
+[02:34:36] load: logs_structured file 2/2 (4,160,981 rows) done, 30s elapsed
+[02:34:36] load: logs_structured: 11 parts, 1 merges running (furthest at 50%), merging for 0s
+[02:35:08] load: logs_structured holds 7,992,081 rows in one part (merged after a further 31s)
+[02:35:21] load: logs_unstructured file 1/2 (3,831,100 rows) done, 13s elapsed
+[02:35:36] load: logs_unstructured file 2/2 (4,160,981 rows) done, 28s elapsed
+[02:35:36] load: logs_unstructured: 8 parts, 1 merges running (furthest at 0%), merging for 0s
+[02:36:02] load: logs_unstructured holds 7,992,081 rows in one part (merged after a further 26s)
+[02:36:02] verify: reading every row of both tables; in the unstructured table every line is parsed back into its fields, which takes the longest (in our tests about a minute or less for 68 million rows, and 5 to 20 minutes for 1 billion)
+[02:36:04] verify: structured_fingerprint: OK 7,992,081 rows
+[02:36:04] verify: unstructured_round_trip: OK 7,992,081 rows
+[02:36:04] verify: both tables hold the same records: OK {"rows": 7992081, "row_fingerprint_sum": 6165477003807525748, "other_fields_fingerprint_sum": 14618083887300374535}
+[02:36:04] validate: q01 EQUIVALENT rows=456
+[02:36:04] validate: q02 EQUIVALENT rows=327
+[02:36:04] validate: q03 EQUIVALENT rows=19
+[02:36:04] validate: q04 EQUIVALENT rows=9
+[02:36:04] validate: q05 EQUIVALENT rows=42
+[02:36:04] validate: q06 EQUIVALENT rows=100
+[02:36:04] validate: q07 EQUIVALENT rows=216
+[02:36:04] validate: q08 EQUIVALENT rows=120
+[02:36:05] validate: q09 EQUIVALENT rows=15
+[02:36:05] validate: q10 EQUIVALENT rows=14
+[02:36:05] check: the server keeps a query log; cache statements accepted: 13/13
+[02:36:05] the setup works with this server. The tables in bench_repro_check hold part of the dataset: remove them with the step drop (same options) when you no longer need them, and use another --database for the full run, or the default.
+note: CLICKHOUSE_PASSWORD is not set; connecting without a password
+[02:36:05] dataset small; database bench_repro_check; server 26.12.1.2006; times are UTC
+[02:36:05] --files 2: part of the dataset. This checks the setup; it is not the benchmark.
+[02:36:05] drop: table bench_repro_check.logs_structured dropped
+[02:36:05] drop: table bench_repro_check.logs_unstructured dropped
+[02:36:05] drop: database bench_repro_check dropped
+== done

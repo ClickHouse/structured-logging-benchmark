@@ -1,0 +1,3 @@
+-- 06_optimize_structured | BENCH | replica uj212n6 | query_id sqlfile-00_harness_scratch-06_optimize_structured-dbddeb21 | run at 2026-12-04T15:45:07Z | ok in 0.13s
+-- OPTIMIZE TABLE harness_scratch.logs_structured FINAL
+

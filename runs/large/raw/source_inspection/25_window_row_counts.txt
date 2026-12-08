@@ -1,0 +1,18 @@
+-- 25_window_row_counts | BENCH | replica any | query_id sqlfile-00_source_inspection-25_window_row_counts-1bb46003 | run at 2026-12-04T14:08:04Z | ok in 5.32s
+-- SELECT countIf(Timestamp >= '2025-09-23 00:00:36' AND Timestamp < '2025-09-23 00:28:48') AS window_1692s,
+--        countIf(Timestamp >= '2025-09-23 00:12:54' AND Timestamp < '2025-09-23 00:27:18') AS window_864s,
+--        countIf(Timestamp >= '2025-09-23 00:12:18' AND Timestamp < '2025-09-23 00:15:18') AS window_180s,
+--        countIf(Timestamp >= '2025-09-23 00:13:30' AND Timestamp < '2025-09-23 00:14:06') AS window_36s,
+--        countIf(Timestamp >= '2025-09-23 00:13:30' AND Timestamp < '2025-09-23 00:13:39') AS window_9s,
+--        count() AS all_rows
+-- FROM otel.otel_logs WHERE Timestamp < '2025-09-23 00:29:24'
+-- FORMAT Vertical
+
+Row 1:
+──────
+window_1692s: 957918756 -- 957.92 million
+window_864s:  497946811 -- 497.95 million
+window_180s:  104832868 -- 104.83 million
+window_36s:   20576099 -- 20.58 million
+window_9s:    4999935 -- 5.00 million
+all_rows:     999979001 -- 999.98 million

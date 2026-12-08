@@ -1,0 +1,18 @@
+-- 14_window_row_counts | SRC | run at 2026-12-03T11:31:14Z | ok in 0.88s
+-- SELECT countIf(Timestamp >= '2026-12-02 03:00:00' AND Timestamp < '2026-12-04 02:00:00') AS window_47h,
+--        countIf(Timestamp >= '2026-12-03 00:00:00' AND Timestamp < '2026-12-04 00:00:00') AS window_24h,
+--        countIf(Timestamp >= '2026-12-02 23:00:00' AND Timestamp < '2026-12-03 04:00:00') AS window_5h_incident,
+--        countIf(Timestamp >= '2026-12-03 01:00:00' AND Timestamp < '2026-12-03 02:00:00') AS window_1h,
+--        countIf(Timestamp >= '2026-12-03 01:00:00' AND Timestamp < '2026-12-03 01:15:00') AS window_15m,
+--        count() AS all_rows
+-- FROM otel.otel_logs
+-- FORMAT Vertical
+
+Row 1:
+──────
+window_47h:         66629616 -- 66.63 million
+window_24h:         33293230 -- 33.29 million
+window_5h_incident: 6564273 -- 6.56 million
+window_1h:          1284435 -- 1.28 million
+window_15m:         319932
+all_rows:           68049604 -- 68.05 million

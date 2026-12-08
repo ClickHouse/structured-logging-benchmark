@@ -1,0 +1,10 @@
+-- 27_tokens_cache_and_full | BENCH | replica any | query_id sqlfile-00_source_inspection-27_tokens_cache_and_full-37ec43c9 | run at 2026-12-04T14:16:04Z | ok in 33.19s
+-- -- The text index answers "both tokens are in the row"; the phrase is the stricter condition the queries add.
+-- SELECT count() AS rows_with_both_tokens, countIf(positionCaseInsensitive(Body, 'cache full') > 0) AS rows_with_phrase
+-- FROM otel.otel_logs WHERE Timestamp < '2025-09-23 00:29:24' AND hasAllTokens(lower(Body), 'cache full')
+-- FORMAT Vertical
+
+Row 1:
+──────
+rows_with_both_tokens: 61267445 -- 61.27 million
+rows_with_phrase:      61267445 -- 61.27 million

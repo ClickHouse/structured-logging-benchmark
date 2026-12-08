@@ -1,0 +1,75 @@
+2026-12-04T16:31:18Z replicas: 4fh94bn mxke3jv uj212n6; steps: settle_others check validate record functions state
+2026-12-04T16:31:18Z merging bench.logs_base and otel.otel_logs into one part each
+2026-12-04T16:31:18Z replicas: 4fh94bn mxke3jv uj212n6; expected rows 999979001; steps: check
+2026-12-04T16:31:18Z fingerprints (final)
+03_structured_fingerprint              ok in 25.86s            5 lines
+05_base_fingerprint_for_round_trip     ok in 55.03s            5 lines
+04_round_trip_check                    ok in 687.90s           6 lines
+structured table against the snapshot:
+equal   rows: 999979001
+equal   row_fingerprint_sum: 1501959136985030123
+equal   other_fields_fingerprint_sum: 3017837530971038992
+3 shared fields, 0 differ
+unstructured table, every line parsed back, against the snapshot:
+equal   rows: 999979001
+equal   row_fingerprint_sum: 1501959136985030123
+equal   other_fields_fingerprint_sum: 3017837530971038992
+only in runs/large/raw/load/04_round_trip_check.final.txt:
+        unparsed_lines: 0
+3 shared fields, 0 differ
+2026-12-04T16:42:46Z done, comparison exit code 0
+2026-12-04T16:42:46Z the ten query pairs
+q01: EQUIVALENT rows=3068 identical_bytes=True s=4.634s u=53.533s
+q02: EQUIVALENT rows=1468 identical_bytes=True s=3.682s u=19.57s
+q03: EQUIVALENT rows=17 identical_bytes=True s=2.632s u=28.661s
+q04: EQUIVALENT rows=20 identical_bytes=True s=0.327s u=7.504s
+q05: EQUIVALENT rows=564 identical_bytes=True s=6.233s u=47.235s
+q06: EQUIVALENT rows=100 identical_bytes=True s=0.015s u=0.239s
+q07: EQUIVALENT rows=599 identical_bytes=True s=0.54s u=36.508s
+q08: EQUIVALENT rows=106 identical_bytes=True s=0.039s u=0.691s
+q09: EQUIVALENT rows=10 identical_bytes=True s=1.17s u=68.734s
+q10: EQUIVALENT rows=13 identical_bytes=True s=2.16s u=0.029s
+Traceback (most recent call last):
+  File "/home/ubuntu/structured_benchmark/runs/large/compare_with_source.py", line 82, in <module>
+    main()
+  File "/home/ubuntu/structured_benchmark/runs/large/compare_with_source.py", line 63, in main
+    names, rows = source_result(os.path.join(raw, "proposal_checks", qid + ".txt"))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/structured_benchmark/runs/large/compare_with_source.py", line 49, in source_result
+    text = open(path).read()
+           ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/structured_benchmark/runs/large/raw/proposal_checks/q01.txt'
+bench.logs_base: one part, 999979001 rows, after 1102.5s; final part written by mxke3jv (26.8.1.969) in 1097s
+otel.otel_logs: one part, 1020462846 rows, after 1805.5s; final part written by uj212n6 (26.8.1.969) in 1801s
+2026-12-04T17:01:24Z merges of the other tables ended
+2026-12-04T17:01:24Z final state
+01_row_counts                          ok in 0.01s             6 lines
+02_active_parts_as_every_replica_sees_them ok in 0.03s           131 lines
+03_merges_and_mutations                ok in 0.05s             7 lines
+04_sql_functions                       ok in 0.02s             4 lines
+05_tables                              ok in 0.00s            31 lines
+06_skip_indexes                        ok in 0.00s            43 lines
+07_definition_of_logs_structured       ok in 0.00s             1 lines
+08_definition_of_logs_unstructured     ok in 0.00s             1 lines
+09_definition_of_logs_base             ok in 0.00s             1 lines
+
+Row 1:
+──────
+otel_logs:         1020462846 -- 1.02 billion
+logs_base:         999979001 -- 999.98 million
+logs_structured:   999979001 -- 999.98 million
+logs_unstructured: 999979001 -- 999.98 million
+
+Row 1:
+──────
+most_active_parts_of_any_table:  1
+merges_and_mutations_running:    0
+mutations_not_done:              0
+mutations_recorded:              7
+merges_of_system_tables_running: 1
+
+Row 1:
+──────
+sql_functions: 7
+names:         ['bench_rewrite_card_data','bench_check_digit_ok','bench_digit_pool','bench_luhn_sum','bench_surrogate_number','bench_rewrite_numbers','bench_surrogate_digits']
+2026-12-04T17:01:25Z finished with exit code 1

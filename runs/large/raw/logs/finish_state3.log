@@ -1,0 +1,32 @@
+2026-12-04T17:18:36Z replicas: 4fh94bn mxke3jv uj212n6; steps: state
+2026-12-04T17:18:36Z final state
+01_row_counts                          ok in 0.01s             6 lines
+02_active_parts_as_every_replica_sees_them ok in 0.07s           131 lines
+03_merges_and_mutations                ok in 0.05s             7 lines
+04_sql_functions                       ok in 0.02s             4 lines
+05_tables                              ok in 0.00s            31 lines
+06_skip_indexes                        ok in 0.00s            54 lines
+07_definition_of_logs_structured       ok in 0.00s             1 lines
+08_definition_of_logs_unstructured     ok in 0.00s             1 lines
+09_definition_of_logs_base             ok in 0.00s             1 lines
+
+Row 1:
+──────
+otel_logs:         1020462846 -- 1.02 billion
+logs_base:         999979001 -- 999.98 million
+logs_structured:   999979001 -- 999.98 million
+logs_unstructured: 999979001 -- 999.98 million
+
+Row 1:
+──────
+most_active_parts_of_any_table:  1
+merges_and_mutations_running:    0
+mutations_not_done:              0
+mutations_recorded:              9
+merges_of_system_tables_running: 1
+
+Row 1:
+──────
+sql_functions: 0
+names:         []
+2026-12-04T17:18:37Z finished with exit code 0

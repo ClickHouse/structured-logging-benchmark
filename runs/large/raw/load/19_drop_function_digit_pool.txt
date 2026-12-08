@@ -1,0 +1,3 @@
+-- 19_drop_function_digit_pool | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-19_drop_function_digit_pool-bf0e8e78 | run at 2026-12-04T17:01:53Z | ok in 0.01s
+-- DROP FUNCTION IF EXISTS bench_digit_pool
+

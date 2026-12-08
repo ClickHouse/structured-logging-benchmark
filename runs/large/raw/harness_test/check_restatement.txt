@@ -1,0 +1,20 @@
+allowance on the default path for a run 1: {'page_cache_misses_per_part': 1, 'bytes_per_part': 1048576}
+what every run 1 with a read path record received on the default path:
+table	bytes from the cache servers	page cache hits	page cache misses	bytes through the page cache	packets	runs
+structured	13002	13	1	92642	1	47
+structured	13002	13	1	92642	2	3
+structured	13002	13	1	92642	3	1
+unstructured	4611	1	1	6780	1	10
+unstructured	4611	1	1	6780	2	1
+re-evaluated: 62 runs sent as cold runs, 310 runs on the default path; 62 group records
+run changes: sweep 12 GiB q08 structured run 1 (bench-sweep-12g-q08-structured-20261204T223009-r1)
+    read_path_failed: ["13002 bytes in 3 packets were received from the cache servers and the page cache was used (13 hits, 1 misses): more than the statistics of 1 part(s)"]
+        now: []
+    read_path_note: null
+        now: "13002 bytes in 3 packet(s) came from the cache servers: the part's column statistics, which the server loads on its default path (not counted under LoadedStatisticsMicroseconds in this run)"
+    invalid: "run 1 was not read from object storage alone: 13002 bytes in 3 packets were received from the cache servers and the page cache was used (13 hits, 1 misses): more than the statistics of 1 part(s)"
+        now: null
+group changes: sweep 12 GiB q08 structured: cold_run_proven false, now true
+records whose values change: 1 runs, 1 groups
+runs.jsonl: 1 of 372 records rewritten, the others byte for byte as before; SHA-256 before 0e941cc4cbe623be622e0367cb74b30908abfe297f22486a278601f130ede26b, after 8b12c0f178b619cf013d9c91cfbc8ddd0b114d80d4014c982b880f52f13a0d76
+groups.jsonl: 1 of 62 records rewritten, the others byte for byte as before; SHA-256 before 7fc5b1aafb081f8838589bc87297e8488ef968e15afb428d7a074d4a70445091, after f96443e39d266ad24a54fac1ca5e00687627e53cc9589d0c897af1aec4bbb940

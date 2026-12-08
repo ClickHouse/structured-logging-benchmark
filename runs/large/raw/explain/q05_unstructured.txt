@@ -1,0 +1,29 @@
+Output: toStartOfInterval(Timestamp, 6), if(extractGroups(Line, \'^\\\\S+ (\\\\S+) \\\\S+ \\\\S+ \\\\S+ (\\\\S+) \')[1] = \'-\', \'\', extractGroups(Line, \'^\\\\S+ (\\\\S+) \\\\S+ \\\\S+ \\\\S+ (\\\\S+) \')[1]), count(), uniqExact(if(extractGroups(Line, \'^\\\\S+ (\\\\S+) \\\\S+ \\\\S+ \\\\S+ (\\\\S+) \')[2] = \'-\', \'\', extractGroups(Line, \'^\\\\S+ (\\\\S+) \\\\S+ \\\\S+ \\\\S+ (\\\\S+) \')[2]))
+
+Sorting (Sorting for ORDER BY)
+│  Sort description: toStartOfInterval(Timestamp, 6) ASC, if(extractGroups(Line, \'^\\\\S+ (\\\\S+) \\\\S+ \\\\S+ \\\\S+ (\\\\S+) \')[1] = \'-\', \'\', extractGroups(Line, \'^\\\\S+ (\\\\S+) \\\\S+ \\\\S+ \\\\S+ (\\\\S+) \')[1]) ASC
+└──Aggregating
+   │  Keys: toStartOfInterval(Timestamp, 6), if(extractGroups(Line, \'^\\\\S+ (\\\\S+) \\\\S+ \\\\S+ \\\\S+ (\\\\S+) \')[1] = \'-\', \'\', extractGroups(Line, \'^\\\\S+ (\\\\S+) \\\\S+ \\\\S+ \\\\S+ (\\\\S+) \')[1])
+   │  Aggregates: count(), uniqExact(if(extractGroups(Line, \'^\\\\S+ (\\\\S+) \\\\S+ \\\\S+ \\\\S+ (\\\\S+) \')[2] = \'-\', \'\', extractGroups(Line, \'^\\\\S+ (\\\\S+) \\\\S+ \\\\S+ \\\\S+ (\\\\S+) \')[2]))
+   │  Skip merging: 0
+   └──ReadFromMergeTree (bench.logs_unstructured)
+         Read type: Default
+         Parts: 1 | Granules: 116934
+         Output: Timestamp, Line
+         Prewhere filter
+         Prewhere filter column:  Timestamp < \'2025-09-23 00:28:48\' AND Timestamp >= \'2025-09-23 00:00:36\' AND positionCaseInsensitive(extract(Line, \'(?s)^(?:\\\\S+ ){11}(?:-|"(?:[^"\\\\\\\\]|\\\\\\\\.)*") (.*)$\'), \'cache full\') > 0 AND hasAllTokens(lower(extract(Line, \'(?s)^(?:\\\\S+ ){11}(?:-|"(?:[^"\\\\\\\\]|\\\\\\\\.)*") (.*)$\')), \'cache full\') AND __text_index_idx_line_hasAllTokens_2f1398e918c7fcc33d05ff8e1108e645
+         Indexes:
+           PrimaryKey
+             Keys:
+               Timestamp
+             Condition: and((Timestamp in (-Inf, \'1758587328\')), (Timestamp in [\'1758585636\', +Inf)))
+             Parts: 1/1
+             Granules: 116934/122068
+             Search Algorithm: binary search
+           Skip
+             Name: idx_line
+             Description: text GRANULARITY 100000000
+             Condition: (mode: All; tokens: ["cache", "full"])
+             Parts: 1/1
+             Granules: 116934/116934
+           Ranges: 1

@@ -1,0 +1,81 @@
+note: CLICKHOUSE_PASSWORD is not set; connecting with an empty password
+[14:12:55] server 26.6.1.141 at 127.0.0.1; results in /opt/structured_benchmark/reproduce/results/localtest_v2_final
+[14:12:55] create: create_logs_unstructured
+[14:12:55] create: create_logs_structured
+[14:12:57] load: logs_structured file 1/17 (703,437 rows) done, 3s elapsed
+[14:13:04] load: logs_structured file 2/17 (4,350,577 rows) done, 9s elapsed
+[14:13:11] load: logs_structured file 3/17 (4,376,717 rows) done, 16s elapsed
+[14:13:19] load: logs_structured file 4/17 (4,432,594 rows) done, 24s elapsed
+[14:13:25] load: logs_structured file 5/17 (4,434,553 rows) done, 31s elapsed
+[14:13:32] load: logs_structured file 6/17 (4,417,910 rows) done, 37s elapsed
+[14:13:39] load: logs_structured file 7/17 (4,277,411 rows) done, 44s elapsed
+[14:13:46] load: logs_structured file 8/17 (4,261,900 rows) done, 52s elapsed
+[14:13:52] load: logs_structured file 9/17 (3,831,100 rows) done, 58s elapsed
+[14:13:59] load: logs_structured file 10/17 (4,160,981 rows) done, 64s elapsed
+[14:14:06] load: logs_structured file 11/17 (4,227,510 rows) done, 72s elapsed
+[14:14:14] load: logs_structured file 12/17 (4,267,593 rows) done, 79s elapsed
+[14:14:21] load: logs_structured file 13/17 (4,220,132 rows) done, 86s elapsed
+[14:14:29] load: logs_structured file 14/17 (4,245,623 rows) done, 94s elapsed
+[14:14:35] load: logs_structured file 15/17 (4,199,963 rows) done, 101s elapsed
+[14:14:43] load: logs_structured file 16/17 (4,140,328 rows) done, 108s elapsed
+[14:14:50] load: logs_structured file 17/17 (3,501,275 rows) done, 115s elapsed
+[14:17:53] load: logs_structured merged to one part after a further 183s
+[14:17:56] load: logs_unstructured file 1/17 (703,437 rows) done, 3s elapsed
+[14:18:02] load: logs_unstructured file 2/17 (4,350,577 rows) done, 9s elapsed
+[14:18:08] load: logs_unstructured file 3/17 (4,376,717 rows) done, 15s elapsed
+[14:18:15] load: logs_unstructured file 4/17 (4,432,594 rows) done, 22s elapsed
+[14:18:21] load: logs_unstructured file 5/17 (4,434,553 rows) done, 28s elapsed
+[14:18:27] load: logs_unstructured file 6/17 (4,417,910 rows) done, 34s elapsed
+[14:18:33] load: logs_unstructured file 7/17 (4,277,411 rows) done, 40s elapsed
+[14:18:39] load: logs_unstructured file 8/17 (4,261,900 rows) done, 46s elapsed
+[14:18:45] load: logs_unstructured file 9/17 (3,831,100 rows) done, 52s elapsed
+[14:18:51] load: logs_unstructured file 10/17 (4,160,981 rows) done, 58s elapsed
+[14:18:57] load: logs_unstructured file 11/17 (4,227,510 rows) done, 64s elapsed
+[14:19:04] load: logs_unstructured file 12/17 (4,267,593 rows) done, 71s elapsed
+[14:19:10] load: logs_unstructured file 13/17 (4,220,132 rows) done, 77s elapsed
+[14:19:17] load: logs_unstructured file 14/17 (4,245,623 rows) done, 83s elapsed
+[14:19:23] load: logs_unstructured file 15/17 (4,199,963 rows) done, 90s elapsed
+[14:19:29] load: logs_unstructured file 16/17 (4,140,328 rows) done, 96s elapsed
+[14:19:35] load: logs_unstructured file 17/17 (3,501,275 rows) done, 102s elapsed
+[14:22:10] load: logs_unstructured merged to one part after a further 155s
+[14:22:14] verify: structured_fingerprint: OK {"rows": 68049604, "row_fingerprint_sum": 2253142784097013366, "other_fields_fingerprint_sum": 5274597358233123081}
+[14:22:40] verify: unstructured_round_trip: OK {"rows": 68049604, "row_fingerprint_sum": 2253142784097013366, "other_fields_fingerprint_sum": 5274597358233123081}
+[14:22:42] validate: q01 EQUIVALENT rows=3572
+[14:22:44] validate: q02 EQUIVALENT rows=1369
+[14:22:45] validate: q03 EQUIVALENT rows=19
+[14:22:45] validate: q04 EQUIVALENT rows=9
+[14:22:47] validate: q05 EQUIVALENT rows=48
+[14:22:47] validate: q06 EQUIVALENT rows=100
+[14:22:49] validate: q07 EQUIVALENT rows=864
+[14:22:49] validate: q08 EQUIVALENT rows=120
+[14:22:52] validate: q09 EQUIVALENT rows=15
+[14:22:52] validate: q10 EQUIVALENT rows=14
+[14:22:52] bench: row counts verified (68,049,604 in both tables)
+[14:22:55] bench: q01 structured    first 410 ms, fastest later 440 ms (caches dropped: 7/7)
+[14:23:08] bench: q01 unstructured  first 2246 ms, fastest later 2193 ms (caches dropped: 7/7)
+[14:23:14] bench: q02 unstructured  first 907 ms, fastest later 981 ms (caches dropped: 7/7)
+[14:23:16] bench: q02 structured    first 189 ms, fastest later 184 ms (caches dropped: 7/7)
+[14:23:18] bench: q03 structured    first 151 ms, fastest later 140 ms (caches dropped: 7/7)
+[14:23:24] bench: q03 unstructured  first 1065 ms, fastest later 1017 ms (caches dropped: 7/7)
+[14:23:26] bench: q04 unstructured  first 209 ms, fastest later 192 ms (caches dropped: 7/7)
+[14:23:27] bench: q04 structured    first 16 ms, fastest later 8 ms (caches dropped: 7/7)
+[14:23:28] bench: q05 structured    first 133 ms, fastest later 19 ms (caches dropped: 7/7)
+[14:23:31] bench: q05 unstructured  first 1368 ms, fastest later 153 ms (caches dropped: 7/7)
+[14:23:35] bench: q06 unstructured  first 147 ms, fastest later 40 ms (caches dropped: 7/7)
+[14:23:36] bench: q06 structured    first 9 ms, fastest later 2 ms (caches dropped: 7/7)
+[14:23:38] bench: q07 structured    first 79 ms, fastest later 69 ms (caches dropped: 7/7)
+[14:23:44] bench: q07 unstructured  first 935 ms, fastest later 915 ms (caches dropped: 7/7)
+[14:23:45] bench: q08 unstructured  first 73 ms, fastest later 65 ms (caches dropped: 7/7)
+[14:23:46] bench: q08 structured    first 14 ms, fastest later 10 ms (caches dropped: 7/7)
+[14:23:48] bench: q09 structured    first 155 ms, fastest later 144 ms (caches dropped: 7/7)
+[14:24:01] bench: q09 unstructured  first 2101 ms, fastest later 2413 ms (caches dropped: 7/7)
+[14:24:02] bench: q10 unstructured  first 12 ms, fastest later 7 ms (caches dropped: 7/7)
+[14:24:03] bench: q10 structured    first 124 ms, fastest later 5 ms (caches dropped: 7/7)
+[14:24:05] storage: logs_structured: columns 2,168 MiB, on disk 3,892 MiB
+[14:24:05] storage: logs_unstructured: columns 2,781 MiB, on disk 6,672 MiB
+wrote /opt/structured_benchmark/reproduce/results/localtest_v2_final/index.html (457 KiB); groups: 20
+  baseline cold   n=10 geo-mean multiplier 5.65x (min 0.10, max 16.33); sum 9063 ms vs 1280 ms
+  baseline hot    n=10 geo-mean multiplier 8.28x (min 1.40, max 24.00); sum 7976 ms vs 1021 ms
+  sweep repro 64 GiB: cold geo-mean ratio 0.177 (n=10, meets=True, >1.0: ['q10']), hot geo-mean ratio 0.121 (n=10, meets=True, >1.0: [])
+[14:24:05] report: open /opt/structured_benchmark/reproduce/results/localtest_v2_final/index.html
+REPRO-EXIT 0

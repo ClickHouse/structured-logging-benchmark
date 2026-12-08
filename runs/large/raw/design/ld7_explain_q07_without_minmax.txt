@@ -1,0 +1,25 @@
+-- q07_without_minmax: q07 with {"ignore_data_skipping_indices": "idx_status"}
+Output: toStartOfInterval(Timestamp, 3), GrpcStatusCode, count()
+
+Sorting (Sorting for ORDER BY)
+│  Sort description: toStartOfInterval(Timestamp, 3) ASC, GrpcStatusCode ASC
+└──Aggregating
+   │  Keys: toStartOfInterval(Timestamp, 3), GrpcStatusCode
+   │  Aggregates: count()
+   │  Skip merging: 0
+   └──ReadFromMergeTree (bench.logs_structured)
+         Read type: Default
+         Parts: 1 | Granules: 18005
+         Output: Timestamp, GrpcStatusCode
+         Prewhere filter
+         Prewhere filter column:  ServiceName = \'frontend\' AND Timestamp < \'2025-09-23 00:27:18\' AND Timestamp >= \'2025-09-23 00:12:54\' AND GrpcStatusCode != 0
+         Indexes:
+           PrimaryKey
+             Keys:
+               ServiceName
+               Timestamp
+             Condition: and((ServiceName in [\'frontend\', \'frontend\']), and((Timestamp in (-Inf, \'1758587238\')), (Timestamp in [\'1758586374\', +Inf))))
+             Parts: 1/1
+             Granules: 18005/122068
+             Search Algorithm: generic exclusion search
+           Ranges: 7

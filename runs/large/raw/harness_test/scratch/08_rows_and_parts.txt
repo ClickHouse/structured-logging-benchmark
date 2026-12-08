@@ -1,0 +1,10 @@
+-- 08_rows_and_parts | BENCH | replica uj212n6 | query_id sqlfile-00_harness_scratch-08_rows_and_parts-2974fb86 | run at 2026-12-04T15:45:17Z | ok in 0.13s
+-- SELECT table, sum(rows) AS rows, count() AS parts, sum(data_compressed_bytes) AS compressed_bytes,
+--        sum(secondary_indices_compressed_bytes) AS index_bytes, groupUniqArray(part_type) AS part_types,
+--        (SELECT count() FROM system.merges WHERE database = 'harness_scratch') AS running_merges
+-- FROM system.parts WHERE database = 'harness_scratch' AND active GROUP BY table ORDER BY table
+-- FORMAT TSVWithNames
+
+table	rows	parts	compressed_bytes	index_bytes	part_types	running_merges
+logs_structured	6659746	1	118308087	62556967	['Wide']	0
+logs_unstructured	6659746	1	206538227	214295471	['Wide']	0

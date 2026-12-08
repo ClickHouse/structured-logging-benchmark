@@ -1,0 +1,28 @@
+{
+ "read_at": "2026-12-04T14:34:02Z",
+ "read_with": "clickhouse local 26.6.1.141",
+ "base_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark",
+ "set": "parquet_control",
+ "format": "Parquet",
+ "unit": "row group",
+ "variants": {
+  "structured": {
+   "files": 17,
+   "total_rows": 68049604,
+   "units": 77,
+   "min_rows_per_unit": 193,
+   "max_rows_per_unit": 1056575,
+   "max_unit_uncompressed_bytes": 339913474,
+   "statement": "SELECT count() AS files, sum(num_rows) AS total_rows, sum(num_row_groups) AS units, min(arrayMin(arrayMap(x -> x.num_rows, row_groups))) AS min_rows_per_unit, max(arrayMax(arrayMap(x -> x.num_rows, row_groups))) AS max_rows_per_unit, max(arrayMax(arrayMap(x -> x.total_uncompressed_size, row_groups))) AS max_unit_uncompressed_bytes FROM url('https://storage.googleapis.com/clickhouse-structured-logs-benchmark/tmp/parquet_arrival_order/structured/logs_structured_{00..16}.parquet', 'ParquetMetadata')"
+  },
+  "unstructured": {
+   "files": 17,
+   "total_rows": 68049604,
+   "units": 77,
+   "min_rows_per_unit": 193,
+   "max_rows_per_unit": 1056575,
+   "max_unit_uncompressed_bytes": 447296286,
+   "statement": "SELECT count() AS files, sum(num_rows) AS total_rows, sum(num_row_groups) AS units, min(arrayMin(arrayMap(x -> x.num_rows, row_groups))) AS min_rows_per_unit, max(arrayMax(arrayMap(x -> x.num_rows, row_groups))) AS max_rows_per_unit, max(arrayMax(arrayMap(x -> x.total_uncompressed_size, row_groups))) AS max_unit_uncompressed_bytes FROM url('https://storage.googleapis.com/clickhouse-structured-logs-benchmark/tmp/parquet_arrival_order/unstructured/logs_unstructured_{00..16}.parquet', 'ParquetMetadata')"
+  }
+ }
+}

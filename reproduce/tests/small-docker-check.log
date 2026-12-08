@@ -1,0 +1,26 @@
+[23:58:15] dataset small; server 26.11.9.22; results in reproduce/results/small-docker-check
+[23:58:15] --files 2: part of the dataset. This checks the setup; it is not the benchmark.
+[23:58:15] create: create_logs_unstructured
+[23:58:15] create: create_logs_structured
+[00:00:13] load: logs_structured file 1/2 (3,831,100 rows) done, 118s elapsed
+[00:02:04] load: logs_structured file 2/2 (4,160,981 rows) done, 229s elapsed
+[00:02:04] load: logs_structured: 11 parts, 1 merges running (furthest at 61%)
+[00:02:36] load: logs_structured holds 7,992,081 rows in one part (merged after a further 32s)
+[00:03:19] load: logs_unstructured file 1/2 (3,831,100 rows) done, 43s elapsed
+[00:03:49] load: logs_unstructured file 2/2 (4,160,981 rows) done, 73s elapsed
+[00:03:49] load: logs_unstructured: 8 parts, 1 merges running (furthest at 2%)
+[00:04:15] load: logs_unstructured holds 7,992,081 rows in one part (merged after a further 26s)
+[00:04:17] verify: structured_fingerprint: OK 7,992,081 rows
+[00:04:17] verify: unstructured_round_trip: OK 7,992,081 rows
+[00:04:17] verify: both tables hold the same records: OK {"rows": 7992081, "row_fingerprint_sum": 6165477003807525748, "other_fields_fingerprint_sum": 14618083887300374535}
+[00:04:17] validate: q01 EQUIVALENT rows=456
+[00:04:17] validate: q02 EQUIVALENT rows=327
+[00:04:17] validate: q03 EQUIVALENT rows=19
+[00:04:18] validate: q04 EQUIVALENT rows=9
+[00:04:18] validate: q05 EQUIVALENT rows=42
+[00:04:18] validate: q06 EQUIVALENT rows=100
+[00:04:18] validate: q07 EQUIVALENT rows=216
+[00:04:18] validate: q08 EQUIVALENT rows=120
+[00:04:18] validate: q09 EQUIVALENT rows=15
+[00:04:18] validate: q10 EQUIVALENT rows=14
+[00:04:18] the setup works with this server. Drop the database before the full run: the tables hold part of the dataset.

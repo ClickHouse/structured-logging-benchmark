@@ -1,0 +1,13 @@
+-- 06_severity | SRC | run at 2026-12-03T11:29:16Z | ok in 1.33s
+-- SELECT SeverityText, SeverityNumber, count() AS rows
+-- FROM otel.otel_logs GROUP BY SeverityText, SeverityNumber ORDER BY rows DESC
+-- FORMAT TSVWithNames
+
+SeverityText	SeverityNumber	rows
+info	9	56765745
+information	9	7827928
+info	0	2304241
+warn	13	952249
+error	0	193815
+trace	1	3910
+error	17	1716

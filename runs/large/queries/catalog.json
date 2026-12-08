@@ -1,0 +1,243 @@
+{
+ "dataset": {
+  "database": "bench",
+  "rows": 999979001,
+  "tables": {
+   "structured": "logs_structured",
+   "unstructured": "logs_unstructured"
+  },
+  "time_from": "2025-09-23 00:00:00.000000000",
+  "time_to": "2025-09-23 00:29:23.999998226",
+  "timezone": "UTC"
+ },
+ "windows": {
+  "W1692s": {
+   "from": "2025-09-23 00:00:36",
+   "to": "2025-09-23 00:28:48",
+   "label": "1,692 seconds"
+  },
+  "W864s": {
+   "from": "2025-09-23 00:12:54",
+   "to": "2025-09-23 00:27:18",
+   "label": "864 seconds"
+  },
+  "W180s": {
+   "from": "2025-09-23 00:12:18",
+   "to": "2025-09-23 00:15:18",
+   "label": "180 seconds"
+  },
+  "W36s": {
+   "from": "2025-09-23 00:13:30",
+   "to": "2025-09-23 00:14:06",
+   "label": "36 seconds"
+  },
+  "W9s": {
+   "from": "2025-09-23 00:13:30",
+   "to": "2025-09-23 00:13:39",
+   "label": "9 seconds"
+  }
+ },
+ "queries": [
+  {
+   "id": "q01",
+   "title": "Log volume by service",
+   "question": "How much does each service log over time?",
+   "panel": "Stacked bars: count per 9 seconds per service",
+   "window": "W1692s",
+   "filters": [],
+   "fields": [
+    "Timestamp",
+    "ServiceName"
+   ],
+   "sql": {
+    "structured": "queries/q01_structured.sql",
+    "unstructured": "queries/q01_unstructured.sql"
+   }
+  },
+  {
+   "id": "q02",
+   "title": "Severity mix over time",
+   "question": "How does the severity mix change over time?",
+   "panel": "Stacked bars: count per 3 seconds per severity",
+   "window": "W864s",
+   "filters": [],
+   "fields": [
+    "Timestamp",
+    "SeverityText"
+   ],
+   "sql": {
+    "structured": "queries/q02_structured.sql",
+    "unstructured": "queries/q02_unstructured.sql"
+   }
+  },
+  {
+   "id": "q03",
+   "title": "Error rate by service",
+   "question": "Which services have the highest error rate?",
+   "panel": "Table per service: total, errors, warnings, error rate; sorted by error rate",
+   "window": "W864s",
+   "filters": [],
+   "fields": [
+    "Timestamp",
+    "ServiceName",
+    "SeverityText"
+   ],
+   "sql": {
+    "structured": "queries/q03_structured.sql",
+    "unstructured": "queries/q03_unstructured.sql"
+   }
+  },
+  {
+   "id": "q04",
+   "title": "Noisiest pods during the incident",
+   "question": "Which pods and nodes produced the errors and warnings in three minutes of the incident?",
+   "panel": "Top 20 table: node, pod, service, errors, warnings",
+   "window": "W180s",
+   "filters": [
+    "K8sNamespace = otel-demo",
+    "SeverityText in (error, warn)"
+   ],
+   "fields": [
+    "Timestamp",
+    "K8sNamespace",
+    "K8sNodeName",
+    "K8sPodName",
+    "ServiceName",
+    "SeverityText"
+   ],
+   "sql": {
+    "structured": "queries/q04_structured.sql",
+    "unstructured": "queries/q04_unstructured.sql"
+   }
+  },
+  {
+   "id": "q05",
+   "title": "Full-text search: \"cache full\"",
+   "question": "Where and when does \"cache full\" appear in log bodies, and how many traces does it touch?",
+   "panel": "Bars: matches per 6 seconds per service, plus distinct traces",
+   "window": "W1692s",
+   "filters": [
+    "Body contains the tokens cache and full and the phrase \"cache full\", case-insensitive"
+   ],
+   "fields": [
+    "Body",
+    "Timestamp",
+    "ServiceName",
+    "TraceId"
+   ],
+   "sql": {
+    "structured": "queries/q05_structured.sql",
+    "unstructured": "queries/q05_unstructured.sql"
+   }
+  },
+  {
+   "id": "q06",
+   "title": "Latest errors from one pod",
+   "question": "Show the latest error lines from one payment pod",
+   "panel": "List: newest 100 rows with timestamp, trace id, body",
+   "window": "W9s",
+   "filters": [
+    "ServiceName = payment",
+    "SeverityText = error",
+    "K8sPodName = payment-86748d5c74-llx8w"
+   ],
+   "fields": [
+    "Timestamp",
+    "ServiceName",
+    "SeverityText",
+    "K8sPodName",
+    "TraceId",
+    "Body"
+   ],
+   "sql": {
+    "structured": "queries/q06_structured.sql",
+    "unstructured": "queries/q06_unstructured.sql"
+   }
+  },
+  {
+   "id": "q07",
+   "title": "Frontend gRPC status codes over time",
+   "question": "How do the gRPC status codes of failed frontend calls change over time?",
+   "panel": "Stacked area: count per 3 seconds per status code",
+   "window": "W864s",
+   "filters": [
+    "ServiceName = frontend",
+    "GrpcStatusCode is present"
+   ],
+   "fields": [
+    "Timestamp",
+    "ServiceName",
+    "GrpcStatusCode"
+   ],
+   "sql": {
+    "structured": "queries/q07_structured.sql",
+    "unstructured": "queries/q07_unstructured.sql"
+   }
+  },
+  {
+   "id": "q08",
+   "title": "Payment amount percentiles for gold members",
+   "question": "What are the p50, p95 and p99 payment amounts per 600 milliseconds, by card type, for gold members?",
+   "panel": "Lines: exact percentiles per 600 milliseconds per card type",
+   "window": "W36s",
+   "filters": [
+    "ServiceName = payment",
+    "LoyaltyLevel = gold",
+    "AmountCents is present"
+   ],
+   "fields": [
+    "Timestamp",
+    "ServiceName",
+    "LoyaltyLevel",
+    "CardType",
+    "AmountCents"
+   ],
+   "sql": {
+    "structured": "queries/q08_structured.sql",
+    "unstructured": "queries/q08_unstructured.sql"
+   }
+  },
+  {
+   "id": "q09",
+   "title": "Products added to carts",
+   "question": "Which products are added to carts most often in bulk, and how many items in total?",
+   "panel": "Top 15 table per product: additions, additions of 5 or more, of 10 or more, mean quantity, items",
+   "window": "W1692s",
+   "filters": [
+    "ServiceName = cart",
+    "ProductId is present"
+   ],
+   "fields": [
+    "Timestamp",
+    "ServiceName",
+    "ProductId",
+    "Quantity"
+   ],
+   "sql": {
+    "structured": "queries/q09_structured.sql",
+    "unstructured": "queries/q09_unstructured.sql"
+   }
+  },
+  {
+   "id": "q10",
+   "title": "All logs of one trace",
+   "question": "Show every log line of one trace across services",
+   "panel": "List: rows in time order with service, severity, body",
+   "window": "W864s",
+   "filters": [
+    "TraceId = 00480495dbe6561dc1e5474c155811a6"
+   ],
+   "fields": [
+    "TraceId",
+    "Timestamp",
+    "ServiceName",
+    "SeverityText",
+    "Body"
+   ],
+   "sql": {
+    "structured": "queries/q10_structured.sql",
+    "unstructured": "queries/q10_unstructured.sql"
+   }
+  }
+ ]
+}

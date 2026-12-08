@@ -1,0 +1,3 @@
+[02:26:36] native unstructured_noindex r1: input alone 45.7s, insert 191.7s, cpu 870s, peak mem 3.41 GiB, merges to one part 936s, threads 8 and 8, 4 sinks, 3.65 parts at a time
+[02:54:42] native structured_noindex r1: input alone 32.2s, insert 276.4s, cpu 1144s, peak mem 2.34 GiB, merges to one part 1293s, threads 8 and 8, 4 sinks, 3.75 parts at a time
+INGEST-EXIT 3_noindex 0

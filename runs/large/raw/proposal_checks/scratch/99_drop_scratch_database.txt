@@ -1,0 +1,3 @@
+-- 99_drop_scratch_database | BENCH | replica 4fh94bn | query_id sqlfile-00_scratch_acceptance-99_drop_scratch_database-801c8a06 | run at 2026-12-04T14:23:54Z | ok in 1.54s
+-- DROP DATABASE IF EXISTS scratch_stage1 SYNC
+

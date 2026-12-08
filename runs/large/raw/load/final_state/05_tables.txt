@@ -1,0 +1,38 @@
+-- 05_tables | BENCH | replica 4fh94bn | query_id sqlfile-05_final_state-05_tables-73e216ac | run at 2026-12-04T17:18:37Z | ok in 0.00s
+-- SELECT database, name, engine, total_rows, total_bytes
+-- FROM system.tables
+-- WHERE database NOT IN ('system', 'INFORMATION_SCHEMA', 'information_schema')
+-- ORDER BY database, name
+-- FORMAT Vertical
+
+Row 1:
+──────
+database:    bench
+name:        logs_base
+engine:      SharedMergeTree
+total_rows:  999979001 -- 999.98 million
+total_bytes: 25658741487 -- 25.66 billion
+
+Row 2:
+──────
+database:    bench
+name:        logs_structured
+engine:      SharedMergeTree
+total_rows:  999979001 -- 999.98 million
+total_bytes: 27138192463 -- 27.14 billion
+
+Row 3:
+──────
+database:    bench
+name:        logs_unstructured
+engine:      SharedMergeTree
+total_rows:  999979001 -- 999.98 million
+total_bytes: 63498539872 -- 63.50 billion
+
+Row 4:
+──────
+database:    otel
+name:        otel_logs
+engine:      SharedMergeTree
+total_rows:  1020462846 -- 1.02 billion
+total_bytes: 42310798905 -- 42.31 billion

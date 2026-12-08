@@ -1,0 +1,6 @@
+-- 02_materialize_trace_bloom_filters | BENCH | replica 4fh94bn | query_id sqlfile-04_design_tests-02_materialize_trace_bloom_filters-92185034 | run at 2026-12-04T16:09:39Z | ok in 0.03s
+-- -- Builds the index files for the existing part. The statement returns at once; the part is rewritten in the
+-- -- background (a mutation), and runs/large/design_tests.sh waits until system.mutations reports it done.
+-- ALTER TABLE bench.logs_structured
+--     MATERIALIZE INDEX idx_trace_bloom, MATERIALIZE INDEX idx_trace_bloom3
+

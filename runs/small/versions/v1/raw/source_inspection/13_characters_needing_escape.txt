@@ -1,0 +1,26 @@
+-- 13_characters_needing_escape | SRC | run at 2026-12-03T11:30:19Z | ok in 55.06s
+-- SELECT count() AS rows,
+--        countIf(position(Body, '\n') > 0) AS body_with_newline, countIf(position(Body, '"') > 0) AS body_with_quote,
+--        countIf(position(Body, '\\') > 0) AS body_with_backslash, countIf(position(Body, '\t') > 0) AS body_with_tab,
+--        countIf(position(Body, '\r') > 0) AS body_with_cr, countIf(NOT isValidUTF8(Body)) AS body_invalid_utf8,
+--        countIf(match(LogAttributes['url.path'], '["\\\\\\s]')) AS url_path_with_special,
+--        countIf(match(LogAttributes['user_agent.original'], '["\\\\]')) AS user_agent_with_special,
+--        countIf(match(ResourceAttributes['k8s.pod.name'], '["\\\\\\s]')) AS pod_with_special,
+--        max(length(Body)) AS max_body_bytes, round(avg(length(Body))) AS avg_body_bytes
+-- FROM otel.otel_logs
+-- FORMAT Vertical
+
+Row 1:
+──────
+rows:                    68049604 -- 68.05 million
+body_with_newline:       14146078 -- 14.15 million
+body_with_quote:         36196024 -- 36.20 million
+body_with_backslash:     2159247 -- 2.16 million
+body_with_tab:           7102
+body_with_cr:            0
+body_invalid_utf8:       0
+url_path_with_special:   0
+user_agent_with_special: 0
+pod_with_special:        0
+max_body_bytes:          1686
+avg_body_bytes:          284

@@ -1,0 +1,19 @@
+-- 11_proxy_access_log_parse | SRC | run at 2026-12-03T11:29:56Z | ok in 20.51s
+-- WITH extractGroups(Body, '^\\[[^\\]]+\\] "(\\S+) (\\S+) ([^"]+)" (\\d+) (\\S+) (\\S+) (\\S+) "[^"]*" (\\d+) (\\d+) (\\d+) (\\S+) ') AS g
+-- SELECT g[1] AS method, g[4] AS status, g[5] AS response_flags, count() AS rows,
+--        round(avg(toUInt32OrZero(g[10])), 1) AS avg_duration_ms,
+--        quantileExact(0.99)(toUInt32OrZero(g[10])) AS p99_duration_ms, max(toUInt32OrZero(g[10])) AS max_duration_ms,
+--        round(avg(toUInt32OrZero(g[9]))) AS avg_bytes_sent
+-- FROM otel.otel_logs WHERE ServiceName = 'frontend-proxy'
+-- GROUP BY method, status, response_flags ORDER BY rows DESC
+-- FORMAT TSVWithNames
+
+method	status	response_flags	rows	avg_duration_ms	p99_duration_ms	max_duration_ms	avg_bytes_sent
+GET	200	-	9937596	252.1	1155	4876	786
+POST	200	-	2968800	151.7	735	10314	324
+GET	308	-	1117348	152.7	1027	4405	27
+GET	304	-	50697	35.3	475	1875	0
+POST	500	-	48476	172.3	786	1983	21
+GET	503	UC	18518	77.4	245	933	95
+POST	200	DC	4065	123186.3	188791	198393	255
+POST	503	UC	578	79.1	246	517	95

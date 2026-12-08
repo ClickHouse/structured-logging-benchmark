@@ -1,0 +1,19 @@
+{
+ "computed_at": "2026-12-04T17:20:46Z",
+ "set": "native",
+ "rows_of_the_tables": "all",
+ "variants": {
+  "structured": {
+   "table": "bench.logs_base",
+   "rows": 999979001,
+   "row_fingerprint_sum": 1501959136985030123,
+   "other_fields_fingerprint_sum": 3017837530971038992
+  },
+  "unstructured": {
+   "table": "bench.logs_base",
+   "rows": 999979001,
+   "line_fingerprint_sum": 6184578356803196046,
+   "lines_built_with": "the expression of sql/02_unstructured.sql (scripts/line_format.py)"
+  }
+ }
+}

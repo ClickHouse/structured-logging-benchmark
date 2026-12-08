@@ -1,0 +1,9 @@
+-- 01_create_lines_base | BENCH | replica zq4czmt | query_id sqlfile-04_ingest_sources-01_create_lines_base-02f398d1 | run at 2026-12-03T14:03:05Z | ok in 0.25s
+-- CREATE TABLE IF NOT EXISTS bench.lines_base
+-- (
+--     `Timestamp` DateTime64(9, 'UTC'),
+--     `Line`      String
+-- )
+-- ENGINE = MergeTree
+-- ORDER BY Timestamp
+

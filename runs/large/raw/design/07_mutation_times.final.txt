@@ -1,0 +1,47 @@
+-- 07_mutation_times | BENCH | replica 4fh94bn | query_id sqlfile-04_design_tests-07_mutation_times-final-ea065758 | run at 2026-12-04T16:30:36Z | ok in 0.02s
+-- -- How long each rewrite of the part took and what it read and wrote, from the part log of every replica.
+-- SELECT splitByChar('-', hostName())[-2] AS replica, event_time, part_name, merged_from, duration_ms, rows, size_in_bytes,
+--        peak_memory_usage, read_rows, read_bytes
+-- FROM clusterAllReplicas('default', system.part_log)
+-- WHERE database = 'bench' AND table = 'logs_structured' AND event_type = 'MutatePart' AND event_date >= today() - 1
+-- ORDER BY event_time
+-- FORMAT Vertical
+
+Row 1:
+──────
+replica:           uj212n6
+event_time:        2026-12-04 16:10:50
+part_name:         all_0_956_4_957
+merged_from:       ['all_0_956_4']
+duration_ms:       70405
+rows:              999979001 -- 999.98 million
+size_in_bytes:     27501760860 -- 27.50 billion
+peak_memory_usage: 242310778 -- 242.31 million
+read_rows:         999979001 -- 999.98 million
+read_bytes:        16653778152 -- 16.65 billion
+
+Row 2:
+──────
+replica:           uj212n6
+event_time:        2026-12-04 16:16:31
+part_name:         all_0_956_4_958
+merged_from:       ['all_0_956_4_957']
+duration_ms:       340170
+rows:              999979001 -- 999.98 million
+size_in_bytes:     31220927318 -- 31.22 billion
+peak_memory_usage: 1687767838 -- 1.69 billion
+read_rows:         999979001 -- 999.98 million
+read_bytes:        16653778152 -- 16.65 billion
+
+Row 3:
+──────
+replica:           mxke3jv
+event_time:        2026-12-04 16:30:25
+part_name:         all_0_956_4_959
+merged_from:       ['all_0_956_4_958']
+duration_ms:       340
+rows:              0
+size_in_bytes:     26892178620 -- 26.89 billion
+peak_memory_usage: 571760
+read_rows:         0
+read_bytes:        0

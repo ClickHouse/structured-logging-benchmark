@@ -1,0 +1,9 @@
+-- 15_term_cache_full | SRC | run at 2026-12-03T11:31:15Z | ok in 6.78s
+-- SELECT ServiceName, SeverityText, count() AS rows, uniqExact(TraceId) AS traces
+-- FROM otel.otel_logs WHERE positionCaseInsensitive(Body, 'cache full') > 0
+-- GROUP BY ServiceName, SeverityText ORDER BY rows DESC
+-- FORMAT TSVWithNames
+
+ServiceName	SeverityText	rows	traces
+frontend	error	96470	48235
+payment	error	48235	48235

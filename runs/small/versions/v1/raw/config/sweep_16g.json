@@ -1,0 +1,499 @@
+{
+  "label": "sweep_16g",
+  "captured_at": "2026-12-03T20:02:46Z",
+  "api": {
+    "id": "<service-id>",
+    "name": "structured-logs-bench",
+    "state": "running",
+    "provider": "aws",
+    "region": "us-east-1",
+    "tier": null,
+    "profile": "v1-default",
+    "clickhouseVersion": "26.4",
+    "releaseChannel": "default",
+    "autoscalingMode": "vertical",
+    "minReplicaMemoryGb": 16,
+    "maxReplicaMemoryGb": 16,
+    "replicaMemoryGb": null,
+    "numReplicas": 3,
+    "minReplicas": null,
+    "maxReplicas": null,
+    "minTotalMemoryGb": 48,
+    "maxTotalMemoryGb": 48,
+    "idleScaling": false,
+    "idleTimeoutMinutes": 15,
+    "currentScaling": {
+      "effectiveAutoscalingMode": "vertical",
+      "effectiveMinReplicaMemoryGb": 16,
+      "effectiveMaxReplicaMemoryGb": 16,
+      "effectiveMinReplicas": 3,
+      "effectiveMaxReplicas": 3,
+      "effectiveIdleScaling": false,
+      "effectiveIdleTimeoutMinutes": 15
+    },
+    "isPrimary": true,
+    "isReadonly": false,
+    "createdAt": "2026-12-03T11:20:41Z"
+  },
+  "api_note": "minTotalMemoryGb/maxTotalMemoryGb are deprecated three-replica-equivalent figures; use min/maxReplicaMemoryGb x numReplicas.",
+  "replicas": {
+    "i32bxyr": {
+      "server": {
+        "host": "i32bxyr",
+        "uptime_s": 99,
+        "version": "26.6.1.2292",
+        "max_threads": 4,
+        "cgroup_mem_bytes": 17179869184,
+        "cgroup_cpu": 4,
+        "replicas_in_cluster": 3
+      },
+      "async_metrics": {
+        "CGroupMaxCPU": 4,
+        "CGroupMemoryTotal": 17179869184,
+        "CGroupMemoryUsed": 1317262928,
+        "FilesystemCacheBytes": 172371284,
+        "FilesystemCacheCapacity": 235885637312,
+        "FilesystemMainPathTotalBytes": 107295518720,
+        "OSMemoryCached": 95384145920,
+        "OSMemoryTotal": 265462054912
+      },
+      "server_settings": {
+        "background_pool_size": "16",
+        "index_mark_cache_size": "5368709120",
+        "mark_cache_size": "8589934592",
+        "max_concurrent_queries": "1500",
+        "max_server_memory_usage": "15461882265",
+        "max_server_memory_usage_to_ram_ratio": "0.9",
+        "max_thread_pool_size": "15000",
+        "page_cache_max_size": "0",
+        "primary_index_cache_size": "5368709120",
+        "query_cache.max_size_in_bytes": "1073741824",
+        "query_condition_cache_size": "106700800",
+        "uncompressed_cache_size": "5368709120"
+      },
+      "query_settings": {
+        "allow_prefetched_read_pool_for_remote_filesystem": {
+          "value": "1",
+          "changed_from_upstream_default": 1
+        },
+        "compile_expressions": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "enable_filesystem_cache": {
+          "value": "1",
+          "changed_from_upstream_default": 1
+        },
+        "enable_parallel_replicas": {
+          "value": "0",
+          "changed_from_upstream_default": 1
+        },
+        "load_marks_asynchronously": {
+          "value": "1",
+          "changed_from_upstream_default": 1
+        },
+        "max_bytes_before_external_group_by": {
+          "value": "8589934592",
+          "changed_from_upstream_default": 1
+        },
+        "max_bytes_ratio_before_external_group_by": {
+          "value": "0.5",
+          "changed_from_upstream_default": 0
+        },
+        "max_execution_time": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        },
+        "max_insert_threads": {
+          "value": "2",
+          "changed_from_upstream_default": 1
+        },
+        "max_memory_usage": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        },
+        "max_threads": {
+          "value": "4",
+          "changed_from_upstream_default": 1
+        },
+        "min_count_to_compile_expression": {
+          "value": "3",
+          "changed_from_upstream_default": 0
+        },
+        "optimize_aggregation_in_order": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        },
+        "optimize_read_in_order": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "optimize_use_projections": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "query_plan_optimize_lazy_materialization": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "remote_filesystem_read_prefetch": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "use_query_cache": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        },
+        "use_query_condition_cache": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "use_skip_indexes": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "use_uncompressed_cache": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        }
+      },
+      "filesystem_cache": [
+        {
+          "cache_name": "diskPlainRewritableForSystemTablesWithCache",
+          "max_size": 235885637312,
+          "current_size": 172885927,
+          "cache_on_write_operations": 1
+        },
+        {
+          "cache_name": "s3WithKeeperDiskWithCache",
+          "max_size": 235885637312,
+          "current_size": 172885927,
+          "cache_on_write_operations": 1
+        },
+        {
+          "cache_name": "s3diskWithCache",
+          "max_size": 235885637312,
+          "current_size": 172885927,
+          "cache_on_write_operations": 1
+        }
+      ]
+    },
+    "wqrxh4a": {
+      "server": {
+        "host": "wqrxh4a",
+        "uptime_s": 103,
+        "version": "26.4.1.2509",
+        "max_threads": 4,
+        "cgroup_mem_bytes": 17179869184,
+        "cgroup_cpu": 4,
+        "replicas_in_cluster": 3
+      },
+      "async_metrics": {
+        "CGroupMaxCPU": 4,
+        "CGroupMemoryTotal": 17179869184,
+        "CGroupMemoryUsed": 1043641008,
+        "FilesystemCacheBytes": 123709791,
+        "FilesystemCacheCapacity": 235885637312,
+        "FilesystemMainPathTotalBytes": 107295518720,
+        "OSMemoryCached": 93300314112,
+        "OSMemoryTotal": 265462054912
+      },
+      "server_settings": {
+        "background_pool_size": "16",
+        "index_mark_cache_size": "5368709120",
+        "mark_cache_size": "8589934592",
+        "max_concurrent_queries": "1500",
+        "max_server_memory_usage": "15461882265",
+        "max_server_memory_usage_to_ram_ratio": "0.9",
+        "max_thread_pool_size": "15000",
+        "page_cache_max_size": "0",
+        "primary_index_cache_size": "5368709120",
+        "query_cache.max_size_in_bytes": "1073741824",
+        "query_condition_cache_size": "106700800",
+        "uncompressed_cache_size": "5368709120"
+      },
+      "query_settings": {
+        "allow_prefetched_read_pool_for_remote_filesystem": {
+          "value": "1",
+          "changed_from_upstream_default": 1
+        },
+        "compile_expressions": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "enable_filesystem_cache": {
+          "value": "1",
+          "changed_from_upstream_default": 1
+        },
+        "enable_parallel_replicas": {
+          "value": "0",
+          "changed_from_upstream_default": 1
+        },
+        "load_marks_asynchronously": {
+          "value": "1",
+          "changed_from_upstream_default": 1
+        },
+        "max_bytes_before_external_group_by": {
+          "value": "8589934592",
+          "changed_from_upstream_default": 1
+        },
+        "max_bytes_ratio_before_external_group_by": {
+          "value": "0.5",
+          "changed_from_upstream_default": 0
+        },
+        "max_execution_time": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        },
+        "max_insert_threads": {
+          "value": "2",
+          "changed_from_upstream_default": 1
+        },
+        "max_memory_usage": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        },
+        "max_threads": {
+          "value": "4",
+          "changed_from_upstream_default": 1
+        },
+        "min_count_to_compile_expression": {
+          "value": "3",
+          "changed_from_upstream_default": 0
+        },
+        "optimize_aggregation_in_order": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        },
+        "optimize_read_in_order": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "optimize_use_projections": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "query_plan_optimize_lazy_materialization": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "remote_filesystem_read_prefetch": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "use_query_cache": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        },
+        "use_query_condition_cache": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "use_skip_indexes": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "use_uncompressed_cache": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        }
+      },
+      "filesystem_cache": [
+        {
+          "cache_name": "diskPlainRewritableForSystemTablesWithCache",
+          "max_size": 235885637312,
+          "current_size": 123709791,
+          "cache_on_write_operations": 1
+        },
+        {
+          "cache_name": "s3WithKeeperDiskWithCache",
+          "max_size": 235885637312,
+          "current_size": 123709791,
+          "cache_on_write_operations": 1
+        },
+        {
+          "cache_name": "s3diskWithCache",
+          "max_size": 235885637312,
+          "current_size": 123709791,
+          "cache_on_write_operations": 1
+        }
+      ]
+    },
+    "zq4czmt": {
+      "server": {
+        "host": "zq4czmt",
+        "uptime_s": 106,
+        "version": "26.4.1.2509",
+        "max_threads": 4,
+        "cgroup_mem_bytes": 17179869184,
+        "cgroup_cpu": 4,
+        "replicas_in_cluster": 3
+      },
+      "async_metrics": {
+        "CGroupMaxCPU": 4,
+        "CGroupMemoryTotal": 17179869184,
+        "CGroupMemoryUsed": 1267582992,
+        "FilesystemCacheBytes": 273439873,
+        "FilesystemCacheCapacity": 235885637312,
+        "FilesystemMainPathTotalBytes": 107295518720,
+        "OSMemoryCached": 107596648448,
+        "OSMemoryTotal": 265462054912
+      },
+      "server_settings": {
+        "background_pool_size": "16",
+        "index_mark_cache_size": "5368709120",
+        "mark_cache_size": "8589934592",
+        "max_concurrent_queries": "1500",
+        "max_server_memory_usage": "15461882265",
+        "max_server_memory_usage_to_ram_ratio": "0.9",
+        "max_thread_pool_size": "15000",
+        "page_cache_max_size": "0",
+        "primary_index_cache_size": "5368709120",
+        "query_cache.max_size_in_bytes": "1073741824",
+        "query_condition_cache_size": "106700800",
+        "uncompressed_cache_size": "5368709120"
+      },
+      "query_settings": {
+        "allow_prefetched_read_pool_for_remote_filesystem": {
+          "value": "1",
+          "changed_from_upstream_default": 1
+        },
+        "compile_expressions": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "enable_filesystem_cache": {
+          "value": "1",
+          "changed_from_upstream_default": 1
+        },
+        "enable_parallel_replicas": {
+          "value": "0",
+          "changed_from_upstream_default": 1
+        },
+        "load_marks_asynchronously": {
+          "value": "1",
+          "changed_from_upstream_default": 1
+        },
+        "max_bytes_before_external_group_by": {
+          "value": "8589934592",
+          "changed_from_upstream_default": 1
+        },
+        "max_bytes_ratio_before_external_group_by": {
+          "value": "0.5",
+          "changed_from_upstream_default": 0
+        },
+        "max_execution_time": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        },
+        "max_insert_threads": {
+          "value": "2",
+          "changed_from_upstream_default": 1
+        },
+        "max_memory_usage": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        },
+        "max_threads": {
+          "value": "4",
+          "changed_from_upstream_default": 1
+        },
+        "min_count_to_compile_expression": {
+          "value": "3",
+          "changed_from_upstream_default": 0
+        },
+        "optimize_aggregation_in_order": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        },
+        "optimize_read_in_order": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "optimize_use_projections": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "query_plan_optimize_lazy_materialization": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "remote_filesystem_read_prefetch": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "use_query_cache": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        },
+        "use_query_condition_cache": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "use_skip_indexes": {
+          "value": "1",
+          "changed_from_upstream_default": 0
+        },
+        "use_uncompressed_cache": {
+          "value": "0",
+          "changed_from_upstream_default": 0
+        }
+      },
+      "filesystem_cache": [
+        {
+          "cache_name": "diskPlainRewritableForSystemTablesWithCache",
+          "max_size": 235885637312,
+          "current_size": 273446650,
+          "cache_on_write_operations": 1
+        },
+        {
+          "cache_name": "s3WithKeeperDiskWithCache",
+          "max_size": 235885637312,
+          "current_size": 273446650,
+          "cache_on_write_operations": 1
+        },
+        {
+          "cache_name": "s3diskWithCache",
+          "max_size": 235885637312,
+          "current_size": 273446650,
+          "cache_on_write_operations": 1
+        }
+      ]
+    }
+  },
+  "summary": {
+    "replicas": 3,
+    "per_replica": [
+      {
+        "replica": "i32bxyr",
+        "memory_gib": 16.0,
+        "vcpu": 4.0,
+        "max_threads": 4,
+        "clickhouse_version": "26.6.1.2292",
+        "uptime_s": 99
+      },
+      {
+        "replica": "wqrxh4a",
+        "memory_gib": 16.0,
+        "vcpu": 4.0,
+        "max_threads": 4,
+        "clickhouse_version": "26.4.1.2509",
+        "uptime_s": 103
+      },
+      {
+        "replica": "zq4czmt",
+        "memory_gib": 16.0,
+        "vcpu": 4.0,
+        "max_threads": 4,
+        "clickhouse_version": "26.4.1.2509",
+        "uptime_s": 106
+      }
+    ],
+    "memory_gib_whole_service": 48.0,
+    "vcpu_whole_service": 12.0,
+    "versions": [
+      "26.4.1.2509",
+      "26.6.1.2292"
+    ]
+  }
+}

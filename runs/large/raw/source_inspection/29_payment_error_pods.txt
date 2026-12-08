@@ -1,0 +1,51 @@
+-- 29_payment_error_pods | BENCH | replica any | query_id sqlfile-00_source_inspection-29_payment_error_pods-cbf19656 | run at 2026-12-04T14:08:17Z | ok in 2.93s
+-- SELECT ResourceAttributes['k8s.pod.name'] AS pod, count() AS error_rows, uniqExact(TraceId) AS traces,
+--        countIf(TraceId = '') AS rows_without_trace_id
+-- FROM otel.otel_logs
+-- WHERE Timestamp >= '2025-09-23 00:13:30' AND Timestamp < '2025-09-23 00:13:39' AND ServiceName = 'payment' AND SeverityText = 'error'
+-- GROUP BY pod ORDER BY error_rows DESC, pod LIMIT 60
+-- FORMAT TSVWithNames
+
+pod	error_rows	traces	rows_without_trace_id
+payment-86748d5c74-llx8w	8726	4184	4543
+payment-86748d5c74-8xddb	7282	3642	3641
+payment-86748d5c74-9zrsn	5478	2740	2739
+payment-599bb59877-tj4k8	4034	1527	2508
+payment-58fc8669d6-4d2tk	3538	1770	1769
+payment-599bb59877-v5hxc	3384	1474	1911
+payment-58fc8669d6-6zqtq	3311	1538	1774
+payment-6fc4964f7c-4s4s5	2936	1469	1468
+payment-664bcffbd6-sp7g5	2446	1224	1223
+payment-58fc8669d6-p4vv2	2247	1	2247
+payment-664bcffbd6-cnk7w	2190	1096	1095
+payment-599bb59877-5sjzf	2182	1092	1091
+payment-664bcffbd6-s2kzw	2084	1043	1042
+payment-664bcffbd6-zgrrp	2074	745	1330
+payment-664bcffbd6-t2jm8	1760	881	880
+payment-58fc8669d6-vf26g	1648	825	824
+payment-6fc4964f7c-csmbr	1548	775	774
+payment-58fc8669d6-jkwx8	1500	751	750
+payment-6fc4964f7c-75v2s	1480	741	740
+payment-58fc8669d6-48hnb	1312	657	656
+payment-58fc8669d6-xs8qd	1310	656	655
+payment-6fc4964f7c-4mvkg	1248	625	624
+payment-6fc4964f7c-4t8kw	1148	575	574
+payment-58fc8669d6-qjrpt	1042	522	521
+payment-58fc8669d6-nh7bp	1012	507	506
+payment-58fc8669d6-2tvlr	904	453	452
+payment-58fc8669d6-wh9d4	696	349	348
+payment-6fc4964f7c-8fgmz	694	348	347
+payment-664bcffbd6-p7nqn	688	345	344
+payment-58fc8669d6-44l7v	606	304	303
+payment-599bb59877-svfgt	506	254	253
+payment-858b9598dd-7lrfl	458	230	229
+payment-858b9598dd-8hz2d	364	183	182
+payment-58fc8669d6-l8zqz	360	181	180
+payment-6fc4964f7c-lgrbn	348	175	174
+payment-6fc4964f7c-zwz9z	318	160	159
+payment-58fc8669d6-hmzv4	300	151	150
+payment-58fc8669d6-9gjl4	278	140	139
+payment-858b9598dd-zfrqn	71	34	38
+payment-858b9598dd-tzkhz	12	7	6
+payment-664bcffbd6-fnbfp	8	5	4
+payment-6fc4964f7c-tr4rj	4	3	2

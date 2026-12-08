@@ -1,0 +1,16 @@
+{
+ "version": 2,
+ "date": "2026-12-05",
+ "changes": [
+  "The ingestion measurement reads the records from Native files compressed with zstd. Native is the format in which a client such as a log collector sends blocks of rows to ClickHouse. Version 1 took the records from tables inside the service.",
+  "The published dataset is Native compressed with zstd, with the rows in the order of arrival, and the reproduction script loads it. Version 1 published Parquet; those files stay in the bucket.",
+  "A second benchmark of the same design, on a dataset of one billion rows, was added (folder runs/large/). Its records are public as files since 2026-12-07, and the reproduction script covers both benchmarks. The two tabs at the top of the report page choose the dataset; the results of this benchmark are not changed by the second one.",
+  "Since 2026-12-07 every dataset has its own folder under runs/, the findings of each benchmark are the README of its folder, and the report page shows results only. No measurement was changed by that."
+ ],
+ "unchanged": "Query results, the resource sweep and the table sizes of the default benchmark are the measurements of version 1. They were not run again.",
+ "previous": {
+  "version": 1,
+  "date": "2026-12-04",
+  "path": "runs/small/versions/v1/"
+ }
+}

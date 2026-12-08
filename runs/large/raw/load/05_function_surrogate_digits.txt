@@ -1,0 +1,8 @@
+-- 05_function_surrogate_digits | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-05_function_surrogate_digits-4755bff8 | run at 2026-12-04T15:18:44Z | ok in 0.01s
+-- -- n digits to put in the place of a number of n digits: n - 1 digits of the pool, then a last digit that is the
+-- -- valid check digit moved on by 1 to 9, so that the result never passes the check digit test.
+-- CREATE OR REPLACE FUNCTION bench_surrogate_digits AS (n, ts, trace, k) ->
+--     concat(substring(bench_digit_pool(ts, trace, k), 1, n - 1),
+--            toString(((10 - bench_luhn_sum(substring(bench_digit_pool(ts, trace, k), 1, n - 1), 1) % 10) % 10
+--                      + 1 + cityHash64(toUnixTimestamp64Nano(ts), toString(trace), 'card number, last digit', toUInt32(k)) % 9) % 10))
+

@@ -1,0 +1,11 @@
+input    case                   runs  input s  insert s   cpu s  read cpu s  peak GiB  sort s  index s  cores  merge cpu s  merge peak GiB
+native   unstructured              2      4.3      71.7     322          25      4.51       2      168   5.77          625            0.37
+native   structured                2      5.4      75.9     328          24      4.66       7       99   5.44          796            0.45
+native   structured_parse          2     54.8     106.9     733         418      4.18       7      120   7.65          910            0.48
+native   unstructured_noindex      1      3.6      18.3      95          25      3.98       2        0   5.89          179            0.28
+native   structured_noindex        1      4.6      43.4     194          23      4.12       7        0   5.63          484            0.33
+tables   unstructured              1      2.0      71.8     315          15      4.36       2      168   5.78          646            0.34
+tables   structured                1      2.3      74.9     323          18      4.40       7      100   5.32          808            0.46
+parquet  unstructured              1      9.2      73.8     329          25      6.76       2      172   5.89          605            0.42
+parquet  structured                1      7.4      77.6     346          28      6.23       8      101   5.64          786            0.42
+wrote /opt/structured_benchmark/raw/ingest/summary.json

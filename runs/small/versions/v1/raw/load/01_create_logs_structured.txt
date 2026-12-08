@@ -1,0 +1,24 @@
+-- 01_create_logs_structured | BENCH | replica zq4czmt | query_id sqlfile-03_structured-01_create_logs_structured-219fc290 | run at 2026-12-03T14:30:34Z | ok in 0.26s
+-- CREATE TABLE IF NOT EXISTS bench.logs_structured
+-- (
+--     `Timestamp`      DateTime64(9, 'UTC')   CODEC(Delta(8), ZSTD(1)),
+--     `ServiceName`    LowCardinality(String) CODEC(ZSTD(1)),
+--     `SeverityText`   LowCardinality(String) CODEC(ZSTD(1)),
+--     `TraceId`        String                 CODEC(ZSTD(1)),
+--     `K8sNamespace`   LowCardinality(String) CODEC(ZSTD(1)),
+--     `K8sNodeName`    LowCardinality(String) CODEC(ZSTD(1)),
+--     `K8sPodName`     LowCardinality(String) CODEC(ZSTD(1)),
+--     `UrlPath`        LowCardinality(String) CODEC(ZSTD(1)),
+--     `UserAgent`      LowCardinality(String) CODEC(ZSTD(1)),
+--     `HttpMethod`     LowCardinality(String) CODEC(ZSTD(1)),
+--     `HttpStatusCode` UInt16                 CODEC(ZSTD(1)),
+--     `DurationMs`     UInt32                 CODEC(T64, ZSTD(1)),
+--     `BytesSent`      UInt64                 CODEC(T64, ZSTD(1)),
+--     `Body`           String                 CODEC(ZSTD(6)),
+--     INDEX idx_body Body TYPE text(tokenizer = splitByNonAlpha, preprocessor = lower(Body)),
+--     INDEX idx_duration DurationMs TYPE minmax GRANULARITY 1,
+--     INDEX idx_status HttpStatusCode TYPE minmax GRANULARITY 1
+-- )
+-- ENGINE = MergeTree
+-- ORDER BY (ServiceName, SeverityText, Timestamp)
+

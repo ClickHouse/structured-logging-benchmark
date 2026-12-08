@@ -1,0 +1,12 @@
+-- 07_rows_per_second_statistics | BENCH | replica any | query_id sqlfile-00_source_inspection-07_rows_per_second_statistics-2ec171e6 | run at 2026-12-04T13:52:48Z | ok in 13.41s
+-- SELECT count() AS seconds, min(rows) AS min_rows, quantileExact(0.5)(rows) AS median_rows, max(rows) AS max_rows, round(avg(rows)) AS mean_rows
+-- FROM (SELECT toStartOfSecond(Timestamp) AS second, count() AS rows FROM otel.otel_logs WHERE Timestamp < '2025-09-23 00:29:24' GROUP BY second)
+-- FORMAT Vertical
+
+Row 1:
+──────
+seconds:     1764
+min_rows:    460735
+median_rows: 564445
+max_rows:    718711
+mean_rows:   566882

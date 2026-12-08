@@ -1,0 +1,14 @@
+-- 16_trace_candidates | SRC | run at 2026-12-03T11:31:22Z | ok in 0.29s
+-- SELECT TraceId, count() AS lines, uniqExact(ServiceName) AS services, arraySort(groupUniqArray(ServiceName)) AS service_list,
+--        min(Timestamp) AS first_ts, countIf(SeverityText = 'error') AS errors
+-- FROM otel.otel_logs
+-- WHERE TimestampTime >= '2026-12-03 01:30:00' AND TimestampTime < '2026-12-03 01:31:00' AND TraceId != ''
+-- GROUP BY TraceId HAVING errors > 0 ORDER BY services DESC, lines DESC, TraceId LIMIT 5
+-- FORMAT TSVWithNames
+
+TraceId	lines	services	service_list	first_ts	errors
+098974345ceafb50c15ba18381e09dc2	14	6	['cart','currency','frontend','frontend-proxy','payment','quote']	2026-12-03 01:30:24.190332968	4
+0f8fff46e72ab58508f0feb71dc0e31b	14	6	['cart','currency','frontend','frontend-proxy','payment','quote']	2026-12-03 01:30:07.560678968	4
+13079281d5a9c8255728e3848ca42cae	14	6	['cart','currency','frontend','frontend-proxy','payment','quote']	2026-12-03 01:30:56.078962968	4
+1fdd3d7fdaa9fc91ef871d9ca1cae2b2	14	6	['cart','currency','frontend','frontend-proxy','payment','quote']	2026-12-03 01:30:48.550220968	4
+399ee2ffea32abe3cce27cbfc80642b2	14	6	['cart','currency','frontend','frontend-proxy','payment','quote']	2026-12-03 01:30:24.190537968	4

@@ -1,0 +1,316 @@
+{
+ "input": "native",
+ "input_label": "Native files, zstd",
+ "input_note": "Native files compressed with zstd in a private bucket, downloaded by the inserting replica",
+ "cases": [
+  {
+   "case": "unstructured",
+   "input": "native",
+   "label": "Unstructured",
+   "short": "Unstructured",
+   "series": 2,
+   "runs": 1,
+   "reps": [
+    {
+     "rep": 1,
+     "rows": 34393916,
+     "duration_ms": 18102,
+     "cpu_ms": 79367.745,
+     "read_only_cpu_ms": 7311.934,
+     "read_only_duration_ms": 5266,
+     "peak_memory_bytes": 4006377132,
+     "sort_ms": 875.341,
+     "index_ms": 35480.687,
+     "avg_cores": 4.2589141,
+     "peak_replica_memory_bytes": 5551890052,
+     "merge_cpu_ms": 80691.122,
+     "merge_peak_memory_bytes": 383736516,
+     "merge_events": 6,
+     "parts_written": 31,
+     "downloaded_bytes": 742140775,
+     "parts_written_by": [
+      "elo1s62"
+     ],
+     "final_bytes_on_disk": 1952036148,
+     "replica": "elo1s62",
+     "insert_started_utc": "2026-12-04 16:06:11"
+    }
+   ],
+   "note": "Timestamp and Line into the unstructured table, text index on Line. One run",
+   "rows": 34393916.0,
+   "duration_ms": 18102.0,
+   "cpu_ms": 79367.745,
+   "read_only_cpu_ms": 7311.934,
+   "read_only_duration_ms": 5266.0,
+   "peak_memory_bytes": 4006377132,
+   "sort_ms": 875.341,
+   "index_ms": 35480.687,
+   "avg_cores": 4.2589141,
+   "peak_replica_memory_bytes": 5551890052.0,
+   "merge_cpu_ms": 80691.122,
+   "merge_peak_memory_bytes": 383736516.0,
+   "parts_written": 31.0,
+   "final_bytes_on_disk": 1952036148.0,
+   "downloaded_bytes": 742140775.0
+  },
+  {
+   "case": "structured",
+   "input": "native",
+   "label": "Structured",
+   "short": "Structured",
+   "series": 1,
+   "runs": 1,
+   "reps": [
+    {
+     "rep": 1,
+     "rows": 34393916,
+     "duration_ms": 14036,
+     "cpu_ms": 57707.805,
+     "read_only_cpu_ms": 4957.78,
+     "read_only_duration_ms": 3620,
+     "peak_memory_bytes": 2692847457,
+     "sort_ms": 3825.754,
+     "index_ms": 12526.627,
+     "avg_cores": 3.8809533750000003,
+     "peak_replica_memory_bytes": 7580126255,
+     "merge_cpu_ms": 92989.331,
+     "merge_peak_memory_bytes": 426494423,
+     "merge_events": 6,
+     "parts_written": 31,
+     "downloaded_bytes": 551644151,
+     "parts_written_by": [
+      "elo1s62"
+     ],
+     "final_bytes_on_disk": 774289658,
+     "replica": "elo1s62",
+     "insert_started_utc": "2026-12-04 16:08:12"
+    }
+   ],
+   "note": "14 typed columns into the structured table: sort by (service, severity, time), codecs, text index on Body. One run",
+   "rows": 34393916.0,
+   "duration_ms": 14036.0,
+   "cpu_ms": 57707.805,
+   "read_only_cpu_ms": 4957.78,
+   "read_only_duration_ms": 3620.0,
+   "peak_memory_bytes": 2692847457,
+   "sort_ms": 3825.754,
+   "index_ms": 12526.627,
+   "avg_cores": 3.8809533750000003,
+   "peak_replica_memory_bytes": 7580126255.0,
+   "merge_cpu_ms": 92989.331,
+   "merge_peak_memory_bytes": 426494423.0,
+   "parts_written": 31.0,
+   "final_bytes_on_disk": 774289658.0,
+   "downloaded_bytes": 551644151.0
+  },
+  {
+   "case": "structured_parse",
+   "input": "native",
+   "label": "Structured, parsed from lines in ClickHouse",
+   "short": "Parsed at insert",
+   "series": 1,
+   "runs": 1,
+   "reps": [
+    {
+     "rep": 1,
+     "rows": 34393916,
+     "duration_ms": 51175,
+     "cpu_ms": 197531.895,
+     "read_only_cpu_ms": 142097.817,
+     "read_only_duration_ms": 48564,
+     "peak_memory_bytes": 1621533048,
+     "sort_ms": 3782.29,
+     "index_ms": 12572.368,
+     "avg_cores": 4.171519452830188,
+     "peak_replica_memory_bytes": 8091516144,
+     "merge_cpu_ms": 92294.671,
+     "merge_peak_memory_bytes": 424884526,
+     "merge_events": 6,
+     "parts_written": 31,
+     "downloaded_bytes": 742140775,
+     "parts_written_by": [
+      "elo1s62"
+     ],
+     "final_bytes_on_disk": 773456055,
+     "replica": "elo1s62",
+     "insert_started_utc": "2026-12-04 16:10:54"
+    }
+   ],
+   "note": "reads (Timestamp, Line) and extracts every field with one regular expression during the insert. One run",
+   "rows": 34393916.0,
+   "duration_ms": 51175.0,
+   "cpu_ms": 197531.895,
+   "read_only_cpu_ms": 142097.817,
+   "read_only_duration_ms": 48564.0,
+   "peak_memory_bytes": 1621533048,
+   "sort_ms": 3782.29,
+   "index_ms": 12572.368,
+   "avg_cores": 4.171519452830188,
+   "peak_replica_memory_bytes": 8091516144.0,
+   "merge_cpu_ms": 92294.671,
+   "merge_peak_memory_bytes": 424884526.0,
+   "parts_written": 31.0,
+   "final_bytes_on_disk": 773456055.0,
+   "downloaded_bytes": 742140775.0
+  },
+  {
+   "case": "unstructured_noindex",
+   "input": "native",
+   "label": "Unstructured, no text index",
+   "short": "Unstr., no index",
+   "series": 2,
+   "runs": 1,
+   "reps": [
+    {
+     "rep": 1,
+     "rows": 34393916,
+     "duration_ms": 6430,
+     "cpu_ms": 30647.572,
+     "read_only_cpu_ms": 7503.809,
+     "read_only_duration_ms": 3903,
+     "peak_memory_bytes": 3633046205,
+     "sort_ms": 936.702,
+     "index_ms": 0.0,
+     "avg_cores": 3.862573888888889,
+     "peak_replica_memory_bytes": 11297911631,
+     "merge_cpu_ms": 39645.206,
+     "merge_peak_memory_bytes": 276170306,
+     "merge_events": 6,
+     "parts_written": 31,
+     "downloaded_bytes": 742140775,
+     "parts_written_by": [
+      "elo1s62"
+     ],
+     "final_bytes_on_disk": 866217791,
+     "replica": "elo1s62",
+     "insert_started_utc": "2026-12-04 16:13:24"
+    }
+   ],
+   "note": "as Unstructured, on a table created without the text index. One run",
+   "rows": 34393916.0,
+   "duration_ms": 6430.0,
+   "cpu_ms": 30647.572,
+   "read_only_cpu_ms": 7503.809,
+   "read_only_duration_ms": 3903.0,
+   "peak_memory_bytes": 3633046205,
+   "sort_ms": 936.702,
+   "index_ms": 0.0,
+   "avg_cores": 3.862573888888889,
+   "peak_replica_memory_bytes": 11297911631.0,
+   "merge_cpu_ms": 39645.206,
+   "merge_peak_memory_bytes": 276170306.0,
+   "parts_written": 31.0,
+   "final_bytes_on_disk": 866217791.0,
+   "downloaded_bytes": 742140775.0
+  },
+  {
+   "case": "structured_noindex",
+   "input": "native",
+   "label": "Structured, no indexes",
+   "short": "Struct., no index",
+   "series": 1,
+   "runs": 1,
+   "reps": [
+    {
+     "rep": 1,
+     "rows": 34393916,
+     "duration_ms": 9691,
+     "cpu_ms": 39112.889,
+     "read_only_cpu_ms": 4975.365,
+     "read_only_duration_ms": 3675,
+     "peak_memory_bytes": 2452505868,
+     "sort_ms": 3823.867,
+     "index_ms": 0.0,
+     "avg_cores": 3.86769075,
+     "peak_replica_memory_bytes": 12171257397,
+     "merge_cpu_ms": 74478.345,
+     "merge_peak_memory_bytes": 407178583,
+     "merge_events": 6,
+     "parts_written": 31,
+     "downloaded_bytes": 551644151,
+     "parts_written_by": [
+      "elo1s62"
+     ],
+     "final_bytes_on_disk": 457920790,
+     "replica": "elo1s62",
+     "insert_started_utc": "2026-12-04 16:14:40"
+    }
+   ],
+   "note": "as Structured, on a table created without the text and minmax indexes. One run",
+   "rows": 34393916.0,
+   "duration_ms": 9691.0,
+   "cpu_ms": 39112.889,
+   "read_only_cpu_ms": 4975.365,
+   "read_only_duration_ms": 3675.0,
+   "peak_memory_bytes": 2452505868,
+   "sort_ms": 3823.867,
+   "index_ms": 0.0,
+   "avg_cores": 3.86769075,
+   "peak_replica_memory_bytes": 12171257397.0,
+   "merge_cpu_ms": 74478.345,
+   "merge_peak_memory_bytes": 407178583.0,
+   "parts_written": 31.0,
+   "final_bytes_on_disk": 457920790.0,
+   "downloaded_bytes": 551644151.0
+  }
+ ],
+ "chart_cases": [
+  "unstructured",
+  "structured",
+  "structured_parse"
+ ],
+ "controls": [],
+ "files": {
+  "native": {
+   "structured": {
+    "files": 3,
+    "bytes": 551644151
+   },
+   "unstructured": {
+    "files": 3,
+    "bytes": 742140775
+   }
+  }
+ },
+ "insert_settings": {
+  "parallel_distributed_insert_select": 0,
+  "max_insert_threads": 4,
+  "max_threads": 8,
+  "min_insert_block_size_rows": 1048576,
+  "min_insert_block_size_bytes": 268435456,
+  "async_insert": 0
+ },
+ "insert_replica": "elo1s62",
+ "replicas": [
+  {
+   "replica": "elo1s62",
+   "version": "26.8.1.969"
+  },
+  {
+   "replica": "fbc4lho",
+   "version": "26.8.1.969"
+  },
+  {
+   "replica": "oc7ybzs",
+   "version": "26.8.1.969"
+  }
+ ],
+ "sessions": [
+  {
+   "started": "2026-12-04T16:05:49Z",
+   "input": "native",
+   "cases": "unstructured,structured,structured_parse"
+  },
+  {
+   "started": "2026-12-04T16:13:04Z",
+   "input": "native",
+   "cases": "unstructured_noindex,structured_noindex"
+  }
+ ],
+ "replica_mem_gib": 32,
+ "replica_cpu": 8,
+ "rows": 34393916,
+ "file_set": "native_sample",
+ "files_access": "private",
+ "separate_service": true
+}

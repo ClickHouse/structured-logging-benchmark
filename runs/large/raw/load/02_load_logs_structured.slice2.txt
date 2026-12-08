@@ -1,0 +1,10 @@
+-- 02_load_logs_structured | BENCH | replica mxke3jv | query_id sqlfile-03_structured-02_load_logs_structured-slice2-0db776d6 | run at 2026-12-04T15:25:07Z | ok in 729.42s
+-- -- parallel_distributed_insert_select = 0: see runs/large/sql/02_unstructured.sql.
+-- INSERT INTO bench.logs_structured
+-- SELECT Timestamp, ServiceName, SeverityText, TraceId, K8sNamespace, K8sNodeName, K8sPodName, ProductId, LoyaltyLevel,
+--        CardType, GrpcStatusCode, AmountCents, Quantity, Body
+-- FROM bench.logs_base
+-- WHERE Timestamp >= toDateTime64('2025-09-23 00:10:00', 9, 'UTC')
+--   AND Timestamp <  toDateTime64('2025-09-23 00:20:00', 9, 'UTC')
+-- SETTINGS parallel_distributed_insert_select = 0, max_insert_threads = 8
+

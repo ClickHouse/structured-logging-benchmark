@@ -1,0 +1,11 @@
+-- 04_sql_functions | BENCH | replica 4fh94bn | query_id sqlfile-05_final_state-04_sql_functions-d6f4a737 | run at 2026-12-04T17:18:37Z | ok in 0.02s
+-- -- The functions of the card data rewrite are dropped when the stage ends (01_base_snapshot.sql, statements 15 to 21).
+-- SELECT count() AS sql_functions, groupArray(name) AS names
+-- FROM system.functions
+-- WHERE origin = 'SQLUserDefined'
+-- FORMAT Vertical
+
+Row 1:
+──────
+sql_functions: 0
+names:         []

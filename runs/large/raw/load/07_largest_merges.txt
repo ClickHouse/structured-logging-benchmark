@@ -1,0 +1,23 @@
+-- 07_largest_merges | BENCH | replica any | query_id sqlfile-00_source_load_record-07_largest_merges-81f7be06 | run at 2026-12-04T14:41:58Z | ok in 0.40s
+-- SELECT arrayElement(splitByChar('-', splitByChar('.', hostName())[1]), -2) AS replica, event_time, round(duration_ms / 1000) AS seconds,
+--        rows, formatReadableSize(size_in_bytes) AS size, part_name, length(merged_from) AS source_parts,
+--        ProfileEvents['DistrCacheObjectStorageWriteBytes'] AS written_through_cache_servers_bytes,
+--        ProfileEvents['DistrCacheReceivedDataPacketsBytes'] AS read_through_cache_servers_bytes,
+--        ProfileEvents['ReadBufferFromS3Bytes'] AS read_from_object_storage_directly_bytes,
+--        ProfileEvents['PageCacheReadBytes'] AS read_through_page_cache_bytes,
+--        formatReadableSize(peak_memory_usage) AS peak_memory
+-- FROM clusterAllReplicas('default', system.part_log)
+-- WHERE event_date >= '2026-12-04' AND database = 'otel' AND table = 'otel_logs' AND event_type = 'MergeParts' AND size_in_bytes > 2e9
+-- ORDER BY event_time
+-- FORMAT TSVWithNames
+
+replica	event_time	seconds	rows	size	part_name	source_parts	written_through_cache_servers_bytes	read_through_cache_servers_bytes	read_from_object_storage_directly_bytes	read_through_page_cache_bytes	peak_memory
+mxke3jv	2026-12-04 13:44:09	278	92910572	3.48 GiB	all_55_295_3	6	3735362939	80406	0	16587743	719.74 MiB
+mxke3jv	2026-12-04 13:44:22	270	94489475	3.44 GiB	all_296_534_3	6	3694054940	80616	0	7153815	679.02 MiB
+4fh94bn	2026-12-04 13:45:01	195	93134450	3.17 GiB	all_1333_1561_3	6	3404411116	79880	0	844345	678.27 MiB
+uj212n6	2026-12-04 13:45:48	267	120732446	4.46 GiB	all_917_1223_3	7	4787021795	42623	0	940180	780.10 MiB
+mxke3jv	2026-12-04 13:46:18	193	88210604	3.68 GiB	all_1885_2116_3	6	3954058414	80823	0	855668	725.33 MiB
+4fh94bn	2026-12-04 13:46:40	241	133067835	4.61 GiB	all_1562_1884_3	8	4951552763	106252	0	1122815	781.96 MiB
+mxke3jv	2026-12-04 13:46:40	357	143349617	5.63 GiB	all_535_916_3	9	6046078063	120309	0	14915312	769.87 MiB
+uj212n6	2026-12-04 13:50:06	369	189538386	8.32 GiB	all_2117_2626_3	13	8932297859	174892	0	1837785	850.30 MiB
+4fh94bn	2026-12-04 14:11:39	1499	829970934	31.01 GiB	all_0_2116_4	10	33295184094	58849	0	4611474	1.00 GiB

@@ -1,0 +1,236 @@
+{
+ "replicas": [
+  {
+   "replica": "elo1s62",
+   "version": "26.8.1.969",
+   "uptime_s": 41976
+  },
+  {
+   "replica": "fbc4lho",
+   "version": "26.8.1.969",
+   "uptime_s": 41975
+  },
+  {
+   "replica": "oc7ybzs",
+   "version": "26.8.1.969",
+   "uptime_s": 41976
+  }
+ ],
+ "before": {
+  "at": "2026-12-05T03:23:41Z",
+  "databases": [
+   "bench",
+   "bench_ingest",
+   "default"
+  ],
+  "tables": [
+   {
+    "database": "bench",
+    "name": "logs_structured",
+    "engine": "SharedMergeTree",
+    "active_parts": 0,
+    "rows": 0
+   },
+   {
+    "database": "bench",
+    "name": "logs_unstructured",
+    "engine": "SharedMergeTree",
+    "active_parts": 0,
+    "rows": 0
+   }
+  ],
+  "named_collections": [
+   {
+    "name": "<platform-collection-1>",
+    "replica": "elo1s62"
+   },
+   {
+    "name": "<platform-collection-2>",
+    "replica": "elo1s62"
+   },
+   {
+    "name": "default_replicated_database",
+    "replica": "elo1s62"
+   },
+   {
+    "name": "<platform-collection-1>",
+    "replica": "fbc4lho"
+   },
+   {
+    "name": "<platform-collection-2>",
+    "replica": "fbc4lho"
+   },
+   {
+    "name": "default_replicated_database",
+    "replica": "fbc4lho"
+   },
+   {
+    "name": "<platform-collection-1>",
+    "replica": "oc7ybzs"
+   },
+   {
+    "name": "<platform-collection-2>",
+    "replica": "oc7ybzs"
+   },
+   {
+    "name": "default_replicated_database",
+    "replica": "oc7ybzs"
+   }
+  ],
+  "statements_running": [],
+  "merges_running": []
+ },
+ "dropped": [
+  {
+   "at": "2026-12-05T03:23:42Z",
+   "statement": "DROP TABLE IF EXISTS bench.logs_structured SYNC",
+   "rows_it_held": 0
+  },
+  {
+   "at": "2026-12-05T03:23:44Z",
+   "statement": "DROP TABLE IF EXISTS bench.logs_unstructured SYNC",
+   "rows_it_held": 0
+  },
+  {
+   "at": "2026-12-05T03:23:44Z",
+   "statement": "DROP DATABASE IF EXISTS bench_ingest SYNC"
+  },
+  {
+   "at": "2026-12-05T03:23:44Z",
+   "statement": "DROP DATABASE IF EXISTS bench SYNC"
+  }
+ ],
+ "after": {
+  "at": "2026-12-05T03:23:49Z",
+  "databases": [
+   "default"
+  ],
+  "tables": [],
+  "named_collections": [
+   {
+    "name": "<platform-collection-1>",
+    "replica": "elo1s62"
+   },
+   {
+    "name": "<platform-collection-2>",
+    "replica": "elo1s62"
+   },
+   {
+    "name": "default_replicated_database",
+    "replica": "elo1s62"
+   },
+   {
+    "name": "<platform-collection-1>",
+    "replica": "fbc4lho"
+   },
+   {
+    "name": "<platform-collection-2>",
+    "replica": "fbc4lho"
+   },
+   {
+    "name": "default_replicated_database",
+    "replica": "fbc4lho"
+   },
+   {
+    "name": "<platform-collection-1>",
+    "replica": "oc7ybzs"
+   },
+   {
+    "name": "<platform-collection-2>",
+    "replica": "oc7ybzs"
+   },
+   {
+    "name": "default_replicated_database",
+    "replica": "oc7ybzs"
+   }
+  ],
+  "statements_running": [],
+  "merges_running": []
+ },
+ "looks_after": [
+  {
+   "at": "2026-12-05T03:24:51Z",
+   "databases": [
+    "default"
+   ],
+   "tables": [],
+   "named_collections": [
+    {
+     "name": "<platform-collection-1>",
+     "replica": "elo1s62"
+    },
+    {
+     "name": "<platform-collection-2>",
+     "replica": "elo1s62"
+    },
+    {
+     "name": "default_replicated_database",
+     "replica": "elo1s62"
+    },
+    {
+     "name": "<platform-collection-1>",
+     "replica": "fbc4lho"
+    },
+    {
+     "name": "<platform-collection-2>",
+     "replica": "fbc4lho"
+    },
+    {
+     "name": "default_replicated_database",
+     "replica": "fbc4lho"
+    },
+    {
+     "name": "<platform-collection-1>",
+     "replica": "oc7ybzs"
+    },
+    {
+     "name": "<platform-collection-2>",
+     "replica": "oc7ybzs"
+    },
+    {
+     "name": "default_replicated_database",
+     "replica": "oc7ybzs"
+    }
+   ],
+   "statements_running": [],
+   "merges_running": [],
+   "per_replica": {
+    "elo1s62": {
+     "databases": [
+      "default"
+     ],
+     "tables": []
+    },
+    "fbc4lho": {
+     "databases": [
+      "default"
+     ],
+     "tables": []
+    },
+    "oc7ybzs": {
+     "databases": [
+      "default"
+     ],
+     "tables": []
+    }
+   },
+   "replicas": [
+    {
+     "replica": "elo1s62",
+     "version": "26.8.1.969",
+     "uptime_s": 42046
+    },
+    {
+     "replica": "fbc4lho",
+     "version": "26.8.1.969",
+     "uptime_s": 42045
+    },
+    {
+     "replica": "oc7ybzs",
+     "version": "26.8.1.969",
+     "uptime_s": 42046
+    }
+   ]
+  }
+ ]
+}

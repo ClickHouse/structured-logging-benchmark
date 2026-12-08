@@ -1,0 +1,22 @@
+-- read_path_of_stage1_statements | BENCH | replica any | query_id sqlfile-00_read_path_record-read_path_of_stage1_statements-9dfe68aa | run at 2026-12-04T14:45:50Z | ok in 0.39s
+-- SELECT splitByString('-', query_id)[2] AS sql_file, count() AS statements,
+--        sum(read_rows) AS read_rows,
+--        sum(ProfileEvents['PageCacheHits']) AS page_cache_hits, sum(ProfileEvents['PageCacheMisses']) AS page_cache_misses,
+--        sum(ProfileEvents['PageCacheReadBytes']) AS read_through_page_cache_bytes,
+--        sum(ProfileEvents['DistrCacheReceivedDataPacketsBytes']) AS received_from_cache_servers_bytes,
+--        sum(ProfileEvents['DistrCacheServerCachedReadBufferCacheReadBytes']) AS of_which_out_of_their_cache_bytes,
+--        sum(ProfileEvents['DistrCacheServerCachedReadBufferObjectStorageReadBytes']) AS of_which_fetched_from_object_storage_bytes,
+--        sum(ProfileEvents['S3GetObject']) AS object_storage_requests_by_the_replica,
+--        sum(ProfileEvents['ReadBufferFromS3Bytes']) AS read_from_object_storage_by_the_replica_bytes
+-- FROM clusterAllReplicas('default', system.query_log)
+-- WHERE event_date >= '2026-12-04' AND type = 'QueryFinish' AND query_id LIKE 'sqlfile-%' AND query_kind = 'Select'
+-- GROUP BY sql_file ORDER BY sql_file
+-- FORMAT TSVWithNames
+
+sql_file	statements	read_rows	page_cache_hits	page_cache_misses	read_through_page_cache_bytes	received_from_cache_servers_bytes	of_which_out_of_their_cache_bytes	of_which_fetched_from_object_storage_bytes	object_storage_requests_by_the_replica	read_from_object_storage_by_the_replica_bytes
+00_line_format_check	2	2040925692	11422	1571	8437654048	1649247255	398323925	1833931586	0	0
+00_proposal_checks	15	15306942690	106452	54074	102476437147	56847811584	28430187881	31595857559	0	0
+00_publication_concerns	9	8053820136	45030	5094	40665280083	5473048378	5375530810	142606336	0	0
+00_scratch_acceptance	11	77427081	2335	295	1452580733	278732792	236907243	69088525	0	0
+00_source_inspection	31	29479665116	132833	109319	207778202973	114237061905	60096471605	57286449372	0	0
+00_source_load_record	5	1020573363	2582	1	2645436831	51318	51318	0	0	0

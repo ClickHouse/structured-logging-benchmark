@@ -1,0 +1,25 @@
+-- 02_create_structured | BENCH | replica uj212n6 | query_id sqlfile-00_harness_scratch-02_create_structured-1a8e8595 | run at 2026-12-04T15:17:25Z | ok in 0.26s
+-- CREATE TABLE harness_scratch.logs_structured
+-- (
+--     `Timestamp`      DateTime64(9, 'UTC')   CODEC(Delta(8), ZSTD(1)),
+--     `ServiceName`    LowCardinality(String) CODEC(ZSTD(1)),
+--     `SeverityText`   LowCardinality(String) CODEC(ZSTD(1)),
+--     `TraceId`        String                 CODEC(ZSTD(1)),
+--     `K8sNamespace`   LowCardinality(String) CODEC(ZSTD(1)),
+--     `K8sNodeName`    LowCardinality(String) CODEC(ZSTD(1)),
+--     `K8sPodName`     LowCardinality(String) CODEC(ZSTD(1)),
+--     `ProductId`      LowCardinality(String) CODEC(ZSTD(1)),
+--     `LoyaltyLevel`   LowCardinality(String) CODEC(ZSTD(1)),
+--     `CardType`       LowCardinality(String) CODEC(ZSTD(1)),
+--     `GrpcStatusCode` UInt16                 CODEC(ZSTD(1)),
+--     `AmountCents`    UInt32                 CODEC(T64, ZSTD(1)),
+--     `Quantity`       UInt64                 CODEC(T64, ZSTD(1)),
+--     `Body`           String                 CODEC(ZSTD(6)),
+--     INDEX idx_body Body TYPE text(tokenizer = splitByNonAlpha, preprocessor = lower(Body)),
+--     INDEX idx_amount AmountCents TYPE minmax GRANULARITY 1,
+--     INDEX idx_status GrpcStatusCode TYPE minmax GRANULARITY 1
+-- )
+-- ENGINE = MergeTree
+-- ORDER BY (ServiceName, SeverityText, Timestamp)
+-- SETTINGS min_bytes_for_wide_part = 0
+

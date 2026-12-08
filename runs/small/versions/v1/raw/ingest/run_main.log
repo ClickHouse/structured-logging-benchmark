@@ -1,0 +1,7 @@
+[00:20:34] unstructured r1: insert 70.8s, cpu 310s, peak mem 4.41 GiB, merges to one part 333s
+[00:29:30] structured r1: insert 74.7s, cpu 323s, peak mem 4.39 GiB, merges to one part 419s
+[00:39:51] structured_parse r1: insert 108.7s, cpu 726s, peak mem 3.88 GiB, merges to one part 426s
+[00:47:05] unstructured r2: insert 71.4s, cpu 314s, peak mem 4.36 GiB, merges to one part 325s
+[00:55:52] structured r2: insert 74.9s, cpu 325s, peak mem 4.39 GiB, merges to one part 416s
+[01:10:18] structured_parse r2: insert 108.7s, cpu 725s, peak mem 3.89 GiB, merges to one part 668s
+INGEST-MAIN-EXIT 0

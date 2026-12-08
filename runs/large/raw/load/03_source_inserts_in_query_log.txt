@@ -1,0 +1,18 @@
+-- 03_source_inserts_in_query_log | BENCH | replica any | query_id sqlfile-00_source_load_record-03_source_inserts_in_query_log-fa2234f3 | run at 2026-12-04T14:09:15Z | ok in 0.38s
+-- SELECT query_id, toString(type) AS type, event_time, round(query_duration_ms / 1000, 1) AS seconds,
+--        written_rows, written_bytes, read_rows, formatReadableSize(memory_usage) AS peak_memory,
+--        arrayElement(splitByChar('-', splitByChar('.', hostName())[1]), -2) AS replica,
+--        Settings['max_insert_threads'] AS max_insert_threads, Settings['parallel_distributed_insert_select'] AS parallel_distributed_insert_select,
+--        Settings['insert_deduplicate'] AS insert_deduplicate,
+--        round(ProfileEvents['OSCPUVirtualTimeMicroseconds'] / 1e6, 1) AS cpu_seconds, exception_code
+-- FROM clusterAllReplicas('default', system.query_log)
+-- WHERE event_date >= '2026-12-04' AND query_id LIKE 'load-source-%' AND type != 'QueryStart'
+-- ORDER BY event_time
+-- FORMAT TSVWithNames
+
+query_id	type	event_time	seconds	written_rows	written_bytes	read_rows	peak_memory	replica	max_insert_threads	parallel_distributed_insert_select	insert_deduplicate	cpu_seconds	exception_code
+load-source-sample-1796391459	QueryFinish	2026-12-04 13:37:39	0	0	0	0	2.59 MiB	uj212n6	8	0	0	0	0
+load-source-sample-1796391473	QueryFinish	2026-12-04 13:37:54	0.8	200000	162718149	200000	329.70 MiB	uj212n6	8	0	0	0.6	0
+load-source-1758585600-1796391493	QueryFinish	2026-12-04 13:42:56	283.2	329081043	228139273095	329081043	3.59 GiB	4fh94bn	8	0	0	658.4	0
+load-source-1758586800-1796391493	QueryFinish	2026-12-04 13:43:05	292.3	342227893	237672921255	342227893	3.57 GiB	mxke3jv	8	0	0	707.6	0
+load-source-1758586200-1796391493	QueryFinish	2026-12-04 13:43:14	301.6	349153910	242807186956	349153910	3.65 GiB	uj212n6	8	0	0	701.3	0

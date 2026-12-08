@@ -1,0 +1,3 @@
+[14:31:13] parquet unstructured r1: input alone 9.2s, insert 73.8s, cpu 329s, peak mem 6.76 GiB, merges to one part 324s
+[14:40:35] parquet structured r1: input alone 7.4s, insert 77.6s, cpu 346s, peak mem 6.23 GiB, merges to one part 442s
+INGEST-EXIT 3_control_parquet 0

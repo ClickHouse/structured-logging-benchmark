@@ -1,0 +1,38 @@
+-- pair_q07 | BENCH | replica 4fh94bn | query_id sqlfile-00_scratch_acceptance-pair_q07-7c0936e6 | run at 2026-12-04T14:23:52Z | ok in 0.36s
+-- SELECT 'q07' AS query, s.1 AS structured_rows, u.1 AS unstructured_rows, s = u AS identical
+-- FROM
+-- (
+--     SELECT (count(), sum(cityHash64(*))) AS s FROM
+--     (
+--         SELECT
+--             toStartOfInterval(Timestamp, INTERVAL 3 SECOND) AS bucket,
+--             GrpcStatusCode AS status_code,
+--             count() AS logs
+--         FROM scratch_stage1.logs_structured
+--         WHERE Timestamp >= '2025-09-23 00:12:54' AND Timestamp < '2025-09-23 00:27:18'
+--           AND ServiceName = 'frontend'
+--           AND GrpcStatusCode != 0
+--         GROUP BY bucket, status_code
+--         ORDER BY bucket, status_code
+--     )
+-- ) AS a,
+-- (
+--     SELECT (count(), sum(cityHash64(*))) AS u FROM
+--     (
+--         SELECT
+--             toStartOfInterval(Timestamp, INTERVAL 3 SECOND) AS bucket,
+--             toUInt16OrZero(extract(Line, '^(?:\\S+ ){7}(\\S+)')) AS status_code,
+--             count() AS logs
+--         FROM scratch_stage1.logs_unstructured
+--         WHERE Timestamp >= '2025-09-23 00:12:54' AND Timestamp < '2025-09-23 00:27:18'
+--           AND hasAllTokens(Line, 'frontend')
+--           AND match(Line, '^\\S+ frontend (?:\\S+ ){5}\\d+ ')
+--         GROUP BY bucket, status_code
+--         ORDER BY bucket, status_code
+--     )
+-- ) AS b
+-- SETTINGS use_skip_indexes_on_data_read = 0, use_query_cache = 0
+-- FORMAT TSVWithNames
+
+query	structured_rows	unstructured_rows	identical
+q07	11	11	1

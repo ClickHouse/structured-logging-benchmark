@@ -1,0 +1,9 @@
+2026-12-04T16:30:24Z dropping what is not kept: 08_drop_trace_indexes
+08_drop_trace_indexes                  ok in 0.06s             0 lines
+2026-12-04T16:30:35Z no mutation left
+04_mutations                           ok in 0.00s            62 lines
+05_index_sizes                         ok in 0.00s            32 lines
+06_parts                               ok in 0.00s             8 lines
+07_mutation_times                      ok in 0.02s            38 lines
+2026-12-04T16:30:36Z bench.logs_structured: 999979001 rows, 1 active part(s) on the replica that lists most
+2026-12-04T16:30:36Z step drop done

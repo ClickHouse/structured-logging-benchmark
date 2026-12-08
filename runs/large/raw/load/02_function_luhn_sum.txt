@@ -1,0 +1,11 @@
+-- 02_function_luhn_sum | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-02_function_luhn_sum-a01b5639 | run at 2026-12-04T15:18:44Z | ok in 0.01s
+-- -- The sum of the check digit algorithm of payment card numbers (Luhn) over a string of decimal digits, taken
+-- -- from the right: every second digit is doubled and, above 9, reduced by 9 (the string '0246813579' holds the
+-- -- result for the digits 0 to 9). first_doubled = 0 for a complete number, whose last digit is the check digit
+-- -- and is not doubled; first_doubled = 1 for a number without its check digit.
+-- CREATE OR REPLACE FUNCTION bench_luhn_sum AS (s, first_doubled) ->
+--     arraySum(arrayMap(i -> if(i % 2 = first_doubled,
+--                               toUInt8(substring('0246813579', toUInt8(substring(s, length(s) - i + 1, 1)) + 1, 1)),
+--                               toUInt8(substring(s, length(s) - i + 1, 1))),
+--                       range(1, length(s) + 1)))
+

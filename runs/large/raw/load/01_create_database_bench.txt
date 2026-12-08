@@ -1,0 +1,3 @@
+-- 01_create_database | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-01_create_database-a7ca1d58 | run at 2026-12-04T15:18:43Z | ok in 0.10s
+-- CREATE DATABASE IF NOT EXISTS bench
+

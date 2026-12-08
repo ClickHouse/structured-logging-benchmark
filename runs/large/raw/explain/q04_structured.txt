@@ -1,0 +1,28 @@
+Output: K8sNodeName, K8sPodName, ServiceName, countIf(SeverityText = \'error\'), countIf(SeverityText = \'warn\')
+
+Limit (preliminary LIMIT)
+│  Limit 20
+│  Offset 0
+└──Sorting (Sorting for ORDER BY)
+   │  Sort description: countIf(SeverityText = \'error\') + countIf(SeverityText = \'warn\') DESC, K8sNodeName ASC, K8sPodName ASC, ServiceName ASC
+   │  Limit 20
+   └──Aggregating
+      │  Keys: K8sNodeName, K8sPodName, ServiceName
+      │  Aggregates: countIf(SeverityText = \'error\'), countIf(SeverityText = \'warn\')
+      │  Skip merging: 0
+      └──ReadFromMergeTree (bench.logs_structured)
+            Read type: Default
+            Parts: 1 | Granules: 1756
+            Output: SeverityText, K8sNodeName, K8sPodName, ServiceName
+            Prewhere filter
+            Prewhere filter column:  Timestamp < \'2025-09-23 00:15:18\' AND Timestamp >= \'2025-09-23 00:12:18\' AND K8sNamespace = \'otel-demo\' AND SeverityText IN (\'error\', \'warn\')
+            Indexes:
+              PrimaryKey
+                Keys:
+                  SeverityText
+                  Timestamp
+                Condition: and((SeverityText in 2-element set), and((Timestamp in (-Inf, \'1758586518\')), (Timestamp in [\'1758586338\', +Inf))))
+                Parts: 1/1
+                Granules: 1756/122068
+                Search Algorithm: generic exclusion search
+              Ranges: 21

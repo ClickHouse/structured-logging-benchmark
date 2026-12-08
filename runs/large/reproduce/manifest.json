@@ -1,0 +1,509 @@
+{
+ "description": "Dataset of the 1-billion-row structured vs unstructured log benchmark: the same 999,979,001 log records as typed columns (native/structured/) and as one log line per record plus its timestamp (native/unstructured/), written by ClickHouse in the Native format, compressed with zstd, rows in time order, one file per minute of Timestamp (UTC). Public, no credentials needed.",
+ "format": "Native",
+ "compression": "zstd",
+ "base_url": "https://storage.googleapis.com/clickhouse-structured-logs-benchmark/1b",
+ "rows": 999979001,
+ "time_range_utc": [
+  "2025-09-23 00:00:00",
+  "2025-09-23 00:29:24"
+ ],
+ "fingerprints": {
+  "rows": "999979001",
+  "row_fingerprint_sum": "1501959136985030123",
+  "other_fields_fingerprint_sum": "3017837530971038992"
+ },
+ "line_fingerprint_sum": "6184578356803196046",
+ "files": {
+  "structured": [
+   {
+    "path": "native/structured/logs_structured_00.native.zst",
+    "rows": 32834419,
+    "from": "2025-09-23 00:00:00",
+    "to": "2025-09-23 00:01:00",
+    "bytes": 533156319,
+    "crc32c_base64": "Oy51pw=="
+   },
+   {
+    "path": "native/structured/logs_structured_01.native.zst",
+    "rows": 33081911,
+    "from": "2025-09-23 00:01:00",
+    "to": "2025-09-23 00:02:00",
+    "bytes": 535670335,
+    "crc32c_base64": "/Qb3rQ=="
+   },
+   {
+    "path": "native/structured/logs_structured_02.native.zst",
+    "rows": 31753177,
+    "from": "2025-09-23 00:02:00",
+    "to": "2025-09-23 00:03:00",
+    "bytes": 519968742,
+    "crc32c_base64": "OSeVLw=="
+   },
+   {
+    "path": "native/structured/logs_structured_03.native.zst",
+    "rows": 32605195,
+    "from": "2025-09-23 00:03:00",
+    "to": "2025-09-23 00:04:00",
+    "bytes": 531532951,
+    "crc32c_base64": "jGChGQ=="
+   },
+   {
+    "path": "native/structured/logs_structured_04.native.zst",
+    "rows": 31749683,
+    "from": "2025-09-23 00:04:00",
+    "to": "2025-09-23 00:05:00",
+    "bytes": 519888177,
+    "crc32c_base64": "qkv60A=="
+   },
+   {
+    "path": "native/structured/logs_structured_05.native.zst",
+    "rows": 31338774,
+    "from": "2025-09-23 00:05:00",
+    "to": "2025-09-23 00:06:00",
+    "bytes": 515837988,
+    "crc32c_base64": "M84qgg=="
+   },
+   {
+    "path": "native/structured/logs_structured_06.native.zst",
+    "rows": 34228931,
+    "from": "2025-09-23 00:06:00",
+    "to": "2025-09-23 00:07:00",
+    "bytes": 550992693,
+    "crc32c_base64": "Ggab0g=="
+   },
+   {
+    "path": "native/structured/logs_structured_07.native.zst",
+    "rows": 33512705,
+    "from": "2025-09-23 00:07:00",
+    "to": "2025-09-23 00:08:00",
+    "bytes": 544277857,
+    "crc32c_base64": "/77WPg=="
+   },
+   {
+    "path": "native/structured/logs_structured_08.native.zst",
+    "rows": 33700518,
+    "from": "2025-09-23 00:08:00",
+    "to": "2025-09-23 00:09:00",
+    "bytes": 547444078,
+    "crc32c_base64": "lRwMrA=="
+   },
+   {
+    "path": "native/structured/logs_structured_09.native.zst",
+    "rows": 34275730,
+    "from": "2025-09-23 00:09:00",
+    "to": "2025-09-23 00:10:00",
+    "bytes": 555385587,
+    "crc32c_base64": "0cQgow=="
+   },
+   {
+    "path": "native/structured/logs_structured_10.native.zst",
+    "rows": 33358736,
+    "from": "2025-09-23 00:10:00",
+    "to": "2025-09-23 00:11:00",
+    "bytes": 545238588,
+    "crc32c_base64": "iXpkrQ=="
+   },
+   {
+    "path": "native/structured/logs_structured_11.native.zst",
+    "rows": 33924876,
+    "from": "2025-09-23 00:11:00",
+    "to": "2025-09-23 00:12:00",
+    "bytes": 548987196,
+    "crc32c_base64": "ZmqkNQ=="
+   },
+   {
+    "path": "native/structured/logs_structured_12.native.zst",
+    "rows": 34865975,
+    "from": "2025-09-23 00:12:00",
+    "to": "2025-09-23 00:13:00",
+    "bytes": 559330404,
+    "crc32c_base64": "0Y/ysQ=="
+   },
+   {
+    "path": "native/structured/logs_structured_13.native.zst",
+    "rows": 34393916,
+    "from": "2025-09-23 00:13:00",
+    "to": "2025-09-23 00:14:00",
+    "bytes": 551660839,
+    "crc32c_base64": "6nUuZA=="
+   },
+   {
+    "path": "native/structured/logs_structured_14.native.zst",
+    "rows": 35806680,
+    "from": "2025-09-23 00:14:00",
+    "to": "2025-09-23 00:15:00",
+    "bytes": 571637958,
+    "crc32c_base64": "XumbcQ=="
+   },
+   {
+    "path": "native/structured/logs_structured_15.native.zst",
+    "rows": 34718936,
+    "from": "2025-09-23 00:15:00",
+    "to": "2025-09-23 00:16:00",
+    "bytes": 560606175,
+    "crc32c_base64": "b956rQ=="
+   },
+   {
+    "path": "native/structured/logs_structured_16.native.zst",
+    "rows": 33753422,
+    "from": "2025-09-23 00:16:00",
+    "to": "2025-09-23 00:17:00",
+    "bytes": 549826700,
+    "crc32c_base64": "APnUgg=="
+   },
+   {
+    "path": "native/structured/logs_structured_17.native.zst",
+    "rows": 36886275,
+    "from": "2025-09-23 00:17:00",
+    "to": "2025-09-23 00:18:00",
+    "bytes": 586966754,
+    "crc32c_base64": "+eNFMg=="
+   },
+   {
+    "path": "native/structured/logs_structured_18.native.zst",
+    "rows": 38242251,
+    "from": "2025-09-23 00:18:00",
+    "to": "2025-09-23 00:19:00",
+    "bytes": 603980860,
+    "crc32c_base64": "beQgrQ=="
+   },
+   {
+    "path": "native/structured/logs_structured_19.native.zst",
+    "rows": 33202843,
+    "from": "2025-09-23 00:19:00",
+    "to": "2025-09-23 00:20:00",
+    "bytes": 547617280,
+    "crc32c_base64": "hpRN8Q=="
+   },
+   {
+    "path": "native/structured/logs_structured_20.native.zst",
+    "rows": 34315764,
+    "from": "2025-09-23 00:20:00",
+    "to": "2025-09-23 00:21:00",
+    "bytes": 558145038,
+    "crc32c_base64": "Z7FfSA=="
+   },
+   {
+    "path": "native/structured/logs_structured_21.native.zst",
+    "rows": 35434983,
+    "from": "2025-09-23 00:21:00",
+    "to": "2025-09-23 00:22:00",
+    "bytes": 572339535,
+    "crc32c_base64": "wwgWvg=="
+   },
+   {
+    "path": "native/structured/logs_structured_22.native.zst",
+    "rows": 32647029,
+    "from": "2025-09-23 00:22:00",
+    "to": "2025-09-23 00:23:00",
+    "bytes": 538852694,
+    "crc32c_base64": "a2Nm9A=="
+   },
+   {
+    "path": "native/structured/logs_structured_23.native.zst",
+    "rows": 33266167,
+    "from": "2025-09-23 00:23:00",
+    "to": "2025-09-23 00:24:00",
+    "bytes": 548499538,
+    "crc32c_base64": "mj+iNw=="
+   },
+   {
+    "path": "native/structured/logs_structured_24.native.zst",
+    "rows": 34961790,
+    "from": "2025-09-23 00:24:00",
+    "to": "2025-09-23 00:25:00",
+    "bytes": 567019083,
+    "crc32c_base64": "uahlPw=="
+   },
+   {
+    "path": "native/structured/logs_structured_25.native.zst",
+    "rows": 31846480,
+    "from": "2025-09-23 00:25:00",
+    "to": "2025-09-23 00:26:00",
+    "bytes": 530042871,
+    "crc32c_base64": "gY78cQ=="
+   },
+   {
+    "path": "native/structured/logs_structured_26.native.zst",
+    "rows": 34689470,
+    "from": "2025-09-23 00:26:00",
+    "to": "2025-09-23 00:27:00",
+    "bytes": 561322214,
+    "crc32c_base64": "Fhsr4A=="
+   },
+   {
+    "path": "native/structured/logs_structured_27.native.zst",
+    "rows": 34291120,
+    "from": "2025-09-23 00:27:00",
+    "to": "2025-09-23 00:28:00",
+    "bytes": 554908412,
+    "crc32c_base64": "vuAY1A=="
+   },
+   {
+    "path": "native/structured/logs_structured_28.native.zst",
+    "rows": 35974082,
+    "from": "2025-09-23 00:28:00",
+    "to": "2025-09-23 00:29:00",
+    "bytes": 573033827,
+    "crc32c_base64": "m1lYbw=="
+   },
+   {
+    "path": "native/structured/logs_structured_29.native.zst",
+    "rows": 14317163,
+    "from": "2025-09-23 00:29:00",
+    "to": "2025-09-23 00:29:24",
+    "bytes": 228807434,
+    "crc32c_base64": "7pXt/Q=="
+   }
+  ],
+  "unstructured": [
+   {
+    "path": "native/unstructured/logs_unstructured_00.native.zst",
+    "rows": 32834419,
+    "from": "2025-09-23 00:00:00",
+    "to": "2025-09-23 00:01:00",
+    "bytes": 714885711,
+    "crc32c_base64": "/yIrlw=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_01.native.zst",
+    "rows": 33081911,
+    "from": "2025-09-23 00:01:00",
+    "to": "2025-09-23 00:02:00",
+    "bytes": 718989072,
+    "crc32c_base64": "Bzhf+w=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_02.native.zst",
+    "rows": 31753177,
+    "from": "2025-09-23 00:02:00",
+    "to": "2025-09-23 00:03:00",
+    "bytes": 697183191,
+    "crc32c_base64": "V9kriQ=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_03.native.zst",
+    "rows": 32605195,
+    "from": "2025-09-23 00:03:00",
+    "to": "2025-09-23 00:04:00",
+    "bytes": 713532493,
+    "crc32c_base64": "XWVenw=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_04.native.zst",
+    "rows": 31749683,
+    "from": "2025-09-23 00:04:00",
+    "to": "2025-09-23 00:05:00",
+    "bytes": 697332720,
+    "crc32c_base64": "BNbxwg=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_05.native.zst",
+    "rows": 31338774,
+    "from": "2025-09-23 00:05:00",
+    "to": "2025-09-23 00:06:00",
+    "bytes": 692156790,
+    "crc32c_base64": "n1XtKg=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_06.native.zst",
+    "rows": 34228931,
+    "from": "2025-09-23 00:06:00",
+    "to": "2025-09-23 00:07:00",
+    "bytes": 740673295,
+    "crc32c_base64": "Tp30kw=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_07.native.zst",
+    "rows": 33512705,
+    "from": "2025-09-23 00:07:00",
+    "to": "2025-09-23 00:08:00",
+    "bytes": 730137419,
+    "crc32c_base64": "DpMQPQ=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_08.native.zst",
+    "rows": 33700518,
+    "from": "2025-09-23 00:08:00",
+    "to": "2025-09-23 00:09:00",
+    "bytes": 735047263,
+    "crc32c_base64": "3VrAmw=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_09.native.zst",
+    "rows": 34275730,
+    "from": "2025-09-23 00:09:00",
+    "to": "2025-09-23 00:10:00",
+    "bytes": 744443935,
+    "crc32c_base64": "I1HTmg=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_10.native.zst",
+    "rows": 33358736,
+    "from": "2025-09-23 00:10:00",
+    "to": "2025-09-23 00:11:00",
+    "bytes": 731755177,
+    "crc32c_base64": "RWp0eg=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_11.native.zst",
+    "rows": 33924876,
+    "from": "2025-09-23 00:11:00",
+    "to": "2025-09-23 00:12:00",
+    "bytes": 738187302,
+    "crc32c_base64": "tv+n7Q=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_12.native.zst",
+    "rows": 34865975,
+    "from": "2025-09-23 00:12:00",
+    "to": "2025-09-23 00:13:00",
+    "bytes": 753198554,
+    "crc32c_base64": "iEzVtw=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_13.native.zst",
+    "rows": 34393916,
+    "from": "2025-09-23 00:13:00",
+    "to": "2025-09-23 00:14:00",
+    "bytes": 742103750,
+    "crc32c_base64": "0p5aiw=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_14.native.zst",
+    "rows": 35806680,
+    "from": "2025-09-23 00:14:00",
+    "to": "2025-09-23 00:15:00",
+    "bytes": 769538948,
+    "crc32c_base64": "GZtF/g=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_15.native.zst",
+    "rows": 34718936,
+    "from": "2025-09-23 00:15:00",
+    "to": "2025-09-23 00:16:00",
+    "bytes": 752580443,
+    "crc32c_base64": "plLK0w=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_16.native.zst",
+    "rows": 33753422,
+    "from": "2025-09-23 00:16:00",
+    "to": "2025-09-23 00:17:00",
+    "bytes": 737398357,
+    "crc32c_base64": "EcmScA=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_17.native.zst",
+    "rows": 36886275,
+    "from": "2025-09-23 00:17:00",
+    "to": "2025-09-23 00:18:00",
+    "bytes": 788541033,
+    "crc32c_base64": "NZKhSQ=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_18.native.zst",
+    "rows": 38242251,
+    "from": "2025-09-23 00:18:00",
+    "to": "2025-09-23 00:19:00",
+    "bytes": 812188709,
+    "crc32c_base64": "2jCPCA=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_19.native.zst",
+    "rows": 33202843,
+    "from": "2025-09-23 00:19:00",
+    "to": "2025-09-23 00:20:00",
+    "bytes": 732122136,
+    "crc32c_base64": "2Z2Jzw=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_20.native.zst",
+    "rows": 34315764,
+    "from": "2025-09-23 00:20:00",
+    "to": "2025-09-23 00:21:00",
+    "bytes": 747842616,
+    "crc32c_base64": "R4Imqw=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_21.native.zst",
+    "rows": 35434983,
+    "from": "2025-09-23 00:21:00",
+    "to": "2025-09-23 00:22:00",
+    "bytes": 765636295,
+    "crc32c_base64": "sZZGVQ=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_22.native.zst",
+    "rows": 32647029,
+    "from": "2025-09-23 00:22:00",
+    "to": "2025-09-23 00:23:00",
+    "bytes": 719127836,
+    "crc32c_base64": "zsQypA=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_23.native.zst",
+    "rows": 33266167,
+    "from": "2025-09-23 00:23:00",
+    "to": "2025-09-23 00:24:00",
+    "bytes": 733335676,
+    "crc32c_base64": "bE+7oQ=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_24.native.zst",
+    "rows": 34961790,
+    "from": "2025-09-23 00:24:00",
+    "to": "2025-09-23 00:25:00",
+    "bytes": 761157440,
+    "crc32c_base64": "J1JbAA=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_25.native.zst",
+    "rows": 31846480,
+    "from": "2025-09-23 00:25:00",
+    "to": "2025-09-23 00:26:00",
+    "bytes": 708957131,
+    "crc32c_base64": "zb0pwQ=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_26.native.zst",
+    "rows": 34689470,
+    "from": "2025-09-23 00:26:00",
+    "to": "2025-09-23 00:27:00",
+    "bytes": 753581897,
+    "crc32c_base64": "xBMAcA=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_27.native.zst",
+    "rows": 34291120,
+    "from": "2025-09-23 00:27:00",
+    "to": "2025-09-23 00:28:00",
+    "bytes": 743999291,
+    "crc32c_base64": "jcUQkQ=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_28.native.zst",
+    "rows": 35974082,
+    "from": "2025-09-23 00:28:00",
+    "to": "2025-09-23 00:29:00",
+    "bytes": 770824835,
+    "crc32c_base64": "jZWiLw=="
+   },
+   {
+    "path": "native/unstructured/logs_unstructured_29.native.zst",
+    "rows": 14317163,
+    "from": "2025-09-23 00:29:00",
+    "to": "2025-09-23 00:29:24",
+    "bytes": 307003236,
+    "crc32c_base64": "lUaUxg=="
+   }
+  ]
+ },
+ "total_bytes": {
+  "structured": 16212978127,
+  "unstructured": 21753462551
+ },
+ "derived_from": "ingest/manifest.json (files written and verified 2026-12-04) and dataset.json, block published (public copies of 2026-12-07)",
+ "public_since": "2026-12-07"
+}

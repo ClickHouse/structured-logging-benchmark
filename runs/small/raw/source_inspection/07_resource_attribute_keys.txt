@@ -1,0 +1,62 @@
+-- 07_resource_attribute_keys | SRC | run at 2026-12-03T11:29:17Z | ok in 5.88s
+-- SELECT k AS key, count() AS rows_with_key, uniqExact(v) AS distinct_values, round(avg(length(v)), 1) AS avg_value_bytes,
+--        anyHeavy(v) AS common_value
+-- FROM otel.otel_logs ARRAY JOIN mapKeys(ResourceAttributes) AS k, mapValues(ResourceAttributes) AS v
+-- WHERE TimestampTime >= '2026-12-03 00:00:00' AND TimestampTime < '2026-12-03 06:00:00'
+-- GROUP BY k ORDER BY rows_with_key DESC
+-- FORMAT TSVWithNames
+
+key	rows_with_key	distinct_values	avg_value_bytes	common_value
+service.name	7991346	18	11.4	product-catalog
+k8s.namespace.name	6168014	3	9	otel-demo
+service.namespace	6168014	4	14.3	opentelemetry-demo
+service.version	6167279	7	11.1	2.0.2
+k8s.node.name	6167279	3	43	gke-clickstack-demo-demo-pool-0280ddea-bl4r
+k8s.pod.uid	6167279	21	36	<UUID of a pod, masked on 2026-12-08 before the repository was published>
+k8s.pod.name	6167279	21	27.8	product-catalog-5f68b97655-fftxz
+k8s.deployment.name	5813062	7	5.6	
+telemetry.sdk.name	3707609	1	13	opentelemetry
+telemetry.sdk.language	3707609	6	5.5	python
+telemetry.sdk.version	3707609	7	6	1.40.0
+service.instance.id	2898969	9	51.4	otel-demo.product-catalog-5f68b97655-fftxz.product-catalog
+app.kubernetes.io/component	2544752	6	12.8	product-catalog
+k8s.container.name	2544752	6	12.8	product-catalog
+container.image.name	2544752	3	34.4	ghcr.io/<account name, masked on 2026-12-08 before the repository was published>/opentelemetry-demo
+k8s.cluster.uid	2544752	1	36	<UUID of the cluster, masked on 2026-12-08 before the repository was published>
+app.kubernetes.io/instance	2544752	1	18	opentelemetry-demo
+k8s.replicaset.name	2544752	6	23.7	product-catalog-5f68b97655
+kubectl.kubernetes.io/restartedAt	2544752	3	25	<time of a restart with its UTC offset, masked on 2026-12-08 before the repository was published>
+k8s.replicaset.uid	2544752	6	36	<UUID of a replica set, masked on 2026-12-08 before the repository was published>
+k8s.container.restart_count	2544752	3	1	0
+app.kubernetes.io/name	2544752	6	12.8	product-catalog
+opentelemetry.io/name	2544752	6	12.8	product-catalog
+k8s.pod.start_time	2544752	4	20	2026-04-10T12:22:49Z
+pod-template-hash	2544752	6	10	5f68b97655
+container.image.tag	2544752	6	19.7	latest-product-catalog
+app	2519128	1	3	app
+cluster_name	1738985	1	0	
+node_name	1738985	1	0	
+zone_name	1738985	1	0	
+log_name	1738985	1	21	otel_envoy_access_log
+host.name	1658547	9	21.8	cart-56bb888885-tqp9j
+container.id	1001712	4	64	<64 hexadecimal digits, masked on 2026-12-08 before the repository was published>
+process.runtime.version	819663	7	10.1	21.0.10+7-LTS
+process.runtime.name	819663	4	14.6	OpenJDK Runtime Environment
+process.pid	819663	3	1.4	1
+os.type	819663	1	5	linux
+process.executable.path	769979	4	23.2	/opt/java/openjdk/bin/java
+host.arch	769979	2	5.1	amd64
+process.runtime.description	722902	5	30.9	Node.js
+telemetry.distro.version	684899	4	5.9	2.13.3
+telemetry.distro.name	684899	4	26.7	opentelemetry-java-instrumentation
+os.description	500662	3	14.4	Linux 6.12.55+
+process.owner	465446	4	5.3	app
+os.version	465446	3	13	6.12.55+
+process.command_args	465446	4	77.2	["public/index.php"]
+process.command	415762	3	17.6	public/index.php
+process.executable.name	319001	2	11.2	node
+process.command_line	304533	2	121.2	/opt/java/openjdk/bin/java -javaagent:/usr/src/app/opentelemetry-javaagent.jar oteldemo.AdService
+hyperdx.distro.version	219846	1	5	0.8.1
+os.name	146445	2	8.7	Linux
+telemetry.auto.version	145242	1	6	0.61b0
+os.build_id	49684	1	8	6.12.55+

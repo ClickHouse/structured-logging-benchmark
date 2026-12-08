@@ -1,0 +1,5 @@
+-- 15_drop_function_rewrite_card_data | BENCH | replica 4fh94bn | query_id sqlfile-01_base_snapshot-15_drop_function_rewrite_card_data-dca905bb | run at 2026-12-04T17:01:53Z | ok in 0.01s
+-- -- The helper functions are objects of the whole service. They are dropped when the snapshot is built and
+-- -- checked; 02 to 08 create them again.
+-- DROP FUNCTION IF EXISTS bench_rewrite_card_data
+

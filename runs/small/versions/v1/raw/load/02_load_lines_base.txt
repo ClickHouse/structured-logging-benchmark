@@ -1,0 +1,6 @@
+-- 02_load_lines_base | BENCH | replica zq4czmt | query_id sqlfile-04_ingest_sources-02_load_lines_base-e881dede | run at 2026-12-03T14:03:06Z | ok in 18.63s
+-- INSERT INTO bench.lines_base
+-- SELECT Timestamp, Line
+-- FROM bench.logs_unstructured
+-- SETTINGS parallel_distributed_insert_select = 0, max_insert_threads = 8
+

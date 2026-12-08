@@ -1,0 +1,47 @@
+note: CLICKHOUSE_PASSWORD is not set; connecting without a password
+[02:22:29] dataset small; database bench_repro; server 26.6.1.141; results in reproduce/results/small-oss-macos-final; times are UTC
+[02:22:29] create: create_logs_unstructured
+[02:22:29] create: create_logs_structured
+[02:22:29] load: logs_structured holds 68,049,604 rows in one part
+[02:22:29] load: logs_unstructured holds 68,049,604 rows in one part
+[02:22:29] verify: reading every row of both tables; in the unstructured table every line is parsed back into its fields, which takes the longest (in our tests about a minute or less for 68 million rows, and 5 to 20 minutes for 1 billion)
+[02:22:51] verify: structured_fingerprint: OK {"rows": 68049604, "row_fingerprint_sum": 2253142784097013366, "other_fields_fingerprint_sum": 5274597358233123081}
+[02:22:51] verify: unstructured_round_trip: OK {"rows": 68049604, "unparsed_lines": 0, "row_fingerprint_sum": 2253142784097013366, "other_fields_fingerprint_sum": 5274597358233123081}
+[02:22:53] validate: q01 EQUIVALENT rows=3572, equal to the published result
+[02:22:54] validate: q02 EQUIVALENT rows=1369, equal to the published result
+[02:22:55] validate: q03 EQUIVALENT rows=19, equal to the published result
+[02:22:55] validate: q04 EQUIVALENT rows=9, equal to the published result
+[02:22:56] validate: q05 EQUIVALENT rows=48, equal to the published result
+[02:22:56] validate: q06 EQUIVALENT rows=100, equal to the published result
+[02:22:56] validate: q07 EQUIVALENT rows=864, equal to the published result
+[02:22:56] validate: q08 EQUIVALENT rows=120, equal to the published result
+[02:22:59] validate: q09 EQUIVALENT rows=15, equal to the published result
+[02:22:59] validate: q10 EQUIVALENT rows=14, equal to the published result
+[02:22:59] validate: all 10 results are equal to the published ones
+[02:22:59] bench: row counts verified (68,049,604 in both tables, each in one part)
+[02:23:02] bench: q01 structured    first 353 ms, fastest later 358 ms (cache statements accepted: 13/13)
+[02:23:12] bench: q01 unstructured  first 1920 ms, fastest later 1639 ms (cache statements accepted: 13/13)
+[02:23:17] bench: q02 unstructured  first 712 ms, fastest later 722 ms (cache statements accepted: 13/13)
+[02:23:18] bench: q02 structured    first 164 ms, fastest later 153 ms (cache statements accepted: 13/13)
+[02:23:20] bench: q03 structured    first 144 ms, fastest later 127 ms (cache statements accepted: 13/13)
+[02:23:25] bench: q03 unstructured  first 810 ms, fastest later 804 ms (cache statements accepted: 13/13)
+[02:23:27] bench: q04 unstructured  first 154 ms, fastest later 155 ms (cache statements accepted: 13/13)
+[02:23:28] bench: q04 structured    first 23 ms, fastest later 8 ms (cache statements accepted: 13/13)
+[02:23:29] bench: q05 structured    first 119 ms, fastest later 16 ms (cache statements accepted: 13/13)
+[02:23:32] bench: q05 unstructured  first 1042 ms, fastest later 124 ms (cache statements accepted: 13/13)
+[02:23:33] bench: q06 unstructured  first 20 ms, fastest later 10 ms (cache statements accepted: 13/13)
+[02:23:34] bench: q06 structured    first 8 ms, fastest later 3 ms (cache statements accepted: 13/13)
+[02:23:35] bench: q07 structured    first 70 ms, fastest later 59 ms (cache statements accepted: 13/13)
+[02:23:40] bench: q07 unstructured  first 724 ms, fastest later 706 ms (cache statements accepted: 13/13)
+[02:23:41] bench: q08 unstructured  first 73 ms, fastest later 58 ms (cache statements accepted: 13/13)
+[02:23:42] bench: q08 structured    first 25 ms, fastest later 8 ms (cache statements accepted: 13/13)
+[02:23:44] bench: q09 structured    first 132 ms, fastest later 117 ms (cache statements accepted: 13/13)
+[02:23:53] bench: q09 unstructured  first 1637 ms, fastest later 1606 ms (cache statements accepted: 13/13)
+[02:23:55] bench: q10 unstructured  first 16 ms, fastest later 6 ms (cache statements accepted: 13/13)
+[02:23:56] bench: q10 structured    first 112 ms, fastest later 5 ms (cache statements accepted: 13/13)
+[02:23:57] storage: logs_structured: columns 2,168 MiB, on disk 3,892 MiB
+[02:23:57] storage: logs_unstructured: columns 2,781 MiB, on disk 6,672 MiB
+[02:23:57] result: hot (fastest of runs 2 to 5): the structured table is 6.30x faster, geometric mean over 10 queries, range 1.20x to 19.38x. Published run: 7.43x
+[02:23:57] result: cold (first run after the caches were emptied): the structured table is 4.00x faster, geometric mean over 10 queries, range 0.14x to 12.40x. Published run: 3.82x
+[02:23:57] result: the published cold figure is the first run after a restart of the service; yours is not (see reproduce/README.md)
+[02:23:57] report: open reproduce/results/small-oss-macos-final/index.html

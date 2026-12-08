@@ -1,0 +1,12 @@
+-- 08_text_index_is_used_structured | BENCH | replica 4fh94bn | query_id sqlfile-00_scratch_acceptance-08_text_index_is_used_structured-bd1ad728 | run at 2026-12-04T14:23:47Z | ok in 0.16s
+-- EXPLAIN indexes = 1
+-- SELECT count() FROM scratch_stage1.logs_structured WHERE hasAllTokens(Body, 'cache full')
+-- SETTINGS use_skip_indexes_on_data_read = 0
+
+Output: count()
+
+Aggregating
+│  Keys:
+│  Aggregates: count()
+│  Skip merging: 0
+└──ReadFromTextIndexCount (Trivial count from text index (idx_body, tokens = [\'cache\', \'full\']))

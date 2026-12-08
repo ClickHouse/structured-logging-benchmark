@@ -1,0 +1,19 @@
+04_mutations                           ok in 0.01s             0 lines
+05_index_sizes                         ok in 0.01s            32 lines
+06_parts                               ok in 0.01s             8 lines
+07_mutation_times                      ok in 0.02s             0 lines
+2026-12-04T16:09:39Z bench.logs_structured: 999979001 rows, 1 active part(s) on the replica that lists most
+2026-12-04T16:09:39Z adding the three candidates for the trace lookup
+01_add_trace_indexes                   ok in 0.09s             0 lines
+2026-12-04T16:09:39Z building the two bloom filters
+02_materialize_trace_bloom_filters     ok in 0.03s             0 lines
+2026-12-04T16:10:50Z no mutation left
+2026-12-04T16:10:50Z building the text index
+03_materialize_trace_text_index        ok in 0.04s             0 lines
+2026-12-04T16:16:36Z no mutation left
+04_mutations                           ok in 0.01s            35 lines
+05_index_sizes                         ok in 0.01s            65 lines
+06_parts                               ok in 0.01s             8 lines
+07_mutation_times                      ok in 0.03s            25 lines
+2026-12-04T16:16:38Z bench.logs_structured: 999979001 rows, 1 active part(s) on the replica that lists most
+2026-12-04T16:16:38Z step add done

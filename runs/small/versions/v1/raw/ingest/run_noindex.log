@@ -1,0 +1,3 @@
+[01:12:44] unstructured_noindex r1: insert 16.8s, cpu 84s, peak mem 3.83 GiB, merges to one part 94s
+[01:18:19] structured_noindex r1: insert 42.2s, cpu 187s, peak mem 3.85 GiB, merges to one part 253s
+INGEST-NOINDEX-EXIT 0

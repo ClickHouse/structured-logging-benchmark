@@ -1,0 +1,1149 @@
+{
+ "at": "2026-12-03T18:04:39Z",
+ "label": "after restart, nothing run",
+ "replicas": {
+  "b41xhbg": {
+   "before": {
+    "host": "b41xhbg",
+    "uptime_s": 566,
+    "fs_cache_bytes": 309957555,
+    "fs_cache_segments": 3366,
+    "mark_cache_bytes": 200320,
+    "index_mark_cache_bytes": 11768,
+    "primary_index_cache_bytes": 0,
+    "query_condition_cache_bytes": 20608,
+    "query_condition_cache_entries": 322,
+    "text_index_cache_bytes": 0,
+    "uncompressed_cache_bytes": 0,
+    "query_result_cache_entries": 0,
+    "cgroup_memory_used_bytes": 1156127624,
+    "primary_key_bytes_in_memory": 0,
+    "running_merges": 0,
+    "running_queries": 1
+   },
+   "statements": [
+    {
+     "statement": "SYSTEM DROP FILESYSTEM CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP MARK CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP INDEX MARK CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP PRIMARY INDEX CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP UNCOMPRESSED CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP INDEX UNCOMPRESSED CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP TEXT INDEX CACHES",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP QUERY CONDITION CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP QUERY CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP PAGE CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP MMAP CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP COMPILED EXPRESSION CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM UNLOAD PRIMARY KEY",
+     "ok": true
+    }
+   ],
+   "extra": {
+    "distributed_cache_settings": [
+     {
+      "name": "distributed_cache_alignment",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_bypass_connection_pool",
+      "value": "0",
+      "changed": 1
+     },
+     {
+      "name": "distributed_cache_connect_backoff_max_ms",
+      "value": "50",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_connect_backoff_min_ms",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_connect_max_tries",
+      "value": "5",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_connect_timeout_ms",
+      "value": "50",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_credentials_refresh_period_seconds",
+      "value": "5",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_data_packet_ack_window",
+      "value": "5",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_discard_connection_if_unread_data",
+      "value": "1",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_fetch_metrics_only_from_current_az",
+      "value": "1",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_file_cache_name",
+      "value": "",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_log_mode",
+      "value": "on_error",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_max_unacked_inflight_packets",
+      "value": "10",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_min_bytes_for_seek",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_pool_behaviour_on_limit",
+      "value": "wait",
+      "changed": 1
+     },
+     {
+      "name": "distributed_cache_prefer_bigger_buffer_size",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_read_alignment",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_read_only_from_current_az",
+      "value": "1",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_read_request_max_tries",
+      "value": "10",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_receive_response_wait_milliseconds",
+      "value": "2000",
+      "changed": 1
+     },
+     {
+      "name": "distributed_cache_receive_timeout_milliseconds",
+      "value": "1000",
+      "changed": 1
+     },
+     {
+      "name": "distributed_cache_receive_timeout_ms",
+      "value": "3000",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_registry_show_certificate_and_signature",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_send_timeout_ms",
+      "value": "3000",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_tcp_keep_alive_timeout_ms",
+      "value": "2900",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_throw_on_error",
+      "value": "0",
+      "changed": 1
+     },
+     {
+      "name": "distributed_cache_use_clients_cache_for_read",
+      "value": "1",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_use_clients_cache_for_write",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_wait_connection_from_pool_milliseconds",
+      "value": "100",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_write_request_max_tries",
+      "value": "3",
+      "changed": 1
+     },
+     {
+      "name": "read_from_distributed_cache_if_exists_otherwise_bypass_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "read_through_distributed_cache",
+      "value": "0",
+      "changed": 1
+     },
+     {
+      "name": "table_engine_read_through_distributed_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "use_page_cache_with_distributed_cache",
+      "value": "0",
+      "changed": 1
+     },
+     {
+      "name": "write_through_distributed_cache",
+      "value": "0",
+      "changed": 1
+     },
+     {
+      "name": "write_through_distributed_cache_buffer_size",
+      "value": "0",
+      "changed": 0
+     }
+    ],
+    "filesystem_cache_settings": [
+     {
+      "cache_name": "diskPlainRewritableForSystemTablesWithCache",
+      "path": "/mnt/clickhouse-cache/sharedS3DiskCache",
+      "max_size": 471771274625,
+      "max_elements": 10000000,
+      "max_file_segment_size": 33554432,
+      "boundary_alignment": 4194304,
+      "reserve_granularity": 4194304,
+      "cache_on_write_operations": 1,
+      "cache_policy": "slru",
+      "slru_size_ratio": 0.6,
+      "background_download_threads": 5,
+      "background_download_queue_size_limit": 5000,
+      "background_download_max_file_segment_size": 4194304,
+      "load_metadata_threads": 16,
+      "load_metadata_asynchronously": 0,
+      "keep_free_space_size_ratio": 0,
+      "keep_free_space_elements_ratio": 0,
+      "keep_free_space_remove_batch": 250,
+      "keep_free_space_eviction_threads": 1,
+      "invalidated_entries_cleanup_interval_ms": 10000,
+      "invalidated_entries_cleanup_threshold": 1000,
+      "invalidated_entries_cleanup_remove_batch": 250,
+      "enable_filesystem_query_cache_limit": 0,
+      "cache_hits_threshold": 0,
+      "enable_bypass_cache_with_threshold": 0,
+      "bypass_cache_threshold": 268435456,
+      "write_cache_per_user_id_directory": 0,
+      "allow_dynamic_cache_resize": 0,
+      "dynamic_resize_lock_wait_ms": 1000,
+      "max_size_ratio_to_total_space": 0,
+      "skip_cache_on_disk_failure": 0,
+      "use_split_cache": 0,
+      "split_cache_ratio": 0.1,
+      "overcommit_eviction_evict_step": 10485760,
+      "check_cache_probability": 0.001,
+      "is_initialized": 1,
+      "current_size": 103319184,
+      "current_elements_num": 1121
+     },
+     {
+      "cache_name": "s3WithKeeperDiskWithCache",
+      "path": "/mnt/clickhouse-cache/sharedS3DiskCache",
+      "max_size": 471771274625,
+      "max_elements": 10000000,
+      "max_file_segment_size": 33554432,
+      "boundary_alignment": 4194304,
+      "reserve_granularity": 4194304,
+      "cache_on_write_operations": 1,
+      "cache_policy": "slru",
+      "slru_size_ratio": 0.6,
+      "background_download_threads": 5,
+      "background_download_queue_size_limit": 5000,
+      "background_download_max_file_segment_size": 4194304,
+      "load_metadata_threads": 16,
+      "load_metadata_asynchronously": 0,
+      "keep_free_space_size_ratio": 0,
+      "keep_free_space_elements_ratio": 0,
+      "keep_free_space_remove_batch": 250,
+      "keep_free_space_eviction_threads": 1,
+      "invalidated_entries_cleanup_interval_ms": 10000,
+      "invalidated_entries_cleanup_threshold": 1000,
+      "invalidated_entries_cleanup_remove_batch": 250,
+      "enable_filesystem_query_cache_limit": 0,
+      "cache_hits_threshold": 0,
+      "enable_bypass_cache_with_threshold": 0,
+      "bypass_cache_threshold": 268435456,
+      "write_cache_per_user_id_directory": 0,
+      "allow_dynamic_cache_resize": 0,
+      "dynamic_resize_lock_wait_ms": 1000,
+      "max_size_ratio_to_total_space": 0,
+      "skip_cache_on_disk_failure": 0,
+      "use_split_cache": 0,
+      "split_cache_ratio": 0.1,
+      "overcommit_eviction_evict_step": 10485760,
+      "check_cache_probability": 0.001,
+      "is_initialized": 1,
+      "current_size": 103319184,
+      "current_elements_num": 1121
+     },
+     {
+      "cache_name": "s3diskWithCache",
+      "path": "/mnt/clickhouse-cache/sharedS3DiskCache",
+      "max_size": 471771274625,
+      "max_elements": 10000000,
+      "max_file_segment_size": 33554432,
+      "boundary_alignment": 4194304,
+      "reserve_granularity": 4194304,
+      "cache_on_write_operations": 1,
+      "cache_policy": "slru",
+      "slru_size_ratio": 0.6,
+      "background_download_threads": 5,
+      "background_download_queue_size_limit": 5000,
+      "background_download_max_file_segment_size": 4194304,
+      "load_metadata_threads": 16,
+      "load_metadata_asynchronously": 0,
+      "keep_free_space_size_ratio": 0,
+      "keep_free_space_elements_ratio": 0,
+      "keep_free_space_remove_batch": 250,
+      "keep_free_space_eviction_threads": 1,
+      "invalidated_entries_cleanup_interval_ms": 10000,
+      "invalidated_entries_cleanup_threshold": 1000,
+      "invalidated_entries_cleanup_remove_batch": 250,
+      "enable_filesystem_query_cache_limit": 0,
+      "cache_hits_threshold": 0,
+      "enable_bypass_cache_with_threshold": 0,
+      "bypass_cache_threshold": 268435456,
+      "write_cache_per_user_id_directory": 0,
+      "allow_dynamic_cache_resize": 0,
+      "dynamic_resize_lock_wait_ms": 1000,
+      "max_size_ratio_to_total_space": 0,
+      "skip_cache_on_disk_failure": 0,
+      "use_split_cache": 0,
+      "split_cache_ratio": 0.1,
+      "overcommit_eviction_evict_step": 10485760,
+      "check_cache_probability": 0.001,
+      "is_initialized": 1,
+      "current_size": 103319184,
+      "current_elements_num": 1121
+     }
+    ],
+    "cache_related_query_settings": [
+     {
+      "name": "enable_filesystem_cache",
+      "value": "1",
+      "changed": 1
+     },
+     {
+      "name": "enable_filesystem_cache_on_write_operations",
+      "value": "1",
+      "changed": 1
+     },
+     {
+      "name": "read_from_filesystem_cache_if_exists_otherwise_bypass_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "use_page_cache_for_disks_without_file_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "use_page_cache_with_distributed_cache",
+      "value": "0",
+      "changed": 1
+     },
+     {
+      "name": "use_query_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "use_query_condition_cache",
+      "value": "1",
+      "changed": 0
+     },
+     {
+      "name": "use_text_index_header_cache",
+      "value": "1",
+      "changed": 1
+     },
+     {
+      "name": "use_text_index_postings_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "use_text_index_tokens_cache",
+      "value": "1",
+      "changed": 1
+     },
+     {
+      "name": "use_uncompressed_cache",
+      "value": "0",
+      "changed": 0
+     }
+    ],
+    "merge_tree_prewarm_settings": [
+     {
+      "name": "columns_to_prewarm_mark_cache",
+      "value": "",
+      "changed": 0
+     },
+     {
+      "name": "merge_max_bytes_to_prewarm_cache",
+      "value": "1073741824",
+      "changed": 0
+     },
+     {
+      "name": "merge_total_max_bytes_to_prewarm_cache",
+      "value": "16106127360",
+      "changed": 0
+     },
+     {
+      "name": "min_bytes_to_prewarm_caches",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "prewarm_mark_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "prewarm_primary_key_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "use_primary_key_cache",
+      "value": "0",
+      "changed": 0
+     }
+    ],
+    "disks": [
+     {
+      "name": "default",
+      "type": "Local",
+      "object_storage_type": "None",
+      "is_remote": 0,
+      "cache_path": ""
+     },
+     {
+      "name": "diskPlainRewritableForSystemTables",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": ""
+     },
+     {
+      "name": "diskPlainRewritableForSystemTablesWithCache",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": "/mnt/clickhouse-cache/sharedS3DiskCache"
+     },
+     {
+      "name": "remoteSettingsDisk",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": ""
+     },
+     {
+      "name": "s3WithKeeperDisk",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": ""
+     },
+     {
+      "name": "s3WithKeeperDiskWithCache",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": "/mnt/clickhouse-cache/sharedS3DiskCache"
+     },
+     {
+      "name": "s3WithKeeperSystemDisk",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": ""
+     },
+     {
+      "name": "s3disk",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": ""
+     },
+     {
+      "name": "s3diskForSampleData",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": ""
+     },
+     {
+      "name": "s3diskWithCache",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": "/mnt/clickhouse-cache/sharedS3DiskCache"
+     }
+    ]
+   },
+   "after": {
+    "host": "b41xhbg",
+    "uptime_s": 572,
+    "fs_cache_bytes": 2354748,
+    "fs_cache_segments": 60,
+    "mark_cache_bytes": 0,
+    "index_mark_cache_bytes": 0,
+    "primary_index_cache_bytes": 0,
+    "query_condition_cache_bytes": 896,
+    "query_condition_cache_entries": 14,
+    "text_index_cache_bytes": 0,
+    "uncompressed_cache_bytes": 0,
+    "query_result_cache_entries": 0,
+    "cgroup_memory_used_bytes": 1149651336,
+    "primary_key_bytes_in_memory": 0,
+    "running_merges": 0,
+    "running_queries": 1
+   }
+  },
+  "zq4czmt": {
+   "before": {
+    "host": "zq4czmt",
+    "uptime_s": 575,
+    "fs_cache_bytes": 957124353,
+    "fs_cache_segments": 3903,
+    "mark_cache_bytes": 1084352,
+    "index_mark_cache_bytes": 45792,
+    "primary_index_cache_bytes": 0,
+    "query_condition_cache_bytes": 41744,
+    "query_condition_cache_entries": 577,
+    "text_index_cache_bytes": 0,
+    "uncompressed_cache_bytes": 0,
+    "query_result_cache_entries": 0,
+    "cgroup_memory_used_bytes": 1640458208,
+    "primary_key_bytes_in_memory": 0,
+    "running_merges": 0,
+    "running_queries": 1
+   },
+   "statements": [
+    {
+     "statement": "SYSTEM DROP FILESYSTEM CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP MARK CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP INDEX MARK CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP PRIMARY INDEX CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP UNCOMPRESSED CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP INDEX UNCOMPRESSED CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP TEXT INDEX CACHES",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP QUERY CONDITION CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP QUERY CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP PAGE CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP MMAP CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM DROP COMPILED EXPRESSION CACHE",
+     "ok": true
+    },
+    {
+     "statement": "SYSTEM UNLOAD PRIMARY KEY",
+     "ok": true
+    }
+   ],
+   "extra": {
+    "distributed_cache_settings": [
+     {
+      "name": "distributed_cache_alignment",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_bypass_connection_pool",
+      "value": "0",
+      "changed": 1
+     },
+     {
+      "name": "distributed_cache_connect_backoff_max_ms",
+      "value": "50",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_connect_backoff_min_ms",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_connect_max_tries",
+      "value": "5",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_connect_timeout_ms",
+      "value": "50",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_credentials_refresh_period_seconds",
+      "value": "5",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_data_packet_ack_window",
+      "value": "5",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_discard_connection_if_unread_data",
+      "value": "1",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_fetch_metrics_only_from_current_az",
+      "value": "1",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_file_cache_name",
+      "value": "",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_log_mode",
+      "value": "on_error",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_max_unacked_inflight_packets",
+      "value": "10",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_min_bytes_for_seek",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_pool_behaviour_on_limit",
+      "value": "wait",
+      "changed": 1
+     },
+     {
+      "name": "distributed_cache_prefer_bigger_buffer_size",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_read_alignment",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_read_only_from_current_az",
+      "value": "1",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_read_request_max_tries",
+      "value": "10",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_receive_response_wait_milliseconds",
+      "value": "2000",
+      "changed": 1
+     },
+     {
+      "name": "distributed_cache_receive_timeout_milliseconds",
+      "value": "1000",
+      "changed": 1
+     },
+     {
+      "name": "distributed_cache_receive_timeout_ms",
+      "value": "3000",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_registry_show_certificate_and_signature",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_send_timeout_ms",
+      "value": "3000",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_tcp_keep_alive_timeout_ms",
+      "value": "2900",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_throw_on_error",
+      "value": "0",
+      "changed": 1
+     },
+     {
+      "name": "distributed_cache_use_clients_cache_for_read",
+      "value": "1",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_use_clients_cache_for_write",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_wait_connection_from_pool_milliseconds",
+      "value": "100",
+      "changed": 0
+     },
+     {
+      "name": "distributed_cache_write_request_max_tries",
+      "value": "3",
+      "changed": 1
+     },
+     {
+      "name": "read_from_distributed_cache_if_exists_otherwise_bypass_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "read_through_distributed_cache",
+      "value": "0",
+      "changed": 1
+     },
+     {
+      "name": "table_engine_read_through_distributed_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "use_page_cache_with_distributed_cache",
+      "value": "0",
+      "changed": 1
+     },
+     {
+      "name": "write_through_distributed_cache",
+      "value": "0",
+      "changed": 1
+     },
+     {
+      "name": "write_through_distributed_cache_buffer_size",
+      "value": "0",
+      "changed": 0
+     }
+    ],
+    "filesystem_cache_settings": [
+     {
+      "cache_name": "diskPlainRewritableForSystemTablesWithCache",
+      "path": "/mnt/clickhouse-cache/sharedS3DiskCache",
+      "max_size": 471771274625,
+      "max_elements": 10000000,
+      "max_file_segment_size": 33554432,
+      "boundary_alignment": 4194304,
+      "reserve_granularity": 4194304,
+      "cache_on_write_operations": 1,
+      "cache_policy": "slru",
+      "slru_size_ratio": 0.6,
+      "background_download_threads": 5,
+      "background_download_queue_size_limit": 5000,
+      "background_download_max_file_segment_size": 4194304,
+      "load_metadata_threads": 16,
+      "load_metadata_asynchronously": 0,
+      "keep_free_space_size_ratio": 0,
+      "keep_free_space_elements_ratio": 0,
+      "keep_free_space_remove_batch": 250,
+      "keep_free_space_eviction_threads": 1,
+      "invalidated_entries_cleanup_interval_ms": 10000,
+      "invalidated_entries_cleanup_threshold": 1000,
+      "invalidated_entries_cleanup_remove_batch": 250,
+      "enable_filesystem_query_cache_limit": 0,
+      "cache_hits_threshold": 0,
+      "enable_bypass_cache_with_threshold": 0,
+      "bypass_cache_threshold": 268435456,
+      "write_cache_per_user_id_directory": 0,
+      "allow_dynamic_cache_resize": 0,
+      "dynamic_resize_lock_wait_ms": 1000,
+      "max_size_ratio_to_total_space": 0,
+      "skip_cache_on_disk_failure": 0,
+      "use_split_cache": 0,
+      "split_cache_ratio": 0.1,
+      "overcommit_eviction_evict_step": 10485760,
+      "check_cache_probability": 0.001,
+      "is_initialized": 1,
+      "current_size": 319041450,
+      "current_elements_num": 1300
+     },
+     {
+      "cache_name": "s3WithKeeperDiskWithCache",
+      "path": "/mnt/clickhouse-cache/sharedS3DiskCache",
+      "max_size": 471771274625,
+      "max_elements": 10000000,
+      "max_file_segment_size": 33554432,
+      "boundary_alignment": 4194304,
+      "reserve_granularity": 4194304,
+      "cache_on_write_operations": 1,
+      "cache_policy": "slru",
+      "slru_size_ratio": 0.6,
+      "background_download_threads": 5,
+      "background_download_queue_size_limit": 5000,
+      "background_download_max_file_segment_size": 4194304,
+      "load_metadata_threads": 16,
+      "load_metadata_asynchronously": 0,
+      "keep_free_space_size_ratio": 0,
+      "keep_free_space_elements_ratio": 0,
+      "keep_free_space_remove_batch": 250,
+      "keep_free_space_eviction_threads": 1,
+      "invalidated_entries_cleanup_interval_ms": 10000,
+      "invalidated_entries_cleanup_threshold": 1000,
+      "invalidated_entries_cleanup_remove_batch": 250,
+      "enable_filesystem_query_cache_limit": 0,
+      "cache_hits_threshold": 0,
+      "enable_bypass_cache_with_threshold": 0,
+      "bypass_cache_threshold": 268435456,
+      "write_cache_per_user_id_directory": 0,
+      "allow_dynamic_cache_resize": 0,
+      "dynamic_resize_lock_wait_ms": 1000,
+      "max_size_ratio_to_total_space": 0,
+      "skip_cache_on_disk_failure": 0,
+      "use_split_cache": 0,
+      "split_cache_ratio": 0.1,
+      "overcommit_eviction_evict_step": 10485760,
+      "check_cache_probability": 0.001,
+      "is_initialized": 1,
+      "current_size": 319041450,
+      "current_elements_num": 1300
+     },
+     {
+      "cache_name": "s3diskWithCache",
+      "path": "/mnt/clickhouse-cache/sharedS3DiskCache",
+      "max_size": 471771274625,
+      "max_elements": 10000000,
+      "max_file_segment_size": 33554432,
+      "boundary_alignment": 4194304,
+      "reserve_granularity": 4194304,
+      "cache_on_write_operations": 1,
+      "cache_policy": "slru",
+      "slru_size_ratio": 0.6,
+      "background_download_threads": 5,
+      "background_download_queue_size_limit": 5000,
+      "background_download_max_file_segment_size": 4194304,
+      "load_metadata_threads": 16,
+      "load_metadata_asynchronously": 0,
+      "keep_free_space_size_ratio": 0,
+      "keep_free_space_elements_ratio": 0,
+      "keep_free_space_remove_batch": 250,
+      "keep_free_space_eviction_threads": 1,
+      "invalidated_entries_cleanup_interval_ms": 10000,
+      "invalidated_entries_cleanup_threshold": 1000,
+      "invalidated_entries_cleanup_remove_batch": 250,
+      "enable_filesystem_query_cache_limit": 0,
+      "cache_hits_threshold": 0,
+      "enable_bypass_cache_with_threshold": 0,
+      "bypass_cache_threshold": 268435456,
+      "write_cache_per_user_id_directory": 0,
+      "allow_dynamic_cache_resize": 0,
+      "dynamic_resize_lock_wait_ms": 1000,
+      "max_size_ratio_to_total_space": 0,
+      "skip_cache_on_disk_failure": 0,
+      "use_split_cache": 0,
+      "split_cache_ratio": 0.1,
+      "overcommit_eviction_evict_step": 10485760,
+      "check_cache_probability": 0.001,
+      "is_initialized": 1,
+      "current_size": 319041450,
+      "current_elements_num": 1300
+     }
+    ],
+    "cache_related_query_settings": [
+     {
+      "name": "enable_filesystem_cache",
+      "value": "1",
+      "changed": 1
+     },
+     {
+      "name": "enable_filesystem_cache_on_write_operations",
+      "value": "1",
+      "changed": 1
+     },
+     {
+      "name": "read_from_filesystem_cache_if_exists_otherwise_bypass_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "use_page_cache_for_disks_without_file_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "use_page_cache_with_distributed_cache",
+      "value": "0",
+      "changed": 1
+     },
+     {
+      "name": "use_query_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "use_query_condition_cache",
+      "value": "1",
+      "changed": 0
+     },
+     {
+      "name": "use_text_index_header_cache",
+      "value": "1",
+      "changed": 1
+     },
+     {
+      "name": "use_text_index_postings_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "use_text_index_tokens_cache",
+      "value": "1",
+      "changed": 1
+     },
+     {
+      "name": "use_uncompressed_cache",
+      "value": "0",
+      "changed": 0
+     }
+    ],
+    "merge_tree_prewarm_settings": [
+     {
+      "name": "columns_to_prewarm_mark_cache",
+      "value": "",
+      "changed": 0
+     },
+     {
+      "name": "merge_max_bytes_to_prewarm_cache",
+      "value": "1073741824",
+      "changed": 0
+     },
+     {
+      "name": "merge_total_max_bytes_to_prewarm_cache",
+      "value": "16106127360",
+      "changed": 0
+     },
+     {
+      "name": "min_bytes_to_prewarm_caches",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "prewarm_mark_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "prewarm_primary_key_cache",
+      "value": "0",
+      "changed": 0
+     },
+     {
+      "name": "use_primary_key_cache",
+      "value": "0",
+      "changed": 0
+     }
+    ],
+    "disks": [
+     {
+      "name": "__tmp_internal_111090910544965788541048548219608587470",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": ""
+     },
+     {
+      "name": "__tmp_internal_284183762261032008560183382188027819146",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": ""
+     },
+     {
+      "name": "default",
+      "type": "Local",
+      "object_storage_type": "None",
+      "is_remote": 0,
+      "cache_path": ""
+     },
+     {
+      "name": "diskPlainRewritableForSystemTables",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": ""
+     },
+     {
+      "name": "diskPlainRewritableForSystemTablesWithCache",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": "/mnt/clickhouse-cache/sharedS3DiskCache"
+     },
+     {
+      "name": "remoteSettingsDisk",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": ""
+     },
+     {
+      "name": "s3WithKeeperDisk",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": ""
+     },
+     {
+      "name": "s3WithKeeperDiskWithCache",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": "/mnt/clickhouse-cache/sharedS3DiskCache"
+     },
+     {
+      "name": "s3WithKeeperSystemDisk",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": ""
+     },
+     {
+      "name": "s3disk",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": ""
+     },
+     {
+      "name": "s3diskForSampleData",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": ""
+     },
+     {
+      "name": "s3diskWithCache",
+      "type": "ObjectStorage",
+      "object_storage_type": "S3",
+      "is_remote": 1,
+      "cache_path": "/mnt/clickhouse-cache/sharedS3DiskCache"
+     }
+    ]
+   },
+   "after": {
+    "host": "zq4czmt",
+    "uptime_s": 582,
+    "fs_cache_bytes": 1446363,
+    "fs_cache_segments": 9,
+    "mark_cache_bytes": 0,
+    "index_mark_cache_bytes": 0,
+    "primary_index_cache_bytes": 0,
+    "query_condition_cache_bytes": 0,
+    "query_condition_cache_entries": 0,
+    "text_index_cache_bytes": 0,
+    "uncompressed_cache_bytes": 0,
+    "query_result_cache_entries": 0,
+    "cgroup_memory_used_bytes": 1575964368,
+    "primary_key_bytes_in_memory": 0,
+    "running_merges": 0,
+    "running_queries": 1
+   }
+  }
+ },
+ "note": "fs_cache_bytes and fs_cache_segments in this file count every segment three times (once per disk definition sharing the cache); divide by three."
+}

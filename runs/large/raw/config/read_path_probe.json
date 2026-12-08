@@ -1,0 +1,213 @@
+[
+ {
+  "replica": "4fh94bn",
+  "replicas": [
+   "4fh94bn",
+   "mxke3jv",
+   "uj212n6"
+  ],
+  "statement": "SELECT sum(cityHash64(SpanId)) FROM otel.otel_logs",
+  "started_at": "2026-12-04T14:34:51Z"
+ },
+ {
+  "step": "as_found",
+  "settings": {},
+  "state_before": {
+   "page_cache_bytes": 21630847831,
+   "cgroup_memory_used_bytes": 22767893352,
+   "filesystem_cache_bytes": 1942,
+   "running_merges": 0,
+   "other_running_queries": 0
+  },
+  "wall_s": 4.466,
+  "result": "14539110984623823876",
+  "query_log": {
+   "query_duration_ms": 4356,
+   "read_rows": 1020462846,
+   "read_bytes": 7445345947,
+   "memory_usage": 19289785,
+   "events": {
+    "PageCacheHits": 343,
+    "PageCacheMisses": 2094,
+    "PageCacheReadBytes": 2194309665,
+    "MarkCacheHits": 31,
+    "MarkCacheMisses": 4,
+    "NetworkReceiveBytes": 2289197401,
+    "OSCPUVirtualTimeMicroseconds": 16944565,
+    "RemoteFSPrefetchedBytes": 3156220835,
+    "RemoteFSUnprefetchedBytes": 149614324,
+    "DistrCacheReadMicroseconds": 19504524,
+    "DistrCacheReceivedDataPackets": 2190,
+    "DistrCacheReceivedDataPacketsBytes": 2189834543,
+    "DistrCacheReceivedOkPackets": 1227,
+    "DistrCacheServerCachedReadBufferCacheHits": 14062,
+    "DistrCacheServerCachedReadBufferCacheMisses": 334,
+    "DistrCacheServerCachedReadBufferCacheWrittenBytes": 439215588,
+    "DistrCacheServerCachedReadBufferCacheReadBytes": 1842893643,
+    "DistrCacheServerCachedReadBufferObjectStorageReadBytes": 439215588,
+    "DistrCacheServerCachedReadBufferCachePredownloadBytes": 92274688
+   }
+  }
+ },
+ {
+  "step": "repeat",
+  "settings": {},
+  "state_before": {
+   "page_cache_bytes": 23823579211,
+   "cgroup_memory_used_bytes": 25007272552,
+   "filesystem_cache_bytes": 1942,
+   "running_merges": 1,
+   "other_running_queries": 0
+  },
+  "wall_s": 2.727,
+  "result": "14539110984623823876",
+  "query_log": {
+   "query_duration_ms": 2617,
+   "read_rows": 1020462846,
+   "read_bytes": 7445295463,
+   "memory_usage": 14051227,
+   "events": {
+    "PageCacheHits": 2183,
+    "PageCacheReadBytes": 2191346019,
+    "MarkCacheHits": 29,
+    "NetworkReceiveBytes": 50,
+    "OSCPUVirtualTimeMicroseconds": 13082609,
+    "RemoteFSPrefetchedBytes": 3150289212,
+    "RemoteFSUnprefetchedBytes": 132399156
+   }
+  }
+ },
+ {
+  "statement": "SYSTEM DROP PAGE CACHE"
+ },
+ {
+  "step": "after_page_cache_drop",
+  "settings": {},
+  "state_before": {
+   "page_cache_bytes": 4173,
+   "cgroup_memory_used_bytes": 15192902352,
+   "filesystem_cache_bytes": 1942,
+   "running_merges": 0,
+   "other_running_queries": 0
+  },
+  "wall_s": 2.314,
+  "result": "14539110984623823876",
+  "query_log": {
+   "query_duration_ms": 2204,
+   "read_rows": 1020462846,
+   "read_bytes": 7445847435,
+   "memory_usage": 20463309,
+   "events": {
+    "PageCacheHits": 120,
+    "PageCacheMisses": 2093,
+    "PageCacheReadBytes": 2191731497,
+    "MarkCacheHits": 41,
+    "NetworkReceiveBytes": 2219685660,
+    "OSCPUVirtualTimeMicroseconds": 16809857,
+    "RemoteFSPrefetchedBytes": 3155608917,
+    "RemoteFSUnprefetchedBytes": 143828500,
+    "DistrCacheReadMicroseconds": 3911024,
+    "DistrCacheReceivedDataPackets": 2119,
+    "DistrCacheReceivedDataPacketsBytes": 2192297577,
+    "DistrCacheReceivedOkPackets": 1248,
+    "DistrCacheServerCachedReadBufferCacheHits": 16728,
+    "DistrCacheServerCachedReadBufferCacheReadBytes": 2192297577
+   }
+  }
+ },
+ {
+  "step": "repeat_after_drop",
+  "settings": {},
+  "state_before": {
+   "page_cache_bytes": 2195066605,
+   "cgroup_memory_used_bytes": 3407096664,
+   "filesystem_cache_bytes": 1942,
+   "running_merges": 0,
+   "other_running_queries": 0
+  },
+  "wall_s": 1.777,
+  "result": "14539110984623823876",
+  "query_log": {
+   "query_duration_ms": 1667,
+   "read_rows": 1020462846,
+   "read_bytes": 7445847435,
+   "memory_usage": 19917277,
+   "events": {
+    "PageCacheHits": 2207,
+    "PageCacheReadBytes": 2191663092,
+    "MarkCacheHits": 43,
+    "OSCPUVirtualTimeMicroseconds": 13147992,
+    "RemoteFSPrefetchedBytes": 3155608917,
+    "RemoteFSUnprefetchedBytes": 143828500
+   }
+  }
+ },
+ {
+  "statement": "SYSTEM DROP PAGE CACHE"
+ },
+ {
+  "step": "cache_bypassed",
+  "settings": {
+   "force_read_through_distributed_cache": 0
+  },
+  "state_before": {
+   "page_cache_bytes": 2473,
+   "cgroup_memory_used_bytes": 2386233840,
+   "filesystem_cache_bytes": 1942,
+   "running_merges": 0,
+   "other_running_queries": 0
+  },
+  "wall_s": 7.384,
+  "result": "14539110984623823876",
+  "query_log": {
+   "query_duration_ms": 7274,
+   "read_rows": 1020462846,
+   "read_bytes": 7445847435,
+   "memory_usage": 20541888,
+   "events": {
+    "MarkCacheHits": 31,
+    "NetworkReceiveBytes": 50,
+    "S3GetRequestThrottlerCount": 2117,
+    "OSCPUVirtualTimeMicroseconds": 17339132,
+    "S3ReadRequestsCount": 2117,
+    "S3GetObject": 2117,
+    "ReadBufferFromS3Microseconds": 74843871,
+    "ReadBufferFromS3InitMicroseconds": 55520068,
+    "ReadBufferFromS3Bytes": 2191338692,
+    "RemoteFSPrefetchedBytes": 2191338692
+   }
+  }
+ },
+ {
+  "step": "cache_bypassed_repeat",
+  "settings": {
+   "force_read_through_distributed_cache": 0
+  },
+  "state_before": {
+   "page_cache_bytes": 8731648,
+   "cgroup_memory_used_bytes": 1352541000,
+   "filesystem_cache_bytes": 1942,
+   "running_merges": 0,
+   "other_running_queries": 0
+  },
+  "wall_s": 5.949,
+  "result": "14539110984623823876",
+  "query_log": {
+   "query_duration_ms": 5840,
+   "read_rows": 1020462846,
+   "read_bytes": 7445847435,
+   "memory_usage": 18550642,
+   "events": {
+    "MarkCacheHits": 47,
+    "S3GetRequestThrottlerCount": 2117,
+    "OSCPUVirtualTimeMicroseconds": 17519899,
+    "S3ReadRequestsCount": 2117,
+    "S3GetObject": 2117,
+    "ReadBufferFromS3Microseconds": 62795484,
+    "ReadBufferFromS3InitMicroseconds": 50867067,
+    "ReadBufferFromS3Bytes": 2191157358,
+    "RemoteFSPrefetchedBytes": 2191157358
+   }
+  }
+ }
+]
