@@ -23,7 +23,7 @@ its own two tables, and that comparison is what the two have in common.
 
 | | |
 |---|---|
-| Results, as tables and charts | [`index.html`](../../index.html) at the top of the repository, tab "1 billion rows". One self-contained file: open it in a browser. |
+| Results, as tables and charts | [The report](https://clickhouse.github.io/structured-logging-benchmark/#large), tab "1 billion rows". It is [`index.html`](../../index.html) at the top of the repository, one self-contained file. |
 | How to repeat the measurement | [Reproduce this benchmark](#reproduce-this-benchmark) below, and [`reproduce/README.md`](../../reproduce/README.md) |
 | Principles and assumptions of the benchmark | [`README.md`](../../README.md) at the top of the repository |
 | The complete record of the work | [`methodology.md`](methodology.md): every step in order, every decision with its reason, what went wrong |
@@ -325,8 +325,7 @@ background and are counted separately.
   needed un-escaping. Extraction by position is close to the cheapest case for unstructured data.
 - **One query at a time, on an idle service.** No concurrent queries, no inserts or merges during measurement.
   Both tables are fully merged into one part each, which production tables rarely are.
-- **One replica executes a query.** Parallel replicas are switched off, as in the other benchmark, so that a run
-  measures one replica.
+- **One replica executes a query,** as in the other benchmark, so that a run measures one replica.
 - **Staging environment.** The service ran in the staging environment of ClickHouse Cloud. Latency on production
   hardware may differ.
 - **Few samples for cold.** Each group has one cold run. A second cold sample exists for Q1, Q5 and Q9 on both

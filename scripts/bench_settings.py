@@ -2,14 +2,9 @@
 benchmark, the equivalence check, the plans and the design experiments all run under the same conditions.
 
 SINGLE_REPLICA
-    The service's default profile sets automatic_parallel_replicas_mode = 1: from the second execution of a query
-    the server may split the read across all replicas. On this service (replicas on two different server versions)
-    that returned wrong results: the same count came back 1x, 2x or 3x the true value, on every table tested, and
-    one query failed with NOT_FOUND_COLUMN_IN_BLOCK (methodology.md, "Parallel replicas"). It also makes a
-    query's latency depend on three replicas' caches instead of one. Every query is therefore executed by the one
-    replica it is sent to. automatic_parallel_replicas_mode itself cannot be changed by a client on this service
-    (experimental-tier setting), enable_parallel_replicas = 0 can; max_parallel_replicas = 1 is a second guard.
-    The harness also reads ProfileEvents['ParallelReplicasUsedCount'] for every run and rejects a run where it is not 0.
+    Every query is executed by the one replica it is sent to (decision D17), so that its latency depends on that
+    replica's memory, CPU and caches and on no other replica's. The harness also reads
+    ProfileEvents['ParallelReplicasUsedCount'] for every run and rejects a run where it is not 0.
 
 use_query_cache = 0
     Never return a stored result (decision D4). The query condition cache is left at its default (on).

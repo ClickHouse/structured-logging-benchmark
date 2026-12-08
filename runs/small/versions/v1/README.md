@@ -1,9 +1,11 @@
 # Version 1 (frozen 2026-12-04)
 
 The benchmark as first completed and published on 2026-12-04: 68,049,604 records, ten query pairs, baseline,
-resource sweep, table sizes and the ingestion measurement. Nothing in this folder is changed any more, with one
-exception: on 2026-12-07 and 2026-12-08, before the repository was published, identifiers were masked and one
-sentence was reworded. No figure and no result file changed; the places are listed at the end of this file.
+resource sweep, table sizes and the ingestion measurement. Nothing in this folder is changed any more, with two
+exceptions. On 2026-12-07 and 2026-12-08, before the repository was published, identifiers were masked and one
+sentence was reworded. On 2026-12-08, after it was published, the passages on decision D17 were shortened and
+the design-experiment timings that had been discarded on 2026-12-03 were removed. No figure changed, and no
+result file that the report was built from; the places are listed at the end of this file.
 
 | Path | Content |
 |---|---|
@@ -44,3 +46,18 @@ No figure and no result file changed.
 
 The same changes were made in the current files of the benchmark (`runs/small/methodology.md`,
 `runs/small/raw/`).
+
+## What was changed after the repository was published
+
+No figure changed, and no result file that the report was built from.
+
+- `methodology.md`, `REVIEW.md`, `index.html` and `raw/repro_test/index.html` (2026-12-08): the section on
+  decision D17 (one replica executes a query) and the sentences that referred to it are shortened to the
+  decision, the settings sent and the checks. The decision, the settings and the checks are unchanged.
+- `raw/experiments/` (2026-12-08): the folder with the design-experiment timings that were discarded and
+  measured again on 2026-12-03 is removed (seven files). The report was not built from them.
+- `reproduce/run.py` (2026-12-08): the wording of the message with which the script rejects a run that the
+  replica asked did not execute alone.
+
+The same changes were made in the current files of the benchmark (`runs/small/methodology.md`, `REVIEW.md`,
+`runs/small/raw/`, `reproduce/run.py`).

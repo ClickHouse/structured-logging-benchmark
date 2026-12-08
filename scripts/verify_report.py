@@ -404,7 +404,7 @@ def block_checks(D, page, args):
                 continue
             check(ql.get("type") == "QueryFinish", f"{name} run {r['run']}: query_log type {ql.get('type')}")
             check(r.get("served_by") == r.get("pinned_replica"), f"{name} run {r['run']}: served by {r.get('served_by')}, asked {r.get('pinned_replica')}")
-            check(int((ql.get("profile_events") or {}).get("ParallelReplicasUsedCount", 0)) == 0, f"{name} run {r['run']}: parallel replicas used")
+            check(int((ql.get("profile_events") or {}).get("ParallelReplicasUsedCount", 0)) == 0, f"{name} run {r['run']}: more than one replica took part")
             check(ql.get("query_cache_usage") in ("None", None), f"{name} run {r['run']}: query cache usage {ql.get('query_cache_usage')}")
             # system.query_log.Settings lists only settings that differ from the server's defaults, under their
             # canonical names: use_query_cache = 0 is the default and so is absent; enable_parallel_replicas is
@@ -412,7 +412,7 @@ def block_checks(D, page, args):
             sc = ql.get("settings_changed") or {}
             check(str(sc.get("use_query_cache", "0")) == "0", f"{name} run {r['run']}: use_query_cache is {sc.get('use_query_cache')} in query_log")
             pr = sc.get("enable_parallel_replicas", sc.get("allow_experimental_parallel_reading_from_replicas"))
-            check(str(pr) == "0", f"{name} run {r['run']}: parallel replicas setting is {pr} in query_log")
+            check(str(pr) == "0", f"{name} run {r['run']}: enable_parallel_replicas is {pr} in query_log")
             check(str(sc.get("max_parallel_replicas")) == "1", f"{name} run {r['run']}: max_parallel_replicas is {sc.get('max_parallel_replicas')}")
             check(str(sc.get("use_skip_indexes_on_data_read")) == "0", f"{name} run {r['run']}: use_skip_indexes_on_data_read not 0")
             check(str(r.get("replica_versions", {}).get(r.get("served_by"), "")).startswith(MEASURE_VERSION_PREFIX), f"{name} run {r['run']}: replica not on {MEASURE_VERSION_PREFIX}*")

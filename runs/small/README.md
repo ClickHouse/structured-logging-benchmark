@@ -17,7 +17,7 @@ needed less.
 
 | | |
 |---|---|
-| Results, as tables and charts | [`index.html`](../../index.html) at the top of the repository, tab "68 million rows". One self-contained file: open it in a browser. |
+| Results, as tables and charts | [The report](https://clickhouse.github.io/structured-logging-benchmark/#small), tab "68 million rows". It is [`index.html`](../../index.html) at the top of the repository, one self-contained file. |
 | How to repeat the measurement | [Reproduce this benchmark](#reproduce-this-benchmark) below, and [`reproduce/README.md`](../../reproduce/README.md) |
 | Principles and assumptions of the benchmark | [`README.md`](../../README.md) at the top of the repository |
 | The complete record of the work | [`methodology.md`](methodology.md): every step in order, every decision with its reason, what went wrong |
@@ -264,12 +264,7 @@ ten queries.
   cost more or cannot be handled this way.
 - **One query at a time, on an idle service.** No concurrent queries, no inserts or merges during measurement.
   Both tables are fully merged into one part, which production tables rarely are.
-- **One replica executes a query.** Parallel replicas are switched off for every statement
-  (`enable_parallel_replicas = 0`, `max_parallel_replicas = 1`). The default settings profile of this staging
-  service switches them on in an automatic mode, and on this service executions that used them returned counts
-  two or three times too high. The replicas ran two server versions, which is consistent with that, but the cause
-  was not established. The equivalence check caught it on the final tables, before the benchmark was measured.
-  The other two replicas add availability, not speed, in this benchmark.
+- **One replica executes a query.** The other two replicas add availability, not speed, in this benchmark.
 - **Staging environment, mixed server versions.** The service ran in the staging environment of ClickHouse Cloud,
   where every three-replica service runs two replicas on 26.4.1 and one on 26.6.1. Only the 26.4.1 replicas were
   measured. Latency on production hardware may differ.

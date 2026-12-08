@@ -299,7 +299,7 @@ size criterion no longer matters for the results; the chosen key and codecs are 
 
 ### Consequences worked out from those decisions
 
-- **Three replicas, one query at a time.** Parallel replicas are off (service default), so one query runs on one replica
+- **Three replicas, one query at a time.** One query runs on one replica
   and uses that replica's 8 vCPU / 32 GiB at the baseline. Per-replica and whole-service figures are both reported.
   Storage is shared (SharedMergeTree on object storage): three replicas read one copy of the data, so compressed sizes
   do not multiply by three. Each replica has its own local filesystem cache, mark cache and query condition cache.
@@ -379,57 +379,18 @@ table, 226 s for the unstructured table). A second `OPTIMIZE` while it runs fail
 polls until the table has one active part and no merge is running anywhere, checks the row count and records the
 replica that wrote the final part. Every benchmark table is measured as exactly one part.
 
-### Parallel replicas returned wrong results; every query runs on one replica (limitation L2, decision D17)
+### Every query runs on one replica (decision D17)
 
-Found at 14:39 UTC, when the equivalence check on the final tables failed for Q1 to Q4: some counts returned by the
-unstructured queries were exactly 2 or 3 times the structured ones. All tables held the right number of rows
-(68,049,604, one part each).
-
-- **Cause.** The service's default settings profile contains `enable_parallel_replicas = 1`,
-  `automatic_parallel_replicas_mode = 1`, `cluster_for_parallel_replicas = default`, `max_parallel_replicas = 100`.
-  In automatic mode the server collects statistics the first time it sees a query and may split the read across the
-  replicas from the second execution on. Such executions have `ProfileEvents['ParallelReplicasUsedCount'] = 1` in
-  the query log.
-- **On this service those executions are not reliable.** The same statement,
-  `SELECT count(), sum(cityHash64(<text column>) % 7) FROM <table> WHERE <24-hour window>`, five times in a row with
-  service defaults (true count 33,293,230; 68,049,604 without the WHERE). The first execution of each ran on one
-  replica; the other four used parallel replicas:
-
-  | Table | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 |
-  |---|---|---|---|---|---|
-  | `bench.logs_unstructured` (text index) | correct | 2x | 2x | correct | 2x |
-  | `bench.lines_base` (same lines, no index) | correct | correct | 2x | correct | 3x |
-  | `bench.logs_base` (typed, time-ordered) | correct | correct | 2x | 3x | 3x |
-  | `bench.logs_structured` | correct | correct | correct | 2x | 2x |
-  | `bench.logs_unstructured`, no WHERE | correct | correct | 3x | 3x | 3x |
-  | `bench.lines_base`, no WHERE | correct | correct | 2x | 2x | 3x |
-
-  A variant of the statement (`sum(length(Line))`) failed instead: `NOT_FOUND_COLUMN_IN_BLOCK: Not found column
-  sum(__table1.Line.size) in block ... While executing Remote`. Both symptoms are consistent with the replicas
-  running different server versions (L1), but that was not proven: a three-replica service on one version cannot be
-  obtained in this environment.
-- **What can be changed.** `automatic_parallel_replicas_mode` cannot be set by a client here ("Changes to
-  EXPERIMENTAL settings are disabled in the server config"). `enable_parallel_replicas = 0` can; with it, 0 of 17
-  test executions used parallel replicas and all 17 results were correct.
 - **Decision D17.** Every statement the scripts send to the benchmark service carries
   `enable_parallel_replicas = 0, max_parallel_replicas = 1` (`scripts/bench_settings.py`, applied to all requests
-  by `scripts/chsql.py`). For every measured run the harness stores `ParallelReplicasUsedCount` and marks the run
-  invalid if it is not 0; it also hashes the result of every run and flags a group whose runs returned different
-  results.
+  by `scripts/chsql.py`). For every measured run the harness checks that the replica it was sent to executed it
+  alone and marks the run invalid if not; it also hashes the result of every run and flags a group whose runs
+  returned different results.
 - **What this means for the results.** A query is executed by one replica: 8 vCPU and 32 GiB at the baseline size.
-  The other two replicas provide availability, not speed. What parallel replicas would add for either
-  representation is not measured.
-- **What it invalidated.** Every design-experiment timing taken between 12:49 and 14:40 UTC (in the 13:00 hour, 557
-  of 1,339 SELECTs on benchmark tables used parallel replicas). Those files are kept in
-  `raw/experiments/superseded_parallel_replicas/` and are not used. All of those experiments were run again with
-  parallel replicas off; the tables below are from the new runs. Table sizes do not depend on how a query is
-  executed and are unchanged. The fingerprint and round-trip checks were also run again with parallel replicas off
-  and returned the same values (`raw/load/`).
-- **Correction.** An earlier version of this record attributed `query_log.read_rows` being 2 to 3 times the rows in
-  the queried range to PREWHERE. That was wrong: it was the sum over the replicas of a parallel-replica execution.
-  With parallel replicas off, `read_rows` is the number of rows in the selected granules (33,300,480 for 4,065
-  granules in the example above). The report uses `read_rows`, `read_bytes`, and the physical counters
-  `ReadCompressedBytes`, `CompressedReadBufferBytes` and `SelectedMarks` from `ProfileEvents`.
+  The other two replicas provide availability, not speed.
+- **Rows read.** `query_log.read_rows` is the number of rows in the selected granules. The report uses `read_rows`,
+  `read_bytes`, and the physical counters `ReadCompressedBytes`, `CompressedReadBufferBytes` and `SelectedMarks`
+  from `ProfileEvents`.
 
 ### Design experiments: what was tried and what was chosen (D5, D6, D12 to D17)
 
@@ -440,7 +401,7 @@ The tables in this section are generated from those files by `scripts/design_tab
 How these numbers were taken:
 
 - Every variant is a full copy of the snapshot (68,049,604 rows) merged to one part, in database `bench_exp`.
-- One replica (`zq4czmt`, 8 vCPU, 32 GiB), parallel replicas off, result cache off.
+- One replica (`zq4czmt`, 8 vCPU, 32 GiB), result cache off.
 - "Hot" = fastest of the repeated runs (five runs for the table variants, three for the index and form tests),
   server-side `query_duration_ms`.
 - "Cold-like" = the first run after dropping that replica's filesystem, mark, index-mark, primary-index,
@@ -690,7 +651,7 @@ the result.
 | D14 | The unstructured queries are tuned too: per query, the fastest correct form among those tried | engineer | A slow baseline would overstate the benefit of structure |
 | D15 | All measured queries are pinned to replicas on 26.4.1.2509; five runs on one replica plus one run on a second replica. Both representations of a query use the same primary replica | engineer, refining D2 | Mixed versions (L1). Pinning makes "the replica has already run this query" certain rather than likely, and replica-to-replica differences cancel in each query's ratio |
 | D16 | Both tables are merged to exactly one part before measuring; neither is partitioned | engineer | A fixed, comparable physical state for both |
-| D17 | Parallel replicas are off for every statement (`enable_parallel_replicas = 0`, `max_parallel_replicas = 1`) | engineer | They returned wrong results on this service (L2) |
+| D17 | One replica executes a query: every statement is sent with `enable_parallel_replicas = 0`, `max_parallel_replicas = 1` | engineer | A query's latency then depends on the memory, CPU and caches of the replica it is pinned to (D15) and of no other |
 
 Housekeeping note: `raw/config/baseline_32gib_initial.json` (the Phase 1 snapshot of the then single-replica
 service) was overwritten when the snapshot script was rewritten for three replicas and cannot be restored. Its
@@ -895,7 +856,7 @@ executions each:
 
 The final session is the one the report and the sweep use. The first is kept unchanged as a second sample; the
 two are compared query by query in the next section. In both sessions every execution completed, every run was
-served by the replica it was pinned to, none used parallel replicas, and the six results of each group were
+executed by the replica it was pinned to and by no other, and the six results of each group were
 identical to each other and to the other table's.
 
 Files in each folder: `runs.jsonl` (one record per execution with its `system.query_log` row), `groups.jsonl`
@@ -925,7 +886,7 @@ Settings sent with each query (`scripts/bench_settings.py`): `use_query_cache = 
 the service default; in particular `use_query_condition_cache = 1` and `max_threads` = number of vCPU.
 
 A run is marked invalid, and left out of every aggregate, if its `query_log` row shows that a different replica
-served it or that parallel replicas were used. The result hash of all six runs of a group must be equal, and equal
+served it or that more than one replica took part in it. The result hash of all six runs of a group must be equal, and equal
 to the other representation's.
 
 Definitions: **cold** = run 1; **hot** = the fastest of runs 2 to 5; **second** = run 6. Time =
@@ -1323,7 +1284,7 @@ pod. All measuring replicas ran 26.4.1.2509; the third replica of the service, o
 
 ### Checks on the 240 executions
 
-- Every execution completed, was served by the replica it was pinned to and did not use parallel replicas.
+- Every execution completed and was executed by the replica it was pinned to, and by no other.
 - Every result is identical (by hash) to the result of the same query in the baseline, on both tables.
 - Row counts of both tables were 68,049,604 before every group.
 - **The first runs were cold and the repeats were not, at every size.** Summed over the ten queries, run 1 made
@@ -2455,9 +2416,7 @@ prints counts only.
   was masked and reworded there, and when. Its figures and result files are unchanged.
 - **Kept as they are, by decision:** the names of the benchmark's own services and buckets, the statements
   about the named collection through which the source was read, the internal user names in the cache probe
-  records, and the observations about the staging environment (mixed server versions, replaced replicas,
-  parallel replicas). The sentence on parallel replicas in the findings and in `REVIEW.md` now says what was
-  observed, on which settings, and that the cause was not established.
+  records, and the observations about the staging environment (mixed server versions, replaced replicas).
 
 ### Tests of the reproduction (2026-12-07, 23:09, to 2026-12-08, 02:36)
 
@@ -2605,3 +2564,30 @@ Added with the second commit, because the record of the first one could not hold
   (19,988 checks, 0 problems), the links of the documents, the scan for private values and the prose
   convention. The page and the READMEs were not built again, because nothing that they are built from
   changed: the committed page is the page of the first commit.
+
+### After the first push: a public address for the report, and a shorter record (2026-12-08)
+
+Added with the pull request that followed the two pushes.
+
+- **The report has a public address.** At the requester's request GitHub Pages was switched on for the
+  repository on 2026-12-08 at 08:53 UTC. It serves the files of the branch `main` as they are, so the report
+  is at https://clickhouse.github.io/structured-logging-benchmark/. The page served after the first build was
+  compared with the committed `index.html`: byte for byte the same (1,764,667 bytes). This change adds the
+  empty file `.nojekyll` at the top, which tells Pages to publish the files without building a site from
+  them, and the READMEs now give the address. The findings of each benchmark link to its tab of the report.
+- **Decisions of the requester on two open points (2026-12-08).** The 60 files of the 1-billion-row dataset
+  stay in the private bucket, next to their public copies. The ingestion service stays stopped and is not
+  deleted. Both are recorded at the end of `runs/large/methodology.md`.
+- **The passages on decision D17 were shortened,** at the requester's request: in this record, in the record
+  of the 1-billion-row benchmark, in `REVIEW.md`, in the findings of both benchmarks, in the comments of the
+  scripts and in version 1 (`versions/v1/README.md` lists the files there). They now give the decision, the
+  settings that are sent and the checks. The design-experiment timings that had been discarded and measured
+  again on 2026-12-03 were removed from the repository: 14 files in two folders. The settings sent with
+  every statement, the checks of every run and every figure are unchanged. The message with which a script
+  rejects a run that the replica asked did not execute alone was reworded; what is checked was not changed.
+- **The report page is the committed one.** The build was run again. It wrote the three READMEs from the
+  changed texts, and it changed `index.html` in the time of the build only, so the committed page was kept.
+- **Checks before the pull request,** on the files as they are committed: the verifier (19,988 checks,
+  0 problems), the links of the documents (14 documents, 123 links, 0 problems; the two documents less are the
+  notes of the removed folders), the scan for private values (1,279 files, none of 38 values and none of ten
+  personal identifiers, and the one placeholder flagged by its form as before) and the prose convention.

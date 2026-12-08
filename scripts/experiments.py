@@ -308,7 +308,7 @@ def cmd_measure(args):
             append(f"{args.round}_queries.jsonl", rec)
             if rec["query_log"]:
                 if int(rec["query_log"]["parallel_replicas_used"]):
-                    raise SystemExit(f"{rec['query_id']}: parallel replicas were used; this measurement is not valid")
+                    raise SystemExit(f"{rec['query_id']}: more than one replica took part; this measurement is not valid")
                 ms = int(rec["query_log"]["query_duration_ms"])
                 hot[rec["query"]] = min(hot.get(rec["query"], 10**9), ms)
         log(f"{n}: " + " ".join(f"{q}={ms}" for q, ms in sorted(hot.items())))

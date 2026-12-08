@@ -515,8 +515,8 @@ def run_group(base, cat, q, rep, meta, primary, secondary):
             # A run that the server spread over several replicas is not a measurement of one replica (bench_settings.py).
             rec["parallel_replicas_used"] = int((row.get("profile_events") or {}).get("ParallelReplicasUsedCount", 0))
             if rec["parallel_replicas_used"]:
-                rec["invalid"] = "parallel replicas were used"
-                log(f"    INVALID run {rec['run']}: parallel replicas were used")
+                rec["invalid"] = "more than one replica took part"
+                log(f"    INVALID run {rec['run']}: more than one replica took part")
             if DISTRIBUTED and rec.get("status") == "ok":
                 # Where the bytes of this run came from, and whether that is what the run is meant to be. Runs 2
                 # (primary, after a cold run 1 that leaves nothing in the page cache) and 6 (second replica) are
