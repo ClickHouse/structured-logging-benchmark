@@ -2591,3 +2591,28 @@ Added with the pull request that followed the two pushes.
   0 problems), the links of the documents (14 documents, 123 links, 0 problems; the two documents less are the
   notes of the removed folders), the scan for private values (1,279 files, none of 38 values and none of ten
   personal identifiers, and the one placeholder flagged by its form as before) and the prose convention.
+
+### The repository at the top of the report page (2026-12-08)
+
+Added to the same pull request after the entries above, at the requester's request: the report page should
+link to the repository with the GitHub mark at its top and say clearly that the results can be reproduced
+with it.
+
+- **What a reader sees first.** Under the title the page now has a box "Reproduce these results". It says
+  that the data, the queries and the scripts are public and that one script repeats the comparison of the two
+  tables on the reader's own server or ClickHouse Cloud service. It holds a button with the GitHub mark that
+  opens the repository, and the links to the reproduction instructions and to the findings. Until now these
+  were three plain links under the title. The bar with the two benchmark sizes carries a second link to the
+  repository, with the GitHub mark, at its right end: the bar stays in view while the page scrolls.
+- **The page of a reproduction run** gets the box with another text: the page was built by the script of the
+  repository, and the published results are there. It has no bar, as before.
+- **What changed and what did not.** `report/template.html`: styles, the markup under the title and the two
+  places of its script that write these links. The addresses are the ones the page carried already (`links`
+  in the run block of its data, which the verifier compares with the files of the repository). `index.html`
+  was built again, so the entry above on the committed page describes the state before this change. The data
+  block of the new page differs from the committed one in the time of the build of each dataset and in
+  nothing else. No figure, table or document changed.
+- **Checks.** The verifier: 19,988 checks, 0 problems. The page was rendered in a browser and looked at: both
+  tabs, light and dark, 1,280 and 390 pixels wide, and the page of a reproduction run built from the results
+  of one of the test runs. The links of the rendered page were read back on both tabs (the findings link
+  follows the tab), and the four addresses they point to answered on the published repository.
